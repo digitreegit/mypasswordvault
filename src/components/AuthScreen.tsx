@@ -780,6 +780,8 @@ function PasswordField({
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
         <button
           type="button"

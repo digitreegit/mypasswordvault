@@ -163,6 +163,8 @@ export function LockScreen() {
           onChange={(e) => setPw(e.target.value)}
           autoFocus={passwordPrimary || showPasswordForm}
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
           autoComplete="current-password"
         />
         <button

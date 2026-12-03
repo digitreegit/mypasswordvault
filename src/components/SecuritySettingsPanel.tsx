@@ -185,6 +185,7 @@ export function SecuritySettingsPanel() {
     meta,
     isPasskeySupported,
     addPasskey,
+    removePasskey,
     completePasskeyPrf,
     passkeyWebAuthnLabelNeedsRefresh,
     passkeyIdentityEmail,
@@ -216,6 +217,9 @@ export function SecuritySettingsPanel() {
   const [passkeyBusy, setPasskeyBusy] = useState(false);
   const [passkeyError, setPasskeyError] = useState<string | null>(null);
   const [passkeySuccess, setPasskeySuccess] = useState<string | null>(null);
+  const [passkeyRemoveConfirmId, setPasskeyRemoveConfirmId] = useState<
+    string | null
+  >(null);
   const [passkeyAddOptions, setPasskeyAddOptions] = useState<
     SettingsPasskeyAddOption[]
   >([]);
@@ -266,6 +270,20 @@ export function SecuritySettingsPanel() {
       } else {
         setPasskeyError(formatError(e, t));
       }
+    } finally {
+      setPasskeyBusy(false);
+    }
+  }
+
+  async function handleRemovePasskey(credentialId: string) {
+    setPasskeyError(null);
+    setPasskeySuccess(null);
+    setPasskeyBusy(true);
+    try {
+      await removePasskey(credentialId);
+      setPasskeyRemoveConfirmId(null);
+    } catch (e: unknown) {
+      setPasskeyError(formatError(e, t));
     } finally {
       setPasskeyBusy(false);
     }
@@ -491,6 +509,35 @@ export function SecuritySettingsPanel() {
                           : t("settings.passkeyFinishPrf")}
                       </button>
                     ) : null}
+                    {passkeyRemoveConfirmId === pk.id ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn-danger text-xs shrink-0 px-2 min-h-0 py-1"
+                          disabled={passkeyBusy}
+                          onClick={() => void handleRemovePasskey(pk.id)}
+                        >
+                          {t("settings.passkeysRemoveLabel")}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-secondary text-xs shrink-0 px-2 min-h-0 py-1"
+                          disabled={passkeyBusy}
+                          onClick={() => setPasskeyRemoveConfirmId(null)}
+                        >
+                          {t("common.cancel")}
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-red-600 hover:text-red-700 disabled:opacity-50 px-1"
+                        disabled={passkeyBusy}
+                        onClick={() => setPasskeyRemoveConfirmId(pk.id)}
+                      >
+                        {t("settings.passkeysRemoveLabel")}
+                      </button>
+                    )}
                   </div>
                 </li>
               );

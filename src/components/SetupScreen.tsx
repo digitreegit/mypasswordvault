@@ -413,6 +413,8 @@ export function SetupScreen() {
                   placeholder={t("setup.placeholderMin")}
                   autoFocus
                   spellCheck={false}
+                  autoCapitalize="none"
+                  autoCorrect="off"
                   autoComplete="new-password"
                 />
                 <button
@@ -454,6 +456,8 @@ export function SetupScreen() {
                   value={pw2}
                   onChange={(e) => setPw2(e.target.value)}
                   spellCheck={false}
+                  autoCapitalize="none"
+                  autoCorrect="off"
                   autoComplete="new-password"
                 />
                 <button

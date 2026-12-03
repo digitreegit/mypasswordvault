@@ -1630,12 +1630,14 @@ export function VaultProvider({
       authentication.clientExtensionResults as Record<string, unknown>
     );
     if (!prfBytes) throw new AppError("errors.passkeyNoPasswordless");
-    const { dataKey, dataKeyBytes } = await dataKeyFromPrfWrap(
-      prfBytes,
-      m.passkeyDataKeyWrap,
-    );
+    let dataKey: CryptoKey;
+    let dataKeyBytes: Uint8Array;
     let verified: string;
     try {
+      ({ dataKey, dataKeyBytes } = await dataKeyFromPrfWrap(
+        prfBytes,
+        m.passkeyDataKeyWrap,
+      ));
       verified = await decryptString(dataKey, m.verifier);
     } catch {
       throw new AppError("errors.passkeyFailed");
