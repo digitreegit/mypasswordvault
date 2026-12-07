@@ -5,7 +5,8 @@
  *
  * Body:
  *  { provider: "apple"|"google", emptyUserId }
- *  { provider: "email", emptyUserId, email, password }
+ *  { provider: "email", emptyUserId, email, password? }
+ *  { provider: "email", email, password? }  // looks up emptyUserId by email
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.8";
 import { permanentlyDeleteUserAccount } from "../_shared/deleteUserAccount.ts";
@@ -82,12 +83,9 @@ Deno.serve(async (req) => {
   }
 
   const provider = body.provider?.trim() as AuthProvider | undefined;
-  const emptyUserId = body.emptyUserId?.trim() ?? "";
+  let emptyUserId = body.emptyUserId?.trim() ?? "";
   if (provider !== "apple" && provider !== "google" && provider !== "email") {
     return json({ error: "invalid_provider" }, 400);
-  }
-  if (!emptyUserId || emptyUserId.length < 10) {
-    return json({ error: "invalid_empty_user_id" }, 400);
   }
 
   const email =
@@ -97,9 +95,8 @@ Deno.serve(async (req) => {
     if (!email || !email.includes("@")) {
       return json({ error: "invalid_email" }, 400);
     }
-    if (password.length < 6) {
-      return json({ error: "invalid_password" }, 400);
-    }
+  } else if (!emptyUserId || emptyUserId.length < 10) {
+    return json({ error: "invalid_empty_user_id" }, 400);
   }
 
   const userClient = createClient(supabaseUrl, anonKey, {
@@ -111,22 +108,48 @@ Deno.serve(async (req) => {
     return json({ error: "unauthorized" }, 401);
   }
   const callerId = userData.user.id;
-  if (callerId === emptyUserId) {
-    return json({ error: "cannot_claim_self" }, 400);
-  }
 
   // OAuth: caller must not already own that provider.
   // Email: Apple/Google-only users usually have no email identity yet (relay is not email provider).
   if (provider !== "email" && userHasProvider(userData.user, provider)) {
     return json({ error: "caller_already_has_provider", provider }, 409);
   }
-  if (provider === "email" && userHasProvider(userData.user, "email")) {
-    return json({ error: "caller_already_has_provider", provider }, 409);
-  }
 
   const admin = createClient(supabaseUrl, adminKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
+
+  if (provider === "email" && !emptyUserId) {
+    let matchId: string | undefined;
+    for (let page = 1; page <= 20 && !matchId; page++) {
+      const { data: listed, error: listErr } = await admin.auth.admin.listUsers({
+        page,
+        perPage: 200,
+      });
+      if (listErr) {
+        console.error("claim-auth-identity: listUsers", listErr);
+        return json({ error: "lookup_failed" }, 500);
+      }
+      const users = listed?.users ?? [];
+      const match = users.find(
+        (u) => (u.email ?? "").trim().toLowerCase() === email,
+      );
+      if (match?.id) matchId = match.id;
+      if (users.length < 200) break;
+    }
+    if (!matchId) {
+      // No duplicate Auth user — caller can just updateUser({ email }).
+      return json({ error: "empty_user_not_found" }, 404);
+    }
+    emptyUserId = matchId;
+  }
+
+  if (!emptyUserId || emptyUserId.length < 10) {
+    return json({ error: "invalid_empty_user_id" }, 400);
+  }
+  if (callerId === emptyUserId) {
+    return json({ error: "cannot_claim_self" }, 400);
+  }
 
   const { data: otherPack, error: otherErr } = await admin.auth.admin.getUserById(
     emptyUserId,
@@ -135,7 +158,7 @@ Deno.serve(async (req) => {
     return json({ error: "empty_user_not_found" }, 404);
   }
   const other = otherPack.user;
-  if (!userHasProvider(other, provider)) {
+  if (provider !== "email" && !userHasProvider(other, provider)) {
     return json({ error: "empty_user_missing_provider", provider }, 409);
   }
   if (provider === "email") {
@@ -163,11 +186,15 @@ Deno.serve(async (req) => {
   }
 
   if (provider === "email") {
-    const { error: updErr } = await admin.auth.admin.updateUserById(callerId, {
+    const patch: { email: string; email_confirm: boolean; password?: string } = {
       email,
-      password,
       email_confirm: true,
-    });
+    };
+    if (password.length >= 6) patch.password = password;
+    const { error: updErr } = await admin.auth.admin.updateUserById(
+      callerId,
+      patch,
+    );
     if (updErr) {
       console.error("claim-auth-identity: attach email", updErr);
       return json(

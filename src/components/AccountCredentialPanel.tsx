@@ -1,13 +1,18 @@
-import React, { useEffect, useState } from "react";
-import type { User } from "@supabase/supabase-js";
+import React, { useEffect, useMemo, useState } from "react";
+import type { User, UserIdentity } from "@supabase/supabase-js";
 import {
   EnvelopeIcon,
   PencilSquareIcon,
 } from "@heroicons/react/24/outline";
 import { ModalCloseButton } from "./ModalCloseButton";
 import { AUTH_LAST_METHOD_CHANGED } from "../lib/authLastUsed";
-import { getUserSignInMethod, useAuth } from "../lib/auth";
+import {
+  getUserSignInMethod,
+  userSupportsEmailPassword,
+  useAuth,
+} from "../lib/auth";
 import { isAppError } from "../lib/errors";
+import { getNativePlatform } from "../lib/platform";
 import { Eye, EyeOff, AppleIcon, GoogleIcon } from "./Icons";
 
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
@@ -106,6 +111,22 @@ function PasswordInput({
   );
 }
 
+function providerLabel(provider: string, t: TFn): string {
+  if (provider === "google") return t("account.signInMethod.google");
+  if (provider === "apple") return t("account.signInMethod.apple");
+  if (provider === "email") return t("account.signInMethod.email");
+  return provider;
+}
+
+function IdentityIcon({ provider }: { provider: string }) {
+  if (provider === "google") return <GoogleIcon className="h-5 w-5 shrink-0" />;
+  if (provider === "apple")
+    return <AppleIcon className="h-5 w-5 shrink-0 text-ink-900" />;
+  return (
+    <EnvelopeIcon className="h-5 w-5 shrink-0 text-ink-500" aria-hidden />
+  );
+}
+
 export function AccountCredentialPanel({
   user,
   t,
@@ -115,7 +136,13 @@ export function AccountCredentialPanel({
   t: TFn;
   onMessage: (msg: string | null) => void;
 }) {
-  const { signInWithEmail, updatePassword, updateEmail } = useAuth();
+  const {
+    signInWithEmail,
+    updatePassword,
+    setPrimaryEmail,
+    linkOAuthIdentity,
+    unlinkIdentity,
+  } = useAuth();
   const [, bumpAuthMethod] = useState(0);
 
   useEffect(() => {
@@ -124,21 +151,44 @@ export function AccountCredentialPanel({
     return () => window.removeEventListener(AUTH_LAST_METHOD_CHANGED, onChange);
   }, []);
 
-  const signInMethod = getUserSignInMethod(user);
-  const showEmailActions = signInMethod === "email";
-  const email = user.email ?? user.id;
+  const identities = useMemo(
+    () => user.identities ?? [],
+    [user.identities],
+  );
+  const hasGoogle = identities.some((i) => i.provider === "google");
+  const hasApple = identities.some((i) => i.provider === "apple");
+  const hasEmailIdentity = identities.some((i) => i.provider === "email");
+  const canUnlink = identities.length > 1;
+  const canUseEmailPassword = userSupportsEmailPassword(user);
+  const canLinkApple = getNativePlatform() === "ios";
+  const displayEmail = user.email ?? "";
 
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unlinkConfirmId, setUnlinkConfirmId] = useState<string | null>(null);
 
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
   const [showCurrentPw, setShowCurrentPw] = useState(false);
   const [showNewPw, setShowNewPw] = useState(false);
 
-  const [emailDraft, setEmailDraft] = useState(user.email ?? "");
+  const [emailDraft, setEmailDraft] = useState("");
+  const [emailPassword, setEmailPassword] = useState("");
+  const [showEmailPassword, setShowEmailPassword] = useState(false);
+
+  function formatErr(err: unknown): string {
+    if (isAppError(err)) return t(err.code);
+    const msg = (err as Error)?.message ?? "";
+    if (/other_account_has_data/i.test(msg)) {
+      return t("account.emailHasVault");
+    }
+    if (/Cannot unlink the last/i.test(msg)) {
+      return t("account.unlinkLastBlocked");
+    }
+    return msg || t("setup.errGeneric");
+  }
 
   function closePasswordModal() {
     setPasswordOpen(false);
@@ -152,6 +202,8 @@ export function AccountCredentialPanel({
   function closeEmailModal() {
     setEmailOpen(false);
     setEmailDraft("");
+    setEmailPassword("");
+    setShowEmailPassword(false);
     setError(null);
   }
 
@@ -165,14 +217,14 @@ export function AccountCredentialPanel({
     }
     setBusy(true);
     try {
-      await signInWithEmail(user.email, currentPw);
+      if (canUseEmailPassword) {
+        await signInWithEmail(user.email, currentPw);
+      }
       await updatePassword(newPw);
       closePasswordModal();
       onMessage(t("account.passwordUpdated"));
     } catch (err: unknown) {
-      setError(
-        isAppError(err) ? t(err.code) : (err as Error)?.message ?? t("auth.errInvalidCredentials")
-      );
+      setError(formatErr(err));
     } finally {
       setBusy(false);
     }
@@ -185,53 +237,208 @@ export function AccountCredentialPanel({
     if (!trimmed) return;
     setBusy(true);
     try {
-      await updateEmail(trimmed);
-      closeEmailModal();
-      onMessage(t("account.emailUpdated"));
-    } catch (err: unknown) {
-      setError(
-        isAppError(err) ? t(err.code) : (err as Error)?.message ?? t("setup.errGeneric")
+      const result = await setPrimaryEmail(
+        trimmed,
+        emailPassword.trim() || undefined,
       );
+      closeEmailModal();
+      onMessage(
+        result === "claimed"
+          ? t("account.emailClaimed")
+          : t("account.emailUpdated"),
+      );
+    } catch (err: unknown) {
+      setError(formatErr(err));
     } finally {
       setBusy(false);
     }
   }
 
-  const methodLabel =
-    signInMethod === "google"
-      ? t("account.signInMethod.google")
-      : signInMethod === "apple"
-        ? t("account.signInMethod.apple")
-        : signInMethod === "email"
-          ? t("account.signInMethod.email")
-          : t("account.signInMethod.unknown");
+  async function handleLink(provider: "google" | "apple") {
+    setError(null);
+    setBusy(true);
+    onMessage(null);
+    try {
+      await linkOAuthIdentity(provider);
+      onMessage(t("account.linkStarted", { provider: providerLabel(provider, t) }));
+    } catch (err: unknown) {
+      setError(formatErr(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleUnlink(identity: UserIdentity) {
+    setError(null);
+    setBusy(true);
+    try {
+      await unlinkIdentity(identity);
+      setUnlinkConfirmId(null);
+      onMessage(t("account.unlinked", { provider: providerLabel(identity.provider, t) }));
+    } catch (err: unknown) {
+      setError(formatErr(err));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const passwordFormReady =
-    currentPw.trim().length > 0 && newPw.trim().length > 0;
+    (!canUseEmailPassword || currentPw.trim().length > 0) &&
+    newPw.trim().length > 0;
   const emailFormReady = emailDraft.trim().length > 0;
+  const methodLabel = providerLabel(getUserSignInMethod(user), t);
 
   return (
     <>
-      <div className="rounded-lg border border-ink-200 bg-white px-4 py-3.5 sm:px-5 sm:py-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            {signInMethod === "google" ? (
-              <GoogleIcon className="h-5 w-5 shrink-0" />
-            ) : signInMethod === "apple" ? (
-              <AppleIcon className="h-5 w-5 shrink-0 text-ink-900" />
-            ) : (
-              <EnvelopeIcon className="h-5 w-5 shrink-0 text-ink-500" aria-hidden />
-            )}
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-ink-900">{methodLabel}</p>
-              <p className="text-sm text-ink-500 truncate break-all">{email}</p>
+      <div className="space-y-4">
+        <div className="rounded-lg border border-ink-200 bg-white px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-ink-500">
+                {t("account.primaryEmail")}
+              </p>
+              <p className="text-sm font-semibold text-ink-900 break-all">
+                {displayEmail || t("account.noEmail")}
+              </p>
+              <p className="text-xs text-ink-500 leading-snug">
+                {t("account.primaryEmailHint")}
+              </p>
             </div>
+            <button
+              type="button"
+              className="btn-secondary h-10 min-w-10 px-0 shrink-0"
+              onClick={() => {
+                setError(null);
+                setEmailDraft(displayEmail);
+                setEmailOpen(true);
+              }}
+              title={t("settings.updateEmailTooltip")}
+              aria-label={t("settings.updateEmailTooltip")}
+            >
+              <PencilSquareIcon className="h-4 w-4 text-ink-600" aria-hidden />
+            </button>
           </div>
-          {showEmailActions ? (
-            <div className="flex items-center gap-2 shrink-0">
+        </div>
+
+        <div className="rounded-lg border border-ink-200 bg-white px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
+          <div>
+            <p className="text-sm font-semibold text-ink-900">
+              {t("account.linkedMethods")}
+            </p>
+            <p className="mt-0.5 text-xs text-ink-500 leading-snug">
+              {t("account.linkedMethodsHint")}
+            </p>
+          </div>
+
+          {error ? (
+            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+              {error}
+            </p>
+          ) : null}
+
+          <ul className="space-y-2 list-none p-0 m-0" aria-label={t("account.linkedMethods")}>
+            {identities.map((identity) => {
+              const confirming = unlinkConfirmId === identity.id;
+              return (
+                <li
+                  key={identity.id}
+                  className="flex flex-wrap items-center gap-3 rounded-lg border border-ink-200 bg-ink-50/40 px-3 py-2.5"
+                >
+                  <IdentityIcon provider={identity.provider} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-ink-900">
+                      {providerLabel(identity.provider, t)}
+                    </p>
+                    {identity.identity_data?.email ? (
+                      <p className="text-xs text-ink-500 truncate">
+                        {String(identity.identity_data.email)}
+                      </p>
+                    ) : null}
+                  </div>
+                  {confirming ? (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        className="btn-danger text-xs px-2 min-h-0 py-1"
+                        disabled={busy}
+                        onClick={() => void handleUnlink(identity)}
+                      >
+                        {t("account.unlinkConfirm")}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary text-xs px-2 min-h-0 py-1"
+                        disabled={busy}
+                        onClick={() => setUnlinkConfirmId(null)}
+                      >
+                        {t("common.cancel")}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="text-xs font-medium text-red-600 hover:text-red-700 disabled:opacity-40 px-1 shrink-0"
+                      disabled={busy || !canUnlink}
+                      title={
+                        canUnlink
+                          ? t("account.unlink")
+                          : t("account.unlinkLastBlocked")
+                      }
+                      onClick={() => setUnlinkConfirmId(identity.id)}
+                    >
+                      {t("account.unlink")}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {!hasGoogle ? (
               <button
                 type="button"
-                className="btn-secondary text-sm whitespace-nowrap"
+                className="btn-secondary text-sm inline-flex items-center gap-2"
+                disabled={busy}
+                onClick={() => void handleLink("google")}
+              >
+                <GoogleIcon className="h-4 w-4" />
+                {t("account.linkGoogle")}
+              </button>
+            ) : null}
+            {!hasApple && canLinkApple ? (
+              <button
+                type="button"
+                className="btn-secondary text-sm inline-flex items-center gap-2"
+                disabled={busy}
+                onClick={() => void handleLink("apple")}
+              >
+                <AppleIcon className="h-4 w-4" />
+                {t("account.linkApple")}
+              </button>
+            ) : null}
+            {!hasEmailIdentity ? (
+              <button
+                type="button"
+                className="btn-secondary text-sm inline-flex items-center gap-2"
+                disabled={busy}
+                onClick={() => {
+                  setError(null);
+                  setEmailDraft(displayEmail);
+                  setEmailOpen(true);
+                }}
+              >
+                <EnvelopeIcon className="h-4 w-4" />
+                {t("account.linkEmail")}
+              </button>
+            ) : null}
+          </div>
+
+          {canUseEmailPassword || hasEmailIdentity ? (
+            <div className="border-t border-ink-100 pt-3">
+              <button
+                type="button"
+                className="btn-secondary text-sm"
                 onClick={() => {
                   setError(null);
                   setPasswordOpen(true);
@@ -239,21 +446,12 @@ export function AccountCredentialPanel({
               >
                 {t("account.passwordTitle")}
               </button>
-              <button
-                type="button"
-                className="btn-secondary h-10 min-w-10 px-0"
-                onClick={() => {
-                  setError(null);
-                  setEmailDraft("");
-                  setEmailOpen(true);
-                }}
-                title={t("settings.updateEmailTooltip")}
-                aria-label={t("settings.updateEmailTooltip")}
-              >
-                <PencilSquareIcon className="h-4 w-4 text-ink-600" aria-hidden />
-              </button>
             </div>
           ) : null}
+
+          <p className="text-xs text-ink-400">
+            {t("account.lastUsedMethod", { method: methodLabel })}
+          </p>
         </div>
       </div>
 
@@ -272,17 +470,19 @@ export function AccountCredentialPanel({
                 {error}
               </p>
             ) : null}
-            <PasswordInput
-              id="account-current-pw"
-              label={t("settings.currentPassword")}
-              value={currentPw}
-              onChange={setCurrentPw}
-              show={showCurrentPw}
-              onToggleShow={() => setShowCurrentPw((v) => !v)}
-              showAria={t("vault.show")}
-              hideAria={t("vault.hide")}
-              autoComplete="current-password"
-            />
+            {canUseEmailPassword ? (
+              <PasswordInput
+                id="account-current-pw"
+                label={t("settings.currentPassword")}
+                value={currentPw}
+                onChange={setCurrentPw}
+                show={showCurrentPw}
+                onToggleShow={() => setShowCurrentPw((v) => !v)}
+                showAria={t("vault.show")}
+                hideAria={t("vault.hide")}
+                autoComplete="current-password"
+              />
+            ) : null}
             <PasswordInput
               id="account-new-pw"
               label={t("auth.password")}
@@ -350,10 +550,27 @@ export function AccountCredentialPanel({
                 onChange={(e) => setEmailDraft(e.target.value)}
                 placeholder={t("settings.updateEmailPlaceholder")}
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
                 required
               />
             </div>
-            <p className="text-xs text-ink-500 leading-snug">{t("settings.updateEmailHint")}</p>
+            {!hasEmailIdentity ? (
+              <PasswordInput
+                id="account-email-pw"
+                label={t("account.emailPasswordOptional")}
+                value={emailPassword}
+                onChange={setEmailPassword}
+                show={showEmailPassword}
+                onToggleShow={() => setShowEmailPassword((v) => !v)}
+                showAria={t("vault.show")}
+                hideAria={t("vault.hide")}
+                autoComplete="new-password"
+              />
+            ) : null}
+            <p className="text-xs text-ink-500 leading-snug">
+              {t("account.primaryEmailModalHint")}
+            </p>
           </form>
         </ModalShell>
       ) : null}

@@ -31,7 +31,6 @@ import {
   Copy,
   Eye,
   EyeOff,
-  Folder,
   Lock,
   Plus,
   Refresh,
@@ -40,7 +39,6 @@ import {
   Check,
 } from "./Icons";
 import { PlanBadge } from "./PlanBadge";
-import { CloudSyncButton } from "./CloudSyncButton";
 import { VaultMobileSortMenu } from "./VaultMobileSortMenu";
 import { UserMenuDropdown } from "./UserMenuDropdown";
 import { VaultListProgressAnchor } from "./ListProgressRing";
@@ -99,11 +97,20 @@ function cellCommitValue(value: string, placeholder?: string): string {
 const ROW_UNPIN_DELAY_MS = 1000;
 
 const ENTRY_LIMIT_BANNER_DISMISSED_KEY = "mpv_entry_limit_banner_dismissed";
+const SECURITY_UPSELL_DISMISSED_KEY = "mpv_security_upsell_dismissed";
 
 function readEntryLimitBannerDismissed(userId?: string | null): boolean {
   if (typeof window === "undefined" || !userId) return false;
   return (
     window.localStorage.getItem(`${ENTRY_LIMIT_BANNER_DISMISSED_KEY}:${userId}`) ===
+    "1"
+  );
+}
+
+function readSecurityUpsellDismissed(userId?: string | null): boolean {
+  if (typeof window === "undefined" || !userId) return false;
+  return (
+    window.localStorage.getItem(`${SECURITY_UPSELL_DISMISSED_KEY}:${userId}`) ===
     "1"
   );
 }
@@ -506,6 +513,7 @@ export function VaultScreen() {
   const { configured, user } = useAuth();
   const {
     entries,
+    meta,
     lock,
     upsertEntry,
     removeEntry,
@@ -521,6 +529,8 @@ export function VaultScreen() {
     finalizePaidCheckout,
     locale,
     setLocale,
+    backupTotpEnabled,
+    isPasskeySupported,
   } = useVault();
 
   const [checkoutPolling, setCheckoutPolling] = useState(false);
@@ -581,6 +591,9 @@ export function VaultScreen() {
     () => readEntryLimitBannerDismissed(user?.id)
   );
   const [entryLimitBannerEntered, setEntryLimitBannerEntered] = useState(false);
+  const [securityUpsellDismissed, setSecurityUpsellDismissed] = useState(
+    () => readSecurityUpsellDismissed(user?.id)
+  );
   /** Entry ids still being created — kept at top until Save (or Cancel/delete). */
   const [draftEntryIds, setDraftEntryIds] = useState<string[]>([]);
   /** Rows being edited — sort position frozen until pointer leaves and delay elapses. */
@@ -994,6 +1007,13 @@ export function VaultScreen() {
     !licensed &&
     !entryLimitBannerDismissed &&
     !awaitingLicenseAfterPay;
+  const hasPasskey =
+    (meta?.passkeys?.some((p) => p.prfVerified !== false) ?? false) &&
+    Boolean(meta?.passkeyDataKeyWrap);
+  const needsSecurityUpsell =
+    (!hasPasskey && isPasskeySupported) || !backupTotpEnabled;
+  const showSecurityUpsell =
+    needsSecurityUpsell && !securityUpsellDismissed && !showEntryLimitBanner;
   const showHeaderUpgrade =
     atEntryLimit && !licensed && !isAdmin && entitlementLoaded && !awaitingLicenseAfterPay;
 
@@ -1023,6 +1043,26 @@ export function VaultScreen() {
       );
     }
   }
+
+  function dismissSecurityUpsell() {
+    setSecurityUpsellDismissed(true);
+    if (user?.id) {
+      window.localStorage.setItem(
+        `${SECURITY_UPSELL_DISMISSED_KEY}:${user.id}`,
+        "1"
+      );
+    }
+  }
+
+  useEffect(() => {
+    function onOpenCategories() {
+      setCategoriesStartWithNew(false);
+      setShowCategories(true);
+    }
+    window.addEventListener("mpv-open-categories", onOpenCategories);
+    return () =>
+      window.removeEventListener("mpv-open-categories", onOpenCategories);
+  }, []);
 
   const openCategoriesAddNew = useCallback(() => {
     if (mobileDetailId) {
@@ -1191,6 +1231,51 @@ export function VaultScreen() {
             </div>
           </div>
         )}
+        {showSecurityUpsell ? (
+          <div
+            role="region"
+            aria-label={t("vault.securityUpsellTitle")}
+            className="border-b border-sky-200 bg-sky-50 pt-[env(safe-area-inset-top,0px)]"
+          >
+            <div
+              className={`${VAULT_PAGE} flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between`}
+            >
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <p className="text-sm font-semibold text-sky-950">
+                  {t("vault.securityUpsellTitle")}
+                </p>
+                <p className="text-xs leading-snug text-sky-800 sm:text-sm">
+                  {t("vault.securityUpsellBody")}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {!hasPasskey && isPasskeySupported ? (
+                  <a
+                    href="#/settings/security"
+                    className="inline-flex items-center justify-center rounded-lg bg-sky-700 px-3 py-2 text-xs font-medium text-white hover:bg-sky-800 sm:text-sm"
+                  >
+                    {t("vault.securityUpsellPasskey")}
+                  </a>
+                ) : null}
+                {!backupTotpEnabled ? (
+                  <a
+                    href="#/settings/security"
+                    className="inline-flex items-center justify-center rounded-lg border border-sky-300 bg-white px-3 py-2 text-xs font-medium text-sky-900 hover:bg-sky-100 sm:text-sm"
+                  >
+                    {t("vault.securityUpsellTotp")}
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-sky-700 hover:bg-sky-100 sm:text-sm"
+                  onClick={dismissSecurityUpsell}
+                >
+                  {t("vault.securityUpsellDismiss")}
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
         <NativeTopHeader
           brandName={t("app.brandName")}
           trailing={
@@ -1283,19 +1368,6 @@ export function VaultScreen() {
                   setSortRevision((r) => r + 1);
                 }}
               />
-              <CloudSyncButton className={VAULT_TOOLBAR_BTN_ICON_MOBILE} />
-              <button
-                type="button"
-                className={VAULT_TOOLBAR_BTN_ICON_MOBILE}
-                onClick={() => {
-                  setCategoriesStartWithNew(false);
-                  setShowCategories(true);
-                }}
-                title={t("vault.manageCategories")}
-                aria-label={t("vault.manageCategories")}
-              >
-                <Folder />
-              </button>
               <button
                 type="button"
                 className={VAULT_TOOLBAR_BTN_ICON_MOBILE}
@@ -1324,7 +1396,6 @@ export function VaultScreen() {
             </p>
           </div>
           <div className="hidden md:flex w-full items-center gap-2 ml-auto w-auto justify-end">
-            <CloudSyncButton className={VAULT_TOOLBAR_BTN_ICON} />
             <button
               type="button"
               className={VAULT_TOOLBAR_BTN_ICON}
@@ -1333,18 +1404,6 @@ export function VaultScreen() {
               aria-label={showAll ? t("vault.maskAll") : t("vault.revealAll")}
             >
               {showAll ? <EyeOff /> : <Eye />}
-            </button>
-            <button
-              type="button"
-              className={VAULT_TOOLBAR_BTN_ICON}
-              onClick={() => {
-                setCategoriesStartWithNew(false);
-                setShowCategories(true);
-              }}
-              title={t("vault.manageCategories")}
-              aria-label={t("vault.manageCategories")}
-            >
-              <Folder />
             </button>
             <button
               type="button"
@@ -1390,8 +1449,27 @@ export function VaultScreen() {
 
         <ul className="md:hidden mobile-list-group list-none p-0 m-0 flex flex-col gap-2">
           {displayEntries.length === 0 ? (
-            <li className="p-8 text-center text-ink-500 text-base">
-              {t("vault.empty")}
+            <li className="p-8 text-center space-y-4">
+              <p className="text-ink-500 text-base">{t("vault.empty")}</p>
+              <p className="text-sm text-ink-500 leading-snug">
+                {t("vault.emptyHint")}
+              </p>
+              <div className="flex flex-col gap-2 items-stretch max-w-xs mx-auto">
+                <button
+                  type="button"
+                  className="btn-primary w-full"
+                  onClick={() => void addEntry()}
+                  disabled={atEntryLimit && !licensed && !isAdmin}
+                >
+                  {t("vault.emptyAddFirst")}
+                </button>
+                <a
+                  href="#/settings/backup"
+                  className="btn-secondary w-full text-center"
+                >
+                  {t("vault.emptyImportCsv")}
+                </a>
+              </div>
             </li>
           ) : (
             displayEntries.map((e, index) => (
@@ -1401,6 +1479,8 @@ export function VaultScreen() {
                   categories={categories}
                   onOpen={() => setMobileDetailId(e.id)}
                   onDelete={() => void handleRemoveEntry(e.id)}
+                  onCopy={copyText}
+                  copiedKey={copiedKey}
                   t={t}
                 />
               </li>
@@ -1452,11 +1532,29 @@ export function VaultScreen() {
               {displayEntries.length === 0 ? (
                 <tbody className="text-sm">
                   <tr>
-                    <td
-                      colSpan={5}
-                      className="text-center py-16 text-ink-500"
-                    >
-                      {t("vault.empty")}
+                    <td colSpan={5} className="py-16 px-6">
+                      <div className="mx-auto flex max-w-sm flex-col items-center gap-4 text-center">
+                        <p className="text-ink-500">{t("vault.empty")}</p>
+                        <p className="text-sm text-ink-500 leading-snug">
+                          {t("vault.emptyHint")}
+                        </p>
+                        <div className="flex flex-wrap justify-center gap-2">
+                          <button
+                            type="button"
+                            className="btn-primary"
+                            onClick={() => void addEntry()}
+                            disabled={atEntryLimit && !licensed && !isAdmin}
+                          >
+                            {t("vault.emptyAddFirst")}
+                          </button>
+                          <a
+                            href="#/settings/backup"
+                            className="btn-secondary"
+                          >
+                            {t("vault.emptyImportCsv")}
+                          </a>
+                        </div>
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -1749,12 +1847,16 @@ function MobileSwipeEntryRow({
   categories,
   onOpen,
   onDelete,
+  onCopy,
+  copiedKey,
   t,
 }: {
   entry: DecryptedEntry;
   categories: VaultCategory[];
   onOpen: () => void;
   onDelete: () => void;
+  onCopy: (text: string, key: string) => void;
+  copiedKey: string | null;
   t: TFn;
 }) {
   const catLabel = entry.categoryId
@@ -1831,24 +1933,55 @@ function MobileSwipeEntryRow({
           onTouchEnd={onTouchEnd}
           onTouchCancel={onTouchEnd}
         >
-          <button
-            type="button"
-            className="w-full pl-4 pr-3 py-3.5 min-h-[3.25rem] flex items-center gap-2 text-left active:bg-ink-50 touch-manipulation"
-            onClick={handleOpen}
-          >
-            <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+          <div className="w-full pl-4 pr-2 py-3 min-h-[3.25rem] flex items-center gap-1.5">
+            <button
+              type="button"
+              className="flex-1 min-w-0 flex flex-col gap-0.5 text-left active:opacity-80 touch-manipulation py-0.5"
+              onClick={handleOpen}
+            >
               {catLabel ? (
                 <span className="vault-entry-category truncate">{catLabel}</span>
               ) : null}
               <span className="text-base font-medium text-ink-900 truncate">
                 {siteLabel}
               </span>
-            </div>
-            <ChevronRightIcon
-              className="mobile-list-row-chevron shrink-0 text-ink-300"
-              aria-hidden
-            />
-          </button>
+            </button>
+            <button
+              type="button"
+              className="shrink-0 p-2 rounded-md text-ink-400 hover:text-accent-600 touch-manipulation"
+              onClick={(e) => {
+                e.stopPropagation();
+                onCopy(entry.username, `un:${entry.id}`);
+              }}
+              title={t("vault.ttCopyUser")}
+              aria-label={t("vault.ttCopyUser")}
+            >
+              {copiedKey === `un:${entry.id}` ? <Check /> : <Copy />}
+            </button>
+            <button
+              type="button"
+              className="shrink-0 p-2 rounded-md text-ink-400 hover:text-accent-600 touch-manipulation"
+              onClick={(e) => {
+                e.stopPropagation();
+                onCopy(entry.password, `pw:${entry.id}`);
+              }}
+              title={t("vault.ttCopyPass")}
+              aria-label={t("vault.ttCopyPass")}
+            >
+              {copiedKey === `pw:${entry.id}` ? <Check /> : <Copy />}
+            </button>
+            <button
+              type="button"
+              className="shrink-0 p-1 text-ink-300 touch-manipulation"
+              onClick={handleOpen}
+              aria-label={t("vault.openEntry")}
+            >
+              <ChevronRightIcon
+                className="mobile-list-row-chevron"
+                aria-hidden
+              />
+            </button>
+          </div>
         </div>
       </div>
       <MobileActionModal
@@ -2790,9 +2923,10 @@ function Row({
             />
             <button
               type="button"
-              className="px-2 sm:px-2 text-ink-400 hover:text-accent-600 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0 touch-manipulation"
+              className="px-2 sm:px-2 text-ink-400 hover:text-accent-600 shrink-0 touch-manipulation"
               onClick={() => onCopy(entry.username, `un:${entry.id}`)}
               title={t("vault.ttCopyUser")}
+              aria-label={t("vault.ttCopyUser")}
             >
               {copiedKey === `un:${entry.id}` ? <Check /> : <Copy />}
             </button>

@@ -86,6 +86,39 @@ export function UserMenuDropdown({
           >
             {t("settings.title")}
           </a>
+          <a
+            role="menuitem"
+            href="#/settings/backup"
+            className={MENU_ITEM}
+            onClick={(e) => {
+              e.preventDefault();
+              go("#/settings/backup");
+            }}
+          >
+            {t("settings.navBackup")}
+          </a>
+          <a
+            role="menuitem"
+            href="#/settings/security"
+            className={MENU_ITEM}
+            onClick={(e) => {
+              e.preventDefault();
+              go("#/settings/security");
+            }}
+          >
+            {t("settings.navSecurity")}
+          </a>
+          <button
+            type="button"
+            role="menuitem"
+            className={`${MENU_ITEM} cursor-pointer border-0 bg-transparent font-[inherit]`}
+            onClick={() => {
+              setOpen(false);
+              window.dispatchEvent(new CustomEvent("mpv-open-categories"));
+            }}
+          >
+            {t("vault.manageCategories")}
+          </button>
           <div className={`${MENU_DIVIDER} mt-1`} role="separator" />
           <button
             type="button"

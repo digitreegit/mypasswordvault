@@ -50,6 +50,8 @@ export const MESSAGES_KR: Record<string, string> = {
   "auth.subtitle": "계정에 로그인하세요",
   "auth.google": "Google로 계속하기",
   "auth.apple": "Apple로 계속하기",
+  "auth.appleShareEmailTip":
+    "Apple이 물을 때 “이메일 공유”를 고르세요. 나중에 설정에서 평소 쓰는 이메일을 연결할 수 있습니다. “이메일 가리기”는 임의의 별도 주소로 계정이 만들어집니다.",
   "auth.lastUsed": "최근 사용",
   "auth.or": "또는",
   "auth.email": "이메일",
@@ -151,7 +153,11 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.pageTitle2fa": "2단계 인증",
   "setup.title": "My Password Vault 설정",
   "setup.subtitle":
-    "로그인한 뒤 여기서 새 vault를 만듭니다. 마스터 비밀번호는 어떤 서버에도 저장되지 않습니다.",
+    "마스터 비밀번호만 정하면 바로 금고를 만듭니다. 마스터 비밀번호는 어떤 서버에도 저장되지 않습니다.",
+  "setup.createVault": "금고 만들기",
+  "setup.creating": "만드는 중…",
+  "setup.laterSecurityHint":
+    "Face ID, Touch ID, 인증 앱은 나중에 설정에서 추가할 수 있습니다.",
   "setup.masterPw": "마스터 비밀번호",
   "setup.masterPwConfirm": "마스터 비밀번호 확인",
   "setup.placeholderMin": "10자 이상",
@@ -226,20 +232,29 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.errMismatch": "두 비밀번호가 일치하지 않습니다.",
   "setup.errGeneric": "오류가 발생했습니다.",
   "lock.title": "잠긴 Vault",
-  "lock.subtitle": "패스키로 잠금 해제하거나, 아래 백업 방법을 사용하세요.",
+  "lock.subtitle": "패스키로 잠금 해제하거나, 아래에서 비밀번호를 사용하세요.",
+  "lock.subtitleSimplePasskey": "Face ID, Touch ID 또는 비밀번호로 잠금을 해제하세요.",
+  "lock.subtitleSimpleTotp":
+    "마스터 비밀번호와 인증 앱 코드를 입력하세요.",
   "lock.subtitlePassword": "마스터 비밀번호를 입력해 잠금을 해제하세요.",
   "lock.subtitleBackup":
     "마스터 비밀번호와 인증 앱 코드로 잠금을 해제하세요.",
   "lock.checkoutUnlockHint":
     "아래에서 잠금을 해제하면 금고 목록으로 들어갑니다.",
   "lock.unlockPasskey": "패스키로 잠금 해제",
+  "lock.unlockFaceId": "Face ID로 잠금 해제",
+  "lock.unlockTouchId": "Touch ID로 잠금 해제",
+  "lock.unlockBiometric": "지문으로 잠금 해제",
+  "lock.unlockWindowsHello": "Windows Hello로 잠금 해제",
   "lock.passkeyWrongSite":
-    "패스키는 {{site}}에서 등록되었고 이 사이트에서는 사용할 수 없습니다. 아래 백업 로그인(마스터 비밀번호 + 인증 앱 또는 복구 코드)을 사용하세요. 잠금 해제 후 이 사이트에서 새 패스키를 등록할 수 있습니다.",
+    "패스키는 {{site}}에서 등록되었고 이 사이트에서는 사용할 수 없습니다. 아래에서 비밀번호로 여세요. 잠금 해제 후 이 사이트에서 새 패스키를 등록할 수 있습니다.",
+  "lock.usePassword": "비밀번호로 잠금 해제",
+  "lock.hidePassword": "비밀번호 잠금 해제 숨기기",
   "lock.useBackup": "백업으로 로그인",
   "lock.hideBackup": "백업 로그인 숨기기",
   "lock.backupHint": "백업: 마스터 비밀번호 + 인증 앱 코드",
   "lock.backupHintPwOnly": "마스터 비밀번호를 입력해 잠금을 해제하세요.",
-  "lock.backupFactorAria": "백업 인증 방법 선택",
+  "lock.backupFactorAria": "인증 방법 선택",
   "lock.backupTotpTab": "인증 앱",
   "lock.backupRecoveryTab": "복구 코드",
   "lock.useRecovery": "복구 코드 사용",
@@ -256,9 +271,14 @@ export const MESSAGES_KR: Record<string, string> = {
   "lock.unlock": "잠금 해제",
   "lock.forget": "비밀번호를 잊었나요? Vault 초기화.",
   "lock.resetWarn":
-    "초기화하면 저장된 모든 비밀번호가 영구 삭제됩니다. 정말 계속하시겠어요?",
-  "lock.deleteAll": "모두 삭제하고 새로 시작",
+    "이 계정의 모든 비밀번호가 기기와 클라우드에서 영구 삭제됩니다. 확인하려면 DELETE를 입력하세요.",
+  "lock.resetConfirmLabel": "확인을 위해 DELETE 입력",
+  "lock.resetConfirmWord": "DELETE",
+  "lock.deleteAll": "금고 영구 삭제",
   "lock.errFailed": "잠금 해제 실패",
+  "settings.dangerZoneTitle": "위험 구역",
+  "settings.dangerZoneHint":
+    "금고를 초기화하면 이 계정에 저장된 비밀번호가 이 기기와 클라우드에서 모두 삭제됩니다.",
   "errors.masterTooShort": "마스터 비밀번호는 10자 이상이어야 합니다.",
   "errors.noPendingSetup": "진행 중인 설정이 없습니다.",
   "errors.invalidOtp": "인증 코드가 올바르지 않습니다.",
@@ -496,6 +516,29 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.signInMethod.apple": "Apple",
   "account.signInMethod.email": "이메일",
   "account.signInMethod.unknown": "로그인",
+  "account.primaryEmail": "대표 이메일",
+  "account.noEmail": "이 계정에 이메일이 없습니다",
+  "account.primaryEmailHint":
+    "화면 표시, 이메일 로그인, 비밀번호 재설정에 쓰입니다. 어떤 이메일이든 가능합니다.",
+  "account.primaryEmailModalHint":
+    "필요하면 확인 메일을 보냅니다. 이 이메일로 된 빈 계정이 있으면 이 금고로 합칩니다.",
+  "account.emailPasswordOptional": "비밀번호 설정 (선택)",
+  "account.linkedMethods": "로그인 방법",
+  "account.linkedMethodsHint":
+    "Google, Apple, 이메일을 연결하면 어떤 방법으로든 같은 금고를 열 수 있습니다.",
+  "account.linkGoogle": "Google 연결",
+  "account.linkApple": "Apple 연결",
+  "account.linkEmail": "이메일 로그인 추가",
+  "account.unlink": "연결 해제",
+  "account.unlinkConfirm": "해제",
+  "account.unlinkLastBlocked": "로그인 방법은 하나 이상 남겨야 합니다.",
+  "account.unlinked": "{{provider}} 연결을 해제했습니다.",
+  "account.linkStarted": "{{provider}} 창에서 연결을 완료하세요.",
+  "account.emailClaimed":
+    "이메일을 연결했습니다. 이제 이 주소로 이 금고를 열 수 있습니다.",
+  "account.emailHasVault":
+    "그 이메일은 이미 다른 금고에 쓰이고 있습니다. 그 계정으로 따로 로그인하거나 다른 이메일을 쓰세요.",
+  "account.lastUsedMethod": "이 기기에서 최근 사용: {{method}}",
 
   "settings.licenseTitle": "요금제·항목 제한",
   "settings.licenseFree":
@@ -574,7 +617,11 @@ export const MESSAGES_KR: Record<string, string> = {
   "vault.colMemo": "메모",
   "vault.colActions": "동작",
   "vault.colAction": "액션",
-  "vault.empty": "항목 없음",
+  "vault.empty": "저장된 비밀번호가 없습니다",
+  "vault.emptyHint": "첫 비밀번호를 추가하거나, 다른 앱에서 보낸 CSV를 가져오세요.",
+  "vault.emptyAddFirst": "첫 비밀번호 추가",
+  "vault.emptyImportCsv": "CSV에서 가져오기",
+  "vault.openEntry": "항목 열기",
   "vault.footer":
     "비밀번호는 AES-GCM-256으로 암호화됩니다. 로그인 시 암호문이 계정에 동기화되며 서버는 내용을 읽을 수 없습니다. 복사된 비밀번호는 20초 후 클립보드에서 지워집니다.",
   "vault.totalItems": "전체 {{count}}개",
@@ -592,6 +639,12 @@ export const MESSAGES_KR: Record<string, string> = {
   "vault.syncNow": "지금 동기화",
   "vault.syncNowHint": "계정에 저장된 최신 금고를 가져옵니다",
   "vault.entryLimitBannerDismiss": "알림 닫기",
+  "vault.securityUpsellTitle": "잠금 해제를 더 쉽고 안전하게",
+  "vault.securityUpsellBody":
+    "마스터 비밀번호만으로도 금고를 쓸 수 있습니다. Face ID·Touch ID나 인증 앱은 언제든 추가하세요.",
+  "vault.securityUpsellPasskey": "Face ID / Touch ID 켜기",
+  "vault.securityUpsellTotp": "인증 앱 추가",
+  "vault.securityUpsellDismiss": "나중에",
   "vault.entryLimitModalTitle": "항목 한도 도달",
   "vault.entryLimitModalBody":
     "무료 플랜에서는 비밀번호 항목을 최대 {{limit}}개까지 저장할 수 있습니다. 영구 라이선스를 구매하면 계속 추가할 수 있습니다.",

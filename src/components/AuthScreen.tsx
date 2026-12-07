@@ -507,6 +507,9 @@ export function AuthScreen({
                     {t("auth.apple")}
                   </span>
                 </button>
+                <p className="mt-2 text-xs leading-snug text-ink-500">
+                  {t("auth.appleShareEmailTip")}
+                </p>
               </div>
             ) : null}
 

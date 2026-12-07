@@ -197,6 +197,7 @@ export function SecuritySettingsPanel() {
     confirmBackupTotpSettings,
     cancelBackupTotpSettings,
     regenerateRecoveryCodes,
+    resetVault,
   } = useVault();
 
   const [totpEnrolling, setTotpEnrolling] = useState(false);
@@ -223,6 +224,10 @@ export function SecuritySettingsPanel() {
   const [passkeyAddOptions, setPasskeyAddOptions] = useState<
     SettingsPasskeyAddOption[]
   >([]);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetConfirm, setResetConfirm] = useState("");
+  const [resetBusy, setResetBusy] = useState(false);
+  const resetWord = t("lock.resetConfirmWord");
 
   const passkeys = meta?.passkeys ?? [];
   const showPasskeys = Boolean(meta && isAuthV2(meta) && isPasskeySupported);
@@ -795,6 +800,66 @@ export function SecuritySettingsPanel() {
             ) : null}
           </div>
         ) : null}
+      </SecuritySection>
+
+      <SecuritySection
+        title={t("settings.dangerZoneTitle")}
+        hint={t("settings.dangerZoneHint")}
+      >
+        {!resetOpen ? (
+          <button
+            type="button"
+            className="text-sm font-medium text-red-600 hover:text-red-700"
+            onClick={() => {
+              setResetConfirm("");
+              setResetOpen(true);
+            }}
+          >
+            {t("lock.forget")}
+          </button>
+        ) : (
+          <div className="space-y-3">
+            <p className="text-sm text-red-700 leading-snug">{t("lock.resetWarn")}</p>
+            <div>
+              <label className="label" htmlFor="settings-reset-confirm">
+                {t("lock.resetConfirmLabel")}
+              </label>
+              <input
+                id="settings-reset-confirm"
+                className="input w-full font-mono tracking-widest"
+                value={resetConfirm}
+                onChange={(e) => setResetConfirm(e.target.value)}
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button
+                type="button"
+                className="btn-danger flex-1"
+                disabled={resetBusy || resetConfirm.trim() !== resetWord}
+                onClick={() => {
+                  setResetBusy(true);
+                  void resetVault().finally(() => setResetBusy(false));
+                }}
+              >
+                {t("lock.deleteAll")}
+              </button>
+              <button
+                type="button"
+                className="btn-secondary flex-1"
+                disabled={resetBusy}
+                onClick={() => {
+                  setResetOpen(false);
+                  setResetConfirm("");
+                }}
+              >
+                {t("common.cancel")}
+              </button>
+            </div>
+          </div>
+        )}
       </SecuritySection>
     </div>
   );

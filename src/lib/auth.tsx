@@ -6,14 +6,20 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
+import type {
+  AuthChangeEvent,
+  Session,
+  User,
+  UserIdentity,
+} from "@supabase/supabase-js";
 import { getSupabase, isSupabaseConfigured } from "./supabaseClient";
-import { getNativePlatform, getOAuthRedirectUrl } from "./platform";
+import { getNativePlatform, getOAuthRedirectUrl, NATIVE_AUTH_REDIRECT } from "./platform";
 import {
   isNativeApp,
   signInWithAppleNative,
   signInWithGoogleNative,
 } from "./nativeAuth";
+import { Browser } from "@capacitor/browser";
 import {
   AuthEmailTakenError,
   isAuthEmailTakenError,
@@ -41,6 +47,8 @@ import { getUserSignInMethod, userSupportsEmailPassword } from "./signInMethod";
 
 export { getUserSignInMethod, userSupportsEmailPassword };
 
+export type LinkableOAuthProvider = "google" | "apple";
+
 interface AuthContextValue {
   configured: boolean;
   loading: boolean;
@@ -53,6 +61,11 @@ interface AuthContextValue {
   signUpWithEmail: (email: string, password: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   updateEmail: (email: string) => Promise<void>;
+  /** Set the account's primary email (any provider). Absorbs an empty duplicate if needed. */
+  setPrimaryEmail: (email: string, password?: string) => Promise<"updated" | "claimed">;
+  linkOAuthIdentity: (provider: LinkableOAuthProvider) => Promise<void>;
+  unlinkIdentity: (identity: UserIdentity) => Promise<void>;
+  refreshUser: () => Promise<User | null>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -220,6 +233,115 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
   }, []);
 
+  const refreshUser = useCallback(async (): Promise<User | null> => {
+    const supabase = getSupabase();
+    if (!supabase) return null;
+    const { data, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (sessionData.session) setSession(sessionData.session);
+    return data.user ?? null;
+  }, []);
+
+  const setPrimaryEmail = useCallback(
+    async (email: string, password?: string): Promise<"updated" | "claimed"> => {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error("Supabase not configured");
+      const trimmed = email.trim().toLowerCase();
+      if (!trimmed || !trimmed.includes("@")) throw new Error("Email required");
+
+      const { error } = await supabase.auth.updateUser({
+        email: trimmed,
+        ...(password && password.length >= 6 ? { password } : {}),
+      });
+      if (!error) {
+        await refreshUser();
+        return "updated";
+      }
+
+      const msg = (error.message ?? "").toLowerCase();
+      const conflict =
+        /already|registered|exists|taken|duplicate/i.test(msg) ||
+        error.status === 422 ||
+        error.status === 409;
+      if (!conflict) throw error;
+
+      const { data, error: claimErr } = await supabase.functions.invoke(
+        "claim-auth-identity",
+        {
+          body: {
+            provider: "email",
+            email: trimmed,
+            ...(password && password.length >= 6 ? { password } : {}),
+          },
+        },
+      );
+      if (claimErr) throw claimErr;
+      const payload = data as { error?: string; message?: string } | null;
+      if (payload?.error === "other_account_has_data") {
+        throw new Error(payload.message ?? "other_account_has_data");
+      }
+      if (payload?.error && payload.error !== "ok") {
+        throw new Error(payload.message ?? payload.error);
+      }
+      await refreshUser();
+      return "claimed";
+    },
+    [refreshUser],
+  );
+
+  const linkOAuthIdentity = useCallback(
+    async (provider: LinkableOAuthProvider) => {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error("Supabase not configured");
+      if (provider === "apple" && getNativePlatform() !== "ios" && !isNativeApp()) {
+        // Web Apple OAuth is not offered for sign-in; keep linking consistent.
+        throw new Error("Sign in with Apple is only available on iOS");
+      }
+
+      if (isNativeApp()) {
+        const { data, error } = await supabase.auth.linkIdentity({
+          provider,
+          options: {
+            redirectTo: NATIVE_AUTH_REDIRECT,
+            skipBrowserRedirect: true,
+            ...(provider === "google"
+              ? { queryParams: { prompt: "select_account" } }
+              : { scopes: "name email" }),
+          },
+        });
+        if (error) throw error;
+        if (!data?.url) throw new Error("No OAuth URL returned");
+        await Browser.open({ url: data.url });
+        return;
+      }
+
+      const { error } = await supabase.auth.linkIdentity({
+        provider,
+        options: {
+          redirectTo: getOAuthRedirectUrl(),
+          ...(provider === "google"
+            ? { queryParams: { prompt: "select_account" } }
+            : {}),
+        },
+      });
+      if (error) throw error;
+    },
+    [],
+  );
+
+  const unlinkIdentity = useCallback(async (identity: UserIdentity) => {
+    const supabase = getSupabase();
+    if (!supabase) throw new Error("Supabase not configured");
+    const identities = session?.user?.identities ?? [];
+    if (identities.length < 2) {
+      throw new Error("Cannot unlink the last sign-in method");
+    }
+    const { error } = await supabase.auth.unlinkIdentity(identity);
+    if (error) throw error;
+    await refreshUser();
+  }, [session, refreshUser]);
+
   const updatePassword = useCallback(async (password: string) => {
     const supabase = getSupabase();
     if (!supabase) throw new Error("Supabase not configured");
@@ -277,6 +399,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInWithEmail,
       signUpWithEmail,
       updateEmail,
+      setPrimaryEmail,
+      linkOAuthIdentity,
+      unlinkIdentity,
+      refreshUser,
       updatePassword,
       signOut,
       deleteAccount,
@@ -290,6 +416,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInWithEmail,
       signUpWithEmail,
       updateEmail,
+      setPrimaryEmail,
+      linkOAuthIdentity,
+      unlinkIdentity,
+      refreshUser,
       updatePassword,
       signOut,
       deleteAccount,

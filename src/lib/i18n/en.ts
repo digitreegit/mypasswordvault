@@ -48,6 +48,8 @@ export const MESSAGES_EN: Record<string, string> = {
   "auth.subtitle": "Sign in to your account",
   "auth.google": "Continue with Google",
   "auth.apple": "Continue with Apple",
+  "auth.appleShareEmailTip":
+    "When Apple asks, choose “Share My Email” so you can later link a normal email in Settings. “Hide My Email” creates a separate random address.",
   "auth.lastUsed": "LAST USED",
   "auth.or": "or",
   "auth.email": "Email",
@@ -153,7 +155,11 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.pageTitle2fa": "Two-factor authentication",
   "setup.title": "Set up My Password Vault",
   "setup.subtitle":
-    "After you sign in, create your vault here. Your master password is never stored on any server.",
+    "Choose a master password to create your vault. It is never stored on any server.",
+  "setup.createVault": "Create vault",
+  "setup.creating": "Creating…",
+  "setup.laterSecurityHint":
+    "You can add Face ID, Touch ID, or an authenticator app later in Settings.",
   "setup.masterPw": "Master password",
   "setup.masterPwConfirm": "Confirm master password",
   "setup.placeholderMin": "At least 10 characters",
@@ -231,20 +237,29 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.errGeneric": "Something went wrong.",
 
   "lock.title": "Vault Locked",
-  "lock.subtitle": "Unlock with your passkey, or use a backup method below.",
+  "lock.subtitle": "Unlock with your passkey, or use your password below.",
+  "lock.subtitleSimplePasskey": "Unlock with Face ID, Touch ID, or your password.",
+  "lock.subtitleSimpleTotp":
+    "Enter your master password and authenticator code.",
   "lock.subtitlePassword": "Enter your master password to unlock.",
   "lock.subtitleBackup":
     "Unlock with your master password plus authenticator code.",
   "lock.checkoutUnlockHint":
     "Unlock below to open your vault — your list is waiting.",
   "lock.unlockPasskey": "Unlock with passkey",
+  "lock.unlockFaceId": "Unlock with Face ID",
+  "lock.unlockTouchId": "Unlock with Touch ID",
+  "lock.unlockBiometric": "Unlock with fingerprint",
+  "lock.unlockWindowsHello": "Unlock with Windows Hello",
   "lock.passkeyWrongSite":
-    "Your passkey was created on {{site}}, not this site. Use backup sign-in below (master password + authenticator or recovery code). You can register a new passkey here after unlocking.",
+    "Your passkey was created on {{site}}, not this site. Unlock with your password below. You can register a new passkey here after unlocking.",
+  "lock.usePassword": "Unlock with password",
+  "lock.hidePassword": "Hide password unlock",
   "lock.useBackup": "Use backup sign in",
   "lock.hideBackup": "Hide backup sign in",
   "lock.backupHint": "Backup: master password plus authenticator code.",
   "lock.backupHintPwOnly": "Enter your master password to unlock.",
-  "lock.backupFactorAria": "Choose a backup verification method",
+  "lock.backupFactorAria": "Choose a verification method",
   "lock.backupTotpTab": "Authenticator",
   "lock.backupRecoveryTab": "Recovery code",
   "lock.useRecovery": "Use a recovery code",
@@ -261,9 +276,14 @@ export const MESSAGES_EN: Record<string, string> = {
   "lock.unlock": "Unlock",
   "lock.forget": "Forgot master password? Reset vault.",
   "lock.resetWarn":
-    "Resetting will permanently delete all saved passwords. Are you sure you want to continue?",
-  "lock.deleteAll": "Delete all and start over",
+    "This permanently deletes every password on this account, including the cloud copy. Type DELETE to confirm.",
+  "lock.resetConfirmLabel": "Type DELETE to confirm",
+  "lock.resetConfirmWord": "DELETE",
+  "lock.deleteAll": "Delete vault permanently",
   "lock.errFailed": "Unlock failed",
+  "settings.dangerZoneTitle": "Danger zone",
+  "settings.dangerZoneHint":
+    "Resetting the vault deletes all saved passwords on this device and in the cloud for this account.",
 
   "errors.masterTooShort": "Master password must be at least 10 characters.",
   "errors.noPendingSetup": "No setup in progress.",
@@ -506,6 +526,29 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.signInMethod.apple": "Apple",
   "account.signInMethod.email": "Email",
   "account.signInMethod.unknown": "Sign-in",
+  "account.primaryEmail": "Primary email",
+  "account.noEmail": "No email on this account",
+  "account.primaryEmailHint":
+    "Used for display, email sign-in, and password reset. Any email address works.",
+  "account.primaryEmailModalHint":
+    "We’ll send a confirmation link if needed. If this email already has an empty account, we’ll merge it into this vault.",
+  "account.emailPasswordOptional": "Set a password (optional)",
+  "account.linkedMethods": "Sign-in methods",
+  "account.linkedMethodsHint":
+    "Link Google, Apple, or email so you can open the same vault with any of them.",
+  "account.linkGoogle": "Link Google",
+  "account.linkApple": "Link Apple",
+  "account.linkEmail": "Add email sign-in",
+  "account.unlink": "Unlink",
+  "account.unlinkConfirm": "Unlink",
+  "account.unlinkLastBlocked": "Keep at least one sign-in method.",
+  "account.unlinked": "{{provider}} unlinked.",
+  "account.linkStarted": "Continue in the {{provider}} window to finish linking.",
+  "account.emailClaimed":
+    "Email linked. You can now use this address with this vault.",
+  "account.emailHasVault":
+    "That email already belongs to another vault with data. Sign in with it separately, or choose a different email.",
+  "account.lastUsedMethod": "Last used here: {{method}}",
 
   "settings.licenseTitle": "Plan & entry limit",
   "settings.licenseFree":
@@ -584,7 +627,11 @@ export const MESSAGES_EN: Record<string, string> = {
   "vault.colMemo": "Memo",
   "vault.colActions": "Actions",
   "vault.colAction": "Action",
-  "vault.empty": "No entries",
+  "vault.empty": "No passwords yet",
+  "vault.emptyHint": "Add your first login, or import a CSV from another password manager.",
+  "vault.emptyAddFirst": "Add first password",
+  "vault.emptyImportCsv": "Import from CSV",
+  "vault.openEntry": "Open entry",
   "vault.footer":
     "Passwords are encrypted with AES-GCM-256. When signed in, ciphertext syncs to your account; the server cannot read your secrets. Copied passwords are cleared from the clipboard after 20 seconds.",
   "vault.totalItems": "Total: {{count}} items",
@@ -602,6 +649,12 @@ export const MESSAGES_EN: Record<string, string> = {
   "vault.syncNow": "Sync now",
   "vault.syncNowHint": "Pull the latest vault from your account",
   "vault.entryLimitBannerDismiss": "Dismiss notification",
+  "vault.securityUpsellTitle": "Make unlock faster and safer",
+  "vault.securityUpsellBody":
+    "Your vault works with the master password alone. Add a passkey or authenticator anytime.",
+  "vault.securityUpsellPasskey": "Turn on Face ID / Touch ID",
+  "vault.securityUpsellTotp": "Add authenticator app",
+  "vault.securityUpsellDismiss": "Not now",
   "vault.entryLimitModalTitle": "Entry limit reached",
   "vault.entryLimitModalBody":
     "The free plan includes up to {{limit}} password entries. Purchase a permanent license to keep adding entries.",
