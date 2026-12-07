@@ -33,19 +33,17 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How do I use it? Will it feel simple day to day?",
     answer:
-      "Sign in with Google, choose a strong master password, scan one QR code for two-factor authentication, then unlock to add or search entries. Auto-lock keeps the vault closed when you step away; sync picks up changes when you sign in on another browser or phone.",
+      "Sign in with Google or email and set a master password — your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
   },
   {
-    question:
-      "What is an authenticator app, what does it do, and which one should I use?",
+    question: "What is a passkey and how do I sign in?",
     answer:
-      "An authenticator app is an app on your phone or computer that generates short-lived numeric codes—usually six digits—for two-factor authentication. After set-up it shares a secret with your vault via the QR scan; unlocking requires your master password plus a fresh code so a stolen password alone is not enough. Use any reputable time-based OTP (TOTP) app compatible with Authenticator/Google-style setups, such as Google Authenticator, Microsoft Authenticator, Authy, FreeOTP, 1Password OTP, Bitwarden, or compatible built-in Authenticator modes—pick one from a publisher you trust and keep it updated.",
+      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN—the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
   },
   {
-    question:
-      "What if my authenticator app breaks, I lose my phone, or codes stop working?",
+    question: "What are the backup authenticator and recovery codes?",
     answer:
-      "Your encrypted vault remains in your account. On a new or reset device: sign in, download the latest vault from Devices and backup, enter your master password, then follow the prompts to scan a new QR code and link a replacement authenticator. After you confirm, old time-based codes stop working—that is expected—but your encrypted data was not erased. If you still have access to your previous authenticator, you can often unlock normally without resetting it.",
+      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.",
   },
   {
     question: "How do I sync the iOS app with my web vault?",
@@ -112,7 +110,7 @@ export function buildLandingHead({ title, description, canonicalPath, extraHead 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./landing-site.css" />

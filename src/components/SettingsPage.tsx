@@ -879,7 +879,7 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                     />
                   ) : (
                     <span
-                      className="h-[1.375rem] w-[2.75rem] rounded-full bg-ink-100 animate-pulse shrink-0"
+                      className="h-[1.375rem] w-[2.75rem] rounded-none bg-ink-100 animate-pulse shrink-0"
                       aria-hidden
                     />
                   )}

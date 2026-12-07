@@ -135,7 +135,7 @@ export function PricingTiers({
             {t("pricing.signedInAs", { email: userEmail })}
           </p>
         ) : null}
-        <span className="inline-flex items-center rounded-full bg-accent-600 px-3 py-1 text-sm font-semibold text-white tracking-wide">
+        <span className="inline-flex items-center rounded-none bg-accent-600 px-3 py-1 text-sm font-semibold text-white tracking-wide">
           {t("pricing.tierPaid")}
         </span>
       </div>
@@ -232,7 +232,7 @@ export function PricingTiers({
     <section
       className={`relative ${cardClass} border-2 border-accent-500 shadow-md pt-8`}
     >
-      <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-full text-[0.62rem] font-semibold uppercase tracking-wider bg-accent-600 text-white shadow-md whitespace-nowrap">
+      <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-none text-[0.62rem] font-semibold uppercase tracking-wider bg-accent-600 text-white shadow-md whitespace-nowrap">
         {t("pricing.mostPopular")}
       </span>
       <h2 className={tierTitleClass}>{t("pricing.tierPaid")}</h2>

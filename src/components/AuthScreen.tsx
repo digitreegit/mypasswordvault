@@ -88,7 +88,7 @@ function LastUsedBadge({
 }) {
   return (
     <span
-      className={`absolute z-10 rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-[8px] font-semibold tracking-wide text-accent-700 uppercase leading-none ${positionClassName}`}
+      className={`absolute z-10 rounded-none border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-[8px] font-semibold tracking-wide text-accent-700 uppercase leading-none ${positionClassName}`}
     >
       {label}
     </span>

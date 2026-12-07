@@ -104,7 +104,7 @@ const LICENSE_AMOUNT_CENTS = 499;
 const CUSTOMERS_PAGE_SIZE = 10;
 
 const ADMIN_HEADER_ICON_BTN =
-  "inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 hover:bg-ink-50 transition-colors shrink-0";
+  "inline-flex h-8 w-8 items-center justify-center rounded-none border border-ink-200 bg-white text-ink-600 hover:bg-ink-50 transition-colors shrink-0";
 
 const ADMIN_BTN =
   "inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0";
@@ -205,14 +205,14 @@ function AdminCustomerPlanBadges({
 }) {
   if (row.isAdmin) {
     return (
-      <span className="inline-flex rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+      <span className="inline-flex rounded-none bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
         {t("admin.badgeAdmin")}
       </span>
     );
   }
   if (row.refunded) {
     return (
-      <span className="inline-flex rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
+      <span className="inline-flex rounded-none bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
         {t("admin.badgeRefunded")}
       </span>
     );
@@ -220,11 +220,11 @@ function AdminCustomerPlanBadges({
   if (row.plan === "pro") {
     return (
       <span className="inline-flex flex-wrap items-center gap-1">
-        <span className="inline-flex rounded-full border border-ink-200 bg-white px-2 py-0.5 text-xs font-medium text-ink-700">
+        <span className="inline-flex rounded-none border border-ink-200 bg-white px-2 py-0.5 text-xs font-medium text-ink-700">
           {planBadge.pro}
         </span>
         {row.complimentary ? (
-          <span className="inline-flex rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-800">
+          <span className="inline-flex rounded-none bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-800">
             {t("admin.badgeComplimentary")}
           </span>
         ) : null}
@@ -232,7 +232,7 @@ function AdminCustomerPlanBadges({
     );
   }
   return (
-    <span className="inline-flex rounded-full bg-ink-100 px-2 py-0.5 text-xs text-ink-600">
+    <span className="inline-flex rounded-none bg-ink-100 px-2 py-0.5 text-xs text-ink-600">
       {planBadge.free}
     </span>
   );
@@ -1082,7 +1082,7 @@ export function AdminDashboard() {
             >
               {t("admin.complimentaryButton")}
               {grants.length > 0 ? (
-                <span className="ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-violet-800">
+                <span className="ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-none bg-violet-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-violet-800">
                   {grants.length}
                 </span>
               ) : null}

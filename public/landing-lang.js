@@ -157,10 +157,14 @@
     storyKickerSync: "Web + mobile sync",
     storyTitleSync: "One account. Everywhere.",
     storyBodySync: "Your vault stays in sync across web and app.",
-    storyKickerPay: "No subscription",
-    storyTitlePay: "Free up to 25. Then $4.99.",
+    storyKickerPay: "Free to start",
+    storyTitlePay: "Try it free. Upgrade once.",
     storyBodyPay:
-      "Up to 25 entries at no cost. Unlock unlimited with one $4.99 payment — no monthly fees.",
+      "25 entries free, no card needed. Need more? Pay $4.99 once for PRO — not a subscription.",
+    payStepFreeLabel: "Free",
+    payStepFreeNote: "up to 25 entries",
+    payStepProLabel: "PRO",
+    payStepProNote: "one-time · unlimited",
     storyPricingFree: "free",
     storyPricingPro: "unlimited",
     storyLabelSheet: "Spreadsheet-simple",
@@ -198,7 +202,7 @@
     zkStep4Span:
       "Another phone or browser downloads the blob, then you unlock locally with your master password or passkey.",
     zkNote_html:
-      "<strong>Trade-off:</strong> If you forget your master password and lose your recovery options, we cannot reset the vault for you — because we never held the key. Save your recovery codes somewhere safe.",
+      "<strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you — because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.",
     secTitle: 'Security that earns the name "vault"',
     secDesc:
       "Cryptography runs in your browser via the Web Crypto API. Data at rest in IndexedDB is encrypted;\n          the key material derived from your master password exists in memory only while unlocked.",
@@ -217,7 +221,7 @@
       "Google or email sign-in only proves identity. Optional sync uploads the same ciphertext JSON you\n                    could export — never your master password or keys.",
     syncTitle: "Optional sync — encrypted blobs, not trust",
     syncDesc:
-      "When signed in, your vault can sync automatically as encrypted data in your database (e.g. Supabase\n          with row-level security). The server stores what your browser already had: ciphertext. On every\n          device you unlock with your passkey — Touch ID, Face ID, or device PIN — or with your master\n          password and a backup code.",
+      "When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password — or with Face ID, Touch ID, or device PIN if you’ve added a passkey.",
     syncC1Title: "Conflict handling",
     syncC1Body:
       "Reconciliation uses vault metadata timestamps so the newest snapshot wins when merging local and\n              remote — predictable behavior for a personal vault.",
@@ -233,10 +237,10 @@
     gsStep1Strong: "Sign in with Google or email",
     gsStep1Span: "Identity for sync only — it doesn’t unlock your vault.",
     gsStep2Strong: "Create a strong master password",
-    gsStep2Span: "10+ characters; strength meter nudges you toward better entropy.",
-    gsStep3Strong: "Register a passkey",
+    gsStep2Span: "10+ characters. That’s all you need — your vault is ready right away.",
+    gsStep3Strong: "Add Face ID or Touch ID (optional)",
     gsStep3Span:
-      "Unlock with Touch ID, Face ID, or device PIN. Add a backup authenticator (TOTP) and save your recovery codes for new devices.",
+      "Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and recovery codes are optional extras.",
     gsStep4Strong: "Add rows like a sheet",
     gsStep4Span: "Sites, passwords, categories — save and sync when you’re ready.",
     landingPriceTitle: "Simple limits, one upgrade",
@@ -246,7 +250,7 @@
     landingFreeForever: "No monthly fee",
     landingFreeDesc: "For personal use and trying the product with full security features.",
     landingFreeF1: "Up to 25 password entries",
-    landingFreeF2: "Passkey unlock + AES-GCM-256 encryption (TOTP backup)",
+    landingFreeF2: "AES-GCM-256 encryption + optional passkey and TOTP",
     landingFreeF3: "Encrypted sync to your account (ciphertext only in your database)",
     landingFreeF4: "Offline JSON backup & restore",
     landingFreeF5: "Syncs and works on every device you sign into",
@@ -273,13 +277,13 @@
       "Your entries are encrypted on your device before anything is synced, so the servers store ciphertext\n              rather than readable passwords, and your master password is not sent to us. Google or email sign-in is\n              used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong\n              master password and good device hygiene remain important on your side.",
     faq2_sum: "How do I use it? Will it feel simple day to day?",
     faq2_html:
-      "Sign in with Google or email, set a master password, register a passkey, then save a backup authenticator and recovery codes. Day to day, unlock with Touch ID, Face ID, or device PIN—no typing passwords or OTP codes.",
+      "Sign in with Google or email and set a master password — your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
     faq3_sum: "What is a passkey and how do I sign in?",
     faq3_html:
-      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN—the device signs a challenge. No password or authenticator code on normal sign-in.",
-    faq4_sum: "What are backup authenticator and recovery codes?",
+      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN—the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
+    faq4_sum: "What are the backup authenticator and recovery codes?",
     faq4_html:
-      "If you lose your passkey device, use your master password plus a backup authenticator app (TOTP) or a one-time recovery code from setup. Restore from your account and register a new passkey when needed.",
+      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.",
     faq5_sum: "Is this free or paid?",
     faq5_html:
       "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account — no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
@@ -300,7 +304,7 @@
       "Same tool for weekend admins and daily operators: fewer clicks, fewer tabs, more confidence that\n          your credentials never left encryption you control.",
     seoOverviewTitle: "A password manager built for clarity, not clutter",
     seoOverviewBody:
-      "My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, unlock with your master password plus passkey or TOTP two-factor authentication, and edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.",
+      "My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Use",
     footerCopy: "©{{year}} Skyface, LLC. All rights reserved.",
@@ -356,10 +360,14 @@
     storyKickerSync: "웹 + 모바일 동기화",
     storyTitleSync: "한 계정. 어디서나.",
     storyBodySync: "웹과 앱에서 금고가 그대로 동기화됩니다.",
-    storyKickerPay: "구독 없음",
-    storyTitlePay: "25개까지 무료. 그다음 $4.99.",
+    storyKickerPay: "무료로 시작",
+    storyTitlePay: "무료로 써보고, 업그레이드는 한 번만.",
     storyBodyPay:
-      "최대 25개 항목까지 무료. $4.99 한 번 결제로 무제한 — 월 요금 없음.",
+      "25개까지 카드 없이 무료. 더 필요하면 $4.99 한 번 결제로 PRO — 구독이 아닙니다.",
+    payStepFreeLabel: "무료",
+    payStepFreeNote: "최대 25개 항목",
+    payStepProLabel: "PRO",
+    payStepProNote: "한 번 결제 · 무제한",
     storyPricingFree: "무료",
     storyPricingPro: "무제한",
     storyLabelSheet: "스프레드시트처럼",
@@ -397,7 +405,7 @@
     zkStep4Span:
       "다른 폰·브라우저가 암호문을 내려받은 뒤, 마스터 비밀번호나 패스키로 그 기기에서 엽니다.",
     zkNote_html:
-      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊고 복구 수단도 잃으면, 저희가 금고를 대신 열어 드릴 수 없습니다 — 키를 갖고 있지 않기 때문입니다. 복구 코드를 안전한 곳에 보관하세요.",
+      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊으면 저희가 금고를 대신 열어 드릴 수 없습니다 — 키를 갖고 있지 않기 때문입니다. 설정에서 패스키(Face ID·Touch ID·기기 PIN)를 추가해 두면 잠금을 해제할 두 번째 방법이 생깁니다.",
     secTitle: "‘금고’라는 이름에 걸맞은 보안",
     secDesc:
       "암호화는 브라우저 Web Crypto API에서 동작합니다. IndexedDB 저장 데이터는 암호화되고, 마스터 비밀번호에서 파생한 키 자료는 잠금 해제 중에만 메모리에 존재합니다.",
@@ -414,7 +422,7 @@
       "Google 또는 이메일 로그인은 본인 확인용입니다. 동기화는 내보내기와 같은 암호문 JSON만 올리며 마스터 비밀번호나 키는 포함하지 않습니다.",
     syncTitle: "선택 동기화 — 신뢰가 아니라 암호화 덩어리",
     syncDesc:
-      "로그인하면 데이터베이스(예: Supabase 및 RLS)에 암호화된 상태로 동기화할 수 있습니다. 서버는 브라우저가 이미 가진 암호문만 보관합니다. 어느 기기에서든 패스키(Touch ID·Face ID·기기 PIN)로, 또는 마스터 비밀번호와 백업 코드로 잠금을 해제합니다.",
+      "로그인하면 금고가 암호화된 상태로 데이터베이스에 자동 동기화됩니다. 서버는 브라우저가 이미 가진 암호문만 보관합니다. 어느 기기에서든 마스터 비밀번호로 열고, 패스키를 추가했다면 Face ID·Touch ID·기기 PIN으로도 열 수 있습니다.",
     syncC1Title: "충돌 처리",
     syncC1Body:
       "볼트 메타 타임스탬프를 사용해 새 스냅샷을 우선하므로 로컬·원격 합치기가 예측 가능합니다.",
@@ -431,10 +439,10 @@
     gsStep1Span:
       "동기화를 위한 본인 확인일 뿐, 금고 잠금 해제에는 쓰이지 않습니다.",
     gsStep2Strong: "강한 마스터 비밀번호 만들기",
-    gsStep2Span: "10자 이상, 강도 표시가 엔트로피 향상을 도와 줍니다.",
-    gsStep3Strong: "패스키 등록",
+    gsStep2Span: "10자 이상. 이것만 정하면 바로 금고를 쓸 수 있습니다.",
+    gsStep3Strong: "Face ID·Touch ID 추가 (선택)",
     gsStep3Span:
-      "Touch ID·Face ID·기기 PIN으로 잠금을 해제합니다. 새 기기를 위해 백업 인증 앱(TOTP)을 추가하고 복구 코드를 저장하세요.",
+      "언제든 설정에서 기기마다 패스키를 추가해 한 번에 잠금 해제하세요. 백업 인증 앱과 복구 코드는 원할 때 켜는 선택 기능입니다.",
     gsStep4Strong: "시트처럼 행 추가",
     gsStep4Span: "사이트·비밀번호·카테고리를 저장하고 준비되면 동기화합니다.",
     landingPriceTitle: "명확한 한도, 한 번의 업그레이드",
@@ -444,7 +452,7 @@
     landingFreeForever: "월 요금 없음",
     landingFreeDesc: "개인 사용과 보안 기능을 모두 체험하기에 적합합니다.",
     landingFreeF1: "비밀번호 항목 최대 25개",
-    landingFreeF2: "패스키 잠금 해제 + AES-GCM-256 암호화 (TOTP 백업)",
+    landingFreeF2: "AES-GCM-256 암호화 + 선택형 패스키·TOTP",
     landingFreeF3: "계정으로 암호화 동기화 (서버에는 암호문만 저장)",
     landingFreeF4: "오프라인 JSON 백업·복원",
     landingFreeF5: "로그인하는 모든 기기에서 동기화되고 그대로 사용할 수 있습니다",
@@ -471,13 +479,13 @@
       "항목은 동기화되기 전에 기기에서 암호화되므로 서버에는 읽을 수 있는 비밀번호가 아니라 암호문만 저장되며, 마스터 비밀번호는 당사로 전송되지 않습니다. Google 또는 이메일 로그인은 암호화 금고를 계정과 연결하는 용도로만 사용됩니다. 완벽한 보안을 보장할 수 있는 소프트웨어는 없으므로, 강력한 마스터 비밀번호와 안전한 기기 관리는 사용자 측에서도 중요합니다.",
     faq2_sum: "어떻게 쓰나요? 매일 쓰기 부담스럽지 않나요?",
     faq2_html:
-      "Google 또는 이메일로 로그인 → 마스터 비밀번호 설정 → 패스키 등록 → 백업 인증 앱·복구 코드 저장. 평소에는 Face ID·Touch ID·기기 PIN으로 잠금을 해제하므로 비밀번호나 OTP 코드를 입력할 필요가 없습니다.",
+      "Google 또는 이메일로 로그인하고 마스터 비밀번호만 정하면 바로 금고를 쓸 수 있습니다. 원할 때 설정에서 Face ID·Touch ID·기기 PIN을 추가하면 평소에는 입력 없이 잠금을 해제할 수 있어요.",
     faq3_sum: "패스키란 무엇이고, 어떻게 로그인하나요?",
     faq3_html:
-      "패스키는 기기 보안 칩에 저장된 키로 본인을 확인합니다. 서버에는 공개키만 저장됩니다. 생체 인증이나 PIN으로 챌린지에 서명하며, 평소에는 비밀번호·OTP 입력이 필요 없습니다.",
+      "패스키는 기기 보안 칩에 저장된 키로 본인을 확인합니다. 서버에는 공개키만 저장됩니다. 생체 인증이나 PIN으로 챌린지에 서명합니다. 패스키는 선택 사항이며, 설정 → 보안에서 기기마다 추가할 수 있습니다.",
     faq4_sum: "백업 인증 앱과 복구 코드는 무엇인가요?",
     faq4_html:
-      "패스키 기기를 잃었을 때는 마스터 비밀번호 + 백업 인증 앱(TOTP) 또는 설정 시 저장한 일회용 복구 코드로 잠금 해제할 수 있습니다. 필요하면 계정에서 금고를 복원하고 새 패스키를 등록하세요.",
+      "둘 다 설정 → 보안에서 원할 때 켜는 선택 기능입니다. 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱(TOTP)의 6자리 코드나 일회용 복구 코드를 함께 묻습니다. 복구 코드는 안전한 곳에 보관하세요.",
     faq5_sum: "유료인가요, 무료인가요?",
     faq5_html:
       "비밀번호 항목은 최대 25개까지 무료입니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이\n              계속 사용할 수 있습니다(구독 없음). <a href=\"./pricing.html\">요금제·결제</a>에서 결제할 수 있습니다.",
@@ -498,7 +506,7 @@
       "주말 관리자든 매일 운영하든 같은 도구입니다. 클릭과 탭을 줄이고, 통제 가능한 암호화 안에 자격 증명을 두세요.",
     seoOverviewTitle: "복잡함 대신 명확함을 위한 비밀번호 관리자",
     seoOverviewBody:
-      "My Password Vault는 웹, iPhone, Android용 로컬 우선 비밀번호 관리자입니다. 사이트 로그인을 AES-GCM-256 암호화 금고에 PBKDF2 키 스트레칭과 함께 저장하고, 마스터 비밀번호와 패스키 또는 TOTP 2단계 인증으로 잠금을 해제합니다. 카테고리, 검색, 원탭 복사가 있는 스프레드시트형 그리드에서 편집하세요. 클라우드 동기화는 선택 사항이며 암호문만 업로드합니다. 마스터 비밀번호나 복호화된 비밀은 받지 않습니다. 무료로 시작한 뒤, 일회성 PRO 라이선스로 무제한 항목과 암호화 백업 내보내기를 이용하세요.",
+      "My Password Vault는 웹, iPhone, Android용 로컬 우선 비밀번호 관리자입니다. 사이트 로그인을 AES-GCM-256 암호화 금고에 PBKDF2 키 스트레칭과 함께 저장하고, 마스터 비밀번호 하나로 시작한 뒤 원할 때 패스키나 TOTP 2단계 인증을 추가할 수 있습니다. 카테고리, 검색, 원탭 복사가 있는 스프레드시트형 그리드에서 편집하세요. 클라우드 동기화는 선택 사항이며 암호문만 업로드합니다. 마스터 비밀번호나 복호화된 비밀은 받지 않습니다. 무료로 시작한 뒤, 일회성 PRO 라이선스로 무제한 항목과 암호화 백업 내보내기를 이용하세요.",
     footerPrivacy: "개인정보 처리방침",
     footerTerms: "이용약관",
     footerCopy: "©{{year}} Skyface, LLC. All rights reserved.",

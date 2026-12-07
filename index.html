@@ -94,7 +94,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./landing-site.css" />
@@ -249,21 +249,24 @@
           </a>
           <a class="story-card story-card--pay" href="./pricing.html" data-i18n-aria="storyAriaPay">
             <div class="story-card-copy">
-              <p class="story-card-kicker" data-i18n="storyKickerPay">No subscription</p>
-              <h3 class="story-card-title" data-i18n="storyTitlePay">Free up to 25. Then $4.99.</h3>
+              <p class="story-card-kicker" data-i18n="storyKickerPay">Free to start</p>
+              <h3 class="story-card-title" data-i18n="storyTitlePay">Try it free. Upgrade once.</h3>
               <p class="story-card-body" data-i18n="storyBodyPay">
-                Up to 25 entries at no cost. Unlock unlimited with one $4.99 payment — no monthly fees.
+                25 entries free, no card needed. Need more? Pay $4.99 once for PRO — not a subscription.
               </p>
             </div>
-            <div class="story-card-art">
-              <img
-                src="./images/marketing/art-04.webp"
-                alt=""
-                width="896"
-                height="421"
-                loading="lazy"
-                decoding="async"
-              />
+            <div class="story-card-art pay-steps" aria-hidden="true">
+              <div class="pay-step">
+                <span class="pay-step-label" data-i18n="payStepFreeLabel">Free</span>
+                <span class="pay-step-price">$0</span>
+                <span class="pay-step-note" data-i18n="payStepFreeNote">up to 25 entries</span>
+              </div>
+              <span class="pay-step-arrow">→</span>
+              <div class="pay-step pay-step--pro">
+                <span class="pay-step-label" data-i18n="payStepProLabel">PRO</span>
+                <span class="pay-step-price">$4.99</span>
+                <span class="pay-step-note" data-i18n="payStepProNote">one-time · unlimited</span>
+              </div>
             </div>
           </a>
         </div>
@@ -351,11 +354,7 @@
             >
           </li>
         </ol>
-        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html>
-          <strong>Trade-off:</strong> If you forget your master password and lose your recovery options, we
-          cannot reset the vault for you — because we never held the key. Save your recovery codes somewhere
-          safe.
-        </p>
+        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html><strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you — because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.</p>
       </section>
 
       <section id="security">
@@ -419,12 +418,7 @@
 
       <section id="sync">
         <h2 data-i18n="syncTitle">Optional sync — encrypted blobs, not trust</h2>
-        <p class="section-desc" data-i18n="syncDesc">
-          When signed in, your vault can sync automatically as encrypted data in your database (e.g. Supabase
-          with row-level security). The server stores what your browser already had: ciphertext. On every
-          device you unlock with your passkey — Touch ID, Face ID, or device PIN — or with your master
-          password and a backup code.
-        </p>
+        <p class="section-desc" data-i18n="syncDesc">When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password — or with Face ID, Touch ID, or device PIN if you’ve added a passkey.</p>
         <div class="cards">
           <article class="card">
             <h3 data-i18n="syncC1Title">Conflict handling</h3>
@@ -464,14 +458,13 @@
           <li>
             <strong data-i18n="gsStep2Strong">Create a strong master password</strong>
             <span data-i18n="gsStep2Span"
-              >10+ characters; strength meter nudges you toward better entropy.</span
+              >10+ characters. That’s all you need — your vault is ready right away.</span
             >
           </li>
           <li>
-            <strong data-i18n="gsStep3Strong">Register a passkey</strong>
+            <strong data-i18n="gsStep3Strong">Add Face ID or Touch ID (optional)</strong>
             <span data-i18n="gsStep3Span"
-              >Unlock with Touch ID, Face ID, or device PIN. Add a backup authenticator (TOTP) and save your
-              recovery codes for new devices.</span
+              >Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and recovery codes are optional extras.</span
             >
           </li>
           <li>
@@ -483,14 +476,7 @@
 
       <section id="overview" class="seo-overview">
         <h2 data-i18n="seoOverviewTitle">A password manager built for clarity, not clutter</h2>
-        <p class="section-desc" data-i18n="seoOverviewBody">
-          My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an
-          AES-GCM-256 encrypted vault with PBKDF2 key stretching, unlock with your master password plus passkey or TOTP
-          two-factor authentication, and edit everything in a spreadsheet-style grid with categories, search, and
-          one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or
-          decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted
-          backup export.
-        </p>
+        <p class="section-desc" data-i18n="seoOverviewBody">My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.</p>
       </section>
 
       <div class="cta-panel" id="cta">

@@ -2,6 +2,18 @@
 export default {
   content: ["./index.html", "./app/index.html", "./src/**/*.{ts,tsx}"],
   theme: {
+    // Square-cornered UI. `full` stays round for spinners, dots, and progress rings only.
+    borderRadius: {
+      none: "0",
+      sm: "0",
+      DEFAULT: "0",
+      md: "0",
+      lg: "0",
+      xl: "0",
+      "2xl": "0",
+      "3xl": "0",
+      full: "9999px",
+    },
     extend: {
       colors: {
         ink: {
@@ -30,7 +42,7 @@ export default {
           "system-ui",
           "sans-serif",
         ],
-        brand: ['"Outfit"', "system-ui", "sans-serif"],
+        brand: ['"Geist Sans"', '"Noto Sans KR"', "system-ui", "sans-serif"],
         mono: [
           "ui-monospace",
           "SFMono-Regular",

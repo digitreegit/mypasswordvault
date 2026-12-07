@@ -105,7 +105,7 @@ export function PasskeySetupPicker({
           </p>
         ) : (
           <div className="flex items-start gap-3">
-            <span className="passkey-device-key__badge inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-600">
+            <span className="passkey-device-key__badge inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-accent-50 text-accent-600">
               <KeyIcon
                 className="passkey-device-key__icon h-6 w-6"
                 aria-hidden
