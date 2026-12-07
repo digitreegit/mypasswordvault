@@ -426,6 +426,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.passkeysAdded": "패스키가 추가되었습니다.",
   "settings.passkeysAddPlatformHint":
     "이 기기의 생체 인증, 기기 PIN 또는 기존 잠금 해제 방식을 사용합니다.",
+  "settings.passkeysAddThisDevice": "이 기기 추가",
+  "settings.passkeysAddThisDeviceHint":
+    "기기마다(Mac, iPhone, PC) 각자의 패스키를 등록할 수 있어요.",
   "settings.passkeysAddSecurityKeyHint":
     "USB, NFC 또는 Bluetooth 보안 키(YubiKey 등).",
   "settings.passkeysAddPhoneDesktopHint":
@@ -441,6 +444,10 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.syncTitle": "기기·백업",
   "settings.syncHint":
     "로그인한 동안 이 앱은 데이터베이스에 암호화된 사본을 둡니다(서버는 내용을 읽을 수 없습니다). 새 브라우저나 휴대폰에서는 같은 계정으로 로그인하면 금고가 자동으로 받아지고, 예전과 같은 마스터 비밀번호와 인증 앱 6자리 또는 복구 코드로 잠금 해제하세요.",
+  "settings.cloudSyncTitle": "클라우드 동기화",
+  "settings.cloudSyncHint":
+    "로그인한 동안 금고는 암호화된 상태로 자동 동기화됩니다. 서버는 내용을 읽을 수 없어요. 다른 기기에서 같은 계정으로 로그인하고 마스터 비밀번호(또는 패스키)로 여세요.",
+  "settings.exportImportTitle": "내보내기 / 가져오기",
   "settings.fileBackupAdvanced": "오프라인 JSON 파일 (고급)",
   "settings.fileBackupAdvancedHint":
     "선택 사항입니다. 이 앱에서 보낸 .json만 가져오세요. 데이터는 동일하게 암호화되어 있으며, 마스터 비밀번호·6자리 코드는 그 파일을 만든 당시의 금고와 같아야 합니다.",
@@ -645,6 +652,18 @@ export const MESSAGES_KR: Record<string, string> = {
   "vault.securityUpsellPasskey": "Face ID / Touch ID 켜기",
   "vault.securityUpsellTotp": "인증 앱 추가",
   "vault.securityUpsellDismiss": "나중에",
+  "vault.devicePasskeyTitle": "이 기기에서도 {{method}}로 열까요?",
+  "vault.devicePasskeyBody":
+    "다음부터 마스터 비밀번호를 입력하지 않아도 됩니다. 비밀번호는 예비 수단으로 계속 쓸 수 있어요.",
+  "vault.devicePasskeyAdd": "켜기",
+  "vault.devicePasskeyAdding": "설정 중…",
+  "vault.devicePasskeyDone": "완료. 다음부터 {{method}}로 열립니다.",
+  "vault.syncing": "동기화 중…",
+  "vault.syncedJustNow": "방금 동기화됨",
+  "vault.syncedMinutesAgo": "{{count}}분 전 동기화됨",
+  "vault.syncedAt": "{{time}} 동기화됨",
+  "vault.syncFailed": "동기화 실패",
+  "vault.syncRetry": "다시 시도",
   "vault.entryLimitModalTitle": "항목 한도 도달",
   "vault.entryLimitModalBody":
     "무료 플랜에서는 비밀번호 항목을 최대 {{limit}}개까지 저장할 수 있습니다. 영구 라이선스를 구매하면 계속 추가할 수 있습니다.",

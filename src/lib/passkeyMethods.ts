@@ -198,20 +198,66 @@ function hasPasskeyKind(
   return passkeys.some((pk) => resolvePasskeyKind(pk) === kind);
 }
 
-/** Options for adding a platform passkey from Settings (when none registered yet). */
+/** Label like "Mac · Touch ID" so passkeys from different devices are distinguishable. */
+function detectPasskeyDevice(
+  t: (key: string) => string,
+): { device: string | null; method: string } {
+  const ua = navigator.userAgent;
+  const iPadOs = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  if (/iPhone/.test(ua)) return { device: "iPhone", method: t("setup.passkeyMethodFaceId") };
+  if (/iPad/.test(ua) || iPadOs) {
+    return { device: "iPad", method: t("setup.passkeyMethodBiometric") };
+  }
+  if (/Macintosh|Mac OS X/.test(ua)) {
+    return { device: "Mac", method: t("setup.passkeyMethodTouchId") };
+  }
+  if (/Android/.test(ua)) {
+    return { device: "Android", method: t("setup.passkeyMethodFingerprint") };
+  }
+  if (/Win/.test(ua)) {
+    return { device: "Windows", method: t("setup.passkeyMethodWindowsHello") };
+  }
+  return { device: null, method: t("setup.passkeyMethodBiometric") };
+}
+
+/** "Face ID", "Touch ID", "Windows Hello", … for the current device. */
+export function passkeyMethodName(t: (key: string) => string): string {
+  return detectPasskeyDevice(t).method;
+}
+
+export function passkeyDeviceLabel(t: (key: string) => string): string {
+  const { device, method } = detectPasskeyDevice(t);
+  return device ? `${device} · ${method}` : method;
+}
+
+/** True when a usable passkey already carries this device's label. */
+export function hasPasskeyForThisDevice(
+  existing: StoredPasskey[],
+  t: (key: string) => string,
+): boolean {
+  const label = passkeyDeviceLabel(t);
+  return existing.some(
+    (pk) => pk.label === label && pk.prfVerified !== false && Boolean(pk.dataKeyWrap),
+  );
+}
+
+/**
+ * Settings always offers a platform passkey: PRF output differs per credential,
+ * and each device (Mac, iPhone, Windows PC) may need its own.
+ */
 export async function getSettingsPasskeyAddOptions(
   existing: StoredPasskey[] = [],
 ): Promise<SettingsPasskeyAddOption[]> {
   const options: SettingsPasskeyAddOption[] = [];
 
-  if (
-    (await isPlatformAuthenticatorAvailable()) &&
-    !hasPasskeyKind(existing, "platform")
-  ) {
+  if (await isPlatformAuthenticatorAvailable()) {
+    const hasAny = hasPasskeyKind(existing, "platform");
     options.push({
       id: "platform",
-      labelKey: "setup.passkeyDeviceTitle",
-      subtitleKey: "settings.passkeysAddPlatformHint",
+      labelKey: hasAny ? "settings.passkeysAddThisDevice" : "setup.passkeyDeviceTitle",
+      subtitleKey: hasAny
+        ? "settings.passkeysAddThisDeviceHint"
+        : "settings.passkeysAddPlatformHint",
       hints: ["client-device"],
     });
   }

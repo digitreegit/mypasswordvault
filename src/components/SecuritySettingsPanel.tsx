@@ -13,6 +13,8 @@ import {
 } from "../lib/passkey";
 import {
   getSettingsPasskeyAddOptions,
+  hasPasskeyForThisDevice,
+  passkeyDeviceLabel,
   type SettingsPasskeyAddOption,
 } from "../lib/passkeyMethods";
 import { isIpLiteralHost } from "../lib/siteOrigin";
@@ -247,12 +249,13 @@ export function SecuritySettingsPanel() {
     if (!showPasskeys || devIpBlocked) return;
     let cancelled = false;
     void getSettingsPasskeyAddOptions(passkeys).then((opts) => {
-      if (!cancelled) setPasskeyAddOptions(opts);
+      if (cancelled) return;
+      setPasskeyAddOptions(hasPasskeyForThisDevice(passkeys, t) ? [] : opts);
     });
     return () => {
       cancelled = true;
     };
-  }, [showPasskeys, devIpBlocked, passkeys]);
+  }, [showPasskeys, devIpBlocked, passkeys, t]);
 
   async function handleAddPasskey(option: SettingsPasskeyAddOption) {
     setPasskeyError(null);
@@ -261,7 +264,7 @@ export function SecuritySettingsPanel() {
     try {
       await addPasskey({
         hints: option.hints,
-        label: t(option.labelKey),
+        label: passkeyDeviceLabel(t),
         kind: "platform",
       });
       setPasskeySuccess(t("settings.passkeysAdded"));

@@ -65,6 +65,7 @@ import {
   clearActiveVault,
   replaceVaultSnapshot,
   readVaultSnapshot,
+  vaultHasPasskeyWrap,
 } from "./storage";
 import { generateTotpSecretBase32, verifyTotp } from "./totp";
 import { AppError, isAppError } from "./errors";
@@ -111,6 +112,12 @@ import { isNativeApp } from "./platform";
 import { isStoreSheetActive, STORE_PRO_GRANTED_EVENT } from "./storeSheetGuard";
 
 export type VaultStatus = "loading" | "fresh" | "locked" | "unlocked";
+
+export interface CloudSyncStatus {
+  state: "idle" | "syncing" | "ok" | "error";
+  /** Time of the last finished attempt. */
+  at: number | null;
+}
 
 export type VaultSyncResult =
   | "remote_applied"
@@ -213,6 +220,8 @@ interface VaultContextValue {
   syncCloudNow: () => Promise<boolean>;
   /** Reconcile with cloud now (flush local edits, then pull or push). */
   syncVaultNow: () => Promise<VaultSyncResult>;
+  /** Outcome of the most recent cloud push or reconcile (manual or automatic). */
+  cloudSync: CloudSyncStatus;
 
   /** Backup TOTP configured (empty when skipped during setup). */
   backupTotpEnabled: boolean;
@@ -503,18 +512,43 @@ export function VaultProvider({
   /** Set below; lets a push that merged in another device's edits refresh the list. */
   const applyCloudResultRef = useRef<(result: CloudPushResult) => Promise<void>>(async () => {});
 
+  const [cloudSync, setCloudSync] = useState<CloudSyncStatus>({
+    state: "idle",
+    at: null,
+  });
+  const markSyncStart = useCallback(() => {
+    setCloudSync((s) => ({ ...s, state: "syncing" }));
+  }, []);
+  const markSyncDone = useCallback((ok: boolean) => {
+    setCloudSync({ state: ok ? "ok" : "error", at: Date.now() });
+  }, []);
+
+  const pushToCloudTracked = useCallback(
+    async (uid: string): Promise<CloudPushResult> => {
+      markSyncStart();
+      let result: CloudPushResult = "failed";
+      try {
+        result = await pushVaultBackupToCloud(uid);
+        return result;
+      } finally {
+        markSyncDone(result !== "failed");
+      }
+    },
+    [markSyncStart, markSyncDone],
+  );
+
   const syncCloudNow = useCallback(async (): Promise<boolean> => {
     if (!userId) return true;
-    const result = await pushVaultBackupToCloud(userId);
+    const result = await pushToCloudTracked(userId);
     if (result === "remote_applied") await applyCloudResultRef.current(result);
     return result !== "failed";
-  }, [userId]);
+  }, [userId, pushToCloudTracked]);
 
   const flushCloudPush = useCallback(async () => {
     if (!userId) return;
-    const result = await pushVaultBackupToCloud(userId);
+    const result = await pushToCloudTracked(userId);
     if (result === "remote_applied") await applyCloudResultRef.current(result);
-  }, [userId]);
+  }, [userId, pushToCloudTracked]);
 
   const scheduleCloudPush = useCallback(() => {
     if (!userId) return;
@@ -938,10 +972,14 @@ export function VaultProvider({
   const syncVaultNow = useCallback(async (): Promise<VaultSyncResult> => {
     if (cloudRefreshInFlightRef.current) return "unchanged";
     cloudRefreshInFlightRef.current = true;
+    markSyncStart();
     try {
-      return await runCloudVaultSync();
+      const result = await runCloudVaultSync();
+      markSyncDone(true);
+      return result;
     } catch (e) {
       console.error("Cloud vault sync failed", e);
+      markSyncDone(false);
       if (userId && (await readMeta())) {
         markCloudSyncPending(userId);
       }
@@ -949,7 +987,7 @@ export function VaultProvider({
     } finally {
       cloudRefreshInFlightRef.current = false;
     }
-  }, [runCloudVaultSync, userId]);
+  }, [runCloudVaultSync, userId, markSyncStart, markSyncDone]);
 
   const refreshCloudVault = useCallback(async () => {
     if (isPasskeyCeremonyActive()) return;
@@ -957,15 +995,17 @@ export function VaultProvider({
     cloudRefreshInFlightRef.current = true;
     try {
       await runCloudVaultSync();
+      markSyncDone(true);
     } catch (e) {
       console.error("Cloud vault refresh failed", e);
+      markSyncDone(false);
       if (userId && (await readMeta())) {
         markCloudSyncPending(userId);
       }
     } finally {
       cloudRefreshInFlightRef.current = false;
     }
-  }, [runCloudVaultSync, userId]);
+  }, [runCloudVaultSync, userId, markSyncDone]);
 
   const CLOUD_POLL_MS = 15_000;
 
@@ -1092,10 +1132,9 @@ export function VaultProvider({
           }
         }
         if (prfBytes) {
-          pending.passkeyDataKeyWrap = await wrapDataKeyWithPrf(
-            prfBytes,
-            pending.dataKeyBytes,
-          );
+          const wrap = await wrapDataKeyWithPrf(prfBytes, pending.dataKeyBytes);
+          passkey.dataKeyWrap = wrap;
+          pending.passkeyDataKeyWrap ??= wrap;
         } else {
           pending.passkeys.pop();
           throw new AppError("errors.passkeySetupPrf");
@@ -1128,16 +1167,14 @@ export function VaultProvider({
         );
       }
 
-      let passkeyDataKeyWrap = m.passkeyDataKeyWrap;
-      if (!passkeyDataKeyWrap) {
-        const dataKeyBytes = sessionRef.current.dataKeyBytes;
-        if (!dataKeyBytes?.length) {
-          throw new AppError("errors.passkeyRelockRequired");
-        }
-        passkeyDataKeyWrap = await wrapDataKeyWithPrf(prfBytes, dataKeyBytes);
+      const sessionBytes = sessionRef.current.dataKeyBytes;
+      if (!sessionBytes?.length) {
+        throw new AppError("errors.passkeyRelockRequired");
       }
+      const ownWrap = await wrapDataKeyWithPrf(prfBytes, sessionBytes);
+      const passkeyDataKeyWrap = m.passkeyDataKeyWrap ?? ownWrap;
 
-      const { dataKey } = await dataKeyFromPrfWrap(prfBytes, passkeyDataKeyWrap);
+      const { dataKey } = await dataKeyFromPrfWrap(prfBytes, ownWrap);
       let verified: string;
       try {
         verified = await decryptString(dataKey, m.verifier);
@@ -1156,11 +1193,13 @@ export function VaultProvider({
       const latest = (await readMeta()) ?? m;
       const latestPasskeys = latest.passkeys ?? [];
       const linked = latestPasskeys.map((p) =>
-        p.id === credentialId ? { ...p, prfVerified: true } : p,
+        p.id === credentialId
+          ? { ...p, prfVerified: true, dataKeyWrap: ownWrap }
+          : p,
       );
       const updated: VaultMeta = {
         ...latest,
-        passkeyDataKeyWrap,
+        passkeyDataKeyWrap: latest.passkeyDataKeyWrap ?? passkeyDataKeyWrap,
         passkeys: linked,
         updatedAt: Date.now(),
       };
@@ -1200,7 +1239,7 @@ export function VaultProvider({
       const prfSalt = m.prfSalt || newPrfSalt();
       let dataKeyBytes: Uint8Array | null = null;
       try {
-      if (!m.passkeyDataKeyWrap) {
+      {
         const raw = sessionRef.current.dataKeyBytes;
         if (!raw?.length) {
           throw new AppError("errors.passkeyRelockRequired");
@@ -1286,17 +1325,15 @@ export function VaultProvider({
         );
       }
 
-      let passkeyDataKeyWrap = latest.passkeyDataKeyWrap;
-      if (!passkeyDataKeyWrap) {
-        const wrapBytes = dataKeyBytes ?? sessionRef.current.dataKeyBytes;
-        if (!wrapBytes?.length) {
-          dataKeyBytes?.fill(0);
-          throw new AppError("errors.passkeyLockedDuringSetup");
-        }
-        passkeyDataKeyWrap = await wrapDataKeyWithPrf(prfBytes, wrapBytes);
+      const wrapBytes = dataKeyBytes ?? sessionRef.current.dataKeyBytes;
+      if (!wrapBytes?.length) {
+        dataKeyBytes?.fill(0);
+        throw new AppError("errors.passkeyLockedDuringSetup");
       }
+      const ownWrap = await wrapDataKeyWithPrf(prfBytes, wrapBytes);
+      const passkeyDataKeyWrap = latest.passkeyDataKeyWrap ?? ownWrap;
 
-      const unwrapped = await dataKeyFromPrfWrap(prfBytes, passkeyDataKeyWrap);
+      const unwrapped = await dataKeyFromPrfWrap(prfBytes, ownWrap);
       let verified: string;
       try {
         verified = await decryptString(unwrapped.dataKey, latest.verifier);
@@ -1318,7 +1355,9 @@ export function VaultProvider({
         throw new AppError("errors.passkeyLockedDuringSetup");
       }
       const linked = (withPending.passkeys ?? []).map((p) =>
-        p.id === passkey.id ? { ...p, prfVerified: true } : p,
+        p.id === passkey.id
+          ? { ...p, prfVerified: true, dataKeyWrap: ownWrap }
+          : p,
       );
       const updated: VaultMeta = {
         ...withPending,
@@ -1347,12 +1386,14 @@ export function VaultProvider({
       if (next.length === existing.length) {
         throw new AppError("errors.passkeyFailed");
       }
+      // Keep the shared wrap usable by older app versions: point it at a
+      // remaining passkey's own wrap when one exists.
+      const fallbackWrap = next.find((p) => p.dataKeyWrap)?.dataKeyWrap;
       const updated: VaultMeta = {
         ...m,
         passkeys: next,
-        ...(next.length === 0
-          ? { passkeyDataKeyWrap: undefined }
-          : {}),
+        passkeyDataKeyWrap:
+          next.length === 0 ? undefined : (fallbackWrap ?? m.passkeyDataKeyWrap),
         updatedAt: Date.now(),
       };
       await writeMeta(updated);
@@ -1613,7 +1654,7 @@ export function VaultProvider({
     if (!passkeyRegisteredForCurrentSite(m)) {
       throw new AppError("errors.passkeyWrongDomain");
     }
-    if (!m.passkeyDataKeyWrap) {
+    if (!vaultHasPasskeyWrap(m)) {
       throw new AppError("errors.passkeyNoPasswordless");
     }
     // A credential left over from an interrupted add (prfVerified === false)
@@ -1630,21 +1671,25 @@ export function VaultProvider({
       authentication.clientExtensionResults as Record<string, unknown>
     );
     if (!prfBytes) throw new AppError("errors.passkeyNoPasswordless");
-    let dataKey: CryptoKey;
-    let dataKeyBytes: Uint8Array;
-    let verified: string;
-    try {
-      ({ dataKey, dataKeyBytes } = await dataKeyFromPrfWrap(
-        prfBytes,
-        m.passkeyDataKeyWrap,
-      ));
-      verified = await decryptString(dataKey, m.verifier);
-    } catch {
-      throw new AppError("errors.passkeyFailed");
+    const stored = m.passkeys.find((p) => p.id === passkey.id);
+    const wraps = [stored?.dataKeyWrap, m.passkeyDataKeyWrap].filter(
+      (w): w is string => typeof w === "string" && w.length > 0,
+    );
+    let unlocked: { dataKey: CryptoKey; dataKeyBytes: Uint8Array } | null = null;
+    for (const wrap of wraps) {
+      try {
+        const candidate = await dataKeyFromPrfWrap(prfBytes, wrap);
+        if ((await decryptString(candidate.dataKey, m.verifier)) === VERIFIER_PLAINTEXT) {
+          unlocked = candidate;
+          break;
+        }
+        candidate.dataKeyBytes.fill(0);
+      } catch {
+        // This wrap belongs to a different credential.
+      }
     }
-    if (verified !== VERIFIER_PLAINTEXT) {
-      throw new AppError("errors.passkeyFailed");
-    }
+    if (!unlocked) throw new AppError("errors.passkeyFailed");
+    const { dataKey, dataKeyBytes } = unlocked;
     const totpSecret = await decryptString(dataKey, m.totpSecret);
     const updated: VaultMeta = {
       ...m,
@@ -2122,6 +2167,7 @@ export function VaultProvider({
       finalizePaidCheckout,
       syncCloudNow,
       syncVaultNow,
+      cloudSync,
       backupTotpEnabled,
       recoveryCodesRemaining,
       beginBackupTotpSettings,
@@ -2172,6 +2218,7 @@ export function VaultProvider({
       finalizePaidCheckout,
       syncCloudNow,
       syncVaultNow,
+      cloudSync,
       backupTotpEnabled,
       recoveryCodesRemaining,
       beginBackupTotpSettings,

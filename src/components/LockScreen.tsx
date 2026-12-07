@@ -13,6 +13,8 @@ import { NativePinnedAppShell } from "./NativePinnedAppShell";
 import { isAppError } from "../lib/errors";
 import { passkeyRegisteredForCurrentSite } from "../lib/passkey";
 import { isNativeApp } from "../lib/platform";
+import { vaultHasPasskeyWrap } from "../lib/storage";
+import { clearPasswordUnlock, markPasswordUnlock } from "../lib/devicePasskeyOffer";
 
 function passkeyUnlockLabel(t: (key: string) => string): string {
   const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
@@ -37,6 +39,7 @@ export function LockScreen() {
     setLocale,
     t,
     recoveryCodesRemaining,
+    resetVault,
   } = useVault();
 
   const onCheckoutReturn = useCallback(
@@ -62,11 +65,14 @@ export function LockScreen() {
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetConfirm, setResetConfirm] = useState("");
+  const resetWord = t("lock.resetConfirmWord");
 
   const needSecondFactor = meta?.requireSecondFactorAtUnlock === true;
   const hasPasskeyMeta =
     meta?.authVersion === 2 &&
-    !!meta.passkeyDataKeyWrap &&
+    vaultHasPasskeyWrap(meta) &&
     (meta.passkeys ?? []).some((p) => p.prfVerified !== false);
   const passkeyWrongSite =
     isPasskeySupported && hasPasskeyMeta && meta
@@ -89,6 +95,7 @@ export function LockScreen() {
     setBusy(true);
     try {
       await unlockWithPasskey();
+      clearPasswordUnlock();
     } catch (err: unknown) {
       if (
         isAppError(err) &&
@@ -118,9 +125,10 @@ export function LockScreen() {
         } else {
           await unlock(pw, totpCode, "totp");
         }
-        return;
+      } else {
+        await unlock(pw);
       }
-      await unlock(pw);
+      markPasswordUnlock();
     } catch (err: unknown) {
       setError(
         isAppError(err)
@@ -351,6 +359,54 @@ export function LockScreen() {
               {t("lock.unlock")}
             </button>
           </form>
+
+          {!resetOpen ? (
+            <p className="pt-2 text-center">
+              <button
+                type="button"
+                className="text-xs text-ink-500 hover:text-red-600 hover:underline"
+                onClick={() => {
+                  setResetConfirm("");
+                  setResetOpen(true);
+                }}
+              >
+                {t("lock.forget")}
+              </button>
+            </p>
+          ) : (
+            <div className="space-y-3 rounded-lg border border-red-200 bg-red-50 p-3">
+              <p className="text-sm text-red-700 leading-snug">
+                {t("lock.resetWarn")}
+              </p>
+              <input
+                className="input w-full font-mono tracking-widest"
+                aria-label={t("lock.resetConfirmLabel")}
+                placeholder={resetWord}
+                value={resetConfirm}
+                onChange={(e) => setResetConfirm(e.target.value)}
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="btn-secondary flex-1"
+                  onClick={() => setResetOpen(false)}
+                >
+                  {t("common.cancel")}
+                </button>
+                <button
+                  type="button"
+                  className="btn-danger flex-1"
+                  disabled={resetConfirm.trim() !== resetWord}
+                  onClick={() => void resetVault()}
+                >
+                  {t("lock.deleteAll")}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       ) : null}
 

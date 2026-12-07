@@ -435,6 +435,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.passkeysAdded": "Passkey added.",
   "settings.passkeysAddPlatformHint":
     "Uses biometrics, device PIN, or another unlock method on this device.",
+  "settings.passkeysAddThisDevice": "Add this device",
+  "settings.passkeysAddThisDeviceHint":
+    "Each device (Mac, iPhone, PC) can have its own passkey.",
   "settings.passkeysAddSecurityKeyHint":
     "USB, NFC, or Bluetooth security key (YubiKey, etc.).",
   "settings.passkeysAddPhoneHint":
@@ -450,6 +453,10 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.syncTitle": "Devices & backup",
   "settings.syncHint":
     "While you are signed in, this app keeps an encrypted copy in your database (the server cannot read it). On a new browser or phone, sign in with the same account — your vault downloads automatically — then unlock with the same master password and authenticator or recovery code as before.",
+  "settings.cloudSyncTitle": "Cloud sync",
+  "settings.cloudSyncHint":
+    "While you're signed in, your vault syncs automatically in encrypted form — the server can't read it. On another device, sign in to the same account and open it with your master password (or passkey).",
+  "settings.exportImportTitle": "Export / import",
   "settings.fileBackupAdvanced": "Offline JSON file (advanced)",
   "settings.fileBackupAdvancedHint":
     "Optional export/import. Only use a .json file you exported yourself here; it is the same encrypted data. Master password and 6-digit codes still match the vault when that file was made.",
@@ -655,6 +662,18 @@ export const MESSAGES_EN: Record<string, string> = {
   "vault.securityUpsellPasskey": "Turn on Face ID / Touch ID",
   "vault.securityUpsellTotp": "Add authenticator app",
   "vault.securityUpsellDismiss": "Not now",
+  "vault.devicePasskeyTitle": "Unlock with {{method}} on this device?",
+  "vault.devicePasskeyBody":
+    "Skip typing your master password next time. Your password still works as a backup.",
+  "vault.devicePasskeyAdd": "Turn on",
+  "vault.devicePasskeyAdding": "Setting up…",
+  "vault.devicePasskeyDone": "Done. Next time, unlock with {{method}}.",
+  "vault.syncing": "Syncing…",
+  "vault.syncedJustNow": "Synced just now",
+  "vault.syncedMinutesAgo": "Synced {{count}} min ago",
+  "vault.syncedAt": "Synced at {{time}}",
+  "vault.syncFailed": "Sync failed",
+  "vault.syncRetry": "Retry",
   "vault.entryLimitModalTitle": "Entry limit reached",
   "vault.entryLimitModalBody":
     "The free plan includes up to {{limit}} password entries. Purchase a permanent license to keep adding entries.",

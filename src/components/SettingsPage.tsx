@@ -25,6 +25,7 @@ import { PricingDrawer } from "./PricingDrawer";
 import { downloadCsvFile, downloadJsonFile } from "../lib/vaultBackup";
 import { isAppError } from "../lib/errors";
 import { SecuritySettingsPanel } from "./SecuritySettingsPanel";
+import { SyncStatusText } from "./SyncStatusText";
 import {
   nativeFixedHeaderClass,
   nativeMainScrollClass,
@@ -93,6 +94,8 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
     setLocale,
     t,
     refreshEntitlements,
+    cloudSync,
+    syncVaultNow,
   } = useVault();
   const { configured, user, session, loading: authLoading, signOut, deleteAccount } = useAuth();
   const [mins, setMins] = useState<number>(meta?.autoLockMinutes ?? 5);
@@ -529,7 +532,31 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
   function renderBackup() {
     return (
       <div className="space-y-4">
-        <p className="settings-sync-hint text-ink-900 leading-snug">{t("settings.syncHint")}</p>
+        <div className="card p-5 sm:p-6 space-y-3">
+          <h3 className="settings-card-title text-sm font-semibold text-ink-800">
+            {t("settings.cloudSyncTitle")}
+          </h3>
+          <p className="settings-card-hint text-xs text-ink-600 leading-snug">
+            {t("settings.cloudSyncHint")}
+          </p>
+          {vaultUnlocked ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                className="btn-secondary text-sm"
+                disabled={cloudSync.state === "syncing"}
+                onClick={() => void syncVaultNow()}
+              >
+                {t("vault.syncNow")}
+              </button>
+              <SyncStatusText />
+            </div>
+          ) : null}
+        </div>
+
+        <h3 className="px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-ink-500">
+          {t("settings.exportImportTitle")}
+        </h3>
         <div className="card p-5 sm:p-6 space-y-3">
           <h3 className="settings-card-title text-sm font-semibold text-ink-800">
             {t("settings.spreadsheetBackup")}

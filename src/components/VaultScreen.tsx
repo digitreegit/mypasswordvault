@@ -17,7 +17,19 @@ import {
   type CheckoutReturn,
 } from "../lib/checkoutReturn";
 import { useVault, type DecryptedEntry } from "../lib/vault";
-import { newId, type VaultCategory } from "../lib/storage";
+import { newId, vaultHasPasskeyWrap, type VaultCategory } from "../lib/storage";
+import {
+  hasPasskeyForThisDevice,
+  passkeyDeviceLabel,
+  passkeyMethodName,
+} from "../lib/passkeyMethods";
+import {
+  clearPasswordUnlock,
+  dismissDevicePasskeyOffer,
+  isDevicePasskeyOfferDismissed,
+  wasPasswordUnlock,
+} from "../lib/devicePasskeyOffer";
+import { SyncStatusText } from "./SyncStatusText";
 import { PasswordGenerator } from "./PasswordGenerator";
 import {
   CategoriesDialog,
@@ -531,6 +543,7 @@ export function VaultScreen() {
     setLocale,
     backupTotpEnabled,
     isPasskeySupported,
+    addPasskey,
   } = useVault();
 
   const [checkoutPolling, setCheckoutPolling] = useState(false);
@@ -594,6 +607,12 @@ export function VaultScreen() {
   const [securityUpsellDismissed, setSecurityUpsellDismissed] = useState(
     () => readSecurityUpsellDismissed(user?.id)
   );
+  const [devicePasskeyOfferOpen, setDevicePasskeyOfferOpen] = useState(
+    () => wasPasswordUnlock() && !isDevicePasskeyOfferDismissed(user?.id),
+  );
+  const [devicePasskeyBusy, setDevicePasskeyBusy] = useState(false);
+  const [devicePasskeyError, setDevicePasskeyError] = useState<string | null>(null);
+  const [devicePasskeyDone, setDevicePasskeyDone] = useState(false);
   /** Entry ids still being created — kept at top until Save (or Cancel/delete). */
   const [draftEntryIds, setDraftEntryIds] = useState<string[]>([]);
   /** Rows being edited — sort position frozen until pointer leaves and delay elapses. */
@@ -1009,11 +1028,20 @@ export function VaultScreen() {
     !awaitingLicenseAfterPay;
   const hasPasskey =
     (meta?.passkeys?.some((p) => p.prfVerified !== false) ?? false) &&
-    Boolean(meta?.passkeyDataKeyWrap);
+    vaultHasPasskeyWrap(meta);
+  const showDevicePasskeyOffer =
+    devicePasskeyOfferOpen &&
+    isPasskeySupported &&
+    hasPasskey &&
+    (devicePasskeyDone || !hasPasskeyForThisDevice(meta?.passkeys ?? [], t)) &&
+    !showEntryLimitBanner;
   const needsSecurityUpsell =
     (!hasPasskey && isPasskeySupported) || !backupTotpEnabled;
   const showSecurityUpsell =
-    needsSecurityUpsell && !securityUpsellDismissed && !showEntryLimitBanner;
+    needsSecurityUpsell &&
+    !securityUpsellDismissed &&
+    !showEntryLimitBanner &&
+    !showDevicePasskeyOffer;
   const showHeaderUpgrade =
     atEntryLimit && !licensed && !isAdmin && entitlementLoaded && !awaitingLicenseAfterPay;
 
@@ -1051,6 +1079,32 @@ export function VaultScreen() {
         `${SECURITY_UPSELL_DISMISSED_KEY}:${user.id}`,
         "1"
       );
+    }
+  }
+
+  function closeDevicePasskeyOffer(remember: boolean) {
+    setDevicePasskeyOfferOpen(false);
+    clearPasswordUnlock();
+    if (remember) dismissDevicePasskeyOffer(user?.id);
+  }
+
+  async function enableDevicePasskey() {
+    setDevicePasskeyError(null);
+    setDevicePasskeyBusy(true);
+    try {
+      await addPasskey({
+        hints: ["client-device"],
+        label: passkeyDeviceLabel(t),
+        kind: "platform",
+      });
+      setDevicePasskeyDone(true);
+      clearPasswordUnlock();
+    } catch (err: unknown) {
+      setDevicePasskeyError(
+        isAppError(err) ? t(err.code) : t("errors.passkeyFailed"),
+      );
+    } finally {
+      setDevicePasskeyBusy(false);
     }
   }
 
@@ -1231,6 +1285,69 @@ export function VaultScreen() {
             </div>
           </div>
         )}
+        {showDevicePasskeyOffer ? (
+          <div
+            role="region"
+            aria-label={t("vault.devicePasskeyTitle", { method: passkeyMethodName(t) })}
+            className="border-b border-sky-200 bg-sky-50 pt-[env(safe-area-inset-top,0px)]"
+          >
+            <div
+              className={`${VAULT_PAGE} flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between`}
+            >
+              {devicePasskeyDone ? (
+                <p className="text-sm font-medium text-sky-950">
+                  {t("vault.devicePasskeyDone", { method: passkeyMethodName(t) })}
+                </p>
+              ) : (
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <p className="text-sm font-semibold text-sky-950">
+                    {t("vault.devicePasskeyTitle", { method: passkeyMethodName(t) })}
+                  </p>
+                  <p className="text-xs leading-snug text-sky-800 sm:text-sm">
+                    {t("vault.devicePasskeyBody")}
+                  </p>
+                  {devicePasskeyError ? (
+                    <p className="text-xs text-red-600" role="alert">
+                      {devicePasskeyError}
+                    </p>
+                  ) : null}
+                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {devicePasskeyDone ? (
+                  <button
+                    type="button"
+                    className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-sky-700 hover:bg-sky-100 sm:text-sm"
+                    onClick={() => closeDevicePasskeyOffer(false)}
+                  >
+                    {t("common.close")}
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="inline-flex items-center justify-center rounded-lg bg-sky-700 px-3 py-2 text-xs font-medium text-white hover:bg-sky-800 disabled:opacity-60 sm:text-sm"
+                      disabled={devicePasskeyBusy}
+                      onClick={() => void enableDevicePasskey()}
+                    >
+                      {devicePasskeyBusy
+                        ? t("vault.devicePasskeyAdding")
+                        : t("vault.devicePasskeyAdd")}
+                    </button>
+                    <button
+                      type="button"
+                      className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-sky-700 hover:bg-sky-100 sm:text-sm"
+                      disabled={devicePasskeyBusy}
+                      onClick={() => closeDevicePasskeyOffer(true)}
+                    >
+                      {t("vault.securityUpsellDismiss")}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : null}
         {showSecurityUpsell ? (
           <div
             role="region"
@@ -1394,8 +1511,10 @@ export function VaultScreen() {
                 <span>{` (${categorySummaryParts.join(", ")})`}</span>
               )}
             </p>
+            <SyncStatusText className="block" />
           </div>
           <div className="hidden md:flex w-full items-center gap-2 ml-auto w-auto justify-end">
+            <SyncStatusText className="mr-2 whitespace-nowrap" />
             <button
               type="button"
               className={VAULT_TOOLBAR_BTN_ICON}

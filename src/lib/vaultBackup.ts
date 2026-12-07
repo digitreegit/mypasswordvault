@@ -53,7 +53,8 @@ export function parseVaultBackup(jsonText: string): VaultBackupPayload {
       (meta.passkeys !== undefined && (!Array.isArray(meta.passkeys) || !meta.passkeys.every(p =>
         isRecord(p) && typeof p.id === "string" && typeof p.publicKey === "string" &&
         typeof p.algorithm === "string" && validTime(p.counter) && validTime(p.createdAt) &&
-        Array.isArray(p.transports) && p.transports.every(t => typeof t === "string")))) ||
+        Array.isArray(p.transports) && p.transports.every(t => typeof t === "string") &&
+        (p.dataKeyWrap === undefined || validBlob(p.dataKeyWrap))))) ||
       (meta.recoveryCodeHashes !== undefined && (!Array.isArray(meta.recoveryCodeHashes) ||
         !meta.recoveryCodeHashes.every(h => typeof h === "string")))) {
     throw new AppError("errors.invalidBackup");

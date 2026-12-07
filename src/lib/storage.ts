@@ -31,6 +31,22 @@ export interface StoredPasskey {
   webAuthnName?: string;
   /** False when registered on device but PRF verification against the vault failed. */
   prfVerified?: boolean;
+  /**
+   * Data key wrapped with this credential's PRF output. PRF output differs per
+   * credential, so each device's passkey needs its own wrap. Older vaults only
+   * have the shared `VaultMeta.passkeyDataKeyWrap` from their first passkey.
+   */
+  dataKeyWrap?: string;
+}
+
+export function vaultHasPasskeyWrap(
+  meta: Pick<VaultMeta, "passkeyDataKeyWrap" | "passkeys"> | null | undefined,
+): boolean {
+  if (!meta) return false;
+  return (
+    Boolean(meta.passkeyDataKeyWrap) ||
+    (meta.passkeys ?? []).some((p) => Boolean(p.dataKeyWrap))
+  );
 }
 
 export interface VaultMeta {
