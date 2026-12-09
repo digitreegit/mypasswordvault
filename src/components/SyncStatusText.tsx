@@ -1,19 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { CloudCheck } from "./Icons";
 import { useVault } from "../lib/vault";
-
-function useNow(intervalMs: number): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), intervalMs);
-    return () => clearInterval(id);
-  }, [intervalMs]);
-  return now;
-}
 
 export function SyncStatusText({ className = "" }: { className?: string }) {
   const { cloudSync, syncVaultNow, t } = useVault();
-  const now = useNow(30_000);
   const [retrying, setRetrying] = useState(false);
+  const [hoverToast, setHoverToast] = useState(false);
 
   if (cloudSync.state === "idle") return null;
 
@@ -47,22 +39,28 @@ export function SyncStatusText({ className = "" }: { className?: string }) {
     );
   }
 
-  const minutes = cloudSync.at ? Math.floor((now - cloudSync.at) / 60_000) : 0;
-  const label =
-    minutes < 1
-      ? t("vault.syncedJustNow")
-      : minutes < 60
-        ? t("vault.syncedMinutesAgo", { count: minutes })
-        : t("vault.syncedAt", {
-            time: new Date(cloudSync.at ?? now).toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          });
+  const label = t("vault.syncedJustNow");
 
   return (
-    <span className={`text-caption text-ink-500 ${className}`} role="status">
-      {label}
+    <span
+      className={`relative inline-flex items-center text-ink-500 ${className}`}
+      role="status"
+      aria-label={label}
+      onMouseEnter={() => setHoverToast(true)}
+      onMouseLeave={() => setHoverToast(false)}
+      onFocus={() => setHoverToast(true)}
+      onBlur={() => setHoverToast(false)}
+      tabIndex={0}
+    >
+      <CloudCheck className="!h-5 !w-5" aria-hidden />
+      {hoverToast ? (
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute left-1/2 bottom-full z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-medium text-ink-700 shadow-md"
+        >
+          {label}
+        </span>
+      ) : null}
     </span>
   );
 }

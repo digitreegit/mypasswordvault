@@ -313,10 +313,10 @@ export function CategoriesDialog({
   async function save() {
     setBusy(true);
     try {
-      const trimmed = draft.map((c) => ({
-        ...c,
-        name: c.name.trim() || t("vault.newCategory"),
-      }));
+      // Keep named rows; drop blank draft rows so they never become options.
+      const trimmed = draft
+        .map((c) => ({ ...c, name: c.name.trim() }))
+        .filter((c) => c.name.length > 0);
       await setCategories(trimmed);
       onClose({ savedCategories: trimmed });
     } finally {

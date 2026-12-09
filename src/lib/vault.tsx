@@ -1908,8 +1908,12 @@ export function VaultProvider({
       await runMetaWrite(async () => {
         const m = await readMeta();
         if (!m) return;
+        // Drop any residual categoriesEnc so plaintext `categories` is
+        // re-encrypted. Keeping both would make encryptMetaCategories treat
+        // the old ciphertext as authoritative and ignore this update.
+        const { categoriesEnc: _drop, ...rest } = m;
         const updated: VaultMeta = {
-          ...m,
+          ...rest,
           categories: next,
           updatedAt: Date.now(),
         };
@@ -1929,8 +1933,9 @@ export function VaultProvider({
         const m = await readMeta();
         if (!m) return;
         const cats = m.categories ?? [];
+        const { categoriesEnc: _drop, ...rest } = m;
         const updated: VaultMeta = {
-          ...m,
+          ...rest,
           categories: cats.filter((c) => c.id !== id),
           updatedAt: Date.now(),
         };
@@ -2082,8 +2087,9 @@ export function VaultProvider({
       await runMetaWrite(async () => {
         const m = await readMeta();
         if (!m) throw new AppError("errors.notInitialized");
+        const { categoriesEnc: _drop, ...rest } = m;
         const updated: VaultMeta = {
-          ...m,
+          ...rest,
           categories: nextCats,
           updatedAt: Date.now(),
         };

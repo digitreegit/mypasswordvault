@@ -123,6 +123,14 @@ export const Check = (p: P) => (
   </svg>
 );
 
+/** Cloud with checkmark – synced / backup complete. */
+export const CloudCheck = (p: P) => (
+  <svg {...base} {...withUiIcon(p)}>
+    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+    <polyline points="9 13 11.5 15.5 16 11" />
+  </svg>
+);
+
 export const ChevronDown = (p: P) => (
   <svg {...base} {...withUiIcon(p)}>
     <polyline points="6 9 12 15 18 9" />
