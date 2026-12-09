@@ -135,7 +135,7 @@
 
       .logo-img {
         display: block;
-        height: 2rem;
+        height: 1.5rem;
         width: auto;
         max-width: 100%;
         min-width: 0;
@@ -296,7 +296,7 @@
         }
 
         .landing-header-main .logo-img {
-          height: clamp(1.5rem, 6.5vw, 1.875rem);
+          height: 1.5rem;
         }
 
         .landing-header-main .landing-menu-toggle {
