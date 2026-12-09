@@ -1,12 +1,12 @@
 import React from "react";
-import { Shield } from "./Icons";
+import logoUrl from "../assets/brand/logo-mypasswordvault.svg";
 
 type AppBrandProps = {
   name: string;
   href?: string;
   homeAriaLabel?: string;
   className?: string;
-  /** Vault/settings top chrome uses darker title color. */
+  /** Vault/settings top chrome sits the logo slightly smaller. */
   variant?: "default" | "topbar";
 };
 
@@ -25,20 +25,15 @@ export function AppBrand({
     .filter(Boolean)
     .join(" ");
 
-  const nameClass = [
-    "app-brand__name",
-    variant === "topbar" ? "app-brand__name--topbar" : "",
+  const logoClass = [
+    "app-brand__logo",
+    variant === "topbar" ? "app-brand__logo--topbar" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   const content = (
-    <>
-      <Shield className="app-brand__shield text-accent-500" aria-hidden />
-      <span className={nameClass} translate="no">
-        {name}
-      </span>
-    </>
+    <img src={logoUrl} alt={name} className={logoClass} translate="no" draggable={false} />
   );
 
   if (href) {

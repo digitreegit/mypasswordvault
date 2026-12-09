@@ -50,7 +50,6 @@ html.native-app #root {
     --btn-min-height: 2.5rem;
     --btn-radius: 0;
     --btn-padding-inline: 0.75rem;
-    --app-brand-shield-size: 2rem;
     --language-menu-globe-size: 1.25rem;
   }
 
@@ -138,8 +137,8 @@ html.native-app.native-android {
   --btn-min-height: 2.75rem;
   --btn-radius: 0;
   --btn-padding-inline: 1rem;
-  --app-brand-shield-size: 2.125rem;
-  --app-brand-text-size: 1.0625rem;
+  --app-brand-logo-height: 2.125rem;
+  --app-brand-logo-height-topbar: 1.875rem;
   --type-field-label: var(--type-sub);
   --leading-field-label: var(--leading-sub);
 }
@@ -964,13 +963,14 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   --keyboard-accessory-gap: 0.5rem;
   --keyboard-accessory-height: 2.75rem;
   --keyboard-accessory-margin-x: 1.25rem;
-  --app-brand-shield-size: 2.125rem;
-  --app-brand-text-size: 1.0625rem;
+  --app-brand-logo-height: 2rem;
+  --app-brand-logo-height-topbar: 1.875rem;
 }
 
 @media (min-width: 640px) {
   html:not(.native-app) {
-    --app-brand-text-size: 1.125rem;
+    --app-brand-logo-height: 2.25rem;
+    --app-brand-logo-height-topbar: 2rem;
   }
 }
 
@@ -2226,22 +2226,20 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     box-shadow: 0 0 0 2px rgb(255 255 255), 0 0 0 4px rgb(99 102 241 / 0.45);
   }
 
-  #root .app-brand__shield,
-  .app-brand__shield {
-    width: var(--app-brand-shield-size) !important;
-    height: auto !important;
-    flex-shrink: 0;
+  .app-brand__logo {
+    display: block;
+    height: var(--app-brand-logo-height);
+    width: auto;
+    max-width: 100%;
+    flex-shrink: 1;
+    min-width: 0;
+    object-fit: contain;
+    object-position: left center;
+    user-select: none;
   }
 
-  .app-brand__name {
-    @apply font-brand font-semibold text-ink-800 tracking-tight truncate;
-    font-size: var(--app-brand-text-size);
-    line-height: 1.2;
-  }
-
-  .app-brand__name--topbar {
-    @apply text-ink-900 leading-none;
-    transform: translateY(-0.125rem);
+  .app-brand__logo--topbar {
+    height: var(--app-brand-logo-height-topbar, var(--app-brand-logo-height));
   }
 
   /** Inline caution copy (setup warnings, etc.) — change color/size here only. */

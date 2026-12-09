@@ -133,25 +133,20 @@
         min-width: 0;
       }
 
-      .logo .logo-text {
-        flex: 1 1 auto;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .logo-mark {
-        display: flex;
-        align-items: center;
-        flex-shrink: 0;
-        line-height: 0;
-      }
-      .logo-mark svg {
+      .logo-img {
         display: block;
-        width: 2.25rem;
-        height: auto;
-        overflow: visible;
-        color: var(--accent);
+        height: 2rem;
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        object-fit: contain;
+        object-position: left center;
+      }
+      footer .footer-logo {
+        display: inline-block;
+        height: 1.5rem;
+        width: auto;
+        vertical-align: middle;
       }
       .nav-actions {
         display: flex;
@@ -298,7 +293,10 @@
           grid-column: 1;
           min-width: 0;
           max-width: 100%;
-          font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+
+        .landing-header-main .logo-img {
+          height: clamp(1.5rem, 6.5vw, 1.875rem);
         }
 
         .landing-header-main .landing-menu-toggle {
