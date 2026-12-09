@@ -18,12 +18,21 @@ export function AppShell({
   /** Match landing page dark blue backdrop (auth web only). */
   variant?: "default" | "landing";
 }) {
+  const isLanding = variant === "landing";
+
   return (
     <div
-      className={["app-shell", variant === "landing" ? "app-shell--landing" : ""]
+      className={["app-shell", isLanding ? "app-shell--landing" : ""]
         .filter(Boolean)
         .join(" ")}
     >
+      {isLanding ? (
+        <>
+          <div className="app-shell__bg-grid" aria-hidden="true" />
+          <div className="app-shell__orb" aria-hidden="true" />
+          <div className="app-shell__orb app-shell__orb--2" aria-hidden="true" />
+        </>
+      ) : null}
       <div
         className={[
           "app-shell__panel",

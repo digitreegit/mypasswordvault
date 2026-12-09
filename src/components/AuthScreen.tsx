@@ -71,10 +71,10 @@ function mapAuthError(
 }
 
 const authTextLinkClass =
-  "text-ink-900 font-semibold hover:underline focus:outline-none focus-visible:underline";
+  "text-ink-900 font-semibold focus:outline-none";
 
 const authLegalLinkClass =
-  "text-ink-900 font-normal hover:underline focus:outline-none focus-visible:underline";
+  "text-ink-900 font-normal focus:outline-none";
 
 const authInfoBoxClass =
   "text-sm text-blue-800 bg-blue-50 border border-blue-200 rounded-md px-3 py-2 leading-snug";

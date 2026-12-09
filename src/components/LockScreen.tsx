@@ -213,7 +213,7 @@ export function LockScreen() {
           <p className="pt-1 text-center">
             <button
               type="button"
-              className="text-sm font-medium text-ink-600 hover:text-ink-800 hover:underline focus:outline-none focus-visible:underline"
+              className="text-sm font-medium text-ink-600 hover:text-ink-800 focus:outline-none"
               onClick={() => {
                 setError(null);
                 setFactor("totp");
@@ -360,7 +360,7 @@ export function LockScreen() {
             <p className="pt-2 text-center">
               <button
                 type="button"
-                className="text-xs text-ink-500 hover:text-red-600 hover:underline"
+                className="text-xs text-ink-500 hover:text-red-600"
                 onClick={() => {
                   setResetConfirm("");
                   setResetOpen(true);

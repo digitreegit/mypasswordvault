@@ -49,7 +49,7 @@ export function ScreenHeader({
 }: ScreenHeaderProps) {
   return (
     <header
-      className={["space-y-3", className].filter(Boolean).join(" ")}
+      className={["space-y-2", className].filter(Boolean).join(" ")}
     >
       <div className="flex items-center justify-between gap-2 min-h-[2.5rem]">
         <AppBrand

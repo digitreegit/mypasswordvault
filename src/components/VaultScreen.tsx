@@ -2220,7 +2220,7 @@ function AddEntryModal({
   };
 
   const fieldBox =
-    "w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-900 shadow-sm placeholder:text-ink-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20";
+    "input w-full px-3 py-2.5 text-sm text-ink-900";
 
   return createPortal(
     <>
