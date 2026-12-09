@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from "react";
-import { CautionNotice } from "./CautionNotice";
 import { useVault } from "../lib/vault";
 import { passwordStrengthScore } from "../lib/passwordGenerator";
-import { Eye, EyeOff, ChevronDown } from "./Icons";
+import { Eye, EyeOff } from "./Icons";
 import { ScreenHeader } from "./ScreenHeader";
 import { AppShell } from "./AppShell";
 import { NativePinnedAppShell } from "./NativePinnedAppShell";
 import { isAppError } from "../lib/errors";
 import { isNativeApp } from "../lib/platform";
+
+/** Default idle lock; change later in Settings. */
+const DEFAULT_AUTO_LOCK_MINUTES = 5;
 
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -34,7 +36,6 @@ export function SetupScreen() {
   const [pw2, setPw2] = useState("");
   const [showMasterPw, setShowMasterPw] = useState(false);
   const [showConfirmPw, setShowConfirmPw] = useState(false);
-  const [autoLock, setAutoLock] = useState(5);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -53,7 +54,7 @@ export function SetupScreen() {
     }
     setBusy(true);
     try {
-      await setup(pw, autoLock);
+      await setup(pw, DEFAULT_AUTO_LOCK_MINUTES);
       await finalizeEnrollment();
     } catch (e: unknown) {
       setError(formatSetupError(e, t));
@@ -78,7 +79,7 @@ export function SetupScreen() {
 
   const setupBody = (
     <>
-      <div className="setup-shell-intro mb-5 space-y-1">
+      <div className="setup-shell-intro mt-4 mb-5 space-y-1">
         <h1 className="font-sans text-xl font-semibold text-ink-900 tracking-tight">
           {t("setup.pageTitle")}
         </h1>
@@ -153,25 +154,6 @@ export function SetupScreen() {
             </button>
           </div>
         </div>
-        <div>
-          <label className="label">{t("setup.autoLock")}</label>
-          <div className="relative">
-            <select
-              className="input w-full appearance-none pr-10"
-              value={autoLock}
-              onChange={(e) => setAutoLock(Number(e.target.value))}
-            >
-              <option value={1}>{t("autoLock.m1")}</option>
-              <option value={5}>{t("autoLock.m5")}</option>
-              <option value={15}>{t("autoLock.m15")}</option>
-              <option value={30}>{t("autoLock.m30")}</option>
-              <option value={0}>{t("autoLock.off")}</option>
-            </select>
-            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400">
-              <ChevronDown />
-            </span>
-          </div>
-        </div>
         {error && <div className="text-sm text-red-600">{error}</div>}
         <button
           className="btn-primary w-full"
@@ -183,7 +165,6 @@ export function SetupScreen() {
         <p className="text-xs text-ink-500 leading-snug">
           {t("setup.laterSecurityHint")}
         </p>
-        <CautionNotice showIcon>{t("setup.forgetWarn")}</CautionNotice>
       </div>
     </>
   );
@@ -197,7 +178,7 @@ export function SetupScreen() {
   }
 
   return (
-    <AppShell wide>
+    <AppShell wide variant="landing">
       {setupHeader}
       {setupBody}
     </AppShell>

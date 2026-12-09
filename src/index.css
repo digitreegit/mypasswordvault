@@ -14,7 +14,7 @@ body,
 
 body {
   @apply font-sans;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* Capacitor WebView: pin Latin UI to Geist (same stack as web vault). */
@@ -726,7 +726,7 @@ html.native-app .mobile-swipe-row__delete {
   min-height: 100%;
   width: 5.5rem;
   font-size: var(--type-body);
-  font-weight: 400;
+  font-weight: 500;
   border-radius: 0;
 }
 
@@ -779,7 +779,7 @@ html.native-app .native-onboard__body {
 html.native-app .native-onboard__title {
   font-size: var(--type-headline, 1.75rem);
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: #121216;
 }
@@ -787,7 +787,7 @@ html.native-app .native-onboard__title {
 html.native-app .native-onboard__body {
   font-size: var(--type-body, 1.0625rem);
   line-height: 1.55;
-  font-weight: 300;
+  font-weight: 400;
   color: #42424a;
 }
 
@@ -838,7 +838,7 @@ html.native-app [data-categories-dialog]:has(input:focus) .keyboard-scroll-root 
   border-radius: 0;
   background: transparent;
   font-size: var(--type-sub);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   color: #42424a;
   touch-action: manipulation;
@@ -1414,7 +1414,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html.native-app .setup-shell-intro h1 {
     font-size: var(--type-headline);
     line-height: 1.25;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     color: #121216;
   }
@@ -1573,7 +1573,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .setup-shell-intro h1 {
     font-size: var(--type-headline);
     line-height: 1.25;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     color: #121216;
   }
@@ -1608,7 +1608,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     padding: 0.625rem 1rem;
     font-size: var(--type-body) !important;
     line-height: var(--leading-body) !important;
-    font-weight: 300;
+    font-weight: 400;
   }
 
   html.native-app textarea.input,
@@ -1626,7 +1626,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     padding: 0.625rem 1rem;
     font-size: var(--type-body) !important;
     line-height: var(--leading-body) !important;
-    font-weight: 300;
+    font-weight: 400;
   }
 
   .vault-mobile-memo {
@@ -1709,7 +1709,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .native-screen .mobile-field-label {
     font-size: var(--type-field-label) !important;
     line-height: var(--leading-field-label) !important;
-    font-weight: 400;
+    font-weight: 500;
   }
 
   html.native-app .label.text-xs,
@@ -1829,7 +1829,7 @@ html.native-app .settings-native-back {
   gap: 0.125rem;
   padding: 0;
   font-size: var(--type-sub) !important;
-  font-weight: 400;
+  font-weight: 500;
   line-height: var(--leading-sub) !important;
   color: #111827;
   text-decoration: none;
@@ -1926,7 +1926,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
   .vault-sort-label {
     font-size: var(--type-caption);
     line-height: var(--leading-caption);
-    font-weight: 400;
+    font-weight: 500;
     color: #9494a0;
   }
 
@@ -1954,7 +1954,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     min-height: 100%;
     width: 5.5rem;
     font-size: var(--type-body);
-    font-weight: 400;
+    font-weight: 500;
     border-radius: 0;
   }
 
@@ -2043,7 +2043,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 py-2 font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 py-2 font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
     font-size: var(--btn-font-size, 0.875rem);
     line-height: var(--btn-line-height, 1.43);
     min-height: var(--btn-min-height, 2.5rem);
@@ -2396,7 +2396,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 }
 .cell-input::placeholder {
   color: #b5b5c0;
-  font-weight: 300;
+  font-weight: 400;
 }
 .cell-input:focus {
   background: #fff;

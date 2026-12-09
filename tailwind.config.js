@@ -15,15 +15,6 @@ export default {
       full: "9999px",
     },
     extend: {
-      fontWeight: {
-        // One step lighter than Tailwind defaults
-        normal: "300",
-        medium: "400",
-        semibold: "500",
-        bold: "600",
-        extrabold: "700",
-        black: "800",
-      },
       colors: {
         ink: {
           50: "#f7f7f8",

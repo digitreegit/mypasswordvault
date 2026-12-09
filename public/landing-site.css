@@ -31,7 +31,7 @@
         margin: 0;
         min-height: 100vh;
         font-family: "Geist", "Pretendard", system-ui, sans-serif;
-        font-weight: 300;
+        font-weight: 400;
         background: var(--bg0);
         color: var(--ink);
         line-height: 1.6;
@@ -126,7 +126,7 @@
         display: flex;
         align-items: center;
         gap: 0.6rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: -0.02em;
         font-size: 1.05rem;
         color: var(--ink);
@@ -507,7 +507,7 @@
       .eyebrow {
         display: inline-block;
         font-size: 0.75rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--accent2);
@@ -517,7 +517,7 @@
         margin: 0 auto 1.25rem;
         max-width: 16ch;
         font-size: clamp(2.25rem, 5.5vw, 3.5rem);
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.08;
       }
@@ -526,7 +526,7 @@
         max-width: 40rem;
         font-size: 1.1rem;
         color: var(--muted);
-        font-weight: 300;
+        font-weight: 400;
       }
       .hero-cta {
         display: flex;
@@ -595,7 +595,7 @@
       .story-card-kicker {
         margin: 0;
         font-size: 0.875rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
         line-height: 1.25;
@@ -608,7 +608,7 @@
       .story-card-title {
         margin: 0;
         font-size: clamp(1.1rem, 1.7vw, 1.25rem);
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.22;
         color: #f8fafc;
@@ -709,7 +709,7 @@
       }
       .pay-step-label {
         font-size: 0.7rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--muted);
@@ -719,7 +719,7 @@
       }
       .pay-step-price {
         font-size: 1.75rem;
-        font-weight: 600;
+        font-weight: 700;
         line-height: 1.1;
         color: #fff;
       }
@@ -758,7 +758,7 @@
       h2 {
         margin: 0 0 0.5rem;
         font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: -0.01em;
       }
       .section-desc {
@@ -806,7 +806,7 @@
       .card h3 {
         margin: 0 0 0.5rem;
         font-size: 1.05rem;
-        font-weight: 500;
+        font-weight: 600;
       }
       .card p {
         margin: 0;
@@ -888,7 +888,7 @@
         line-height: 1.55;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
         font-size: clamp(0.72rem, 2.8vw, 0.875rem);
-        font-weight: 300;
+        font-weight: 400;
         letter-spacing: 0.01em;
         white-space: pre;
         width: max-content;
@@ -917,7 +917,7 @@
         height: auto;
         background: none;
         color: var(--muted);
-        font-weight: 400;
+        font-weight: 500;
         font-size: 1rem;
         letter-spacing: 0.04em;
         line-height: 1.2;
@@ -927,7 +927,7 @@
         display: block;
         color: var(--ink);
         margin-bottom: 0.25rem;
-        font-weight: 500;
+        font-weight: 600;
       }
       .steps li span {
         color: var(--muted);
@@ -946,7 +946,7 @@
       }
       .zk-note strong {
         color: var(--ink);
-        font-weight: 500;
+        font-weight: 600;
       }
       .cta-panel {
         margin-top: 4.5rem;
@@ -981,7 +981,7 @@
         list-style: none;
         padding: 1rem 1.15rem;
         font-size: 0.95rem;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--ink);
         display: flex;
         justify-content: space-between;
@@ -1025,7 +1025,7 @@
       }
       .faq-a a {
         color: var(--accent2);
-        font-weight: 400;
+        font-weight: 500;
         text-decoration: none;
       }
       .faq-a a:hover {
@@ -1094,7 +1094,7 @@
         font-size: 0.84rem;
       }
       .landing-footer-privacy a {
-        font-weight: 500;
+        font-weight: 600;
       }
       .file-protocol-banner {
         display: none;
@@ -1122,7 +1122,7 @@
       }
       .file-protocol-banner a {
         color: #fde68a;
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: none;
       }
       .file-protocol-banner a:hover {
@@ -1239,7 +1239,7 @@
         padding: 0.35rem 0.85rem;
         border-radius: 0;
         font-size: 0.68rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -1251,7 +1251,7 @@
       .landing-price-tier {
         margin: 0;
         font-size: 1.05rem;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--accent2);
@@ -1259,7 +1259,7 @@
       .landing-price-card .landing-price-amount {
         margin: 1rem 0 0;
         font-size: clamp(2.75rem, 7vw, 3.5rem);
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.05;
         color: var(--ink);
@@ -1360,7 +1360,7 @@
       }
       .landing-header-band .nav-actions > .btn-ghost.landing-nav-link[aria-current="page"] {
         color: var(--ink);
-        font-weight: 500;
+        font-weight: 600;
         border: none;
         background: transparent;
       }
@@ -1499,7 +1499,7 @@
 
       .landing-inner-main > h1 {
         font-size: clamp(1.5rem, 4vw, 2rem);
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: -0.02em;
         margin: 0 0 0.5rem;
         line-height: 1.2;
@@ -1515,7 +1515,7 @@
 
       .landing-legal-article h2 {
         font-size: 1.05rem;
-        font-weight: 500;
+        font-weight: 600;
         margin: 1.75rem 0 0.5rem;
       }
 
