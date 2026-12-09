@@ -35,8 +35,6 @@ export function LockScreen() {
     meta,
     finalizePaidCheckout,
     licensed,
-    locale,
-    setLocale,
     t,
     recoveryCodesRemaining,
     resetVault,
@@ -146,9 +144,7 @@ export function LockScreen() {
       pageTitle={t("lock.title")}
       subtitle={isNativeApp() ? undefined : lockSubtitle}
       hideTitle={isNativeApp()}
-      locale={locale}
-      onLocaleChange={(l) => void setLocale(l)}
-      languageAriaLabel={t("settings.language")}
+      showLanguageMenu={false}
       brandHomeHref={brandHomeHref}
       brandHomeAriaLabel={brandHomeHref ? t("auth.brandHomeAria") : undefined}
       className={isNativeApp() ? "mb-0" : undefined}

@@ -504,7 +504,7 @@ const VAULT_PAGE =
   "vault-page max-w-6xl mx-auto w-full min-w-0 box-border pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:pl-[max(1rem,env(safe-area-inset-left,0px))] sm:pr-[max(1rem,env(safe-area-inset-right,0px))] md:pl-[max(1.5rem,env(safe-area-inset-left,0px))] md:pr-[max(1.5rem,env(safe-area-inset-right,0px))] lg:pl-[max(2rem,env(safe-area-inset-left,0px))] lg:pr-[max(2rem,env(safe-area-inset-right,0px))]";
 /** Figma toolbar: white pill buttons with light border */
 const VAULT_TOOLBAR_BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-1.5 rounded-xl md:rounded-lg border border-accent-600 bg-accent-600 px-4 md:px-3 py-2.5 md:py-2 min-h-[2.75rem] md:min-h-[2.5rem] text-base md:text-sm font-medium text-white shadow-sm hover:bg-accent-700 transition-colors disabled:opacity-50 disabled:pointer-events-none shrink-0";
+  "btn-primary shrink-0 px-4 md:px-3 py-2.5 md:py-2 min-h-[2.75rem] md:min-h-[2.5rem] text-base md:text-sm disabled:pointer-events-none";
 const VAULT_TOOLBAR_BTN_ICON =
   "ui-icon-btn ui-icon-btn--bordered text-ink-600 shadow-sm transition-colors shrink-0";
 const VAULT_TOOLBAR_BTN_ICON_MOBILE =
@@ -1562,7 +1562,7 @@ export function VaultScreen() {
               <div className="flex flex-col gap-2 items-stretch max-w-xs mx-auto">
                 <button
                   type="button"
-                  className="inline-flex w-full items-center justify-center rounded-md bg-accent-600 px-3 py-2 text-xs font-medium text-white hover:bg-accent-700 disabled:opacity-60"
+                  className="btn-primary btn-sm w-full justify-center disabled:opacity-60"
                   onClick={() => void addEntry()}
                   disabled={atEntryLimit && !licensed && !isAdmin}
                 >
@@ -1646,7 +1646,7 @@ export function VaultScreen() {
                         <div className="flex flex-wrap justify-center gap-2">
                           <button
                             type="button"
-                            className="inline-flex items-center justify-center rounded-md bg-accent-600 px-3 py-2 text-xs font-medium text-white hover:bg-accent-700 disabled:opacity-60"
+                            className="btn-primary btn-sm justify-center disabled:opacity-60"
                             onClick={() => void addEntry()}
                             disabled={atEntryLimit && !licensed && !isAdmin}
                           >
