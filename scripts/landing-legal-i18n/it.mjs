@@ -1,22 +1,22 @@
 /** Italian legal copy. */
 export default {
-  metaTitlePrivacy: "Informativa sulla privacy — My Password Vault",
+  metaTitlePrivacy: "Informativa sulla privacy – My Password Vault",
   metaDescriptionPrivacy:
-    "Informativa privacy My Password Vault di Skyface, LLC — cifratura local-first, sync solo ciphertext e cosa non memorizziamo mai.",
-  metaTitleTerms: "Termini di utilizzo — My Password Vault",
+    "Informativa privacy My Password Vault di Skyface, LLC – cifratura local-first, sync solo ciphertext e cosa non memorizziamo mai.",
+  metaTitleTerms: "Termini di utilizzo – My Password Vault",
   metaDescriptionTerms:
-    "Termini di utilizzo My Password Vault di Skyface, LLC — account, acquisti, uso accettabile e responsabilità.",
+    "Termini di utilizzo My Password Vault di Skyface, LLC – account, acquisti, uso accettabile e responsabilità.",
   legalPrivacyEyebrow: "Informativa sulla privacy",
   legalPrivacyTitle: "Informativa sulla privacy di My Password Vault",
   legalPrivacyIntro_html:
     'Si applica a <strong>My Password Vault</strong> (il «Prodotto»), inclusa l\'applicazione web e i client correlati distribuiti da <strong>Skyface, LLC</strong> («noi»).',
   legalPrivacyBody_html: `<h2>Sintesi</h2>
-        <p>My Password Vault è progettato come <strong>cassaforte local-first</strong>: le voci sono crittografate sul dispositivo prima di uscire dal vostro controllo. La sincronizzazione cloud opzionale memorizza <strong>solo testo cifrato</strong> collegato al vostro accesso — progettiamo il sistema affinché <strong>non possiamo leggere le password decifrate</strong>.</p>
-        <p>Questa Informativa spiega categorie di informazioni, ubicazione, partner e limiti di responsabilità, così sapete cosa garantiamo — e cosa resta con voi per design o per legge.</p>
+        <p>My Password Vault è progettato come <strong>cassaforte local-first</strong>: le voci sono crittografate sul dispositivo prima di uscire dal vostro controllo. La sincronizzazione cloud opzionale memorizza <strong>solo testo cifrato</strong> collegato al vostro accesso – progettiamo il sistema affinché <strong>non possiamo leggere le password decifrate</strong>.</p>
+        <p>Questa Informativa spiega categorie di informazioni, ubicazione, partner e limiti di responsabilità, così sapete cosa garantiamo – e cosa resta con voi per design o per legge.</p>
         <h2>1. Dati che trattiamo (e finalità)</h2>
         <ul>
           <li><strong>Account e accesso:</strong> Alla creazione dell'account (e-mail/password e/o accesso Google) trattiamo ID utente, e-mail e metadati del metodo di accesso per autenticarvi e gestire l'account.</li>
-          <li><strong>Payload crittografati della cassaforte:</strong> Con sync cloud memorizziamo blob crittografati e metadati grossolani per riconciliare versioni — non password in chiaro né segreti TOTP.</li>
+          <li><strong>Payload crittografati della cassaforte:</strong> Con sync cloud memorizziamo blob crittografati e metadati grossolani per riconciliare versioni – non password in chiaro né segreti TOTP.</li>
           <li><strong>Licenza e acquisti:</strong> Per l'upgrade PRO permanente memorizziamo stato licenza, data, riferimento sessione Stripe Checkout e importo legati all'e-mail. <strong>Stripe</strong> elabora i pagamenti con carta; non riceviamo né memorizziamo numeri completi.</li>
           <li><strong>E-mail transazionali:</strong> Accesso e-mail o reset password: il provider invia messaggi all'indirizzo fornito.</li>
           <li><strong>Operazioni e supporto:</strong> E-mail a <a href="mailto:contact@skyface.com">contact@skyface.com</a> trattate per rispondere e migliorare il Prodotto.</li>
@@ -24,7 +24,7 @@ export default {
         </ul>
         <h2>2. Cosa resta sul dispositivo e cosa non abbiamo</h2>
         <p>Il Prodotto deriva le chiavi localmente dalla password principale. <strong>Non raccogliamo, memorizziamo né riceviamo la password principale in chiaro.</strong> Non riceviamo chiavi di decifratura per le voci sul dispositivo.</p>
-        <p>I campi protetti — password delle voci e segreti TOTP — sono crittografati sull'hardware con <strong>AES-GCM-256</strong> e derivazione PBKDF2-SHA-256 lato client. In sync, <strong>il server rispecchia il testo cifrato</strong>; senza i vostri segreti non può decifrare la cassaforte.</p>
+        <p>I campi protetti – password delle voci e segreti TOTP – sono crittografati sull'hardware con <strong>AES-GCM-256</strong> e derivazione PBKDF2-SHA-256 lato client. In sync, <strong>il server rispecchia il testo cifrato</strong>; senza i vostri segreti non può decifrare la cassaforte.</p>
         <h2>3. Servizi di terze parti</h2>
         <ul>
           <li><strong>Autenticazione e database (Supabase):</strong> Accesso e archiviazione record crittografati e metadati licenza.</li>
@@ -35,7 +35,7 @@ export default {
         </ul>
         <p>Questi fornitori trattano dati limitati come responsabili del trattamento; si applicano anche i loro termini.</p>
         <h2>4. Analisi, pubblicità, vendita dati</h2>
-        <p><strong>Non vendiamo informazioni personali</strong> e <strong>non</strong> mostriamo pubblicità di terzi nell'esperienza cassaforte. Non compriamo/vendiamo liste di credenziali — le password sono vostre.</p>
+        <p><strong>Non vendiamo informazioni personali</strong> e <strong>non</strong> mostriamo pubblicità di terzi nell'esperienza cassaforte. Non compriamo/vendiamo liste di credenziali – le password sono vostre.</p>
         <h2>5. Backup ed export</h2>
         <p>I backup locali opzionali (export JSON offline) sono sotto il vostro controllo. Se li allegati a e-mail o cloud, assumete quel rischio; non possiamo proteggere copie duplicate altrove.</p>
         <h2>6. Conservazione ed eliminazione account</h2>
@@ -47,7 +47,7 @@ export default {
         <p>Il Prodotto <strong>non è destinato a minori di 13 anni</strong> (o età minima locale). Non raccogliamo consapevolmente dati personali di minori.</p>
         <h2>9. Sicurezza e vostre responsabilità</h2>
         <p>La sicurezza è a strati: crittografia nel browser, TLS in transito (HTTPS), controlli accesso database. <strong>Nessun sistema è perfetto.</strong></p>
-        <p>Responsabilità: password principale forte, protezione dispositivi, export al sicuro, verifica authenticator dopo perdita, consapevolezza phishing. <strong>Configurazione errata, malware, phishing, riuso password, perdita authenticator/backup</strong> o <strong>siti HTTP</strong> possono vanificare buoni design — rischi fuori dal nostro controllo.</p>
+        <p>Responsabilità: password principale forte, protezione dispositivi, export al sicuro, verifica authenticator dopo perdita, consapevolezza phishing. <strong>Configurazione errata, malware, phishing, riuso password, perdita authenticator/backup</strong> o <strong>siti HTTP</strong> possono vanificare buoni design – rischi fuori dal nostro controllo.</p>
         <h2>10. Garanzie ed esclusioni di Skyface (sintesi)</h2>
         <p><strong>Ci impegniamo a trasparenza e salvaguardie standard del settore</strong>, inclusa crittografia lato client e conoscenza minima del server.</p>
         <ul>
@@ -76,7 +76,7 @@ export default {
           <h2>4. Piani, pagamenti e rimborsi</h2>
           <p>Il piano gratuito include un numero limitato di voci. Un upgrade <strong>una tantum</strong> sblocca voci illimitate; prezzo mostrato nel Prodotto (attualmente <strong>4,99 USD</strong> salvo modifica nella pagina prezzi). Pagamenti via <strong>Stripe</strong>; non memorizziamo numeri completi di carta. Acquisti generalmente <strong>senza abbonamento</strong> e definitivi salvo obbligo di legge o rimborso approvato a nostra discrezione. Richieste a <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>5. Uso accettabile</h2>
-          <p>Usate il Prodotto solo per gestione legale di password personale o interna. Vietato l'uso improprio — accesso non autorizzato, interferenza con altri utenti, scraping, reverse engineering per aggirare la sicurezza o violazione di legge. Possiamo sospendere o terminare l'accesso se necessario.</p>
+          <p>Usate il Prodotto solo per gestione legale di password personale o interna. Vietato l'uso improprio – accesso non autorizzato, interferenza con altri utenti, scraping, reverse engineering per aggirare la sicurezza o violazione di legge. Possiamo sospendere o terminare l'accesso se necessario.</p>
           <h2>6. Dati e responsabilità di sicurezza</h2>
           <p>Il Prodotto è una <strong>cassaforte crittografata local-first</strong>. Non possiamo recuperare la password principale né decifrare senza di essa. Siete responsabili della sicurezza del dispositivo, backup ed export esterni. Vedi <a href="./privacy.html">Informativa sulla privacy</a>.</p>
           <h2>7. Eliminazione account</h2>

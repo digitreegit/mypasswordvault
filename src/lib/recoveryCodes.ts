@@ -65,7 +65,7 @@ async function hashRecoveryCode(normalized: string): Promise<string> {
   return `${PBKDF2_PREFIX}$${RECOVERY_PBKDF2_ITERATIONS}$${toBase64(salt)}$${toBase64(hash)}`;
 }
 
-/** Legacy unsalted SHA-256 (base64) — verified for vaults created before salting. */
+/** Legacy unsalted SHA-256 (base64) – verified for vaults created before salting. */
 async function legacySha256(normalized: string): Promise<string> {
   const digest = await crypto.subtle.digest(
     "SHA-256",

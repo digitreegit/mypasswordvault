@@ -1,5 +1,5 @@
 -- Run once in Supabase Dashboard → SQL Editor (production project).
--- Same as migration 20260526160000_data_api_grants.sql — safe to re-run (idempotent grants/revokes).
+-- Same as migration 20260526160000_data_api_grants.sql – safe to re-run (idempotent grants/revokes).
 
 -- Optional: verify current grants before applying
 select

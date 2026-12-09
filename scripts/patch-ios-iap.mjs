@@ -26,7 +26,7 @@ const insert = `${needle}
 \t\t\t\t\t};`;
 
 if (!pbx.includes(needle)) {
-  console.log("patch-ios-iap: could not find App target — enable In-App Purchase in Xcode manually");
+  console.log("patch-ios-iap: could not find App target – enable In-App Purchase in Xcode manually");
   process.exit(1);
 }
 

@@ -62,7 +62,7 @@ const SUBJECTS: Record<string, string> = {
   recovery: `Reset your ${BRAND_NAME} password`,
   email_change: `Confirm your ${BRAND_NAME} email change`,
   email: `Confirm sign-in to ${BRAND_NAME}`,
-  reauthentication: `Confirm it's you — ${BRAND_NAME}`,
+  reauthentication: `Confirm it's you – ${BRAND_NAME}`,
   password_changed_notification: `Your ${BRAND_NAME} password was changed`,
   email_changed_notification: `Your ${BRAND_NAME} email was changed`,
   phone_changed_notification: `Your ${BRAND_NAME} phone number was changed`,

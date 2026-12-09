@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
       if (users.length < 200) break;
     }
     if (!matchId) {
-      // No duplicate Auth user — caller can just updateUser({ email }).
+      // No duplicate Auth user – caller can just updateUser({ email }).
       return json({ error: "empty_user_not_found" }, 404);
     }
     emptyUserId = matchId;

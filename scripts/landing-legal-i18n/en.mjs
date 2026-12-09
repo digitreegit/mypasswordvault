@@ -1,11 +1,11 @@
-/** English legal copy — source of truth for structure and links. */
+/** English legal copy – source of truth for structure and links. */
 export default {
-  metaTitlePrivacy: "Privacy Policy — My Password Vault",
+  metaTitlePrivacy: "Privacy Policy – My Password Vault",
   metaDescriptionPrivacy:
-    "Privacy Policy for My Password Vault by Skyface, LLC — local-first encryption, ciphertext-only sync, and what we never store.",
-  metaTitleTerms: "Terms of Use — My Password Vault",
+    "Privacy Policy for My Password Vault by Skyface, LLC – local-first encryption, ciphertext-only sync, and what we never store.",
+  metaTitleTerms: "Terms of Use – My Password Vault",
   metaDescriptionTerms:
-    "Terms of Use for My Password Vault by Skyface, LLC — accounts, purchases, acceptable use, and liability.",
+    "Terms of Use for My Password Vault by Skyface, LLC – accounts, purchases, acceptable use, and liability.",
   legalPrivacyEyebrow: "Privacy policy",
   legalPrivacyTitle: "My Password Vault Privacy Policy",
   legalPrivacyIntro_html:
@@ -13,12 +13,12 @@ export default {
   legalPrivacyBody_html: `<h2>Summary</h2>
         <p>
           My Password Vault is built as <strong>a local‑first vault</strong>: your entries are encrypted on your device before
-          they ever leave your control. Optional cloud sync stores <strong>ciphertext only</strong> tied to your sign‑in—we
+          they ever leave your control. Optional cloud sync stores <strong>ciphertext only</strong> tied to your sign‑in–we
           intentionally design the system so that <strong>we cannot read your decrypted passwords</strong>.
         </p>
         <p>
           This Policy explains what categories of information exist, where they live, what we rely on partners for, and limits
-          of our responsibility so you know what we stand behind—and what stays with you by design or by law.
+          of our responsibility so you know what we stand behind–and what stays with you by design or by law.
         </p>
 
         <h2>1. Data we touch (and purpose)</h2>
@@ -30,7 +30,7 @@ export default {
           </li>
           <li>
             <strong>Encrypted vault payloads:</strong> When you use cloud sync, we store encrypted vault blobs and coarse metadata
-            needed to reconcile versions (for example timestamps and entry counts)—not plaintext passwords or TOTP secrets.
+            needed to reconcile versions (for example timestamps and entry counts)–not plaintext passwords or TOTP secrets.
           </li>
           <li>
             <strong>License &amp; purchase records:</strong> If you buy the permanent PRO upgrade, our systems store license status,
@@ -57,7 +57,7 @@ export default {
           master password in plaintext.</strong> We also do not receive decryption keys usable to read vault entries stored on-device.
         </p>
         <p>
-          Protected fields—including entry passwords and TOTP secrets—are encrypted on your hardware using protocols such as
+          Protected fields–including entry passwords and TOTP secrets–are encrypted on your hardware using protocols such as
           <strong>AES‑GCM‑256</strong> with PBKDF2‑SHA‑256‑based derivation on the client. When you use sync,
           <strong>the server mirrors ciphertext</strong>; without your secrets, it cannot meaningfully decrypt your vault.
         </p>
@@ -88,7 +88,7 @@ export default {
         <h2>4. Analytics, ads, selling data</h2>
         <p>
           We <strong>do not sell personal information</strong> and we do <strong>not</strong> run third‑party advertising inside the vault experience.
-          We do not knowingly buy/sell credential lists—your passwords are yours.
+          We do not knowingly buy/sell credential lists–your passwords are yours.
         </p>
 
         <h2>5. Backups &amp; exports</h2>
@@ -128,7 +128,7 @@ export default {
         <p>
           Your responsibilities include choosing a strong master password, guarding devices, safeguarding exports, verifying authenticator apps after loss, and phishing awareness.
           <strong>Mis‑configuration, malware, phishing, reused passwords, losing your authenticator/backups,</strong>
-          or <strong>using HTTP sites</strong> can defeat good designs—those risks lie outside our control once data leaves protections we provide by default.
+          or <strong>using HTTP sites</strong> can defeat good designs–those risks lie outside our control once data leaves protections we provide by default.
         </p>
 
         <h2>10. What Skyface warrants &amp; what we disclaim (short form)</h2>
@@ -177,8 +177,8 @@ export default {
           <h2>2. Not professional advice</h2>
           <p>
             Materials about the Product describe security concepts in general terms. They are <strong>not legal, financial, or
-            compliance advice</strong>. <strong>You</strong> are responsible for how you use the Product—including keeping your
-            master password, passkey, and recovery materials secure—and for deciding whether the Product meets your personal or
+            compliance advice</strong>. <strong>You</strong> are responsible for how you use the Product–including keeping your
+            master password, passkey, and recovery materials secure–and for deciding whether the Product meets your personal or
             organizational needs and any regulatory obligations that apply to you. <strong>We</strong> (Skyface, LLC) select,
             contract with, and remain responsible for the third‑party infrastructure we use to operate the Product (including
             authentication, cloud sync, payments, and hosting), subject to the limitations in these Terms.
@@ -202,7 +202,7 @@ export default {
           <h2>5. Acceptable use</h2>
           <p>
             You agree to use the Product only for lawful personal or internal business password management. You may not misuse the
-            Product or infrastructure—including attempting unauthorized access, interfering with other users, scraping, reverse
+            Product or infrastructure–including attempting unauthorized access, interfering with other users, scraping, reverse
             engineering the service to bypass security, or using the Product to violate applicable law. We may suspend or terminate
             access where reasonably necessary to protect users or systems.
           </p>

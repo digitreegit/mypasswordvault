@@ -247,7 +247,7 @@ export const SETTINGS_ID: Record<string, string> = {
   "settings.importCancel": "Batalkan impor",
   "settings.spreadsheetBackup": "Spreadsheet (.csv)",
   "settings.spreadsheetBackupHint":
-    "Opsional. Ekspor/impor untuk Excel atau Google Sheets. Brankas harus dibuka kunci dulu. File .csv adalah teks biasa — siapa pun yang punya file bisa membaca kata sandi. Untuk penyimpanan jangka panjang, utamakan cadangan JSON terenkripsi di bawah.",
+    "Opsional. Ekspor/impor untuk Excel atau Google Sheets. Brankas harus dibuka kunci dulu. File .csv adalah teks biasa – siapa pun yang punya file bisa membaca kata sandi. Untuk penyimpanan jangka panjang, utamakan cadangan JSON terenkripsi di bawah.",
   "settings.spreadsheetNeedsUnlock":
     "Buka kunci brankas terlebih dahulu untuk mengekspor atau mengimpor spreadsheet.",
   "settings.exportSpreadsheet": "Unduh spreadsheet (.csv)",
@@ -457,7 +457,7 @@ export const SETTINGS_DE: Record<string, string> = {
   "settings.importCancel": "Import abbrechen",
   "settings.spreadsheetBackup": "Tabelle (.csv)",
   "settings.spreadsheetBackupHint":
-    "Optional. Export/Import für Excel oder Google Sheets. Der Tresor muss entsperrt sein. Die .csv-Datei ist Klartext — jeder mit der Datei kann Passwörter lesen. Für langfristige Aufbewahrung die verschlüsselte JSON-Sicherung unten bevorzugen.",
+    "Optional. Export/Import für Excel oder Google Sheets. Der Tresor muss entsperrt sein. Die .csv-Datei ist Klartext – jeder mit der Datei kann Passwörter lesen. Für langfristige Aufbewahrung die verschlüsselte JSON-Sicherung unten bevorzugen.",
   "settings.spreadsheetNeedsUnlock":
     "Entsperren Sie zuerst den Tresor, um eine Tabelle zu exportieren oder zu importieren.",
   "settings.exportSpreadsheet": "Tabelle herunterladen (.csv)",
@@ -562,7 +562,7 @@ export const SETTINGS_FR: Record<string, string> = {
   "settings.importCancel": "Annuler l'importation",
   "settings.spreadsheetBackup": "Tableur (.csv)",
   "settings.spreadsheetBackupHint":
-    "Facultatif. Export/import pour Excel ou Google Sheets. Le coffre doit être déverrouillé. Le fichier .csv est en clair — quiconque possède le fichier peut lire les mots de passe. Pour un stockage durable, préférez la sauvegarde JSON chiffrée ci-dessous.",
+    "Facultatif. Export/import pour Excel ou Google Sheets. Le coffre doit être déverrouillé. Le fichier .csv est en clair – quiconque possède le fichier peut lire les mots de passe. Pour un stockage durable, préférez la sauvegarde JSON chiffrée ci-dessous.",
   "settings.spreadsheetNeedsUnlock":
     "Déverrouillez d’abord le coffre pour exporter ou importer un tableur.",
   "settings.exportSpreadsheet": "Télécharger le tableur (.csv)",

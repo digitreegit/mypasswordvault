@@ -78,7 +78,7 @@ function emptyDraftEntry(id: string): DecryptedEntry {
   };
 }
 
-/** Matches Tailwind `md:` — mobile list/detail vs desktop table. */
+/** Matches Tailwind `md:` – mobile list/detail vs desktop table. */
 function isMobileVaultLayout(): boolean {
   return (
     typeof window !== "undefined" &&
@@ -613,9 +613,9 @@ export function VaultScreen() {
   const [devicePasskeyBusy, setDevicePasskeyBusy] = useState(false);
   const [devicePasskeyError, setDevicePasskeyError] = useState<string | null>(null);
   const [devicePasskeyDone, setDevicePasskeyDone] = useState(false);
-  /** Entry ids still being created — kept at top until Save (or Cancel/delete). */
+  /** Entry ids still being created – kept at top until Save (or Cancel/delete). */
   const [draftEntryIds, setDraftEntryIds] = useState<string[]>([]);
-  /** Rows being edited — sort position frozen until pointer leaves and delay elapses. */
+  /** Rows being edited – sort position frozen until pointer leaves and delay elapses. */
   const [pinEntryIds, setPinEntryIds] = useState<string[]>([]);
   /** Bumped when edit session ends so filtered list re-sorts reliably. */
   const [sortRevision, setSortRevision] = useState(0);
@@ -624,7 +624,7 @@ export function VaultScreen() {
   const pinSortSnapshotsRef = useRef<Map<string, DecryptedEntry>>(new Map());
   /** Row id order frozen for the duration of an edit session. */
   const editDisplayOrderRef = useRef<string[] | null>(null);
-  /** Synchronous mirror of pinEntryIds — avoids re-sort before React state flushes. */
+  /** Synchronous mirror of pinEntryIds – avoids re-sort before React state flushes. */
   const pinEntryIdsRef = useRef<string[]>([]);
   /** Synchronous mirror of draftEntryIds. */
   const draftEntryIdsRef = useRef<string[]>([]);
@@ -698,7 +698,7 @@ export function VaultScreen() {
         setPinEntryIds(next);
       }
 
-      // New drafts stay pinned at top until explicit Save/Cancel — do not clear draftEntryIds here.
+      // New drafts stay pinned at top until explicit Save/Cancel – do not clear draftEntryIds here.
       const remainingPins = pinEntryIdsRef.current;
       const drafts = draftEntryIdsRef.current;
       const anchor = editDisplayOrderRef.current;
@@ -813,7 +813,7 @@ export function VaultScreen() {
     );
   }, [entries, query, sortKey, sortDir, categories, draftEntryIds, pinEntryIds, sortRevision]);
 
-  /** Draft rows are edited in a modal / mobile detail — keep them out of the list UI. */
+  /** Draft rows are edited in a modal / mobile detail – keep them out of the list UI. */
   const displayEntries = useMemo(
     () => filtered.filter((e) => !draftEntryIds.includes(e.id)),
     [filtered, draftEntryIds],

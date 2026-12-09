@@ -5,7 +5,7 @@
 
 /**
  * Iteration count baked into vaults created before iterations were stored in meta.
- * Never change this value — existing vaults can only be decrypted with the count
+ * Never change this value – existing vaults can only be decrypted with the count
  * that was used to derive their key.
  */
 export const LEGACY_PBKDF2_ITERATIONS = 310_000;

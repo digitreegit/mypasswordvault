@@ -15,6 +15,15 @@ export default {
       full: "9999px",
     },
     extend: {
+      fontWeight: {
+        // One step lighter than Tailwind defaults
+        normal: "300",
+        medium: "400",
+        semibold: "500",
+        bold: "600",
+        extrabold: "700",
+        black: "800",
+      },
       colors: {
         ink: {
           50: "#f7f7f8",
@@ -37,12 +46,12 @@ export default {
       fontFamily: {
         sans: [
           "Geist Sans",
-          '"Noto Sans KR"',
+          '"Pretendard"',
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
-        brand: ['"Geist Sans"', '"Noto Sans KR"', "system-ui", "sans-serif"],
+        brand: ['"Geist Sans"', '"Pretendard"', "system-ui", "sans-serif"],
         mono: [
           "ui-monospace",
           "SFMono-Regular",

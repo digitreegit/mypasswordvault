@@ -362,7 +362,7 @@ async function pushVaultBackupToCloudInternal(userId: string): Promise<CloudPush
 
 /**
  * Merge local IndexedDB with the cloud snapshot (per-entry three-way merge).
- * Does not decrypt secrets — only moves ciphertext JSON.
+ * Does not decrypt secrets – only moves ciphertext JSON.
  */
 async function reconcileCloudVaultInternal(
   userId: string,

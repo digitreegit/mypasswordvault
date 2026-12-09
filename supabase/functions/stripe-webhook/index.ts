@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       (sess.metadata?.supabase_user_id as string | undefined) ??
       (sess.client_reference_id as string | undefined);
     if (sess.payment_status !== "paid") {
-      // Async/delayed payment not yet settled — wait for async_payment_succeeded.
+      // Async/delayed payment not yet settled – wait for async_payment_succeeded.
       console.warn("checkout.session: not paid yet", sess.id, sess.payment_status);
     } else if (!userId) {
       console.error("checkout.session.completed: no user id", sess.id);

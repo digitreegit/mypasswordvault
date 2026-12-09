@@ -13,14 +13,14 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Skyface, LLC" />
-    <title>My Password Vault — Local-First Encrypted Password Manager</title>
+    <title>My Password Vault – Local-First Encrypted Password Manager</title>
     <link rel="canonical" href="https://mypasswordvault.app/" />
     <meta property="og:site_name" content="My Password Vault" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mypasswordvault.app/" />
     <meta
       property="og:title"
-      content="My Password Vault — Local-First Encrypted Password Manager"
+      content="My Password Vault – Local-First Encrypted Password Manager"
     />
     <meta
       property="og:description"
@@ -29,18 +29,18 @@
     <meta property="og:image" content="https://mypasswordvault.app/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="My Password Vault — local-first encrypted password manager for web, iOS, and Android" />
+    <meta property="og:image:alt" content="My Password Vault – local-first encrypted password manager for web, iOS, and Android" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="My Password Vault — Local-First Encrypted Password Manager"
+      content="My Password Vault – Local-First Encrypted Password Manager"
     />
     <meta
       name="twitter:description"
       content="Store logins in an encrypted vault on your device. Spreadsheet-simple grid, categories, TOTP 2FA, passkeys, and optional ciphertext-only cloud sync."
     />
     <meta name="twitter:image" content="https://mypasswordvault.app/images/og-image.png" />
-    <meta name="twitter:image:alt" content="My Password Vault — local-first encrypted password manager for web, iOS, and Android" />
+    <meta name="twitter:image:alt" content="My Password Vault – local-first encrypted password manager for web, iOS, and Android" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -97,6 +97,7 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
     <link rel="stylesheet" href="./landing-site.css" />
   </head>
   <body data-landing-page="home">
@@ -105,7 +106,7 @@
       Absolute paths like <code>/app/</code> do not work from disk. Run
       <code>npm run dev</code> in this project folder, then use
       <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>
-      — <strong>Sign In</strong> links below switch to the dev server while this page stays on
+      – <strong>Sign In</strong> links below switch to the dev server while this page stays on
       <code>file://</code>.
     </div>
     <script>
@@ -162,13 +163,13 @@
       <section class="hero">
         <span class="eyebrow" data-i18n="heroEyebrow">hassle-free password manager</span>
         <h1>
-          <span data-i18n="heroH1Line1">Passwords you control.</span><br />
-          <span data-i18n="heroH1Line2">Clarity you feel.</span>
+          <span data-i18n="heroH1Line1">Edit like a spreadsheet.</span><br />
+          <span data-i18n="heroH1Line2">Encrypt on your device.</span>
         </h1>
         <p class="hero-lead" data-i18n="heroLead_html" data-i18n-html>
-          A local-first vault that works like a spreadsheet — fast edits, categories, one-tap copy — while
-          your secrets stay encrypted on-device. Optional sync stores <strong>only ciphertext</strong> in
-          your database; your master password is never sent to our servers.
+          Sites, usernames, and passwords sit in a grid you can search, sort, and copy in one click.
+          Each secret is sealed with AES-256 on your device first. Optional sync uploads
+          <strong>ciphertext only</strong> – your master password never leaves your device.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#get-started" data-i18n="ctaGettingStarted">Getting started</a>
@@ -179,7 +180,7 @@
       <section id="story" class="story" aria-labelledby="story-heading">
         <h2 id="story-heading" data-i18n="storyTitle">What it is, at a glance</h2>
         <p class="section-desc" data-i18n="storyDesc">
-          Four ideas. No jargon wall — just what you get.
+          Four ideas. No jargon wall – just what you get.
         </p>
         <div class="story-grid">
           <a class="story-card" href="#features" data-i18n-aria="storyAriaSheet">
@@ -187,7 +188,7 @@
               <p class="story-card-kicker" data-i18n="storyKickerSheet">256-bit encryption</p>
               <h3 class="story-card-title" data-i18n="storyTitleSheet">Simple as a spreadsheet.</h3>
               <p class="story-card-body" data-i18n="storyBodySheet">
-                Edit passwords like a sheet — sealed with AES-256.
+                Edit passwords like a sheet – sealed with AES-256.
               </p>
             </div>
             <div class="story-card-art">
@@ -244,7 +245,7 @@
               <p class="story-card-kicker" data-i18n="storyKickerPay">Free to start</p>
               <h3 class="story-card-title" data-i18n="storyTitlePay">Try it free. Upgrade once.</h3>
               <p class="story-card-body" data-i18n="storyBodyPay">
-                25 entries free, no card needed. Need more? Pay $4.99 once for PRO — not a subscription.
+                25 entries free, no card needed. Need more? Pay $4.99 once for PRO – not a subscription.
               </p>
             </div>
             <div class="story-card-art pay-steps" aria-hidden="true">
@@ -267,7 +268,7 @@
       <section id="features">
         <h2 data-i18n="featTitle">Built for flow</h2>
         <p class="section-desc" data-i18n="featDesc">
-          No vault-inside-vault navigation. One grid: site, URL, username, password, notes — edit inline,
+          No vault-inside-vault navigation. One grid: site, URL, username, password, notes – edit inline,
           expand rows for URL &amp; memo, filter and sort. Categories keep teams and life buckets tidy.
         </p>
         <div class="cards">
@@ -293,7 +294,7 @@
             <h3 data-i18n="featCard2Title">Categories &amp; search</h3>
             <p data-i18n="featCard2Body">
               Drag to reorder folders in settings. Search spans site, URL, username, notes, memo, and
-              category — find the right row without hunting through menus.
+              category – find the right row without hunting through menus.
             </p>
           </article>
           <article class="card">
@@ -306,7 +307,7 @@
             <h3 data-i18n="featCard3Title">Strong passwords, fast</h3>
             <p data-i18n="featCard3Body">
               Built-in generator with length and character-class controls, CSPRNG-backed generation, and
-              bias-mitigated modulo — then drop the result straight into the row.
+              bias-mitigated modulo – then drop the result straight into the row.
             </p>
           </article>
         </div>
@@ -334,7 +335,7 @@
           <li>
             <strong data-i18n="zkStep3Strong">The cloud only sees ciphertext</strong>
             <span data-i18n="zkStep3Span"
-              >Optional sync stores encrypted blobs. To us — and to anyone who breached the server — they are
+              >Optional sync stores encrypted blobs. To us – and to anyone who breached the server – they are
               unreadable noise.</span
             >
           </li>
@@ -346,7 +347,7 @@
             >
           </li>
         </ol>
-        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html><strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you — because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.</p>
+        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html><strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.</p>
       </section>
 
       <section id="security">
@@ -362,7 +363,7 @@
               <span class="mono">PBKDF2-SHA256</span> with a per-vault salt and
               <strong>600,000 iterations</strong> stretches your master password into a 256-bit key. Entry
               passwords and the TOTP secret are sealed with <span class="mono">AES-GCM-256</span> and a
-              random 12-byte IV per encryption — modern AEAD, not home-grown crypto.
+              random 12-byte IV per encryption – modern AEAD, not home-grown crypto.
             </p>
             <div class="diagram">
               <pre class="crypto-flow" data-i18n="secDiagram" data-i18n-pre>master password + salt
@@ -399,7 +400,7 @@
                   <strong data-i18n="nw3Strong">Server-side knowledge</strong>
                   <span data-i18n="nw3Span_html" data-i18n-html
                     >Google or email sign-in only proves identity. Optional sync uploads the same ciphertext JSON you
-                    could export — never your master password or keys.</span
+                    could export – never your master password or keys.</span
                   >
                 </div>
               </div>
@@ -409,21 +410,21 @@
       </section>
 
       <section id="sync">
-        <h2 data-i18n="syncTitle">Optional sync — encrypted blobs, not trust</h2>
-        <p class="section-desc" data-i18n="syncDesc">When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password — or with Face ID, Touch ID, or device PIN if you’ve added a passkey.</p>
+        <h2 data-i18n="syncTitle">Optional sync – encrypted blobs, not trust</h2>
+        <p class="section-desc" data-i18n="syncDesc">When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password – or with Face ID, Touch ID, or device PIN if you’ve added a passkey.</p>
         <div class="cards">
           <article class="card">
             <h3 data-i18n="syncC1Title">Conflict handling</h3>
             <p data-i18n="syncC1Body">
               Reconciliation uses vault metadata timestamps so the newest snapshot wins when merging local and
-              remote — predictable behavior for a personal vault.
+              remote – predictable behavior for a personal vault.
             </p>
           </article>
           <article class="card">
             <h3 data-i18n="syncC2Title">Portable backups</h3>
             <p data-i18n="syncC2Body">
               Export a JSON backup anytime from settings or the lock screen. Import replaces or restores a
-              device — ideal for migration or cold storage alongside sync.
+              device – ideal for migration or cold storage alongside sync.
             </p>
           </article>
           <article class="card">
@@ -439,18 +440,18 @@
       <section id="get-started">
         <h2 data-i18n="gsTitle">Getting started</h2>
         <p class="section-desc" data-i18n="gsDesc">
-          First launch walks you through a vault you actually own — no vendor password to forget on top of
+          First launch walks you through a vault you actually own – no vendor password to forget on top of
           your own.
         </p>
         <ol class="steps">
           <li>
             <strong data-i18n="gsStep1Strong">Sign in with Google or email</strong>
-            <span data-i18n="gsStep1Span">Identity for sync only — it doesn’t unlock your vault.</span>
+            <span data-i18n="gsStep1Span">Identity for sync only – it doesn’t unlock your vault.</span>
           </li>
           <li>
             <strong data-i18n="gsStep2Strong">Create a strong master password</strong>
             <span data-i18n="gsStep2Span"
-              >10+ characters. That’s all you need — your vault is ready right away.</span
+              >10+ characters. That’s all you need – your vault is ready right away.</span
             >
           </li>
           <li>
@@ -461,14 +462,14 @@
           </li>
           <li>
             <strong data-i18n="gsStep4Strong">Add rows like a sheet</strong>
-            <span data-i18n="gsStep4Span">Sites, passwords, categories — save and sync when you’re ready.</span>
+            <span data-i18n="gsStep4Span">Sites, passwords, categories – save and sync when you’re ready.</span>
           </li>
         </ol>
       </section>
 
       <section id="overview" class="seo-overview">
         <h2 data-i18n="seoOverviewTitle">A password manager built for clarity, not clutter</h2>
-        <p class="section-desc" data-i18n="seoOverviewBody">My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.</p>
+        <p class="section-desc" data-i18n="seoOverviewBody">My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only–we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.</p>
       </section>
 
       <div class="cta-panel" id="cta">

@@ -1,5 +1,5 @@
 -- Run once in Supabase Dashboard → SQL Editor.
--- Same as migration 20260603120000_complimentary_grants.sql — safe to re-run.
+-- Same as migration 20260603120000_complimentary_grants.sql – safe to re-run.
 
 alter table public.user_entitlements
   add column if not exists complimentary_grant boolean not null default false;

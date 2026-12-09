@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 /**
  * Vite dev serves the marketing page at `/` and the React shell at `/app/`.
- * Pointing the WebView at the origin only shows the landing page — native dev
+ * Pointing the WebView at the origin only shows the landing page – native dev
  * should load `/app/` unless CAPACITOR_DEV_SERVER_USE_ROOT=1.
  */
 function resolveCapacitorDevServerUrl(raw: string): string {
@@ -23,7 +23,7 @@ const config: CapacitorConfig = {
   webDir: "dist-capacitor",
   server: {
     androidScheme: "https",
-    /** WebAuthn requires https:// origin — default `capacitor://` is rejected on iOS. */
+    /** WebAuthn requires https:// origin – default `capacitor://` is rejected on iOS. */
     iosScheme: "https",
     /** Must match rpId + Associated Domains + AASA on the live site. */
     hostname: "mypasswordvault.app",
@@ -33,7 +33,7 @@ const config: CapacitorConfig = {
   },
   ios: {
     backgroundColor: "#ffffff",
-    /** "automatic" pans the whole WebView when the keyboard opens — breaks pinned setup headers. */
+    /** "automatic" pans the whole WebView when the keyboard opens – breaks pinned setup headers. */
     contentInset: "never",
     scrollEnabled: false,
     scheme: "My Password Vault",

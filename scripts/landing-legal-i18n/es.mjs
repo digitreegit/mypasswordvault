@@ -1,11 +1,11 @@
 /** Spanish legal copy. */
 export default {
-  metaTitlePrivacy: "Política de privacidad — My Password Vault",
+  metaTitlePrivacy: "Política de privacidad – My Password Vault",
   metaDescriptionPrivacy:
-    "Política de privacidad de My Password Vault de Skyface, LLC — cifrado local-first, sync solo texto cifrado y qué nunca almacenamos.",
-  metaTitleTerms: "Términos de uso — My Password Vault",
+    "Política de privacidad de My Password Vault de Skyface, LLC – cifrado local-first, sync solo texto cifrado y qué nunca almacenamos.",
+  metaTitleTerms: "Términos de uso – My Password Vault",
   metaDescriptionTerms:
-    "Términos de uso de My Password Vault de Skyface, LLC — cuentas, compras, uso aceptable y responsabilidad.",
+    "Términos de uso de My Password Vault de Skyface, LLC – cuentas, compras, uso aceptable y responsabilidad.",
   legalPrivacyEyebrow: "Política de privacidad",
   legalPrivacyTitle: "Política de privacidad de My Password Vault",
   legalPrivacyIntro_html:
@@ -20,7 +20,7 @@ export default {
         <h2>1. Datos que tratamos (y finalidad)</h2>
         <ul>
           <li><strong>Cuenta e inicio de sesión:</strong> Al crear una cuenta (correo y contraseña y/o inicio con Google), tratamos identificadores como ID de usuario, correo y metadatos del método de acceso para autenticarle y operar su cuenta.</li>
-          <li><strong>Cargas cifradas del cofre:</strong> Con sincronización en la nube, almacenamos bloques cifrados y metadatos gruesos para reconciliar versiones (p. ej. marcas de tiempo y recuentos)—no contraseñas en claro ni secretos TOTP.</li>
+          <li><strong>Cargas cifradas del cofre:</strong> Con sincronización en la nube, almacenamos bloques cifrados y metadatos gruesos para reconciliar versiones (p. ej. marcas de tiempo y recuentos)–no contraseñas en claro ni secretos TOTP.</li>
           <li><strong>Licencia y compras:</strong> Si adquiere la mejora PRO permanente, guardamos estado de licencia, fecha, referencia de sesión de Stripe Checkout e importe vinculados a su correo. <strong>Stripe</strong> procesa pagos con tarjeta; no recibimos ni almacenamos números completos de tarjeta.</li>
           <li><strong>Correo transaccional:</strong> Si usa inicio por correo o restablecimiento de contraseña, nuestro proveedor de correo envía mensajes a la dirección que indique.</li>
           <li><strong>Operaciones y soporte:</strong> Si nos escribe a <a href="mailto:contact@skyface.com">contact@skyface.com</a>, tratamos el contenido para responder y mejorar el Producto.</li>
@@ -28,7 +28,7 @@ export default {
         </ul>
         <h2>2. Qué permanece en su dispositivo y qué no tenemos</h2>
         <p>El Producto deriva claves de cifrado localmente a partir de su contraseña maestra. <strong>No recopilamos, almacenamos ni recibimos su contraseña maestra en claro.</strong> Tampoco recibimos claves de descifrado para leer entradas almacenadas en el dispositivo.</p>
-        <p>Los campos protegidos —incluidas contraseñas y secretos TOTP— se cifran en su hardware con <strong>AES‑GCM‑256</strong> y derivación PBKDF2‑SHA‑256 en el cliente. Con sincronización, <strong>el servidor refleja texto cifrado</strong>; sin sus secretos, no puede descifrar el cofre de forma significativa.</p>
+        <p>Los campos protegidos –incluidas contraseñas y secretos TOTP– se cifran en su hardware con <strong>AES‑GCM‑256</strong> y derivación PBKDF2‑SHA‑256 en el cliente. Con sincronización, <strong>el servidor refleja texto cifrado</strong>; sin sus secretos, no puede descifrar el cofre de forma significativa.</p>
         <h2>3. Servicios de terceros</h2>
         <ul>
           <li><strong>Autenticación y base de datos (Supabase):</strong> Inicio de sesión y almacenamiento de registros cifrados y metadatos de licencia.</li>
@@ -51,7 +51,7 @@ export default {
         <p>El Producto <strong>no está dirigido a menores de 13 años</strong> (o la edad mínima local aplicable). No recopilamos a sabiendas información personal de menores.</p>
         <h2>9. Seguridad y sus responsabilidades</h2>
         <p>La seguridad es en capas: criptografía en el navegador, TLS en tránsito (con HTTPS) y controles de acceso en bases de datos. <strong>Ningún sistema es perfecto.</strong></p>
-        <p>Sus responsabilidades incluyen una contraseña maestra fuerte, proteger dispositivos, salvaguardar exportaciones, verificar autenticadores tras pérdidas y conciencia ante phishing. <strong>Configuración incorrecta, malware, phishing, contraseñas reutilizadas, pérdida de autenticador/copias</strong> o <strong>sitios HTTP</strong> pueden vulnerar buenos diseños—riesgos fuera de nuestro control una vez que los datos salen de las protecciones predeterminadas.</p>
+        <p>Sus responsabilidades incluyen una contraseña maestra fuerte, proteger dispositivos, salvaguardar exportaciones, verificar autenticadores tras pérdidas y conciencia ante phishing. <strong>Configuración incorrecta, malware, phishing, contraseñas reutilizadas, pérdida de autenticador/copias</strong> o <strong>sitios HTTP</strong> pueden vulnerar buenos diseños–riesgos fuera de nuestro control una vez que los datos salen de las protecciones predeterminadas.</p>
         <h2>10. Garantías y exclusiones de Skyface (resumen)</h2>
         <p><strong>Nos comprometemos con la transparencia y salvaguardas estándar del sector</strong>, incluido el cifrado en el cliente y conocimiento mínimo del servidor.</p>
         <ul>
@@ -80,7 +80,7 @@ export default {
           <h2>4. Planes, pagos y reembolsos</h2>
           <p>El plan gratuito incluye un número limitado de entradas. Una mejora <strong>única</strong> desbloquea entradas ilimitadas; el precio se muestra en el Producto (actualmente <strong>4,99 USD</strong> salvo cambio en la página de precios). Los pagos los procesa <strong>Stripe</strong>; no almacenamos números completos de tarjeta. Las compras son generalmente <strong>sin suscripción</strong> y finales salvo obligación legal o reembolso aprobado a nuestra discreción. Solicitudes a <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>5. Uso aceptable</h2>
-          <p>Use el Producto solo para gestión legal de contraseñas personales o internas. No puede hacer un uso indebido—incluido acceso no autorizado, interferencia con otros usuarios, scraping, ingeniería inversa para eludir seguridad o violar la ley. Podemos suspender o terminar el acceso cuando sea razonablemente necesario.</p>
+          <p>Use el Producto solo para gestión legal de contraseñas personales o internas. No puede hacer un uso indebido–incluido acceso no autorizado, interferencia con otros usuarios, scraping, ingeniería inversa para eludir seguridad o violar la ley. Podemos suspender o terminar el acceso cuando sea razonablemente necesario.</p>
           <h2>6. Sus datos y responsabilidades de seguridad</h2>
           <p>El Producto es un <strong>cofre cifrado local‑primero</strong>. No podemos recuperar su contraseña maestra ni descifrar entradas sin ella. Usted es responsable de la seguridad del dispositivo, copias y exportaciones externas. Vea la <a href="./privacy.html">Política de privacidad</a>.</p>
           <h2>7. Eliminación de cuenta</h2>

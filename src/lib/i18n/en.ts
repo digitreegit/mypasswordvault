@@ -34,7 +34,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "launch.onboard4ArtLabel": "Vault connected to your online accounts",
   "launch.onboard4Title": "One vault for every password",
   "launch.onboard4Body":
-    "Keep logins organized in a single encrypted vault you control — free to start, upgrade when you need more.",
+    "Keep logins organized in a single encrypted vault you control – free to start, upgrade when you need more.",
 
   "auth.title": "Welcome back",
   "auth.titleSignUp": "Get started",
@@ -92,28 +92,28 @@ export const MESSAGES_EN: Record<string, string> = {
   "auth.faqTitle": "Common questions",
   "auth.faqTrustQ": "Can I trust this app? Is my data safe?",
   "auth.faqTrustA":
-    "Your passwords are encrypted on your device before anything is synced. Servers only ever see ciphertext—your master password and plain-text secrets never leave your control in readable form. Google sign-in is only used to tie the encrypted vault to your account.",
+    "Your passwords are encrypted on your device before anything is synced. Servers only ever see ciphertext–your master password and plain-text secrets never leave your control in readable form. Google sign-in is only used to tie the encrypted vault to your account.",
   "auth.faqUseQ": "How do I use it? Will it feel simple day to day?",
   "auth.faqUseA":
-    "Sign in with Google, choose a strong master password, register a passkey (Face ID, Touch ID, Windows Hello, or phone), then set up a backup authenticator app and save your recovery codes. Day to day, unlock with your passkey—no typing passwords or OTP codes. Auto-lock keeps the vault closed when you step away.",
+    "Sign in with Google, choose a strong master password, register a passkey (Face ID, Touch ID, Windows Hello, or phone), then set up a backup authenticator app and save your recovery codes. Day to day, unlock with your passkey–no typing passwords or OTP codes. Auto-lock keeps the vault closed when you step away.",
   "auth.faqWhatAuthenticatorQ":
     "What is a passkey and how do I sign in?",
   "auth.faqWhatAuthenticatorA":
-    "A passkey uses your device’s secure hardware (Secure Enclave, TPM, Titan chip, etc.) to prove it’s you—Touch ID, Face ID, fingerprint, or device PIN. The server only stores a public key; your private key never leaves the device. When you unlock, you approve with biometrics or PIN and the device signs a challenge—no password or authenticator code to type.",
+    "A passkey uses your device’s secure hardware (Secure Enclave, TPM, Titan chip, etc.) to prove it’s you–Touch ID, Face ID, fingerprint, or device PIN. The server only stores a public key; your private key never leaves the device. When you unlock, you approve with biometrics or PIN and the device signs a challenge–no password or authenticator code to type.",
   "auth.faqAuthenticatorQ":
     "What are the backup options (authenticator and recovery codes)?",
   "auth.faqAuthenticatorA":
     "If you lose your passkey device, use backup sign-in: your master password plus either a code from your authenticator app (TOTP backup) or a one-time recovery code you saved during setup. Each recovery code works once. You can also restore from your account and re-register a passkey after verifying your master password.",
   "auth.faqIosSyncQ": "How do I sync the iOS app with my web vault?",
   "auth.faqIosSyncA":
-    "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use <strong>Continue with Apple</strong> and want the same vault as on the web, you must choose <strong>Share My Email</strong> when Apple asks—not <strong>Hide My Email</strong>. Hide My Email creates a private relay address and a <strong>separate account</strong> that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
+    "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use <strong>Continue with Apple</strong> and want the same vault as on the web, you must choose <strong>Share My Email</strong> when Apple asks–not <strong>Hide My Email</strong>. Hide My Email creates a private relay address and a <strong>separate account</strong> that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
   "auth.faqPricingQ": "Is this free or paid?",
   "auth.faqPricingA":
     "You can save up to 25 password entries for free. A one-time $4.99 purchase unlocks unlimited entries on your account forever. Open __PRICING_LINK__ from the app for checkout.",
   "auth.pricingLink": "Plans & pricing",
   "auth.faqContactQ": "Who do I contact if something goes wrong?",
   "auth.faqContactA":
-    "Email contact@skyface.com for questions, bug reports, or feedback—we read incoming mail.",
+    "Email contact@skyface.com for questions, bug reports, or feedback–we read incoming mail.",
   "auth.faqMasterQ": "What if I forget my master password?",
   "auth.faqMasterA":
     "Nobody (including us) can recover your passwords without your master password. If you lose it you must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup files always require the same master password used when those backups were made.",
@@ -145,13 +145,13 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.stepRecovery": "Recovery code",
   "setup.passkeyHelpTitle": "What is a passkey?",
   "setup.passkeyHelpBody":
-    "A passkey uses your device’s secure hardware to prove it’s you — Touch ID, Face ID, fingerprint, or device PIN. Your private key never leaves the device; we only store a public key.\n\nWhen you unlock the vault, you approve with biometrics or PIN. No master password or codes to type every day.",
+    "A passkey uses your device’s secure hardware to prove it’s you – Touch ID, Face ID, fingerprint, or device PIN. Your private key never leaves the device; we only store a public key.\n\nWhen you unlock the vault, you approve with biometrics or PIN. No master password or codes to type every day.",
   "setup.passkeyHelpGotIt": "Got it",
   "setup.backupTotpRecommend":
-    "Recommended for safety — a backup if passkeys aren’t available on a device.",
+    "Recommended for safety – a backup if passkeys aren’t available on a device.",
   "setup.recoveryCalloutTitle": "Store these codes somewhere safe",
   "setup.recoveryCalloutBody":
-    "These one-time codes are separate from your passkey and authenticator app. If you lose your device, use a code with your master password to sign in. Each code works only once — keep them offline (password manager or printout).",
+    "These one-time codes are separate from your passkey and authenticator app. If you lose your device, use a code with your master password to sign in. Each code works only once – keep them offline (password manager or printout).",
   "setup.pageTitle2fa": "Two-factor authentication",
   "setup.title": "Set up My Password Vault",
   "setup.subtitle":
@@ -164,17 +164,17 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.masterPwConfirm": "Confirm master password",
   "setup.placeholderMin": "At least 10 characters",
   "setup.autoLock": "Auto-lock (minutes)",
-  "setup.nextPasskey": "Next — register passkey",
+  "setup.nextPasskey": "Next – register passkey",
   "setup.next": "Continue",
-  "setup.next2fa": "Next — set up two-factor authentication",
-  "setup.nextRecovery": "Next — save recovery codes",
+  "setup.next2fa": "Next – set up two-factor authentication",
+  "setup.nextRecovery": "Next – save recovery codes",
   "setup.passkeyIntro":
     "Tap Continue and approve the prompt from your browser or device when asked.",
   "setup.passkeyIntroOptional":
     "Recommended for faster unlock. If Face ID, Windows Hello, or passkeys aren’t available, skip and unlock with your master password.",
   "setup.passkeyOptionalHint":
-    "Optional — you can skip and add a passkey later in Settings.",
-  "setup.skipPasskey": "Skip — continue without passkey",
+    "Optional – you can skip and add a passkey later in Settings.",
+  "setup.skipPasskey": "Skip – continue without passkey",
   "setup.registerPasskey": "Register passkey",
   "setup.passkeyDeviceTitle": "This device",
   "setup.passkeyDeviceBody":
@@ -187,10 +187,10 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.passkeyPrfHint":
     "Some browsers show two prompts: one to create the passkey, and one to enable passwordless unlock.",
   "setup.passkeyAndroidGooglePinHint":
-    "On Android, Google may ask for a separate 6-digit PIN after fingerprint — this is Google Password Manager’s lock, not your phone unlock code. Complete both prompts.",
+    "On Android, Google may ask for a separate 6-digit PIN after fingerprint – this is Google Password Manager’s lock, not your phone unlock code. Complete both prompts.",
   "setup.passkeyMethodAdded": "Added",
   "setup.passkeyPinIncluded":
-    "Included automatically — used when biometrics aren’t available on this device.",
+    "Included automatically – used when biometrics aren’t available on this device.",
   "setup.passkeyPinIncludedBadge": "Included",
   "setup.passkeyMethodTouchId": "Touch ID",
   "setup.passkeyMethodFaceId": "Face ID",
@@ -203,7 +203,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.passkeyUnsupported":
     "Passkeys are not available in this browser. Use Chrome, Safari, or Edge on a supported device.",
   "setup.passkeyLocalHint":
-    "For passkeys in local dev, use http://localhost:5173/app only (not 127.0.0.1 — browsers reject IP addresses for passkeys).",
+    "For passkeys in local dev, use http://localhost:5173/app only (not 127.0.0.1 – browsers reject IP addresses for passkeys).",
   "errors.passkeyUseLocalhost":
     "Passkeys do not work on 127.0.0.1. Open http://localhost:5173/app/ instead (same app, valid domain for Touch ID).",
   "setup.backupTotpIntro":
@@ -216,9 +216,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.copyRecoveryCodesDone": "Copied",
   "setup.downloadRecoveryCodes": "Download recovery codes as text file",
   "setup.downloadRecoveryCodesDone": "Downloaded",
-  "setup.skipBackupTotp": "Skip — continue without authenticator app",
+  "setup.skipBackupTotp": "Skip – continue without authenticator app",
   "setup.backupTotpSkipWarn":
-    "Recommended for safety — a backup if passkeys aren’t available on a device. You can skip, but setup takes about a minute.",
+    "Recommended for safety – a backup if passkeys aren’t available on a device. You can skip, but setup takes about a minute.",
   "setup.forgetWarn":
     "If you forget your master password and lose your passkey and backups, the vault cannot be recovered.",
   "setup.2faIntro":
@@ -228,7 +228,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.copyTotpSecret": "Copy secret key for authenticator app",
   "setup.copyTotpSecretDone": "Copied",
   "setup.totpAuthenticatorHint":
-    "Scan the QR with Google Authenticator, 1Password, Authy, or similar. On Mac, use a dedicated authenticator app — Apple Passwords cannot add backup codes to a passkey entry.",
+    "Scan the QR with Google Authenticator, 1Password, Authy, or similar. On Mac, use a dedicated authenticator app – Apple Passwords cannot add backup codes to a passkey entry.",
   "setup.totpCode": "6-digit code from the app",
   "setup.back": "Back",
   "setup.confirmStart": "Confirm and start",
@@ -245,7 +245,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "lock.subtitleBackup":
     "Unlock with your master password plus authenticator code.",
   "lock.checkoutUnlockHint":
-    "Unlock below to open your vault — your list is waiting.",
+    "Unlock below to open your vault – your list is waiting.",
   "lock.unlockPasskey": "Unlock with passkey",
   "lock.unlockFaceId": "Unlock with Face ID",
   "lock.unlockTouchId": "Unlock with Touch ID",
@@ -304,7 +304,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "errors.passkeyWrongDomain":
     "This passkey does not apply on this site (passkeys are tied to where you registered them).",
   "errors.passkeySetupSecurity":
-    "Could not register a passkey on this site. Use Safari or Chrome, complete the Touch ID / Face ID prompt, and always use the same address (127.0.0.1 vs localhost — pick one and stick to it).",
+    "Could not register a passkey on this site. Use Safari or Chrome, complete the Touch ID / Face ID prompt, and always use the same address (127.0.0.1 vs localhost – pick one and stick to it).",
   "errors.passkeySetupSecurityNative":
     "Could not register a passkey in the app. Tap Continue, then approve the Face ID or device passcode prompt when it appears.",
   "errors.passkeySetupOrigin":
@@ -353,7 +353,7 @@ export const MESSAGES_EN: Record<string, string> = {
     "Google Play billing is not ready. Create product com.skyface.mypasswordvault.pro_lifetime in Play Console, upload to Internal testing, and install from Play (not Android Studio Run alone).",
   "errors.storeVerifyFailed": "Could not verify your store purchase. Try again or contact support.",
   "errors.storeVerifyFailedRetryRestore":
-    "Payment went through, but we could not confirm it yet. Tap Restore purchases below — PRO will unlock once confirmation succeeds.",
+    "Payment went through, but we could not confirm it yet. Tap Restore purchases below – PRO will unlock once confirmation succeeds.",
   "errors.storeDevOnly": "Dev store grant is only available in development builds.",
   "errors.storePurchaseCancelled": "Purchase was cancelled.",
   "errors.storePurchasePending":
@@ -452,10 +452,10 @@ export const MESSAGES_EN: Record<string, string> = {
 
   "settings.syncTitle": "Devices & backup",
   "settings.syncHint":
-    "While you are signed in, this app keeps an encrypted copy in your database (the server cannot read it). On a new browser or phone, sign in with the same account — your vault downloads automatically — then unlock with the same master password and authenticator or recovery code as before.",
+    "While you are signed in, this app keeps an encrypted copy in your database (the server cannot read it). On a new browser or phone, sign in with the same account – your vault downloads automatically – then unlock with the same master password and authenticator or recovery code as before.",
   "settings.cloudSyncTitle": "Cloud sync",
   "settings.cloudSyncHint":
-    "While you're signed in, your vault syncs automatically in encrypted form — the server can't read it. On another device, sign in to the same account and open it with your master password (or passkey).",
+    "While you're signed in, your vault syncs automatically in encrypted form – the server can't read it. On another device, sign in to the same account and open it with your master password (or passkey).",
   "settings.exportImportTitle": "Export / import",
   "settings.fileBackupAdvanced": "Offline JSON file (advanced)",
   "settings.fileBackupAdvancedHint":
@@ -470,7 +470,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.importCancel": "Cancel import",
   "settings.spreadsheetBackup": "Spreadsheet (.csv)",
   "settings.spreadsheetBackupHint":
-    "Optional export/import for Excel or Google Sheets. Requires an unlocked vault. The .csv is plaintext — anyone with the file can read passwords. Prefer the encrypted JSON backup below for long-term storage.",
+    "Optional export/import for Excel or Google Sheets. Requires an unlocked vault. The .csv is plaintext – anyone with the file can read passwords. Prefer the encrypted JSON backup below for long-term storage.",
   "settings.spreadsheetNeedsUnlock":
     "Unlock your vault first to export or import a spreadsheet.",
   "settings.exportSpreadsheet": "Download spreadsheet (.csv)",
@@ -573,7 +573,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.planBadgeAdmin": "ADMIN",
   "settings.licenseKeyLabel": "License key",
   "settings.licenseKeyHint":
-    "Purchase reference (Stripe checkout session). Read-only — keep it for your records.",
+    "Purchase reference (Stripe checkout session). Read-only – keep it for your records.",
   "settings.licenseCopyKey": "Copy",
   "settings.licenseKeyCopied": "Copied",
   "settings.licenseNoSessionId":
@@ -618,7 +618,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "vault.categoryName": "Category name",
   "vault.dragToReorder": "Drag to reorder categories",
   "vault.newCategory": "New category",
-  "vault.uncategorized": "—",
+  "vault.uncategorized": "–",
   "vault.ttPasswords": "Show or hide all passwords in the grid",
   "vault.revealAll": "Show all",
   "vault.maskAll": "Hide all",
@@ -723,7 +723,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "pricing.backApp": "Back to vault",
   "pricing.title": "Simple limits, one upgrade",
   "pricing.subtitle":
-    "Start free with a generous entry cap, then unlock unlimited passwords with a single payment — no subscription.",
+    "Start free with a generous entry cap, then unlock unlimited passwords with a single payment – no subscription.",
   "pricing.supabaseRequired":
     "Connect this app to Supabase (see README) to enable account billing and Stripe checkout.",
   "pricing.checkoutSuccess":
@@ -744,31 +744,31 @@ export const MESSAGES_EN: Record<string, string> = {
     "When you reach {{limit}} entries, adding new rows is paused until you upgrade or delete entries.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Most popular",
-  "pricing.paidOnce": "One-time USD 4.99 — no subscription",
+  "pricing.paidOnce": "One-time USD 4.99 – no subscription",
   "pricing.paidDesc": "Unlock unlimited password entries on this account forever.",
   "pricing.paidF1": "Unlimited password entries with no 25-row pause",
   "pricing.paidTierUnlimited": "Unlimited password entries",
   "pricing.paidF2": "Everything in Free, plus:",
-  "pricing.paidF3": "One-time payment — no subscription",
+  "pricing.paidF3": "One-time payment – no subscription",
   "pricing.paidF4": "Permanent license on this account",
   "pricing.paidF5": "Syncs and works on every device you sign into",
   "pricing.signInToBuy": "Sign in with Google to continue to checkout",
   "pricing.signInHint": "We use your Google account only to attach the license and encrypted vault.",
-  "pricing.alreadyLicensed": "Licensed — thank you",
+  "pricing.alreadyLicensed": "Licensed – thank you",
   "pricing.ctaBuy": "Continue to secure checkout",
   "pricing.stripeNote": "Payments are processed by Stripe in a secure checkout modal.",
   "pricing.ctaBuyAppStore": "Get PRO on the App Store",
   "pricing.upgradeToPro": "Upgrade to Pro",
   "pricing.ctaPay": "Pay {{price}}",
   "pricing.ctaPayGeneric": "Purchase",
-  "pricing.paidOnceStore": "One-time purchase — no subscription",
+  "pricing.paidOnceStore": "One-time purchase – no subscription",
   "pricing.ctaBuyPlay": "Get PRO on Google Play",
   "pricing.storeNote":
     "One-time in-app purchase. The same email account unlocks PRO on web and other devices after sync.",
   "pricing.signedInAs": "Signed in as {{email}}",
   "pricing.licenseChecking": "Checking your account license…",
   "pricing.accountLicenseHint":
-    "PRO purchased on the web is tied to this account. No App Store receipt is needed — sync from your account first.",
+    "PRO purchased on the web is tied to this account. No App Store receipt is needed – sync from your account first.",
   "pricing.syncAccountLicense": "Sync PRO from my account",
   "pricing.syncAccountNotLicensed":
     "This account does not have PRO yet. If you paid on the web, sign in with the same Google email or wait a minute and try again.",
@@ -801,14 +801,14 @@ export const MESSAGES_EN: Record<string, string> = {
     "In-app purchase is not wired in this build yet. Install the native billing plugin (see docs/mobile.md) or buy on the web with the same account.",
   "pricing.storeRestore": "Restore purchases",
   "pricing.storeRestoreEmpty": "No previous store purchase was found for this account.",
-  "pricing.purchasedOnWeb": "Already bought on the web? Sign in with the same email — your license syncs automatically.",
+  "pricing.purchasedOnWeb": "Already bought on the web? Sign in with the same email – your license syncs automatically.",
   "pricing.errSignIn": "Please sign in first.",
   "pricing.errCheckout": "Could not start checkout. Try again or contact support.",
   "pricing.errStripeKey":
     "Stripe publishable key is not configured. Set STRIPE_PUBLISHABLE_KEY on Supabase or VITE_STRIPE_PUBLISHABLE_KEY in the app build.",
   "pricing.checkoutModalTitle": "Secure checkout",
   "pricing.checkoutModalUpgradeIntro":
-    "Upgrade to PRO to unlock unlimited password entries on this account — one payment, no subscription.",
+    "Upgrade to PRO to unlock unlimited password entries on this account – one payment, no subscription.",
   "pricing.checkoutModalFeaturesTitle": "What's included",
   "pricing.checkoutModalLoading": "Loading checkout…",
   "pricing.checkoutModalClose": "Close",
@@ -837,7 +837,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "admin.statsFreeSignupsToday": "Sign-ups today (UTC)",
   "admin.statsSignupsTotal": "Total accounts",
   "admin.statsSignupsPlatformHint": "iOS {{ios}} · Android {{android}} · Web {{web}}",
-  "admin.statsSignupsTodayHint": "New accounts since midnight UTC — not App Store downloads",
+  "admin.statsSignupsTodayHint": "New accounts since midnight UTC – not App Store downloads",
   "admin.statsSignupsTodayDetail":
     "App Store / Play downloads are not the same as account sign-ups. Only users who create an account appear here.",
   "admin.statsDownloadsVsSignupsHint":
@@ -895,7 +895,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "admin.complaint": "Complaint",
   "admin.deleteUser": "Delete account",
   "admin.deleteUserModalBody":
-    "Permanently delete {{label}}'s account, encrypted cloud backup, license record, and sign-in — same as Delete account in Settings.",
+    "Permanently delete {{label}}'s account, encrypted cloud backup, license record, and sign-in – same as Delete account in Settings.",
   "admin.deleteUserModalWarning":
     "This cannot be undone. The user's local vault on their device is not removed until they reset the app.",
   "admin.deleteUserConfirmAction": "Delete account",
@@ -915,7 +915,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "admin.refundModalSessionLabel": "Checkout session",
   "admin.refundConfirmAction": "Issue refund",
   "admin.refundConfirm":
-    "{{label}} — issue a Stripe refund and revoke the PRO license.\n\nSession: {{session}}\n\nContinue?",
+    "{{label}} – issue a Stripe refund and revoke the PRO license.\n\nSession: {{session}}\n\nContinue?",
   "admin.refundFailed": "Refund failed: {{error}}",
   "admin.storeRefundIos": "Apple refund",
   "admin.storeRefundIosHint":
@@ -932,7 +932,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "admin.complimentaryTitle": "Complimentary PRO",
   "admin.complimentaryButton": "Comp PRO",
   "admin.complimentaryHint":
-    "Grant unlimited PRO to friends and family without payment—applies immediately to existing accounts and automatically to new signups with this email.",
+    "Grant unlimited PRO to friends and family without payment–applies immediately to existing accounts and automatically to new signups with this email.",
   "admin.complimentaryEmailLabel": "Email",
   "admin.complimentaryEmailPlaceholder": "friend@example.com",
   "admin.complimentaryNoteLabel": "Note (optional)",
@@ -951,7 +951,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "admin.err.invalid_user_id": "Invalid user id.",
   "admin.err.delete_failed": "Could not delete the account.",
   "admin.err.invalid_email": "Enter a valid email address.",
-  "admin.err.db_error": "Database error — run migration 20260602120000_admin_billing.sql.",
+  "admin.err.db_error": "Database error – run migration 20260602120000_admin_billing.sql.",
   "admin.err.function_not_deployed": "admin-api is not deployed. Run: supabase functions deploy admin-api",
   "admin.err.function_error": "Admin API request failed. Check Edge Function logs.",
   "admin.err.admin_not_configured": "ADMIN_EMAILS secret is not set.",

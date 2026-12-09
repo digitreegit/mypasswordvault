@@ -151,7 +151,7 @@ function reclaimOwnedProTransaction(): void {
   void verifyDeliveredStoreTransaction(payload);
 }
 
-/** Call after sign-in / when opening Plan — bridge may have been ready before a session existed. */
+/** Call after sign-in / when opening Plan – bridge may have been ready before a session existed. */
 export function reclaimOwnedStorePurchasesIfAny(): void {
   if (bridgeStatus !== "ready") return;
   reclaimOwnedProTransaction();
@@ -333,7 +333,7 @@ async function orderProduct(productId: string): Promise<StorePurchasePayload> {
       if (pendingPurchase !== entry) return;
       if (!err) {
         // The sheet closed without an error; "approved" or "pending" normally follows.
-        // Never leave the purchase button stuck if neither arrives — a later approval is
+        // Never leave the purchase button stuck if neither arrives – a later approval is
         // still verified by the global "approved" handler.
         window.setTimeout(() => {
           if (pendingPurchase !== entry) return;
@@ -457,7 +457,7 @@ export async function initNativeStoreBridge(options?: {
       return;
     }
 
-    // Load product catalog only. Do NOT restorePurchases() here — on iOS that
+    // Load product catalog only. Do NOT restorePurchases() here – on iOS that
     // refreshes the App Store receipt and prompts every user for Apple ID sign-in.
     // Restore runs only when the user taps "Restore purchases" in pricing UI.
     await withTimeout(store.update(), STORE_STEP_TIMEOUT_MS, "update_timeout");

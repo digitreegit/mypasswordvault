@@ -1,4 +1,4 @@
-# My Password Vault — 자동 클라우드 동기화 백엔드 설계
+# My Password Vault – 자동 클라우드 동기화 백엔드 설계
 
 ## 1. 목표와 제약
 
@@ -32,16 +32,16 @@
 
 ## 4. 키·인증 설계 (두 가지 옵션)
 
-### 옵션 A — 마스터에서만 파생 (가장 단순)
+### 옵션 A – 마스터에서만 파생 (가장 단순)
 
-- `K_master = PBKDF2(masterPassword, salt, iterations)` — 신규 볼트 600,000회, 기존 볼트는 `meta.pbkdf2Iterations`(없으면 310,000회).
+- `K_master = PBKDF2(masterPassword, salt, iterations)` – 신규 볼트 600,000회, 기존 볼트는 `meta.pbkdf2Iterations`(없으면 310,000회).
 - `K_sync = HKDF-SHA256(K_master, salt_sync, info="mypasswordapp/sync/v1")`.
 - `salt_sync`는 `meta` 또는 별도 필드에 저장; **백업 파일에도 포함**되면 다른 기기에서 동일 파생 가능.
 
 **장점**: 별도 “동기화 비밀번호” 없음.  
 **단점**: 마스터를 바꾸면 전체 재암호화·재업로드 필요.
 
-### 옵션 B — 랜덤 동기화 키 + 래핑 (Bitwarden류에 가깝음)
+### 옵션 B – 랜덤 동기화 키 + 래핑 (Bitwarden류에 가깝음)
 
 - 기기에서 `K_sync` 32바이트 랜덤 생성.
 - `wrap = AES-GCM(K_master, K_sync)` 를 로컬·백업·(선택) 서버 프로필에 저장.
@@ -141,7 +141,7 @@ vault_heads (
 
 | Method | Path | 설명 |
 |--------|------|------|
-| GET | `/v1/vault/status` | `{ revision, content_sha256, size_bytes }` — 변경 여부만 빠르게 |
+| GET | `/v1/vault/status` | `{ revision, content_sha256, size_bytes }` – 변경 여부만 빠르게 |
 | GET | `/v1/vault/download?revision=` | presigned URL 또는 스트리밍 바디 반환 |
 | POST | `/v1/vault/upload` | **조건부 쓰기**: body + 헤더 `If-Match-Revision: <expected>` |
 | | | 성공 시 `201` + `{ new_revision }` |
@@ -159,9 +159,9 @@ vault_heads (
 
 ## 8. 충돌 해결 (권장)
 
-- **항목 단위**: `entries[].id` + `updatedAt` — 같은 id면 더 큰 `updatedAt` 승리, 삭제는 **툼스톤**(`deleted_at`) 권장.
+- **항목 단위**: `entries[].id` + `updatedAt` – 같은 id면 더 큰 `updatedAt` 승리, 삭제는 **툼스톤**(`deleted_at`) 권장.
 - **메타(`VaultMeta`)**: `updatedAt` 최신 한 쪽 salt/verifier 채택 시 복잡 → MVP는 **전체 스냅샷 단일 blob** + LWW + 409 시 수동 merge UI.
-- **중기**: 로컬 변경 로그(암호화된 op log)로 CRDT/OT — 구현 비용 큼.
+- **중기**: 로컬 변경 로그(암호화된 op log)로 CRDT/OT – 구현 비용 큼.
 
 ---
 
@@ -171,11 +171,11 @@ vault_heads (
 [ Client SPA / Native ]
         │ TLS
         ▼
-[ API Gateway ]  — rate limit, WAF, JWT 검증
+[ API Gateway ]  – rate limit, WAF, JWT 검증
         │
-        ├──► [ Auth service ]     — register/login/refresh
+        ├──► [ Auth service ]     – register/login/refresh
         │
-        └──► [ Vault service ]   — revision 검증, presigned URL 발급
+        └──► [ Vault service ]   – revision 검증, presigned URL 발급
                     │
                     ├──► PostgreSQL
                     └──► S3-compatible object store
@@ -206,7 +206,7 @@ vault_heads (
 | DB | **PostgreSQL** (Neon, RDS, Cloud SQL) |
 | Blob | **Cloudflare R2**, **S3**, **GCS** |
 | 배포 | Fly.io, Railway, AWS ECS Fargate |
-| 작업 큐 (선택) | 업로드 후 바이러스 스캔 등 — E2E면 생략 가능 |
+| 작업 큐 (선택) | 업로드 후 바이러스 스캔 등 – E2E면 생략 가능 |
 
 ---
 

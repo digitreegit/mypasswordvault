@@ -120,7 +120,7 @@ const ADMIN_BTN_SECONDARY_DANGER = `${ADMIN_BTN_SECONDARY} text-red-700 border-r
 const ADMIN_BTN_SECONDARY_DANGER_TABLE = `${ADMIN_BTN_SECONDARY_TABLE} text-red-700 border-red-200 hover:bg-red-50`;
 
 function formatMoney(cents: number | null, currency: string) {
-  if (cents == null) return "—";
+  if (cents == null) return "–";
   try {
     return new Intl.NumberFormat(undefined, {
       style: "currency",
@@ -157,7 +157,7 @@ function displayRowDate(row: AdminCustomerRow): string | null {
 }
 
 function formatDate(iso: string | null) {
-  if (!iso) return "—";
+  if (!iso) return "–";
   return new Date(iso).toLocaleString();
 }
 
@@ -191,7 +191,7 @@ function countryStatLabel(country: string, locale: Locale, t: (key: string) => s
 }
 
 function AdminEmptyMark() {
-  return <span className="text-ink-300">—</span>;
+  return <span className="text-ink-300">–</span>;
 }
 
 function AdminCustomerPlanBadges({
@@ -1062,7 +1062,7 @@ export function AdminDashboard() {
           <div>
             <h1 className="text-lg font-semibold">{t("admin.title")}</h1>
             <p className="text-xs text-ink-500 mt-0.5">
-              {session?.user?.email ?? "—"} · {t("admin.subtitle")}
+              {session?.user?.email ?? "–"} · {t("admin.subtitle")}
             </p>
           </div>
           <div className="flex gap-2 items-center">

@@ -48,7 +48,7 @@ const replaced = pbx.replace(
 );
 
 if (replaced === pbx) {
-  console.log("patch-ios-entitlements: could not patch Debug target — edit Xcode manually");
+  console.log("patch-ios-entitlements: could not patch Debug target – edit Xcode manually");
   process.exit(1);
 }
 

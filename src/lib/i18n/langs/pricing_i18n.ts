@@ -10,7 +10,7 @@ export const PRICING_ES: Record<string, string> = {
   "pricing.backApp": "Volver a la bóveda",
   "pricing.title": "Límites claros, una mejora",
   "pricing.subtitle":
-    "Empieza gratis con un límite generoso de entradas; luego desbloquea contraseñas ilimitadas con un solo pago — sin suscripción.",
+    "Empieza gratis con un límite generoso de entradas; luego desbloquea contraseñas ilimitadas con un solo pago – sin suscripción.",
   "pricing.supabaseRequired":
     "Conecta esta app a Supabase (ver README) para activar facturación por cuenta y el pago con Stripe.",
   "pricing.checkoutSuccess":
@@ -30,24 +30,24 @@ export const PRICING_ES: Record<string, string> = {
     "Al llegar a {{limit}} entradas, añadir filas nuevas queda en pausa hasta que mejores el plan o borres entradas.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Más popular",
-  "pricing.paidOnce": "Pago único 4,99 USD — sin suscripción",
+  "pricing.paidOnce": "Pago único 4,99 USD – sin suscripción",
   "pricing.paidDesc": "Desbloquea entradas de contraseña ilimitadas en esta cuenta para siempre.",
   "pricing.paidF1": "Entradas de contraseña ilimitadas sin pausa al llegar a 25",
   "pricing.paidTierUnlimited": "Entradas de contraseña ilimitadas",
   "pricing.paidF2": "Todo lo del plan Gratis, más:",
-  "pricing.paidF3": "Pago único — sin suscripción",
+  "pricing.paidF3": "Pago único – sin suscripción",
   "pricing.paidF4": "Licencia permanente en esta cuenta",
   "pricing.paidF5": "Se sincroniza y funciona en cada dispositivo donde inicias sesión",
   "pricing.signInToBuy": "Inicia sesión con Google para ir al pago",
   "pricing.signInHint":
     "Usamos tu cuenta de Google solo para vincular la licencia y la bóveda cifrada.",
-  "pricing.alreadyLicensed": "Con licencia — gracias",
+  "pricing.alreadyLicensed": "Con licencia – gracias",
   "pricing.ctaBuy": "Continuar al pago seguro",
   "pricing.stripeNote":
     "Los pagos los procesa Stripe. Saldrás de esta app para completar la compra.",
   "pricing.ctaPay": "Pagar {{price}}",
   "pricing.ctaPayGeneric": "Comprar",
-  "pricing.paidOnceStore": "Compra única — sin suscripción",
+  "pricing.paidOnceStore": "Compra única – sin suscripción",
   "pricing.storeNote":
     "Compra única en la app. La misma cuenta de correo desbloquea PRO en la web y otros dispositivos tras sincronizar.",
   "pricing.signedInAs": "Sesión iniciada como {{email}}",
@@ -77,7 +77,7 @@ export const PRICING_DE: Record<string, string> = {
   "pricing.backApp": "Zurück zum Tresor",
   "pricing.title": "Klare Limits, ein Upgrade",
   "pricing.subtitle":
-    "Starte kostenlos mit einem großzügigen Eintragslimit, schalte dann unbegrenzte Passwörter mit einer einmaligen Zahlung frei — ohne Abo.",
+    "Starte kostenlos mit einem großzügigen Eintragslimit, schalte dann unbegrenzte Passwörter mit einer einmaligen Zahlung frei – ohne Abo.",
   "pricing.supabaseRequired":
     "Verbinde diese App mit Supabase (siehe README), um Kontobilling und Stripe-Checkout zu aktivieren.",
   "pricing.checkoutSuccess":
@@ -97,24 +97,24 @@ export const PRICING_DE: Record<string, string> = {
     "Bei {{limit}} Einträgen ist das Hinzufügen neuer Zeilen pausiert, bis du upgradest oder Einträge löschst.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Am beliebtesten",
-  "pricing.paidOnce": "Einmalig 4,99 USD — kein Abo",
+  "pricing.paidOnce": "Einmalig 4,99 USD – kein Abo",
   "pricing.paidDesc": "Schalte unbegrenzte Passwort-Einträge auf diesem Konto dauerhaft frei.",
   "pricing.paidF1": "Unbegrenzte Passwort-Einträge ohne Pause bei 25 Einträgen",
   "pricing.paidTierUnlimited": "Unbegrenzte Passwort-Einträge",
   "pricing.paidF2": "Alles aus Kostenlos, plus:",
-  "pricing.paidF3": "Einmalige Zahlung — kein Abo",
+  "pricing.paidF3": "Einmalige Zahlung – kein Abo",
   "pricing.paidF4": "Dauerlizenz für dieses Konto",
   "pricing.paidF5": "Synchronisiert und funktioniert auf jedem Gerät, auf dem du dich anmeldest",
   "pricing.signInToBuy": "Mit Google anmelden, um zum Checkout zu gehen",
   "pricing.signInHint":
     "Wir nutzen dein Google-Konto nur, um Lizenz und verschlüsselten Tresor zu verknüpfen.",
-  "pricing.alreadyLicensed": "Lizenziert — danke",
+  "pricing.alreadyLicensed": "Lizenziert – danke",
   "pricing.ctaBuy": "Weiter zum sicheren Checkout",
   "pricing.stripeNote":
     "Zahlungen werden von Stripe verarbeitet. Du verlässt die App, um den Kauf abzuschließen.",
   "pricing.ctaPay": "{{price}} bezahlen",
   "pricing.ctaPayGeneric": "Kaufen",
-  "pricing.paidOnceStore": "Einmalkauf — kein Abo",
+  "pricing.paidOnceStore": "Einmalkauf – kein Abo",
   "pricing.storeNote":
     "Einmaliger In-App-Kauf. Dieselbe E-Mail-Adresse schaltet PRO nach der Synchronisierung im Web und auf anderen Geräten frei.",
   "pricing.signedInAs": "Angemeldet als {{email}}",
@@ -144,7 +144,7 @@ export const PRICING_FR: Record<string, string> = {
   "pricing.backApp": "Retour au coffre",
   "pricing.title": "Des limites claires, une mise à niveau",
   "pricing.subtitle":
-    "Commencez gratuitement avec une limite d’entrées généreuse, puis débloquez des mots de passe illimités avec un seul paiement — sans abonnement.",
+    "Commencez gratuitement avec une limite d’entrées généreuse, puis débloquez des mots de passe illimités avec un seul paiement – sans abonnement.",
   "pricing.supabaseRequired":
     "Connectez cette app à Supabase (voir le README) pour activer la facturation et le paiement Stripe.",
   "pricing.checkoutSuccess":
@@ -164,24 +164,24 @@ export const PRICING_FR: Record<string, string> = {
     "À {{limit}} entrées, l’ajout de nouvelles lignes est suspendu jusqu’à une mise à niveau ou une suppression d’entrées.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Le plus populaire",
-  "pricing.paidOnce": "Paiement unique 4,99 USD — sans abonnement",
+  "pricing.paidOnce": "Paiement unique 4,99 USD – sans abonnement",
   "pricing.paidDesc": "Débloquez des entrées de mots de passe illimitées sur ce compte pour toujours.",
   "pricing.paidF1": "Entrées de mots de passe illimitées sans pause à 25 entrées",
   "pricing.paidTierUnlimited": "Entrées de mots de passe illimitées",
   "pricing.paidF2": "Tout le plan Gratuit, plus :",
-  "pricing.paidF3": "Paiement unique — sans abonnement",
+  "pricing.paidF3": "Paiement unique – sans abonnement",
   "pricing.paidF4": "Licence permanente sur ce compte",
   "pricing.paidF5": "Se synchronise et fonctionne sur chaque appareil où vous vous connectez",
   "pricing.signInToBuy": "Connectez-vous avec Google pour passer au paiement",
   "pricing.signInHint":
     "Nous utilisons votre compte Google uniquement pour lier la licence et le coffre chiffré.",
-  "pricing.alreadyLicensed": "Sous licence — merci",
+  "pricing.alreadyLicensed": "Sous licence – merci",
   "pricing.ctaBuy": "Continuer vers le paiement sécurisé",
   "pricing.stripeNote":
     "Les paiements sont traités par Stripe. Vous quitterez cette app pour finaliser l’achat.",
   "pricing.ctaPay": "Payer {{price}}",
   "pricing.ctaPayGeneric": "Acheter",
-  "pricing.paidOnceStore": "Achat unique — sans abonnement",
+  "pricing.paidOnceStore": "Achat unique – sans abonnement",
   "pricing.storeNote":
     "Achat unique dans l’app. Le même compte e-mail débloque PRO sur le web et les autres appareils après synchronisation.",
   "pricing.signedInAs": "Connecté en tant que {{email}}",
@@ -211,7 +211,7 @@ export const PRICING_IT: Record<string, string> = {
   "pricing.backApp": "Torna alla cassaforte",
   "pricing.title": "Limiti chiari, un solo upgrade",
   "pricing.subtitle":
-    "Inizia gratis con un limite generoso di voci, poi sblocca password illimitate con un unico pagamento — nessun abbonamento.",
+    "Inizia gratis con un limite generoso di voci, poi sblocca password illimitate con un unico pagamento – nessun abbonamento.",
   "pricing.supabaseRequired":
     "Collega l’app a Supabase (vedi README) per abilitare fatturazione e checkout Stripe.",
   "pricing.checkoutSuccess":
@@ -231,24 +231,24 @@ export const PRICING_IT: Record<string, string> = {
     "Raggiunte {{limit}} voci, l’aggiunta di nuove righe è in pausa fino all’upgrade o alla cancellazione di voci.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Più popolare",
-  "pricing.paidOnce": "Pagamento unico 4,99 USD — nessun abbonamento",
+  "pricing.paidOnce": "Pagamento unico 4,99 USD – nessun abbonamento",
   "pricing.paidDesc": "Sblocca voci password illimitate su questo account per sempre.",
   "pricing.paidF1": "Voci password illimitate senza pausa a 25 voci",
   "pricing.paidTierUnlimited": "Voci password illimitate",
   "pricing.paidF2": "Tutto il piano Gratis, più:",
-  "pricing.paidF3": "Pagamento unico — nessun abbonamento",
+  "pricing.paidF3": "Pagamento unico – nessun abbonamento",
   "pricing.paidF4": "Licenza permanente su questo account",
   "pricing.paidF5": "Si sincronizza e funziona su ogni dispositivo con cui accedi",
   "pricing.signInToBuy": "Accedi con Google per andare al checkout",
   "pricing.signInHint":
     "Usiamo Google solo per associare licenza e cassaforte crittografata.",
-  "pricing.alreadyLicensed": "Con licenza — grazie",
+  "pricing.alreadyLicensed": "Con licenza – grazie",
   "pricing.ctaBuy": "Continua al checkout sicuro",
   "pricing.stripeNote":
     "I pagamenti sono gestiti da Stripe. Uscirai dall’app per completare l’acquisto.",
   "pricing.ctaPay": "Paga {{price}}",
   "pricing.ctaPayGeneric": "Acquista",
-  "pricing.paidOnceStore": "Acquisto una tantum — nessun abbonamento",
+  "pricing.paidOnceStore": "Acquisto una tantum – nessun abbonamento",
   "pricing.storeNote":
     "Acquisto in-app una tantum. Lo stesso account e-mail sblocca PRO sul web e altri dispositivi dopo la sincronizzazione.",
   "pricing.signedInAs": "Accesso come {{email}}",
@@ -278,7 +278,7 @@ export const PRICING_CN: Record<string, string> = {
   "pricing.backApp": "返回保险库",
   "pricing.title": "额度清晰，一次升级",
   "pricing.subtitle":
-    "免费起步，条目额度宽松；一次付款即可无限保存密码——无需订阅。",
+    "免费起步，条目额度宽松；一次付款即可无限保存密码––无需订阅。",
   "pricing.supabaseRequired":
     "请将本应用连接至 Supabase（见 README）以启用账户计费与 Stripe 结账。",
   "pricing.checkoutSuccess":
@@ -297,22 +297,22 @@ export const PRICING_CN: Record<string, string> = {
     "达到 {{limit}} 条后，新增行将暂停，直至升级或删除条目。",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "最受欢迎",
-  "pricing.paidOnce": "一次性 4.99 美元 — 无订阅",
+  "pricing.paidOnce": "一次性 4.99 美元 – 无订阅",
   "pricing.paidDesc": "在本账户上永久解锁无限密码条目。",
   "pricing.paidF1": "无限密码条目，不受 25 条暂停限制",
   "pricing.paidTierUnlimited": "无限密码条目",
   "pricing.paidF2": "包含免费版全部功能，另加：",
-  "pricing.paidF3": "一次性付款 — 无订阅",
+  "pricing.paidF3": "一次性付款 – 无订阅",
   "pricing.paidF4": "此账户永久许可",
   "pricing.paidF5": "在您登录的每台设备上同步并正常使用",
   "pricing.signInToBuy": "使用 Google 登录以继续结账",
   "pricing.signInHint": "我们仅使用 Google 账户关联许可与加密保险库。",
-  "pricing.alreadyLicensed": "已许可 — 谢谢",
+  "pricing.alreadyLicensed": "已许可 – 谢谢",
   "pricing.ctaBuy": "前往安全结账",
   "pricing.stripeNote": "付款由 Stripe 处理。完成购买时将离开本应用。",
   "pricing.ctaPay": "支付 {{price}}",
   "pricing.ctaPayGeneric": "购买",
-  "pricing.paidOnceStore": "一次性购买 — 无订阅",
+  "pricing.paidOnceStore": "一次性购买 – 无订阅",
   "pricing.storeNote":
     "应用内一次性购买。同步后，同一邮箱账户可在网页及其他设备上解锁 PRO。",
   "pricing.signedInAs": "已登录为 {{email}}",
@@ -341,7 +341,7 @@ export const PRICING_JP: Record<string, string> = {
   "pricing.backApp": "ボールトに戻る",
   "pricing.title": "わかりやすい上限、一度のアップグレード",
   "pricing.subtitle":
-    "寛容なエントリ上限で無料開始。一度のお支払いでパスワード無制限 — サブスクなし。",
+    "寛容なエントリ上限で無料開始。一度のお支払いでパスワード無制限 – サブスクなし。",
   "pricing.supabaseRequired":
     "アカウント課金と Stripe チェックアウトを有効にするには Supabase に接続してください（README 参照）。",
   "pricing.checkoutSuccess":
@@ -361,24 +361,24 @@ export const PRICING_JP: Record<string, string> = {
     "{{limit}} 件に達すると、プランを上げるか削除するまで新規行の追加は一時停止されます。",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "一番人気",
-  "pricing.paidOnce": "一回限り 4.99 USD — サブスクなし",
+  "pricing.paidOnce": "一回限り 4.99 USD – サブスクなし",
   "pricing.paidDesc": "このアカウントでパスワードエントリを永久に無制限に。",
-  "pricing.paidF1": "25 件での一時停止なし — パスワードエントリ無制限",
+  "pricing.paidF1": "25 件での一時停止なし – パスワードエントリ無制限",
   "pricing.paidTierUnlimited": "パスワードエントリ無制限",
   "pricing.paidF2": "無料プランに加えて：",
-  "pricing.paidF3": "一度きりの支払い — サブスクなし",
+  "pricing.paidF3": "一度きりの支払い – サブスクなし",
   "pricing.paidF4": "このアカウントに永久ライセンス",
   "pricing.paidF5": "ログインするすべてのデバイスで同期して利用可能",
   "pricing.signInToBuy": "Google でログインしてチェックアウトへ",
   "pricing.signInHint":
     "Google アカウントはライセンスと暗号化ボールトの紐付けにのみ使用します。",
-  "pricing.alreadyLicensed": "ライセンス済み — ありがとうございます",
+  "pricing.alreadyLicensed": "ライセンス済み – ありがとうございます",
   "pricing.ctaBuy": "安全なチェックアウトへ進む",
   "pricing.stripeNote":
     "決済は Stripe が処理します。購入完了のため一時的にアプリ外へ移動します。",
   "pricing.ctaPay": "{{price}} を支払う",
   "pricing.ctaPayGeneric": "購入",
-  "pricing.paidOnceStore": "一回限りの購入 — サブスクなし",
+  "pricing.paidOnceStore": "一回限りの購入 – サブスクなし",
   "pricing.storeNote":
     "アプリ内の一回限りの購入です。同期後、同じメールアカウントで Web や他のデバイスでも PRO が有効になります。",
   "pricing.signedInAs": "{{email}} でログイン中",
@@ -408,7 +408,7 @@ export const PRICING_ID: Record<string, string> = {
   "pricing.backApp": "Kembali ke brankas",
   "pricing.title": "Batas jelas, satu kali upgrade",
   "pricing.subtitle":
-    "Mulai gratis dengan batas entri yang longgar, lalu buka kata sandi tanpa batas dengan satu pembayaran — tanpa langganan.",
+    "Mulai gratis dengan batas entri yang longgar, lalu buka kata sandi tanpa batas dengan satu pembayaran – tanpa langganan.",
   "pricing.supabaseRequired":
     "Hubungkan aplikasi ke Supabase (lihat README) untuk mengaktifkan penagihan akun dan checkout Stripe.",
   "pricing.checkoutSuccess":
@@ -428,24 +428,24 @@ export const PRICING_ID: Record<string, string> = {
     "Saat mencapai {{limit}} entri, menambah baris baru dijeda sampai Anda upgrade atau menghapus entri.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Paling populer",
-  "pricing.paidOnce": "Sekali bayar 4,99 USD — tanpa langganan",
+  "pricing.paidOnce": "Sekali bayar 4,99 USD – tanpa langganan",
   "pricing.paidDesc": "Buka entri kata sandi tanpa batas di akun ini selamanya.",
   "pricing.paidF1": "Entri kata sandi tanpa batas tanpa jeda 25 entri",
   "pricing.paidTierUnlimited": "Entri kata sandi tanpa batas",
   "pricing.paidF2": "Semua fitur Gratis, plus:",
-  "pricing.paidF3": "Bayar sekali — tanpa langganan",
+  "pricing.paidF3": "Bayar sekali – tanpa langganan",
   "pricing.paidF4": "Lisensi permanen di akun ini",
   "pricing.paidF5": "Tersinkron dan berfungsi di setiap perangkat tempat Anda masuk",
   "pricing.signInToBuy": "Masuk dengan Google untuk lanjut ke checkout",
   "pricing.signInHint":
     "Kami hanya memakai akun Google untuk menautkan lisensi dan brankas terenkripsi.",
-  "pricing.alreadyLicensed": "Berlisensi — terima kasih",
+  "pricing.alreadyLicensed": "Berlisensi – terima kasih",
   "pricing.ctaBuy": "Lanjut ke checkout aman",
   "pricing.stripeNote":
     "Pembayaran diproses oleh Stripe. Anda akan meninggalkan aplikasi untuk menyelesaikan pembelian.",
   "pricing.ctaPay": "Bayar {{price}}",
   "pricing.ctaPayGeneric": "Beli",
-  "pricing.paidOnceStore": "Pembelian sekali — tanpa langganan",
+  "pricing.paidOnceStore": "Pembelian sekali – tanpa langganan",
   "pricing.storeNote":
     "Pembelian dalam aplikasi sekali bayar. Akun email yang sama membuka PRO di web dan perangkat lain setelah sinkron.",
   "pricing.signedInAs": "Masuk sebagai {{email}}",

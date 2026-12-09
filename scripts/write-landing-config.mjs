@@ -42,4 +42,4 @@ writeFileSync(
   out,
   `window.__MPV_LANDING_CONFIG__=${JSON.stringify({ url, anonKey, playStoreUrl, appStoreUrl })};\n`
 );
-console.log(`Wrote ${out} (${url ? "configured" : "empty — set .env"})`);
+console.log(`Wrote ${out} (${url ? "configured" : "empty – set .env"})`);

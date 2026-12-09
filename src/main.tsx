@@ -1,13 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource/geist-sans/300.css";
 import "@fontsource/geist-sans/400.css";
 import "@fontsource/geist-sans/500.css";
 import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
-import "@fontsource/noto-sans-kr/400.css";
-import "@fontsource/noto-sans-kr/500.css";
-import "@fontsource/noto-sans-kr/600.css";
-import "@fontsource/noto-sans-kr/700.css";
+import "pretendard/dist/web/static/pretendard-dynamic-subset.css";
 import App from "./App";
 import "./index.css";
 import { setupNativeAuthListener } from "./lib/nativeAuth";
@@ -52,11 +50,11 @@ setupNativeAuthListener();
 captureCheckoutReturnFromUrl();
 
 if (redirectVercelPreviewToCanonical()) {
-  // Navigating to mypasswordvault.app — do not mount the app on *.vercel.app.
+  // Navigating to mypasswordvault.app – do not mount the app on *.vercel.app.
 } else if (redirectDevIpToLocalhost()) {
-  // WebAuthn rejects IP rpIds — use localhost in dev.
+  // WebAuthn rejects IP rpIds – use localhost in dev.
 } else if (redirectCheckoutReturnToApp()) {
-  // Stripe return landed on marketing root — move to /app/ before mounting.
+  // Stripe return landed on marketing root – move to /app/ before mounting.
 } else void ensureOAuthSessionFromUrl()
   .catch((e) => console.error("ensureOAuthSessionFromUrl", e))
   .finally(() => {

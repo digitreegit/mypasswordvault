@@ -1,22 +1,22 @@
 /** German legal copy. */
 export default {
-  metaTitlePrivacy: "Datenschutzerklärung — My Password Vault",
+  metaTitlePrivacy: "Datenschutzerklärung – My Password Vault",
   metaDescriptionPrivacy:
-    "Datenschutzerklärung für My Password Vault von Skyface, LLC — lokal-first Verschlüsselung, Sync nur mit Ciphertext und was wir nie speichern.",
-  metaTitleTerms: "Nutzungsbedingungen — My Password Vault",
+    "Datenschutzerklärung für My Password Vault von Skyface, LLC – lokal-first Verschlüsselung, Sync nur mit Ciphertext und was wir nie speichern.",
+  metaTitleTerms: "Nutzungsbedingungen – My Password Vault",
   metaDescriptionTerms:
-    "Nutzungsbedingungen für My Password Vault von Skyface, LLC — Konten, Käufe, zulässige Nutzung und Haftung.",
+    "Nutzungsbedingungen für My Password Vault von Skyface, LLC – Konten, Käufe, zulässige Nutzung und Haftung.",
   legalPrivacyEyebrow: "Datenschutzerklärung",
   legalPrivacyTitle: "Datenschutzerklärung für My Password Vault",
   legalPrivacyIntro_html:
     'Gilt für <strong>My Password Vault</strong> (das „Produkt“), einschließlich Webanwendung und begleitender Clients, bereitgestellt von <strong>Skyface, LLC</strong> („wir“).',
   legalPrivacyBody_html: `<h2>Zusammenfassung</h2>
-        <p>My Password Vault ist als <strong>local-first-Tresor</strong> aufgebaut: Einträge werden auf Ihrem Gerät verschlüsselt, bevor sie Ihre Kontrolle verlassen. Optionale Cloud-Synchronisation speichert <strong>nur Chiffretext</strong>, der an Ihre Anmeldung gebunden ist — wir gestalten das System absichtlich so, dass <strong>wir Ihre entschlüsselten Passwörter nicht lesen können</strong>.</p>
-        <p>Diese Erklärung beschreibt Informationskategorien, Speicherorte, Partner und Haftungsgrenzen, damit Sie wissen, wofür wir einstehen — und was bei Ihnen verbleibt, ob durch Design oder Gesetz.</p>
+        <p>My Password Vault ist als <strong>local-first-Tresor</strong> aufgebaut: Einträge werden auf Ihrem Gerät verschlüsselt, bevor sie Ihre Kontrolle verlassen. Optionale Cloud-Synchronisation speichert <strong>nur Chiffretext</strong>, der an Ihre Anmeldung gebunden ist – wir gestalten das System absichtlich so, dass <strong>wir Ihre entschlüsselten Passwörter nicht lesen können</strong>.</p>
+        <p>Diese Erklärung beschreibt Informationskategorien, Speicherorte, Partner und Haftungsgrenzen, damit Sie wissen, wofür wir einstehen – und was bei Ihnen verbleibt, ob durch Design oder Gesetz.</p>
         <h2>1. Daten, die wir verarbeiten (und Zweck)</h2>
         <ul>
           <li><strong>Konto &amp; Anmeldung:</strong> Bei Kontoerstellung (E-Mail/Passwort und/oder Google-Anmeldung) verarbeiten wir Kennungen wie Benutzer-ID, E-Mail und Anmeldemetadaten zur Authentifizierung und Kontoführung.</li>
-          <li><strong>Verschlüsselte Tresor-Payloads:</strong> Bei Cloud-Sync speichern wir verschlüsselte Blobs und grobe Metadaten zur Versionsabgleich (z. B. Zeitstempel, Eintragszahlen) — keine Klartext-Passwörter oder TOTP-Geheimnisse.</li>
+          <li><strong>Verschlüsselte Tresor-Payloads:</strong> Bei Cloud-Sync speichern wir verschlüsselte Blobs und grobe Metadaten zur Versionsabgleich (z. B. Zeitstempel, Eintragszahlen) – keine Klartext-Passwörter oder TOTP-Geheimnisse.</li>
           <li><strong>Lizenz &amp; Kauf:</strong> Beim permanenten PRO-Upgrade speichern wir Lizenzstatus, Kaufdatum, Stripe-Checkout-Sitzungsreferenz und Betrag, gebunden an Ihre Konto-E-Mail. <strong>Stripe</strong> verarbeitet Kartenzahlungen; wir erhalten oder speichern keine vollständigen Kartennummern.</li>
           <li><strong>Transaktions-E-Mails:</strong> Bei E-Mail-Anmeldung oder Passwort-Reset liefert unser E-Mail-Anbieter Nachrichten an die von Ihnen angegebene Adresse.</li>
           <li><strong>Betrieb &amp; Support:</strong> E-Mails an <a href="mailto:contact@skyface.com">contact@skyface.com</a> verarbeiten wir zur Beantwortung und Produktverbesserung.</li>
@@ -24,7 +24,7 @@ export default {
         </ul>
         <h2>2. Was auf Ihrem Gerät bleibt &amp; was wir bewusst nicht haben</h2>
         <p>Das Produkt leitet Verschlüsselungsschlüssel lokal aus Ihrem Master-Passwort ab. <strong>Wir erfassen, speichern oder empfangen Ihr Master-Passwort nicht im Klartext.</strong> Auch keine entschlüsselungsfähigen Schlüssel für Geräteeinträge.</p>
-        <p>Geschützte Felder — einschließlich Eintragspasswörter und TOTP-Geheimnisse — werden clientseitig mit <strong>AES-GCM-256</strong> und PBKDF2-SHA-256 abgeleitet verschlüsselt. Bei Sync <strong>spiegelt der Server Chiffretext</strong>; ohne Ihre Geheimnisse kann er den Tresor nicht sinnvoll entschlüsseln.</p>
+        <p>Geschützte Felder – einschließlich Eintragspasswörter und TOTP-Geheimnisse – werden clientseitig mit <strong>AES-GCM-256</strong> und PBKDF2-SHA-256 abgeleitet verschlüsselt. Bei Sync <strong>spiegelt der Server Chiffretext</strong>; ohne Ihre Geheimnisse kann er den Tresor nicht sinnvoll entschlüsseln.</p>
         <h2>3. Drittanbieter</h2>
         <ul>
           <li><strong>Authentifizierung &amp; Datenbank (Supabase):</strong> Anmeldung und Speicher verschlüsselter Tresordaten und Lizenzmetadaten.</li>
@@ -35,7 +35,7 @@ export default {
         </ul>
         <p>Diese Anbieter verarbeiten begrenzte Daten als Auftragsverarbeiter; deren Bedingungen gelten ebenfalls.</p>
         <h2>4. Analyse, Werbung, Datenverkauf</h2>
-        <p>Wir <strong>verkaufen keine personenbezogenen Daten</strong> und schalten <strong>keine</strong> Drittanbieter-Werbung im Tresor. Wir kaufen/verkaufen keine Credential-Listen — Ihre Passwörter gehören Ihnen.</p>
+        <p>Wir <strong>verkaufen keine personenbezogenen Daten</strong> und schalten <strong>keine</strong> Drittanbieter-Werbung im Tresor. Wir kaufen/verkaufen keine Credential-Listen – Ihre Passwörter gehören Ihnen.</p>
         <h2>5. Backups &amp; Exporte</h2>
         <p>Optionale lokale Backups (Offline-JSON-Exporte) kontrollieren Sie. An E-Mail oder Clouds angehängte Kopien liegen in Ihrem Risikoprofil; freiwillig woanders kopierte Dateien können wir nicht absichern.</p>
         <h2>6. Aufbewahrung &amp; Kontolöschung</h2>
@@ -47,7 +47,7 @@ export default {
         <p>Das Produkt richtet sich <strong>nicht an Kinder unter 13 Jahren</strong> (oder lokale Mindestaltersgrenzen). Wir erfassen wissentlich keine Kinderdaten.</p>
         <h2>9. Sicherheit &amp; Ihre Pflichten</h2>
         <p>Sicherheit ist mehrschichtig: Browser-Kryptografie, TLS bei HTTPS, Datenbank-Zugriffskontrollen. <strong>Kein System ist perfekt.</strong></p>
-        <p>Ihre Pflichten: starkes Master-Passwort, Geräteschutz, Exporte sichern, Authenticator nach Verlust prüfen, Phishing-Bewusstsein. <strong>Fehlkonfiguration, Malware, Phishing, Passwort-Wiederverwendung, Verlust von Authenticator/Backups</strong> oder <strong>HTTP-Seiten</strong> können gute Designs aushebeln — Risiken außerhalb unserer Kontrolle.</p>
+        <p>Ihre Pflichten: starkes Master-Passwort, Geräteschutz, Exporte sichern, Authenticator nach Verlust prüfen, Phishing-Bewusstsein. <strong>Fehlkonfiguration, Malware, Phishing, Passwort-Wiederverwendung, Verlust von Authenticator/Backups</strong> oder <strong>HTTP-Seiten</strong> können gute Designs aushebeln – Risiken außerhalb unserer Kontrolle.</p>
         <h2>10. Skyface-Garantien &amp; Haftungsausschlüsse (Kurzform)</h2>
         <p><strong>Wir verpflichten uns zu Transparenz und branchenüblichen Schutzmaßnahmen</strong>, einschließlich clientseitiger Verschlüsselung und minimalem Serverwissen.</p>
         <ul>
@@ -76,7 +76,7 @@ export default {
           <h2>4. Pläne, Zahlungen &amp; Erstattungen</h2>
           <p>Der kostenlose Plan umfasst begrenzte Einträge. Ein <strong>einmaliges</strong> Upgrade schaltet unbegrenzte Einträge frei; Preis im Produkt angezeigt (derzeit <strong>4,99 USD</strong>, sofern nicht auf der Preisseite geändert). Zahlungen über <strong>Stripe</strong>; keine vollständigen Kartennummern bei uns. Käufe sind in der Regel <strong>ohne Abo</strong> und endgültig, außer gesetzlich oder nach unserem Ermessen. Erstattungen an <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>5. Zulässige Nutzung</h2>
-          <p>Nutzen Sie das Produkt nur für rechtmäßige persönliche oder interne Passwortverwaltung. Kein Missbrauch — einschließlich unbefugtem Zugriff, Störung anderer Nutzer, Scraping, Reverse Engineering zum Umgehen der Sicherheit oder Gesetzesverstößen. Wir können den Zugang bei Bedarf sperren oder beenden.</p>
+          <p>Nutzen Sie das Produkt nur für rechtmäßige persönliche oder interne Passwortverwaltung. Kein Missbrauch – einschließlich unbefugtem Zugriff, Störung anderer Nutzer, Scraping, Reverse Engineering zum Umgehen der Sicherheit oder Gesetzesverstößen. Wir können den Zugang bei Bedarf sperren oder beenden.</p>
           <h2>6. Ihre Daten &amp; Sicherheitspflichten</h2>
           <p>Das Produkt ist ein <strong>local-first verschlüsselter Tresor</strong>. Ohne Master-Passwort keine Wiederherstellung oder Entschlüsselung. Sie sind verantwortlich für Gerätesicherheit, Backups und extern gespeicherte Exporte. Siehe <a href="./privacy.html">Datenschutzerklärung</a>.</p>
           <h2>7. Kontolöschung</h2>

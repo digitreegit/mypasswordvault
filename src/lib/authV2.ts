@@ -58,7 +58,7 @@ export async function dataKeyFromMasterPassword(
 
 /**
  * The typed password first, then forms that differ only by input artifacts:
- * whitespace added by keyboards/autofill, iOS Smart Punctuation (’ “ ” —),
+ * whitespace added by keyboards/autofill, iOS Smart Punctuation (’ “ ” –),
  * or Unicode composition that varies between devices and keyboards.
  */
 function masterPasswordCandidates(masterPassword: string): string[] {

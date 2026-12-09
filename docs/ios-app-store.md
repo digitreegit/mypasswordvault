@@ -1,6 +1,6 @@
 # iOS App Store (Capacitor)
 
-My Password Vault runs inside a native shell via [Capacitor](https://capacitorjs.com/). The React app is built to `dist-capacitor/` and embedded in the Xcode project under `ios/`. **Release builds have no marketing landing page** — the WebView loads the vault app entry (`index.html`) directly. For **live reload**, `capacitor.config.ts` appends `/app/` to your dev server URL when you only pass the Vite origin (so you do not open the static landing at `/`).
+My Password Vault runs inside a native shell via [Capacitor](https://capacitorjs.com/). The React app is built to `dist-capacitor/` and embedded in the Xcode project under `ios/`. **Release builds have no marketing landing page** – the WebView loads the vault app entry (`index.html`) directly. For **live reload**, `capacitor.config.ts` appends `/app/` to your dev server URL when you only pass the Vite origin (so you do not open the static landing at `/`).
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ Product ID (non-consumable): `com.skyface.mypasswordvault.pro_lifetime`
 3. For **local Xcode testing** without Connect: **Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration** → select `ios/App/Products.storekit`.
 4. Rebuild after changes: `npm run cap:sync`, then Xcode **Clean Build Folder** → **Run**.
 
-If pricing shows “Could not connect to the App Store”, check the Xcode console for `store.initialize failed` or `product_missing` — usually the SKU is missing in Connect or StoreKit config is not assigned to the scheme.
+If pricing shows “Could not connect to the App Store”, check the Xcode console for `store.initialize failed` or `product_missing` – usually the SKU is missing in Connect or StoreKit config is not assigned to the scheme.
 
 ## Environment variables for release builds
 

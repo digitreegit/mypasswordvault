@@ -1,7 +1,7 @@
 /**
  * Creates a Stripe Checkout Session (one-time payment) for a permanent vault license.
  * Secrets: STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (pk_… for embedded checkout),
- * PUBLIC_APP_URL (e.g. https://yoursite.com/app — include /app in prod).
+ * PUBLIC_APP_URL (e.g. https://yoursite.com/app – include /app in prod).
  * Optional: STRIPE_LICENSE_AMOUNT_CENTS (default 499 = $4.99).
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.8";
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
         currency: "usd",
         unit_amount: unitAmount,
         product_data: {
-          name: "My Password Vault — Permanent license",
+          name: "My Password Vault – Permanent license",
           description:
             "Unlimited password entries for this account (one-time purchase).",
         },

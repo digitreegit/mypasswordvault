@@ -206,7 +206,7 @@ interface VaultContextValue {
 
   /** Cloud billing: one-time license removes the free entry cap. */
   licensed: boolean;
-  /** Operator account (ADMIN_EMAILS) — unlimited entries, ADMIN badge. */
+  /** Operator account (ADMIN_EMAILS) – unlimited entries, ADMIN badge. */
   isAdmin: boolean;
   /** Stripe checkout session id when licensed (for display in Settings). */
   licenseKey: string | null;
@@ -214,7 +214,7 @@ interface VaultContextValue {
   atEntryLimit: boolean;
   freeEntryLimit: number;
   refreshEntitlements: (opts?: { keepLoaded?: boolean }) => Promise<boolean>;
-  /** After Stripe payment — confirms session, applies PRO immediately, refreshes entitlements. */
+  /** After Stripe payment – confirms session, applies PRO immediately, refreshes entitlements. */
   finalizePaidCheckout: (sessionId?: string | null) => Promise<boolean>;
   /** Upload local vault to cloud (returns false when offline / server error). */
   syncCloudNow: () => Promise<boolean>;
@@ -235,7 +235,7 @@ interface VaultContextValue {
 
 const VaultContext = createContext<VaultContextValue | null>(null);
 
-// In-memory only — never persisted.
+// In-memory only – never persisted.
 interface Session {
   key: CryptoKey;
   /** Raw data-key bytes for first-time passkey wrap (auth v2). Cleared on lock. */
@@ -759,7 +759,7 @@ export function VaultProvider({
   }, [status, meta?.autoLockMinutes, lockInternal]);
 
   // bfcache / tab restore can revive the old React tree while beforeunload cleared the
-  // in-memory crypto session — force lock so the grid is never shown without a key.
+  // in-memory crypto session – force lock so the grid is never shown without a key.
   useEffect(() => {
     const onVisibility = () => {
       if (document.hidden || isExternalFlowActive()) return;
@@ -818,7 +818,7 @@ export function VaultProvider({
     };
   }, [userId, status, refreshEntitlements]);
 
-  // Payment completed in Stripe popup — stay on vault list, apply PRO on opener tab.
+  // Payment completed in Stripe popup – stay on vault list, apply PRO on opener tab.
   useEffect(() => {
     if (!userId) return;
     const onMessage = (e: MessageEvent) => {
@@ -1122,7 +1122,7 @@ export function VaultProvider({
         pending.passkeys.push(passkey);
         let prfBytes = regPrf;
         if (!prfBytes) {
-          // Second biometrics prompt on some platforms — keep the pending passkey
+          // Second biometrics prompt on some platforms – keep the pending passkey
           // until PRF succeeds so a cancel does not wipe setup progress.
           try {
             prfBytes = await derivePrfAfterRegistration(passkey, pending.prfSalt);
@@ -1658,7 +1658,7 @@ export function VaultProvider({
       throw new AppError("errors.passkeyNoPasswordless");
     }
     // A credential left over from an interrupted add (prfVerified === false)
-    // cannot unwrap the data key — keep it out of the OS account picker.
+    // cannot unwrap the data key – keep it out of the OS account picker.
     const usablePasskeys = m.passkeys.filter((p) => p.prfVerified !== false);
     if (!usablePasskeys.length) {
       throw new AppError("errors.noPasskeyRegistered");

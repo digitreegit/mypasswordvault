@@ -20,7 +20,7 @@ export type StorePurchasePayload = {
 
 /**
  * Native shell can register a bridge (StoreKit / Play Billing plugin) before React mounts.
- * See docs/mobile.md — Phase 2 native plugin wiring.
+ * See docs/mobile.md – Phase 2 native plugin wiring.
  */
 declare global {
   interface Window {

@@ -55,7 +55,7 @@ begin
       where i.user_id = p_canonical_user_id
         and i.provider = id_row.provider
     ) then
-      -- Canonical already has this provider (different id) — drop empty's copy.
+      -- Canonical already has this provider (different id) – drop empty's copy.
       delete from auth.identities where id = id_row.id;
     else
       update auth.identities

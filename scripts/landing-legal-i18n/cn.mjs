@@ -1,17 +1,17 @@
 /** Simplified Chinese legal copy. */
 export default {
-  metaTitlePrivacy: "隐私政策 — My Password Vault",
+  metaTitlePrivacy: "隐私政策 – My Password Vault",
   metaDescriptionPrivacy:
-    "Skyface, LLC 的 My Password Vault 隐私政策 — 本地优先加密、仅密文同步与我们从不存储的内容。",
-  metaTitleTerms: "使用条款 — My Password Vault",
+    "Skyface, LLC 的 My Password Vault 隐私政策 – 本地优先加密、仅密文同步与我们从不存储的内容。",
+  metaTitleTerms: "使用条款 – My Password Vault",
   metaDescriptionTerms:
-    "Skyface, LLC 的 My Password Vault 使用条款 — 账户、购买、可接受使用与责任。",
+    "Skyface, LLC 的 My Password Vault 使用条款 – 账户、购买、可接受使用与责任。",
   legalPrivacyEyebrow: "隐私政策",
   legalPrivacyTitle: "My Password Vault 隐私政策",
   legalPrivacyIntro_html:
     '适用于 <strong>Skyface, LLC</strong>（「我们」）发布的 <strong>My Password Vault</strong>（「产品」），包括其 Web 应用及相关客户端。',
   legalPrivacyBody_html: `<h2>摘要</h2>
-        <p>My Password Vault 采用<strong>本地优先保险库</strong>设计：条目在离开您的设备之前即在本地加密。可选云同步仅存储与登录账户关联的<strong>密文</strong>——我们有意设计系统，使<strong>我们无法读取您解密后的密码</strong>。</p>
+        <p>My Password Vault 采用<strong>本地优先保险库</strong>设计：条目在离开您的设备之前即在本地加密。可选云同步仅存储与登录账户关联的<strong>密文</strong>––我们有意设计系统，使<strong>我们无法读取您解密后的密码</strong>。</p>
         <p>本政策说明信息类别、存储位置、合作伙伴依赖及责任范围，以便您了解我们承诺的内容，以及按设计或法律仍由您承担的部分。</p>
         <h2>1. 我们处理的数据及目的</h2>
         <ul>
@@ -35,7 +35,7 @@ export default {
         </ul>
         <p>上述供应商作为处理者或子处理者处理有限数据以运营产品；其条款亦适用。</p>
         <h2>4. 分析、广告与出售数据</h2>
-        <p>我们<strong>不出售个人信息</strong>，且<strong>不在</strong>保险库体验中投放第三方广告。我们亦不会故意买卖凭证列表——您的密码属于您。</p>
+        <p>我们<strong>不出售个人信息</strong>，且<strong>不在</strong>保险库体验中投放第三方广告。我们亦不会故意买卖凭证列表––您的密码属于您。</p>
         <h2>5. 备份与导出</h2>
         <p>您在本地创建的可选备份（离线 JSON 导出）由您控制。若将其附加至邮件或云盘，风险由您选择；我们无法保护您自愿复制到别处的副本。</p>
         <h2>6. 保留与账户删除</h2>
@@ -47,7 +47,7 @@ export default {
         <p>产品<strong>不面向 13 岁以下儿童</strong>（或当地适用的更低年龄门槛）。我们不会有意收集儿童个人信息。</p>
         <h2>9. 安全与您的责任</h2>
         <p>安全分层：浏览器密码学、HTTPS 传输 TLS、数据库访问控制。<strong>没有系统是完美的。</strong></p>
-        <p>您的责任包括选择强主密码、保护设备、妥善保管导出文件、丢失后验证认证器、防范钓鱼等。<strong>错误配置、恶意软件、钓鱼、密码复用、丢失认证器/备份</strong>或<strong>使用 HTTP 站点</strong>可能破坏良好设计——数据离开我们默认保护后，这些风险超出我们控制。</p>
+        <p>您的责任包括选择强主密码、保护设备、妥善保管导出文件、丢失后验证认证器、防范钓鱼等。<strong>错误配置、恶意软件、钓鱼、密码复用、丢失认证器/备份</strong>或<strong>使用 HTTP 站点</strong>可能破坏良好设计––数据离开我们默认保护后，这些风险超出我们控制。</p>
         <h2>10. Skyface 的保证与免责（摘要）</h2>
         <p><strong>我们承诺诚实与行业标准防护</strong>，包括围绕客户端加密与最小服务器知悉进行设计。</p>
         <ul>
@@ -76,7 +76,7 @@ export default {
           <h2>4. 方案、支付与退款</h2>
           <p>免费方案含有限密码条目数。<strong>一次性</strong>付费升级可在该账户解锁无限条目；价格于产品中显示（除非定价页变更，目前为 <strong>4.99 美元</strong>）。支付由 <strong>Stripe</strong> 处理；我们不存储完整卡号。购买一般为<strong>非订阅</strong>且为最终决定，除法律要求或我们酌情批准退款外。退款请求可发至 <a href="mailto:contact@skyface.com">contact@skyface.com</a>。</p>
           <h2>5. 可接受使用</h2>
-          <p>您同意仅将产品用于合法的个人或内部业务密码管理。不得滥用产品或基础设施——包括试图未经授权访问、干扰其他用户、抓取、为绕过安全而逆向工程服务，或利用产品违法。我们可在合理必要时暂停或终止访问。</p>
+          <p>您同意仅将产品用于合法的个人或内部业务密码管理。不得滥用产品或基础设施––包括试图未经授权访问、干扰其他用户、抓取、为绕过安全而逆向工程服务，或利用产品违法。我们可在合理必要时暂停或终止访问。</p>
           <h2>6. 您的数据与安全责任</h2>
           <p>产品设计为<strong>本地优先加密保险库</strong>。无主密码我们无法恢复或解密条目。您须负责设备安全、所创建备份及存储在产品外的导出。加密与云同步详见<a href="./privacy.html">隐私政策</a>。</p>
           <h2>7. 账户删除</h2>

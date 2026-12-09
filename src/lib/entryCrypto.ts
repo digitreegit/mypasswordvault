@@ -2,7 +2,7 @@
 //
 // Every sensitive entry field (site, url, username, password, notes, memo,
 // categoryId) is serialized to JSON and encrypted as a single AES-GCM blob
-// (`VaultEntry.enc`). Only `id` and `updatedAt` remain in plaintext — they are
+// (`VaultEntry.enc`). Only `id` and `updatedAt` remain in plaintext – they are
 // needed for sync (last-write-wins) and storage keys and reveal nothing.
 //
 // Legacy vaults stored most fields in plaintext with only the password

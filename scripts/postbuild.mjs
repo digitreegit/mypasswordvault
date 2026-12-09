@@ -10,7 +10,7 @@ const srcAssets = join(dist, "assets");
 const destAssets = join(dist, "app", "assets");
 
 if (!existsSync(srcAssets)) {
-  console.log("postbuild: no dist/assets — skip");
+  console.log("postbuild: no dist/assets – skip");
   process.exit(0);
 }
 

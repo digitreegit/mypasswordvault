@@ -109,23 +109,23 @@
   }
 
   var EN = {
-    metaTitle: "My Password Vault — Local-First Encrypted Password Manager",
+    metaTitle: "My Password Vault – Local-First Encrypted Password Manager",
     metaDescription:
       "Password manager with AES-GCM-256 encryption, TOTP 2FA, passkeys, and spreadsheet-simple editing. Your master password is not sent to our servers. Optional encrypted, ciphertext-only sync on web, iOS & Android.",
     metaKeywords:
       "password manager, encrypted password vault, local-first password manager, TOTP 2FA, passkey login, encrypted sync, spreadsheet password manager, password generator, Skyface",
-    metaTitleFaq: "FAQ — My Password Vault Password Manager",
+    metaTitleFaq: "FAQ – My Password Vault Password Manager",
     metaDescriptionFaq:
       "Answers about My Password Vault security, AES-GCM-256 encryption, master password, passkeys, TOTP 2FA, encrypted cloud sync, backups, pricing, and support.",
-    metaTitlePricing: "Pricing — My Password Vault PRO License",
+    metaTitlePricing: "Pricing – My Password Vault PRO License",
     metaDescriptionPricing:
       "My Password Vault pricing: free password manager tier plus a $4.99 one-time PRO lifetime license for unlimited entries, encrypted export, and premium features.",
-    metaTitlePrivacy: "Privacy Policy — My Password Vault",
+    metaTitlePrivacy: "Privacy Policy – My Password Vault",
     metaDescriptionPrivacy:
-      "Privacy Policy for My Password Vault by Skyface, LLC — local-first encryption, ciphertext-only sync, and what we never store.",
-    metaTitleTerms: "Terms of Use — My Password Vault",
+      "Privacy Policy for My Password Vault by Skyface, LLC – local-first encryption, ciphertext-only sync, and what we never store.",
+    metaTitleTerms: "Terms of Use – My Password Vault",
     metaDescriptionTerms:
-      "Terms of Use for My Password Vault by Skyface, LLC — accounts, purchases, acceptable use, and liability.",
+      "Terms of Use for My Password Vault by Skyface, LLC – accounts, purchases, acceptable use, and liability.",
     logoAria: "My Password Vault home",
     langAria: "Language",
     navHome: "Home",
@@ -140,17 +140,17 @@
     navSettings: "Settings",
     navLogOut: "Log out",
     heroEyebrow: "hassle-free password manager",
-    heroH1Line1: "Passwords you control.",
-    heroH1Line2: "Clarity you feel.",
+    heroH1Line1: "Edit like a spreadsheet.",
+    heroH1Line2: "Encrypt on your device.",
     heroLead_html:
-      "A local-first vault that works like a spreadsheet — fast edits, categories, one-tap copy — while\n          your secrets stay encrypted on-device. Optional sync stores <strong>only ciphertext</strong> in\n          your database; your master password is never sent to our servers.",
+      "Sites, usernames, and passwords sit in a grid you can search, sort, and copy in one click.\n          Each secret is sealed with AES-256 on your device first. Optional sync uploads\n          <strong>ciphertext only</strong> – your master password never leaves your device.",
     ctaGettingStarted: "Getting started",
     ctaPrivacyModel: "Are passwords on the server?",
     storyTitle: "What it is, at a glance",
-    storyDesc: "Four ideas. No jargon wall — just what you get.",
+    storyDesc: "Four ideas. No jargon wall – just what you get.",
     storyKickerSheet: "256-bit encryption",
     storyTitleSheet: "Simple as a spreadsheet.",
-    storyBodySheet: "Edit passwords like a sheet — sealed with AES-256.",
+    storyBodySheet: "Edit passwords like a sheet – sealed with AES-256.",
     storyKickerZk: "Zero-knowledge",
     storyTitleZk: "Nothing on the server.",
     storyBodyZk: "Only encrypted ciphertext syncs. Zero plaintext ever.",
@@ -160,7 +160,7 @@
     storyKickerPay: "Free to start",
     storyTitlePay: "Try it free. Upgrade once.",
     storyBodyPay:
-      "25 entries free, no card needed. Need more? Pay $4.99 once for PRO — not a subscription.",
+      "25 entries free, no card needed. Need more? Pay $4.99 once for PRO – not a subscription.",
     payStepFreeLabel: "Free",
     payStepFreeNote: "up to 25 entries",
     payStepProLabel: "PRO",
@@ -171,22 +171,22 @@
     storyLabelZk: "Zero-knowledge",
     storyLabelSync: "Web + mobile sync",
     storyLabelPay: "25 free · $4.99",
-    storyAriaSheet: "Simple as a spreadsheet — AES-256 sealed editing",
-    storyAriaZk: "Nothing on the server — zero-knowledge ciphertext only",
-    storyAriaSync: "Web and mobile sync — one account everywhere",
-    storyAriaPay: "Free for 25 entries, then one-time $4.99 for unlimited — no subscription",
+    storyAriaSheet: "Simple as a spreadsheet – AES-256 sealed editing",
+    storyAriaZk: "Nothing on the server – zero-knowledge ciphertext only",
+    storyAriaSync: "Web and mobile sync – one account everywhere",
+    storyAriaPay: "Free for 25 entries, then one-time $4.99 for unlimited – no subscription",
     featTitle: "Built for flow",
     featDesc:
-      "No vault-inside-vault navigation. One grid: site, URL, username, password, notes — edit inline,\n          expand rows for URL & memo, filter and sort. Categories keep teams and life buckets tidy.",
+      "No vault-inside-vault navigation. One grid: site, URL, username, password, notes – edit inline,\n          expand rows for URL & memo, filter and sort. Categories keep teams and life buckets tidy.",
     featCard1Title: "Spreadsheet brain, vault muscle",
     featCard1Body:
       "Type directly in the grid. Reveal or mask passwords per row or globally. Copy username or\n              password in one click; copied passwords auto-clear from the clipboard after 20 seconds.",
     featCard2Title: "Categories & search",
     featCard2Body:
-      "Drag to reorder folders in settings. Search spans site, URL, username, notes, memo, and\n              category — find the right row without hunting through menus.",
+      "Drag to reorder folders in settings. Search spans site, URL, username, notes, memo, and\n              category – find the right row without hunting through menus.",
     featCard3Title: "Strong passwords, fast",
     featCard3Body:
-      "Built-in generator with length and character-class controls, CSPRNG-backed generation, and\n              bias-mitigated modulo — then drop the result straight into the row.",
+      "Built-in generator with length and character-class controls, CSPRNG-backed generation, and\n              bias-mitigated modulo – then drop the result straight into the row.",
     zkTitle: "Are passwords stored on our servers?",
     zkLead:
       "No. My Password Vault is zero-knowledge: we never receive your master password or readable vault secrets. Encryption happens on your device first.",
@@ -197,18 +197,18 @@
       "Every entry password and TOTP secret is sealed with AES-256-GCM on your device first.",
     zkStep3Strong: "The cloud only sees ciphertext",
     zkStep3Span:
-      "Optional sync stores encrypted blobs. To us — and to anyone who breached the server — they are unreadable noise.",
+      "Optional sync stores encrypted blobs. To us – and to anyone who breached the server – they are unreadable noise.",
     zkStep4Strong: "Unlock happens only on your devices",
     zkStep4Span:
       "Another phone or browser downloads the blob, then you unlock locally with your master password or passkey.",
     zkNote_html:
-      "<strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you — because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.",
+      "<strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.",
     secTitle: 'Security that earns the name "vault"',
     secDesc:
       "Cryptography runs in your browser via the Web Crypto API. Data at rest in IndexedDB is encrypted;\n          the key material derived from your master password exists in memory only while unlocked.",
     secDerivTitle: "Key derivation & encryption",
     secDerivLead_html:
-      '<span class="mono">PBKDF2-SHA256</span> with a per-vault salt and\n              <strong>600,000 iterations</strong> stretches your master password into a 256-bit key. Entry\n              passwords and the TOTP secret are sealed with <span class="mono">AES-GCM-256</span> and a\n              random 12-byte IV per encryption — modern AEAD, not home-grown crypto.',
+      '<span class="mono">PBKDF2-SHA256</span> with a per-vault salt and\n              <strong>600,000 iterations</strong> stretches your master password into a 256-bit key. Entry\n              passwords and the TOTP secret are sealed with <span class="mono">AES-GCM-256</span> and a\n              random 12-byte IV per encryption – modern AEAD, not home-grown crypto.',
     secDiagram:
       "master password + salt\n        │\n  PBKDF2-SHA256 (600k)\n        ▼\n AES-GCM key (memory only)\n   ├── verifier (proves master password)\n   ├── TOTP secret\n   └── each entry password (own IV)",
     secNeverTitle: "What never gets stored",
@@ -218,34 +218,34 @@
     nw2Span: "Lives in memory for your session; discarded on lock or when you close the tab.",
     nw3Strong: "Server-side knowledge",
     nw3Span_html:
-      "Google or email sign-in only proves identity. Optional sync uploads the same ciphertext JSON you\n                    could export — never your master password or keys.",
-    syncTitle: "Optional sync — encrypted blobs, not trust",
+      "Google or email sign-in only proves identity. Optional sync uploads the same ciphertext JSON you\n                    could export – never your master password or keys.",
+    syncTitle: "Optional sync – encrypted blobs, not trust",
     syncDesc:
-      "When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password — or with Face ID, Touch ID, or device PIN if you’ve added a passkey.",
+      "When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password – or with Face ID, Touch ID, or device PIN if you’ve added a passkey.",
     syncC1Title: "Conflict handling",
     syncC1Body:
-      "Reconciliation uses vault metadata timestamps so the newest snapshot wins when merging local and\n              remote — predictable behavior for a personal vault.",
+      "Reconciliation uses vault metadata timestamps so the newest snapshot wins when merging local and\n              remote – predictable behavior for a personal vault.",
     syncC2Title: "Portable backups",
     syncC2Body:
-      "Export a JSON backup anytime from settings or the lock screen. Import replaces or restores a\n              device — ideal for migration or cold storage alongside sync.",
+      "Export a JSON backup anytime from settings or the lock screen. Import replaces or restores a\n              device – ideal for migration or cold storage alongside sync.",
     syncC3Title: "Auto-lock",
     syncC3Body:
       "Idle timeout (1–30 minutes or off) locks the vault automatically. Activity resets the timer so\n              brief walks away don’t leave rows exposed.",
     gsTitle: "Getting started",
     gsDesc:
-      "First launch walks you through a vault you actually own — no vendor password to forget on top of\n          your own.",
+      "First launch walks you through a vault you actually own – no vendor password to forget on top of\n          your own.",
     gsStep1Strong: "Sign in with Google or email",
-    gsStep1Span: "Identity for sync only — it doesn’t unlock your vault.",
+    gsStep1Span: "Identity for sync only – it doesn’t unlock your vault.",
     gsStep2Strong: "Create a strong master password",
-    gsStep2Span: "10+ characters. That’s all you need — your vault is ready right away.",
+    gsStep2Span: "10+ characters. That’s all you need – your vault is ready right away.",
     gsStep3Strong: "Add Face ID or Touch ID (optional)",
     gsStep3Span:
       "Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and recovery codes are optional extras.",
     gsStep4Strong: "Add rows like a sheet",
-    gsStep4Span: "Sites, passwords, categories — save and sync when you’re ready.",
+    gsStep4Span: "Sites, passwords, categories – save and sync when you’re ready.",
     landingPriceTitle: "Simple limits, one upgrade",
     landingPriceSubtitle:
-      "Start free with a generous entry cap, then unlock unlimited passwords with a single payment — no subscription.",
+      "Start free with a generous entry cap, then unlock unlimited passwords with a single payment – no subscription.",
     landingTierFree: "Free",
     landingFreeForever: "No monthly fee",
     landingFreeDesc: "For personal use and trying the product with full security features.",
@@ -258,11 +258,11 @@
       "When you reach 25 entries, adding new rows is paused until you upgrade or delete entries.",
     landingTierPaid: "PRO",
     landingMostPopular: "Most popular",
-    landingPaidOnce: "One-time USD 4.99 — no subscription",
+    landingPaidOnce: "One-time USD 4.99 – no subscription",
     landingPaidDesc: "Unlock unlimited password entries on this account forever.",
     landingPaidF1: "Unlimited password entries",
     landingPaidF2: "Everything in Free, plus:",
-    landingPaidF3: "One-time payment — no subscription",
+    landingPaidF3: "One-time payment – no subscription",
     landingPaidF4: "Permanent license on this account",
     landingCtaBuy: "Continue to secure checkout",
     landingSignInHint: "We use your Google or email account only to attach the license and encrypted vault.",
@@ -271,22 +271,22 @@
       "Quick answers about trust, day-to-day use, passkeys, backups, pricing, and how to reach us.",
     faqZk_sum: "Are my passwords stored on your servers?",
     faqZk_html:
-      "No. Your master password never leaves your device. Entries are encrypted on-device with AES-256-GCM before optional sync, so our servers only ever store ciphertext we cannot read. Google or email sign-in only identifies your account — it does not unlock your vault. If you lose your master password and recovery options, we cannot restore your data, because we never held the key.",
+      "No. Your master password never leaves your device. Entries are encrypted on-device with AES-256-GCM before optional sync, so our servers only ever store ciphertext we cannot read. Google or email sign-in only identifies your account – it does not unlock your vault. If you lose your master password and recovery options, we cannot restore your data, because we never held the key.",
     faq1_sum: "How does My Password Vault protect my data?",
     faq1_html:
       "Your entries are encrypted on your device before anything is synced, so the servers store ciphertext\n              rather than readable passwords, and your master password is not sent to us. Google or email sign-in is\n              used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong\n              master password and good device hygiene remain important on your side.",
     faq2_sum: "How do I use it? Will it feel simple day to day?",
     faq2_html:
-      "Sign in with Google or email and set a master password — your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
+      "Sign in with Google or email and set a master password – your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
     faq3_sum: "What is a passkey and how do I sign in?",
     faq3_html:
-      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN—the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
+      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
     faq4_sum: "What are the backup authenticator and recovery codes?",
     faq4_html:
       "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.",
     faq5_sum: "Is this free or paid?",
     faq5_html:
-      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account — no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
+      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account – no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
     faq6_sum: "What if I forget my master password?",
     faq6_html:
       "Nobody (including us) can recover your passwords without your master password. If you lose it you\n              must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup\n              files always require the same master password used when those backups were made.",
@@ -295,16 +295,16 @@
       "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted\n              export. Store it somewhere safe; you will still need the master password from the time of export\n              to open it.",
     faq8_sum: "Who do I contact if something goes wrong?",
     faq8_html:
-      'Email\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              for questions, bug reports, or feedback—we read incoming mail.',
+      'Email\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              for questions, bug reports, or feedback–we read incoming mail.',
     faq9_sum: "How do I sync the iOS app with my web vault?",
     faq9_html:
-      "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use\n              <strong>Sign in with Apple</strong> and want the same vault as on the web, you must choose\n              <strong>Share My Email</strong> when Apple asks—not <strong>Hide My Email</strong>. Hide My Email\n              creates a private relay address and a <strong>separate account</strong> that will not match a web\n              vault signed in with Google or your normal email. Easiest if you already use the web: tap\n              <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer\n              Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My\n              Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at\n              appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
+      "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use\n              <strong>Sign in with Apple</strong> and want the same vault as on the web, you must choose\n              <strong>Share My Email</strong> when Apple asks–not <strong>Hide My Email</strong>. Hide My Email\n              creates a private relay address and a <strong>separate account</strong> that will not match a web\n              vault signed in with Google or your normal email. Easiest if you already use the web: tap\n              <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer\n              Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My\n              Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at\n              appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
     ctaReadyTitle: "Ready when you are",
     ctaReadyLead:
       "Same tool for weekend admins and daily operators: fewer clicks, fewer tabs, more confidence that\n          your credentials never left encryption you control.",
     seoOverviewTitle: "A password manager built for clarity, not clutter",
     seoOverviewBody:
-      "My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only—we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.",
+      "My Password Vault is a local-first password manager for web, iPhone, and Android. Store site logins in an AES-GCM-256 encrypted vault with PBKDF2 key stretching, start with just a master password, and add an optional passkey or TOTP two-factor authentication when you want. Edit everything in a spreadsheet-style grid with categories, search, and one-click copy. Cloud sync is optional and uploads ciphertext only–we never receive your master password or decrypted secrets. Start free, then upgrade to PRO with a one-time license for unlimited entries and encrypted backup export.",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Use",
     footerCopy: "©{{year}} Skyface, LLC. All rights reserved.",
@@ -313,23 +313,23 @@
   };
 
   var KO = {
-    metaTitle: "My Password Vault — 로컬 우선 암호화 비밀번호 관리",
+    metaTitle: "My Password Vault – 로컬 우선 암호화 비밀번호 관리",
     metaDescription:
       "AES-GCM-256 암호화, TOTP 2FA, 패스키, 스프레드시트형 편집을 갖춘 비밀번호 관리자. 마스터 비밀번호는 당사 서버로 전송되지 않습니다. 웹·iOS·Android에서 선택형 암호문 전용 동기화.",
     metaKeywords:
       "비밀번호 관리자, 암호화 비밀번호 금고, 로컬 우선, TOTP 2FA, 패스키, 암호화 동기화, 스프레드시트형 비밀번호 관리, My Password Vault",
-    metaTitleFaq: "자주 묻는 질문 — My Password Vault",
+    metaTitleFaq: "자주 묻는 질문 – My Password Vault",
     metaDescriptionFaq:
       "My Password Vault 보안, AES-GCM-256 암호화, 마스터 비밀번호, 패스키, TOTP 2FA, 암호화 동기화, 백업, 요금, 지원에 대한 답변.",
-    metaTitlePricing: "요금제 — My Password Vault PRO",
+    metaTitlePricing: "요금제 – My Password Vault PRO",
     metaDescriptionPricing:
       "My Password Vault 요금: 무료 플랜과 $4.99 일회성 PRO 평생 라이선스(무제한 항목, 암호화 내보내기 등).",
-    metaTitlePrivacy: "개인정보 처리방침 — My Password Vault",
+    metaTitlePrivacy: "개인정보 처리방침 – My Password Vault",
     metaDescriptionPrivacy:
-      "Skyface, LLC My Password Vault 개인정보 처리방침 — 로컬 우선 암호화, 암호문만 동기화, 저장하지 않는 정보.",
-    metaTitleTerms: "이용약관 — My Password Vault",
+      "Skyface, LLC My Password Vault 개인정보 처리방침 – 로컬 우선 암호화, 암호문만 동기화, 저장하지 않는 정보.",
+    metaTitleTerms: "이용약관 – My Password Vault",
     metaDescriptionTerms:
-      "Skyface, LLC My Password Vault 이용약관 — 계정, 구매, 허용 사용 및 책임.",
+      "Skyface, LLC My Password Vault 이용약관 – 계정, 구매, 허용 사용 및 책임.",
     langAria: "언어 선택",
     navHome: "홈",
     navMenu: "메뉴",
@@ -343,10 +343,10 @@
     navSettings: "설정",
     navLogOut: "로그아웃",
     heroEyebrow: "부담 적은 패스워드 매니저",
-    heroH1Line1: "통제하는 비밀번호.",
-    heroH1Line2: "더 맑아지는 일상 보안.",
+    heroH1Line1: "스프레드시트처럼 편집하고,",
+    heroH1Line2: "기기에서 암호화합니다.",
     heroLead_html:
-      "로컬 우선 금고를 스프레드시트처럼 씁니다. 빠른 편집, 카테고리, 원탭 복사 — 비밀은 기기 안에서만 암호화됩니다. 선택한 동기화는 데이터베이스에 <strong>암호문만</strong> 저장합니다. 마스터 비밀번호는 당사 서버로 전송되지 않습니다.",
+      "사이트·아이디·비밀번호를 표처럼 넣고, 검색·정렬·원클릭 복사로 씁니다.\n          비밀은 기기에서 AES-256으로 먼저 밀봉됩니다. 동기화를 켜도 올라가는 것은\n          <strong>암호문뿐</strong>이고, 마스터 비밀번호는 기기를 떠나지 않습니다.",
     ctaGettingStarted: "시작하기",
     ctaPrivacyModel: "비밀번호가 서버에 저장되나요?",
     storyTitle: "한눈에 보는 My Password Vault",
@@ -363,7 +363,7 @@
     storyKickerPay: "무료로 시작",
     storyTitlePay: "무료로 써보고, 업그레이드는 한 번만.",
     storyBodyPay:
-      "25개까지 카드 없이 무료. 더 필요하면 $4.99 한 번 결제로 PRO — 구독이 아닙니다.",
+      "25개까지 카드 없이 무료. 더 필요하면 $4.99 한 번 결제로 PRO – 구독이 아닙니다.",
     payStepFreeLabel: "무료",
     payStepFreeNote: "최대 25개 항목",
     payStepProLabel: "PRO",
@@ -374,13 +374,13 @@
     storyLabelZk: "제로 널리지",
     storyLabelSync: "웹 + 앱 동기화",
     storyLabelPay: "25개 무료 · $4.99",
-    storyAriaSheet: "스프레드시트처럼 편집 — AES-256으로 밀봉",
-    storyAriaZk: "서버에는 아무것도 없음 — 제로 널리지 암호문만",
-    storyAriaSync: "웹과 모바일 동기화 — 한 계정으로 어디서나",
-    storyAriaPay: "25개까지 무료, 이후 $4.99 일회 결제로 무제한 — 구독 없음",
+    storyAriaSheet: "스프레드시트처럼 편집 – AES-256으로 밀봉",
+    storyAriaZk: "서버에는 아무것도 없음 – 제로 널리지 암호문만",
+    storyAriaSync: "웹과 모바일 동기화 – 한 계정으로 어디서나",
+    storyAriaPay: "25개까지 무료, 이후 $4.99 일회 결제로 무제한 – 구독 없음",
     featTitle: "흐름에 맞춘 설계",
     featDesc:
-      "금고 속의 금고 같은 이동이 없습니다. 한 그리드에 사이트, URL, 사용자명, 비밀번호, 메모까지 — 인라인 편집, URL·메모 확장 행, 필터·정렬. 카테고리로 일과 생활을 정리합니다.",
+      "금고 속의 금고 같은 이동이 없습니다. 한 그리드에 사이트, URL, 사용자명, 비밀번호, 메모까지 – 인라인 편집, URL·메모 확장 행, 필터·정렬. 카테고리로 일과 생활을 정리합니다.",
     featCard1Title: "스프레드시트 감각, 금고 수준 보안",
     featCard1Body:
       "그리드에 바로 입력합니다. 행마다 또는 전체로 비밀번호 표시/숨김. 사용자명·비밀번호를 한 번의 클립으로 복사하고, 복사된 비밀번호는 20초 후 클립보드에서 비웁니다.",
@@ -400,12 +400,12 @@
       "항목 비밀번호와 TOTP 비밀은 AES-256-GCM으로 기기에서 먼저 봉인됩니다.",
     zkStep3Strong: "클라우드에는 암호문만 올라갑니다",
     zkStep3Span:
-      "선택적 동기화는 암호화된 덩어리만 저장합니다. 저희에게 — 그리고 서버가 뚫려도 — 읽을 수 없는 난수입니다.",
+      "선택적 동기화는 암호화된 덩어리만 저장합니다. 저희에게 – 그리고 서버가 뚫려도 – 읽을 수 없는 난수입니다.",
     zkStep4Strong: "잠금 해제는 기기에서만 됩니다",
     zkStep4Span:
       "다른 폰·브라우저가 암호문을 내려받은 뒤, 마스터 비밀번호나 패스키로 그 기기에서 엽니다.",
     zkNote_html:
-      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊으면 저희가 금고를 대신 열어 드릴 수 없습니다 — 키를 갖고 있지 않기 때문입니다. 설정에서 패스키(Face ID·Touch ID·기기 PIN)를 추가해 두면 잠금을 해제할 두 번째 방법이 생깁니다.",
+      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊으면 저희가 금고를 대신 열어 드릴 수 없습니다 – 키를 갖고 있지 않기 때문입니다. 설정에서 패스키(Face ID·Touch ID·기기 PIN)를 추가해 두면 잠금을 해제할 두 번째 방법이 생깁니다.",
     secTitle: "‘금고’라는 이름에 걸맞은 보안",
     secDesc:
       "암호화는 브라우저 Web Crypto API에서 동작합니다. IndexedDB 저장 데이터는 암호화되고, 마스터 비밀번호에서 파생한 키 자료는 잠금 해제 중에만 메모리에 존재합니다.",
@@ -420,7 +420,7 @@
     nw3Strong: "서버가 알 수 있는 정보",
     nw3Span_html:
       "Google 또는 이메일 로그인은 본인 확인용입니다. 동기화는 내보내기와 같은 암호문 JSON만 올리며 마스터 비밀번호나 키는 포함하지 않습니다.",
-    syncTitle: "선택 동기화 — 신뢰가 아니라 암호화 덩어리",
+    syncTitle: "선택 동기화 – 신뢰가 아니라 암호화 덩어리",
     syncDesc:
       "로그인하면 금고가 암호화된 상태로 데이터베이스에 자동 동기화됩니다. 서버는 브라우저가 이미 가진 암호문만 보관합니다. 어느 기기에서든 마스터 비밀번호로 열고, 패스키를 추가했다면 Face ID·Touch ID·기기 PIN으로도 열 수 있습니다.",
     syncC1Title: "충돌 처리",
@@ -460,11 +460,11 @@
       "25개에 도달하면 새 행 추가가 일시 중지됩니다. 업그레이드하거나 항목을 삭제하세요.",
     landingTierPaid: "PRO",
     landingMostPopular: "가장 인기",
-    landingPaidOnce: "일회 USD 4.99 — 구독 없음",
+    landingPaidOnce: "일회 USD 4.99 – 구독 없음",
     landingPaidDesc: "이 계정에서 비밀번호 항목을 영구적으로 무제한으로 저장합니다.",
     landingPaidF1: "비밀번호 항목 무제한",
     landingPaidF2: "무료 플랜 포함, 추가로:",
-    landingPaidF3: "일회 결제 — 구독 없음",
+    landingPaidF3: "일회 결제 – 구독 없음",
     landingPaidF4: "이 계정에 영구 라이선스",
     landingCtaBuy: "안전한 결제 페이지로 이동",
     landingSignInHint: "Google 또는 이메일 계정은 라이선스와 암호화 금고를 연결하는 데만 사용됩니다.",
@@ -500,7 +500,7 @@
       '문의·버그·제안은 <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 보내 주세요.',
     faq9_sum: "iOS 앱과 웹 금고를 어떻게 동기화하나요?",
     faq9_html:
-      "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 로그인</strong>을 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다—<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
+      "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 로그인</strong>을 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다–<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
     ctaReadyTitle: "준비되면 시작하세요",
     ctaReadyLead:
       "주말 관리자든 매일 운영하든 같은 도구입니다. 클릭과 탭을 줄이고, 통제 가능한 암호화 안에 자격 증명을 두세요.",

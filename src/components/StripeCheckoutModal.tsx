@@ -271,7 +271,7 @@ export function StripeCheckoutModal({
                   </button>
                 </div>
               ) : null}
-              {/* Stripe requires an empty mount target — no child nodes. */}
+              {/* Stripe requires an empty mount target – no child nodes. */}
               <div ref={mountRef} className="min-h-[22rem] w-full" />
             </div>
           </div>

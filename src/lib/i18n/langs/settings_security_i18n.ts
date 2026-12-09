@@ -346,5 +346,5 @@ export const SETTINGS_SECURITY_IT: Record<string, string> = {
     "Questa passkey non si applica su questo sito (le passkey sono legate al sito di registrazione).",
 };
 
-/** @internal — documents expected key coverage for security panel locales */
+/** @internal – documents expected key coverage for security panel locales */
 export type SettingsSecurityKey = (typeof SECURITY_KEYS)[number];

@@ -272,7 +272,7 @@ export function kindFromHints(
   return "platform";
 }
 
-/** Enable PRF on the credential at registration (do not pass `eval` here — Chrome rejects it). */
+/** Enable PRF on the credential at registration (do not pass `eval` here – Chrome rejects it). */
 function prfEnableExtension() {
   return { prf: {} };
 }
@@ -288,14 +288,14 @@ function prfEvalExtension(prfSaltB64: string) {
 type RegisterStrategy = {
   enablePrf: boolean;
   attestation: boolean;
-  /** Evaluate PRF at creation so the output returns from create() (Android 14+/Chrome) — skips the second ceremony. */
+  /** Evaluate PRF at creation so the output returns from create() (Android 14+/Chrome) – skips the second ceremony. */
   prfEvalAtCreate?: boolean;
 };
 
 function registerStrategies(
   hints?: ("client-device" | "security-key" | "hybrid")[],
 ): RegisterStrategy[] {
-  // Phone / security-key: one create attempt — retries cause InvalidStateError after QR success.
+  // Phone / security-key: one create attempt – retries cause InvalidStateError after QR success.
   if (hints?.includes("hybrid") || hints?.includes("security-key")) {
     return [
       { enablePrf: false, attestation: false },

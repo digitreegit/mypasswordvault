@@ -45,7 +45,7 @@ export function notifyKeyboardShow(height: number): void {
   patchState({ open: true, inset: Math.max(inset, KEYBOARD_INSET_THRESHOLD_PX) });
 }
 
-/** Keyboard closed — only call from explicit hide events. */
+/** Keyboard closed – only call from explicit hide events. */
 export function notifyKeyboardHide(): void {
   window.clearTimeout(hideTimer);
   hideTimer = window.setTimeout(() => {

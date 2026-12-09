@@ -15,7 +15,7 @@ create policy "user_entitlements_select_own"
   on public.user_entitlements for select
   using (auth.uid() = user_id);
 
--- No insert/update/delete for authenticated users — service role bypasses RLS.
+-- No insert/update/delete for authenticated users – service role bypasses RLS.
 
 create or replace function public.handle_new_user_entitlement()
 returns trigger

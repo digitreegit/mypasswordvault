@@ -1,0 +1,11 @@
+---
+description: Use en dashes, never em dashes, in all copy and code comments
+alwaysApply: true
+---
+
+# Dash style
+
+Always use an en dash (`–`, U+2013), never an em dash (`—`, U+2014).
+
+Applies to UI copy, landing pages, i18n strings, docs, comments, and commit messages.
+When editing existing text that contains an em dash, replace it with an en dash.

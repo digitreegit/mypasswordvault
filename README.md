@@ -14,7 +14,7 @@
 - 자동 잠금 (기본 5분 비활성) + 페이지 닫을 때 메모리 키 폐기
 - 복사된 비밀번호는 20초 후 클립보드에서 자동 제거
 - 로그인 시 **Supabase**에 동일한 암호문 JSON(백업과 같은 형식)을 동기화해 여러 기기·브라우저에서 사용 가능(마스터 비밀번호·파생 키는 여전히 서버에 없음)
-- 서버는 **평문 비밀번호나 마스터 비밀번호를 받지 않음** — 로그인은 Supabase Auth **Google**만 담당
+- 서버는 **평문 비밀번호나 마스터 비밀번호를 받지 않음** – 로그인은 Supabase Auth **Google**만 담당
 
 ## 보안 모델
 
@@ -107,8 +107,8 @@ npm run cap:android   # Android Studio
 ## 폴더 구조
 
 ```
-index.html              루트 랜딩(마케팅) — 빌드 시 dist/index.html
-app/index.html          React SPA 진입 — 빌드 시 dist/app/index.html (base: /app/)
+index.html              루트 랜딩(마케팅) – 빌드 시 dist/index.html
+app/index.html          React SPA 진입 – 빌드 시 dist/app/index.html (base: /app/)
 landing/index.html      개발용 참고; 배포 시 루트로 리다이렉트만 (원본 랜딩은 루트 index.html)
 supabase/
   config.toml                      Edge Function JWT 설정

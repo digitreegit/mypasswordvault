@@ -11,7 +11,7 @@ export function isLocalDevHost(hostname: string): boolean {
   return hostname === "localhost" || hostname === "127.0.0.1";
 }
 
-/** WebAuthn RP ID must be a domain name — IP literals (e.g. 127.0.0.1) are rejected by Chrome. */
+/** WebAuthn RP ID must be a domain name – IP literals (e.g. 127.0.0.1) are rejected by Chrome. */
 export function isIpLiteralHost(hostname: string): boolean {
   return /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname) || hostname.includes(":");
 }
@@ -54,7 +54,7 @@ export function canonicalAppUrl(): string {
   return `${base}${CANONICAL_APP_PATH}`;
 }
 
-/** Stripe may still redirect to site root if PUBLIC_APP_URL omits `/app` — send checkout returns to the vault app. */
+/** Stripe may still redirect to site root if PUBLIC_APP_URL omits `/app` – send checkout returns to the vault app. */
 export function redirectCheckoutReturnToApp(): boolean {
   if (typeof window === "undefined") return false;
   const path = window.location.pathname.replace(/\/$/, "") || "/";

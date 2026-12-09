@@ -12,7 +12,7 @@ import { getNativePlatform, isNativeApp } from "./platform";
 let initialized = false;
 let pluginKeyboardHeight = 0;
 
-/** Pin the document — iOS WKWebView shifts scroll offset when the keyboard opens. */
+/** Pin the document – iOS WKWebView shifts scroll offset when the keyboard opens. */
 function pinDocumentScroll(): void {
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
@@ -88,7 +88,7 @@ export async function initNativeKeyboard(): Promise<void> {
     await Keyboard.setScroll({ isDisabled: true });
   } catch (e) {
     console.error(
-      "Keyboard plugin unavailable — run npm run cap:sync so CapacitorKeyboard is linked in Xcode",
+      "Keyboard plugin unavailable – run npm run cap:sync so CapacitorKeyboard is linked in Xcode",
       e,
     );
   }

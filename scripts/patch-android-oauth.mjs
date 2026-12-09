@@ -12,7 +12,7 @@ const manifestPath = join(
 const scheme = "com.skyface.mypasswordvault";
 
 if (!existsSync(manifestPath)) {
-  console.log("patch-android-oauth: AndroidManifest.xml not found — skip");
+  console.log("patch-android-oauth: AndroidManifest.xml not found – skip");
   process.exit(0);
 }
 
@@ -31,7 +31,7 @@ const intentFilter = `
             </intent-filter>`;
 
 if (!xml.includes("<activity")) {
-  console.log("patch-android-oauth: unexpected manifest — edit manually");
+  console.log("patch-android-oauth: unexpected manifest – edit manually");
   process.exit(1);
 }
 

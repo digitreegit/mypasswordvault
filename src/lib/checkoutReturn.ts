@@ -103,7 +103,7 @@ export function captureCheckoutReturnFromUrl() {
   if (sessionId) rememberCheckoutSessionId(sessionId);
 }
 
-/** After Stripe payment, land on the vault list — not settings/pricing. */
+/** After Stripe payment, land on the vault list – not settings/pricing. */
 export function goToVaultMainAfterCheckout() {
   if (typeof window === "undefined") return;
   const route = window.location.hash.split("?")[0] || "#/";

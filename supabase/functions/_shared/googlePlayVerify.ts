@@ -211,7 +211,7 @@ export async function verifyGooglePurchase(
 
 /**
  * Tell Google the purchase was fulfilled so Play will not auto-refund after ~3 days.
- * Safe to call when already acknowledged. Does not throw — callers treat failure as non-fatal
+ * Safe to call when already acknowledged. Does not throw – callers treat failure as non-fatal
  * after PRO has already been granted.
  */
 export async function acknowledgeGooglePurchase(

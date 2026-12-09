@@ -25,7 +25,7 @@ export interface StoredPasskey {
   createdAt: number;
   /** User-facing label chosen during setup (e.g. "Touch ID", "Security key"). */
   label?: string;
-  /** Registration method — used to hide duplicate add options in Settings. */
+  /** Registration method – used to hide duplicate add options in Settings. */
   kind?: PasskeyKind;
   /** WebAuthn `user.name` saved on the device (shown in OS passkey prompts). */
   webAuthnName?: string;
@@ -89,7 +89,7 @@ export interface VaultMeta {
    * snapshot the names are encrypted into `categoriesEnc` instead.
    */
   categories?: VaultCategory[];
-  /** AES-GCM blob (base64) of the categories array — encrypted-at-rest form. */
+  /** AES-GCM blob (base64) of the categories array – encrypted-at-rest form. */
   categoriesEnc?: string;
   /** UI language (plaintext; not secret). */
   locale?: Locale;

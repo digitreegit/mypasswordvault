@@ -1,11 +1,11 @@
 /** Japanese legal copy. */
 export default {
-  metaTitlePrivacy: "プライバシーポリシー — My Password Vault",
+  metaTitlePrivacy: "プライバシーポリシー – My Password Vault",
   metaDescriptionPrivacy:
-    "Skyface, LLC による My Password Vault プライバシーポリシー — ローカル優先暗号化、暗号文のみの同期、保存しない情報。",
-  metaTitleTerms: "利用規約 — My Password Vault",
+    "Skyface, LLC による My Password Vault プライバシーポリシー – ローカル優先暗号化、暗号文のみの同期、保存しない情報。",
+  metaTitleTerms: "利用規約 – My Password Vault",
   metaDescriptionTerms:
-    "Skyface, LLC による My Password Vault 利用規約 — アカウント、購入、許容される利用、責任。",
+    "Skyface, LLC による My Password Vault 利用規約 – アカウント、購入、許容される利用、責任。",
   legalPrivacyEyebrow: "プライバシーポリシー",
   legalPrivacyTitle: "My Password Vault プライバシーポリシー",
   legalPrivacyIntro_html:
@@ -47,7 +47,7 @@ export default {
         <p>本製品は<strong>13 歳未満の児童</strong>（または現地で適用される年齢未満）を対象としていません。児童の個人情報を故意に収集しません。</p>
         <h2>9. セキュリティとお客様の責任</h2>
         <p>セキュリティは多層化：ブラウザ暗号、HTTPS 利用時の TLS、データベースアクセス制御。<strong>完璧なシステムはありません。</strong></p>
-        <p>強力なマスターパスワード、端末保護、エクスポート管理、紛失後の認証アプリ確認、フィッシング対策等がお客様の責任です。<strong>誤設定、マルウェア、フィッシング、パスワード再利用、認証アプリ/バックアップ紛失</strong>、<strong>HTTP サイトの利用</strong>は設計を無効化し得ます——デフォルト保護を離れたデータについては当社の管理外です。</p>
+        <p>強力なマスターパスワード、端末保護、エクスポート管理、紛失後の認証アプリ確認、フィッシング対策等がお客様の責任です。<strong>誤設定、マルウェア、フィッシング、パスワード再利用、認証アプリ/バックアップ紛失</strong>、<strong>HTTP サイトの利用</strong>は設計を無効化し得ます––デフォルト保護を離れたデータについては当社の管理外です。</p>
         <h2>10. Skyface の保証と免責（要約）</h2>
         <p><strong>当社は誠実さと業界標準の保護</strong>、特にクライアント側暗号化と最小サーバー知識設計を約束します。</p>
         <ul>

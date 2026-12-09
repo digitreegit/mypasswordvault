@@ -21,7 +21,7 @@ const bodyTop = (page, navInner) => `  <body data-landing-page="${page}">
       Absolute paths like <code>/app/</code> do not work from disk. Run
       <code>npm run dev</code> in this project folder, then use
       <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>
-      — <strong>Sign In</strong> links below switch to the dev server while this page stays on
+      – <strong>Sign In</strong> links below switch to the dev server while this page stays on
       <code>file://</code>.
     </div>
     <script>
@@ -109,8 +109,8 @@ const TERMS_HTML = `
           <h2>2. Not professional advice</h2>
           <p>
             Materials about the Product describe security concepts in general terms. They are <strong>not legal, financial, or
-            compliance advice</strong>. <strong>You</strong> are responsible for how you use the Product—including keeping your
-            master password, passkey, and recovery materials secure—and for deciding whether the Product meets your personal or
+            compliance advice</strong>. <strong>You</strong> are responsible for how you use the Product–including keeping your
+            master password, passkey, and recovery materials secure–and for deciding whether the Product meets your personal or
             organizational needs and any regulatory obligations that apply to you. <strong>We</strong> (Skyface, LLC) select,
             contract with, and remain responsible for the third‑party infrastructure we use to operate the Product (including
             authentication, cloud sync, payments, and hosting), subject to the limitations in these Terms.
@@ -134,7 +134,7 @@ const TERMS_HTML = `
           <h2>5. Acceptable use</h2>
           <p>
             You agree to use the Product only for lawful personal or internal business password management. You may not misuse the
-            Product or infrastructure—including attempting unauthorized access, interfering with other users, scraping, reverse
+            Product or infrastructure–including attempting unauthorized access, interfering with other users, scraping, reverse
             engineering the service to bypass security, or using the Product to violate applicable law. We may suspend or terminate
             access where reasonably necessary to protect users or systems.
           </p>
@@ -267,7 +267,7 @@ const pricingBody = readFileSync(join(root, ".tmp-landing-pricing-body.html"), "
 writeFileSync(
   join(pub, "faq.html"),
   head(
-    "FAQ — My Password Vault Password Manager",
+    "FAQ – My Password Vault Password Manager",
     "Answers about My Password Vault security, encryption, passkeys, TOTP 2FA, encrypted sync, backups, pricing, and support.",
     "/faq.html",
     `${buildFaqPageSchemaScript()}\n`,
@@ -283,7 +283,7 @@ writeFileSync(
 writeFileSync(
   join(pub, "pricing.html"),
   head(
-    "Pricing — My Password Vault PRO License",
+    "Pricing – My Password Vault PRO License",
     "My Password Vault pricing: free password manager tier plus a $4.99 one-time PRO lifetime license for unlimited entries and encrypted export.",
     "/pricing.html",
   ) +
@@ -300,8 +300,8 @@ const privacyInner = readFileSync(join(root, ".tmp-privacy-main.html"), "utf8");
 writeFileSync(
   join(pub, "privacy.html"),
   head(
-    "Privacy Policy — My Password Vault",
-    "Privacy Policy for My Password Vault by Skyface, LLC — local-first encryption, ciphertext-only sync, and what we never store.",
+    "Privacy Policy – My Password Vault",
+    "Privacy Policy for My Password Vault by Skyface, LLC – local-first encryption, ciphertext-only sync, and what we never store.",
     "/privacy.html",
   ) +
     "\n" +
@@ -315,8 +315,8 @@ writeFileSync(
 writeFileSync(
   join(pub, "terms.html"),
   head(
-    "Terms of Use — My Password Vault",
-    "Terms of Use for My Password Vault by Skyface, LLC — accounts, purchases, acceptable use, and liability.",
+    "Terms of Use – My Password Vault",
+    "Terms of Use for My Password Vault by Skyface, LLC – accounts, purchases, acceptable use, and liability.",
     "/terms.html",
   ) +
     "\n" +

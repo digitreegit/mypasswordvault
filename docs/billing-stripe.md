@@ -41,7 +41,7 @@ SQL Editor에서 **순서대로** 실행:
 
 1. `20260513120000_user_vaults.sql`
 2. `20260515180000_user_entitlements.sql`
-3. `20260526160000_data_api_grants.sql` (Data API `GRANT` — 2026년 이후 프로젝트에 필요)
+3. `20260526160000_data_api_grants.sql` (Data API `GRANT` – 2026년 이후 프로젝트에 필요)
 4. `20260602120000_admin_billing.sql` (관리자 대시보드: 구매 금액, 환불, 컴플레인)
 
 신규 가입 사용자는 `user_entitlements` 행이 트리거로 자동 생성됩니다.
@@ -140,7 +140,7 @@ VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...   # Stripe Dashboard → Developers → 
 | 증상 | 확인 |
 |------|------|
 | Checkout 시작 실패 | Edge Function 로그, `STRIPE_SECRET_KEY`, 사용자 JWT(로그인 여부) |
-| 모달에 “Could not start checkout” | dev 콘솔에 `(reason)` 표시 — `no_publishable_key`면 `.env`에 `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...` 추가 후 dev 서버 재시작 |
+| 모달에 “Could not start checkout” | dev 콘솔에 `(reason)` 표시 – `no_publishable_key`면 `.env`에 `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...` 추가 후 dev 서버 재시작 |
 | Embedded checkout 빈 화면 | `STRIPE_SECRET_KEY`와 `STRIPE_PUBLISHABLE_KEY` 모드(test/live) 일치 여부 |
 | 결제했는데 FREE 유지 | Webhook delivery 로그, `STRIPE_WEBHOOK_SECRET`, `user_entitlements` RLS/grants |
 | 결제 후 404 | `PUBLIC_APP_URL`이 실제 앱 URL과 일치하는지 (`/app` 경로) |

@@ -9,7 +9,7 @@ const nestedHtml = join(dist, "app", "index.html");
 const rootHtml = join(dist, "index.html");
 
 if (!existsSync(nestedHtml)) {
-  console.log("capacitor-postbuild: no dist-capacitor/app/index.html — skip");
+  console.log("capacitor-postbuild: no dist-capacitor/app/index.html – skip");
   process.exit(0);
 }
 
@@ -17,7 +17,7 @@ copyFileSync(nestedHtml, rootHtml);
 rmSync(join(dist, "app"), { recursive: true, force: true });
 
 let html = readFileSync(rootHtml, "utf8");
-// Capacitor loads index at webDir root — rewrite /app/-style parent paths.
+// Capacitor loads index at webDir root – rewrite /app/-style parent paths.
 html = html.replace(/\.\.\/assets\//g, "./assets/");
 html = html.replace(/\.\.\/favicon\.png/g, "./favicon.png");
 html = html.replace(/\.\.\/manifest\.webmanifest/g, "./manifest.webmanifest");

@@ -1,17 +1,17 @@
 # Mobile apps (iOS & Android)
 
-Capacitor wraps the same React vault app. **Account identity** is Supabase Auth (`user.id` + email). **Vault data** is `user_vaults` (encrypted backup JSON). **PRO license** is `user_entitlements.licensed` — same row whether the user pays on **web (Stripe)** or **App Store / Play (IAP)**.
+Capacitor wraps the same React vault app. **Account identity** is Supabase Auth (`user.id` + email). **Vault data** is `user_vaults` (encrypted backup JSON). **PRO license** is `user_entitlements.licensed` – same row whether the user pays on **web (Stripe)** or **App Store / Play (IAP)**.
 
 ## Git workflow (solo)
 
 You do **not** need separate PRs or branches. Commit phases on `main` (or one long-lived `mobile` branch if you prefer). This doc tracks Phase 1–4 checklist.
 
-## Phase 1 — Store shells (iOS + Android)
+## Phase 1 – Store shells (iOS + Android)
 
 | Task | Status |
 |------|--------|
 | Capacitor iOS (`ios/`) | Done |
-| Capacitor Android (`android/`) | Done — `npm run cap:android`, see `docs/android-play-store.md` |
+| Capacitor Android (`android/`) | Done – `npm run cap:android`, see `docs/android-play-store.md` |
 | OAuth deep link `com.skyface.mypasswordvault://auth/callback` | iOS patch script; Android `patch-android-oauth.mjs` |
 | `npm run cap:sync` / `cap:ios` / `cap:android` | package.json |
 | Native: no Stripe card UI (`usesStoreBilling()`) | `src/lib/platform.ts` |
@@ -34,7 +34,7 @@ com.skyface.mypasswordvault://auth/callback
 
 Production build: set `.env` with `VITE_SUPABASE_*`, then `npm run cap:sync` before Archive / AAB.
 
-## Phase 2 — IAP + server verify
+## Phase 2 – IAP + server verify
 
 | Task | Status |
 |------|--------|
@@ -69,7 +69,7 @@ Secrets (production):
 | `GOOGLE_PLAY_PACKAGE_NAME` | Same as applicationId |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Play Developer API service account |
 
-**Dev only** (never in production): `STORE_VERIFY_DEV_BYPASS=1` **and** `DENO_ENV=development` — client sends `verification_data: "dev_ok"` from `devGrantStoreLicense()` when the native bridge is missing.
+**Dev only** (never in production): `STORE_VERIFY_DEV_BYPASS=1` **and** `DENO_ENV=development` – client sends `verification_data: "dev_ok"` from `devGrantStoreLicense()` when the native bridge is missing.
 
 Client-supplied JWS payloads are only transaction lookup hints. Apple Server API lookup is mandatory; unsigned Sandbox/Xcode payloads and missing API credentials fail closed. Test real sandbox purchases before releasing the updated function.
 
@@ -83,7 +83,7 @@ In Xcode, add the **In-App Purchase** capability. Create product `com.skyface.my
 
 Until `store.initialize` succeeds, pricing UI shows **storeBridgePending** and allows **dev grant** in `import.meta.env.DEV` only.
 
-## Phase 3 — Mobile UX
+## Phase 3 – Mobile UX
 
 | Task | Notes |
 |------|--------|
@@ -92,7 +92,7 @@ Until `store.initialize` succeeds, pricing UI shows **storeBridgePending** and a
 | `@capacitor/preferences` / Keychain | Session prefs |
 | Universal Links / App Links | Optional Stripe/OAuth https returns |
 
-## Phase 4 — Polish
+## Phase 4 – Polish
 
 | Task | Notes |
 |------|--------|

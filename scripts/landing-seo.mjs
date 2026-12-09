@@ -7,7 +7,7 @@ export const OG_IMAGE_URL = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
-  "My Password Vault — local-first encrypted password manager for web, iOS, and Android";
+  "My Password Vault – local-first encrypted password manager for web, iOS, and Android";
 
 /** Public marketing pages included in sitemap.xml (SPA /app/ excluded). */
 export const SITEMAP_PAGES = [
@@ -23,7 +23,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "Are my passwords stored on your servers?",
     answer:
-      "No. Your master password never leaves your device. Entries are encrypted on-device with AES-256-GCM before optional sync, so our servers only ever store ciphertext we cannot read. Google or email sign-in only identifies your account — it does not unlock your vault. If you lose your master password and recovery options, we cannot restore your data, because we never held the key.",
+      "No. Your master password never leaves your device. Entries are encrypted on-device with AES-256-GCM before optional sync, so our servers only ever store ciphertext we cannot read. Google or email sign-in only identifies your account – it does not unlock your vault. If you lose your master password and recovery options, we cannot restore your data, because we never held the key.",
   },
   {
     question: "How does My Password Vault protect my data?",
@@ -33,12 +33,12 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How do I use it? Will it feel simple day to day?",
     answer:
-      "Sign in with Google or email and set a master password — your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
+      "Sign in with Google or email and set a master password – your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
   },
   {
     question: "What is a passkey and how do I sign in?",
     answer:
-      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN—the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
+      "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
   },
   {
     question: "What are the backup authenticator and recovery codes?",
@@ -48,12 +48,12 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How do I sync the iOS app with my web vault?",
     answer:
-      "Cloud sync is tied to your sign-in account, not your device. On iOS, if you use Sign in with Apple and want the same vault as on the web, you must choose Share My Email when Apple asks—not Hide My Email. Hide My Email creates a private relay address and a separate account that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap Continue with Google on iOS with the same email. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login.",
+      "Cloud sync is tied to your sign-in account, not your device. On iOS, if you use Sign in with Apple and want the same vault as on the web, you must choose Share My Email when Apple asks–not Hide My Email. Hide My Email creates a private relay address and a separate account that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap Continue with Google on iOS with the same email. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login.",
   },
   {
     question: "Is this free or paid?",
     answer:
-      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your account — no subscription. See Plans and pricing for checkout.",
+      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your account – no subscription. See Plans and pricing for checkout.",
   },
   {
     question: "What if I forget my master password?",
@@ -68,7 +68,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "Who do I contact if something goes wrong?",
     answer:
-      "Email contact@skyface.com for questions, bug reports, or feedback—we read incoming mail.",
+      "Email contact@skyface.com for questions, bug reports, or feedback–we read incoming mail.",
   },
 ];
 
@@ -113,6 +113,7 @@ export function buildLandingHead({ title, description, canonicalPath, extraHead 
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
     <link rel="stylesheet" href="./landing-site.css" />
 ${extraHead}  </head>`;
 }

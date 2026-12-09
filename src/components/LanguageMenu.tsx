@@ -13,8 +13,8 @@ interface Props {
   align?: "left" | "right";
   className?: string;
   /**
-   * `globe` — icon-only trigger (default).
-   * `compact` — current language label + Heroicons chevron (e.g. pricing bar).
+   * `globe` – icon-only trigger (default).
+   * `compact` – current language label + Heroicons chevron (e.g. pricing bar).
    */
   appearance?: "globe" | "compact";
   /** Override trigger button classes (e.g. vault header icon row). */

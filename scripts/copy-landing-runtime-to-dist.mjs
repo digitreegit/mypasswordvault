@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 if (!existsSync(dist)) {
-  console.log("copy-landing-runtime: dist/ missing — skip");
+  console.log("copy-landing-runtime: dist/ missing – skip");
   process.exit(0);
 }
 

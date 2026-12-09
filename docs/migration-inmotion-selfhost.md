@@ -29,7 +29,7 @@
 | 전역 `FUNCTIONS_VERIFY_JWT=false`가 안전한가 | **안전.** 8개 함수가 모두 자체 인증함: 사용자 함수는 `auth.getUser()`, `stripe-webhook`은 Stripe 서명, `send-auth-email`은 웹훅 서명, `send-password-reset`은 원래 공개 + DB 스로틀 | `supabase/functions/*/index.ts` |
 | 유저 계정·비밀번호 해시 | DB 덤프에 `auth.users` 포함 → 그대로 옮겨짐 | [Restore from platform](https://supabase.com/docs/guides/self-hosting/restore-from-platform) |
 | 기존 로그인 세션 유지 | 클라우드의 **레거시 JWT secret**을 그대로 쓰면 유지. 다르면 최악의 경우 1회 재로그인 (볼트 데이터는 그대로) | [Migrating auth users](https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects) |
-| 모바일 OAuth 딥링크 | `com.skyface.mypasswordvault://auth/callback` — 변경 없음 | `src/lib/platform.ts` |
+| 모바일 OAuth 딥링크 | `com.skyface.mypasswordvault://auth/callback` – 변경 없음 | `src/lib/platform.ts` |
 | 패스키 / 앱 연동 | `mypasswordvault.app/.well-known/*` (프론트 도메인). 프론트 이전 시 같은 파일·같은 Content-Type 유지 필요 | `public/.well-known/`, `vercel.json` |
 
 ---
@@ -48,7 +48,7 @@
 - [ ] Dashboard → Authentication 설정 전부 기록 (스크린샷)
   - Site URL, Redirect URLs (최소: `https://mypasswordvault.app/app/`, `com.skyface.mypasswordvault://auth/callback`)
   - Google: Client ID / Secret
-  - Apple: Services ID, Team ID, Key ID, `.p8` 기반 client secret (만료일 기록 — 6개월마다 갱신)
+  - Apple: Services ID, Team ID, Key ID, `.p8` 기반 client secret (만료일 기록 – 6개월마다 갱신)
   - 이메일: Send Email Hook URL / secret, 이메일 확인 여부, 비밀번호 정책
   - JWT 만료 시간
 - [ ] Edge Functions 시크릿 값 확보 (Dashboard → Edge Functions → Secrets). 셀프호스팅 `functions` 서비스 환경변수로 옮길 목록:
@@ -77,9 +77,9 @@
 
 ## 2. VPS 준비
 
-- [x] InMotion Self-Managed VPS 4 vCPU / 8GB 주문 (2026-11-03, 3년, AMP 계정 hoyong@gmail.com, 갱신 2029-11-03 $611.64) — Ubuntu 24.04, 패널 없음
+- [x] InMotion Self-Managed VPS 4 vCPU / 8GB 주문 (2026-11-03, 3년, AMP 계정 hoyong@gmail.com, 갱신 2029-11-03 $611.64) – Ubuntu 24.04, 패널 없음
 - [x] 보안 기본 설정 (2026-11-03)
-  - [x] 사용자 `deploy` (sudo NOPASSWD, `wheel` 그룹 — InMotion sshd는 `AllowGroups wheel`만 허용), 키 로그인만, root 로그인·비밀번호 로그인 꺼짐, `MaxAuthTries 3`
+  - [x] 사용자 `deploy` (sudo NOPASSWD, `wheel` 그룹 – InMotion sshd는 `AllowGroups wheel`만 허용), 키 로그인만, root 로그인·비밀번호 로그인 꺼짐, `MaxAuthTries 3`
     - Mac: `ssh mpv-vps` (`~/.ssh/config`, 키 `~/.ssh/inmotion_vps`)
     - 원본 백업: `/etc/ssh/sshd_config.bak-2026-11-03`
   - [x] 방화벽: iptables `INPUT DROP` 기본, 22/80/443 + InMotion 사무실 대역(216.54.31.80/29)만 허용, IPv6도 기본 차단. `netfilter-persistent`로 저장 (원본: `/etc/iptables/rules.v4.bak-inmotion`)
@@ -210,17 +210,17 @@ psql --single-transaction --variable ON_ERROR_STOP=1 \
 - [ ] Google 로그인, Apple 로그인 (웹)
 - [ ] **기존 계정**으로 로그인 → 마스터 비밀번호로 볼트 열림 → 클라우드 싱크된 항목 그대로 보임
 - [ ] 항목 추가·수정 → 다른 브라우저에서 싱크 확인
-- [x] Stripe 테스트 결제 → `user_entitlements` 반영 → PRO 표시 (2026-11-04 실결제 $4.99 → admin-api refund로 환불, 스테이징 licensed=false/refunded 확인. 이 결제의 웹훅은 호스팅으로 가서 실패·재시도됨 — 무시)
+- [x] Stripe 테스트 결제 → `user_entitlements` 반영 → PRO 표시 (2026-11-04 실결제 $4.99 → admin-api refund로 환불, 스테이징 licensed=false/refunded 확인. 이 결제의 웹훅은 호스팅으로 가서 실패·재시도됨 – 무시)
 - 2026-11-04 13:50경 VPS 전체가 수 분간 무응답(SSH·HTTPS·ping). 재부팅 없음, 메모리 여유, `systemd-journald Watchdog timeout` → 호스트 쪽 디스크 I/O 정지로 추정. 컷오버 전에 외부 업타임 모니터(예: UptimeRobot으로 `/auth/v1/health`) 걸어 두고, 반복되면 InMotion에 문의
-- [x] 계정 삭제 (테스트 계정) — auth.users/identities/user_vaults/user_entitlements 모두 0
-- [x] admin-api (관리자 이메일로) — 관리자(hoyong@gmail.com, 처음엔 skyface로 테스트 후 변경·재확인): check_admin/stats/list 200, 일반 사용자: stats 403, 토큰 없음: 401
-- [x] `apikey` 없는 요청이 401로 막히는지, `/rest/v1/` 루트가 publishable 키로 안 열리는지 — 키 없음 401, 루트 403, 익명 조회 `[]`
+- [x] 계정 삭제 (테스트 계정) – auth.users/identities/user_vaults/user_entitlements 모두 0
+- [x] admin-api (관리자 이메일로) – 관리자(hoyong@gmail.com, 처음엔 skyface로 테스트 후 변경·재확인): check_admin/stats/list 200, 일반 사용자: stats 403, 토큰 없음: 401
+- [x] `apikey` 없는 요청이 401로 막히는지, `/rest/v1/` 루트가 publishable 키로 안 열리는지 – 키 없음 401, 루트 403, 익명 조회 `[]`
 - 남은 항목(Google/Apple 로그인, 기존 계정 로그인·볼트 열기, 다른 브라우저 싱크)은 OAuth 콜백과 최신 덤프가 필요해서 **컷오버 직후 9단계에서** 확인
 
 ## 7. 프론트 Cloudflare Pages 이전
 
 - [x] GitHub 연결, 빌드 명령 `npm run build`, 출력 `dist` (2026-11-04, Cloudflare 계정 hoyong@skyface.com, 프로젝트 `mypasswordvault`, 프로덕션 브랜치 `main` → `mypasswordvault.pages.dev`)
-- [x] 빌드 환경변수: `VITE_SUPABASE_URL=https://auth.mypasswordvault.app`, `VITE_SUPABASE_ANON_KEY`(publishable), `NODE_VERSION=22`. `VITE_STRIPE_PUBLISHABLE_KEY`는 서버(`STRIPE_PUBLISHABLE_KEY`)가 우선이라 넣지 않음 — 로컬 `.env` 값은 `pk_test`라 복사 금지
+- [x] 빌드 환경변수: `VITE_SUPABASE_URL=https://auth.mypasswordvault.app`, `VITE_SUPABASE_ANON_KEY`(publishable), `NODE_VERSION=22`. `VITE_STRIPE_PUBLISHABLE_KEY`는 서버(`STRIPE_PUBLISHABLE_KEY`)가 우선이라 넣지 않음 – 로컬 `.env` 값은 `pk_test`라 복사 금지
 - [x] `vercel.json` → `public/_headers` (보안 헤더 + HSTS, `.well-known` JSON, 에셋 장기 캐시, `*.pages.dev`에는 `X-Robots-Tag: noindex`). `/app` → `/app/`(308) → `index.html`은 Pages 기본 동작이라 `_redirects` 불필요
   - `main` 푸시 시 컷오버 전까지는 Vercel·Cloudflare 둘 다 배포됨
   - 보안 헤더: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, CSP `frame-ancestors 'none'; base-uri 'self'; object-src 'none'`
@@ -235,7 +235,7 @@ psql --single-transaction --variable ON_ERROR_STOP=1 \
   - [x] Cloudflare 존 생성(Free, `dax`/`maeve.ns.cloudflare.com`), DNSSEC 없음 확인. 레코드 정리 (2026-11-05):
     `auth` CNAME → `fzwkemfytbaymkjrygpb.supabase.co` (**DNS only**), `_acme-challenge.auth` TXT, `staging-api` A `23.235.194.180` (DNS only),
     `resend._domainkey` TXT, `send` TXT/MX, `@` google-site-verification TXT
-  - [x] 임시: `@`, `www` A → Vercel `216.198.79.1`, `64.29.17.1` (DNS only) — NS 전파 중 사이트 유지용
+  - [x] 임시: `@`, `www` A → Vercel `216.198.79.1`, `64.29.17.1` (DNS only) – NS 전파 중 사이트 유지용
   - [x] Vercel 대시보드(도메인 등록처는 계속 Vercel)에서 네임서버를 `dax.ns.cloudflare.com`, `maeve.ns.cloudflare.com`으로 변경. .app 레지스트리 반영 약 1분, 존 Active 약 2분
   - [x] Pages 커스텀 도메인 `mypasswordvault.app`, `www.mypasswordvault.app` 추가. 임시 Vercel A 레코드는 Pages가 proxied CNAME(`mypasswordvault.pages.dev`)으로 자동 교체
   - [x] Redirect Rule "Redirect from WWW to root": `https://www.*` → `https://${1}` 301, 쿼리스트링 유지(UTM)
@@ -313,9 +313,9 @@ ssh mpv-vps "sudo bash -c 'set -a; . /etc/mpv-backup/r2.env; set +a; export RCLO
 ## 10. 비용 정리 (반드시 마지막)
 
 - [x] Supabase 커스텀 도메인 애드온 끄기 (커스텀 도메인 삭제 후 Free 다운그레이드로 애드온 제거, 2026-11-07)
-- [x] Skyface 조직을 Free로 다운그레이드 (클라우드 프로젝트는 한동안 읽기용 백업으로 남겨 두고, 이후 삭제) — 2026-11-07
-- [x] Vercel의 Mypasswordvault 프로젝트 삭제 (도메인 `mypasswordvault.app` 연결 해제 확인 후) — 2026-11-07
-- [x] Resend `My Password Vault` 키(Full access, 클라우드용) 삭제 — 2026-11-07 (`mpv-selfhost-functions` 유지)
+- [x] Skyface 조직을 Free로 다운그레이드 (클라우드 프로젝트는 한동안 읽기용 백업으로 남겨 두고, 이후 삭제) – 2026-11-07
+- [x] Vercel의 Mypasswordvault 프로젝트 삭제 (도메인 `mypasswordvault.app` 연결 해제 확인 후) – 2026-11-07
+- [x] Resend `My Password Vault` 키(Full access, 클라우드용) 삭제 – 2026-11-07 (`mpv-selfhost-functions` 유지)
 
 **10단계를 먼저 하면 앱 로그인과 싱크가 즉시 끊김.** (컷오버·헬스 확인 후 진행 완료)
 

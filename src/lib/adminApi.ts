@@ -32,7 +32,7 @@ export type AdminCustomerRow = {
   plan: "pro" | "free";
   licensed: boolean;
   refunded: boolean;
-  /** ADMIN_EMAILS operator — no purchase/refund amounts in admin UI. */
+  /** ADMIN_EMAILS operator – no purchase/refund amounts in admin UI. */
   isAdmin?: boolean;
   complimentary?: boolean;
   purchasedAt: string | null;
@@ -125,7 +125,7 @@ async function invokeAdmin<T>(
   return { ok: true, data: payload as T };
 }
 
-/** null when the check could not complete (offline, 5xx) — callers keep the last known value. */
+/** null when the check could not complete (offline, 5xx) – callers keep the last known value. */
 export async function fetchIsAdmin(): Promise<boolean | null> {
   const r = await invokeAdmin<{ isAdmin: boolean }>({ action: "check_admin" });
   if (r.ok) return Boolean(r.data.isAdmin);

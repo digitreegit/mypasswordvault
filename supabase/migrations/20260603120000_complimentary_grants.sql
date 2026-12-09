@@ -1,4 +1,4 @@
--- Complimentary PRO grants (friends & family) — no Stripe payment required.
+-- Complimentary PRO grants (friends & family) – no Stripe payment required.
 
 alter table public.user_entitlements
   add column if not exists complimentary_grant boolean not null default false;

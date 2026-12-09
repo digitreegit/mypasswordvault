@@ -14,13 +14,14 @@ body,
 
 body {
   @apply font-sans;
+  font-weight: 300;
 }
 
 /* Capacitor WebView: pin Latin UI to Geist (same stack as web vault). */
 html.native-app,
 html.native-app body,
 html.native-app #root {
-  font-family: "Geist Sans", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist Sans", "Pretendard", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ── Global icon scale (mobile 24px / desktop 16px) ── */
@@ -29,7 +30,7 @@ html.native-app #root {
   --ui-icon-size-sm: 1.125rem;
   --ui-icon-btn-size: 2.25rem;
 
-  /* Button tokens — normal (default) and small (modals, compact chrome) */
+  /* Button tokens – normal (default) and small (modals, compact chrome) */
   --btn-font-size: 0.875rem;
   --btn-line-height: 1.43;
   --btn-min-height: 2.5rem;
@@ -59,8 +60,8 @@ html.native-app #root {
   }
 }
 
-/* Native mobile (iOS + Android) — shared typography, icons, and control scale */
-/* Android WebView: env(safe-area-inset-*) is often 0 — MainActivity injects --native-inset-* */
+/* Native mobile (iOS + Android) – shared typography, icons, and control scale */
+/* Android WebView: env(safe-area-inset-*) is often 0 – MainActivity injects --native-inset-* */
 html.native-app {
   --app-safe-top: env(safe-area-inset-top, 0px);
   --app-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -143,7 +144,7 @@ html.native-app.native-android {
   --leading-field-label: var(--leading-sub);
 }
 
-/* Narrow mobile web only — do not scale Capacitor icons globally */
+/* Narrow mobile web only – do not scale Capacitor icons globally */
 @media (max-width: 767px) {
   html:not(.native-app) {
     --ui-icon-size: 1.5rem;
@@ -250,7 +251,7 @@ html.native-app .native-screen__header {
   background: #fff;
 }
 
-/* Header owns the top safe-area inset — drop it from the container to avoid doubling.
+/* Header owns the top safe-area inset – drop it from the container to avoid doubling.
    Scoped to header-bearing screens so onboarding/loading keep their container inset. */
 html.native-app .native-screen:has(> .native-screen__header) {
   padding-top: 0;
@@ -566,7 +567,7 @@ html.native-app .mobile-entry-detail__scroll,
   );
 }
 
-/* Portaled to document.body — full-screen editor: inset header, sticky footer above OS nav */
+/* Portaled to document.body – full-screen editor: inset header, sticky footer above OS nav */
 .mobile-entry-detail {
   position: fixed;
   inset: 0;
@@ -588,7 +589,7 @@ html.native-app .mobile-entry-detail {
   height: auto;
 }
 
-/* Keyboard open: OS nav bar is hidden — fit to the shrunken visual viewport so the footer rides above the keyboard. */
+/* Keyboard open: OS nav bar is hidden – fit to the shrunken visual viewport so the footer rides above the keyboard. */
 html.native-app
   .mobile-entry-detail:has(.mobile-entry-detail__scroll:focus-within) {
   bottom: auto;
@@ -612,7 +613,7 @@ html.native-app
   touch-action: manipulation;
 }
 
-/* Keyboard open: nav bar gone — collapse the footer's bottom inset. */
+/* Keyboard open: nav bar gone – collapse the footer's bottom inset. */
 html.native-app
   .mobile-entry-detail:has(.mobile-entry-detail__scroll:focus-within)
   .mobile-entry-detail__footer {
@@ -699,7 +700,7 @@ html.native-app .native-onboard__slide {
   scroll-snap-stop: normal;
 }
 
-/* Vault swipe rows — native always uses mobile list (not gated on 767px media). */
+/* Vault swipe rows – native always uses mobile list (not gated on 767px media). */
 html.native-app .mobile-swipe-row {
   --mobile-swipe-radius: 0px;
   border-radius: var(--mobile-swipe-radius);
@@ -713,7 +714,7 @@ html.native-app .mobile-swipe-row__delete {
   min-height: 100%;
   width: 5.5rem;
   font-size: var(--type-body);
-  font-weight: 500;
+  font-weight: 400;
   border-radius: 0;
 }
 
@@ -760,13 +761,13 @@ html.native-app .native-onboard__art {
 html.native-app .native-launch--intro,
 html.native-app .native-onboard__title,
 html.native-app .native-onboard__body {
-  font-family: "Geist Sans", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist Sans", "Pretendard", ui-sans-serif, system-ui, sans-serif;
 }
 
 html.native-app .native-onboard__title {
   font-size: var(--type-headline, 1.75rem);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: #121216;
 }
@@ -774,7 +775,7 @@ html.native-app .native-onboard__title {
 html.native-app .native-onboard__body {
   font-size: var(--type-body, 1.0625rem);
   line-height: 1.55;
-  font-weight: 400;
+  font-weight: 300;
   color: #42424a;
 }
 
@@ -788,7 +789,7 @@ html.native-app .auth-apple-btn {
   line-height: var(--leading-sub) !important;
 }
 
-/* Categories dialog — pill keyboard bar while typing; hide modal footer */
+/* Categories dialog – pill keyboard bar while typing; hide modal footer */
 @media (max-width: 767px) {
   [data-categories-dialog]:has(input:focus) .categories-dialog__footer--keyboard-hidden,
   [data-categories-dialog]:has(input:focus) .categories-dialog__footer {
@@ -825,7 +826,7 @@ html.native-app [data-categories-dialog]:has(input:focus) .keyboard-scroll-root 
   border-radius: 0;
   background: transparent;
   font-size: var(--type-sub);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: #42424a;
   touch-action: manipulation;
@@ -857,7 +858,7 @@ html.native-app [data-categories-dialog]:has(input:focus) .keyboard-scroll-root 
 html.native-app .native-onboard__footer .btn-primary {
   font-size: var(--btn-font-size) !important;
   line-height: var(--btn-line-height) !important;
-  font-weight: 500;
+  font-weight: 400;
   min-height: var(--btn-min-height) !important;
   border-radius: var(--btn-radius) !important;
   padding-left: var(--btn-padding-inline);
@@ -870,7 +871,7 @@ html.native-app .native-launch--splash .brand-splash-symbol {
   flex-shrink: 0;
 }
 
-/* Setup passkey — “This device” key icon (2× on native) */
+/* Setup passkey – “This device” key icon (2× on native) */
 html.native-app .passkey-device-key__badge {
   width: 4rem !important;
   height: 4rem !important;
@@ -883,7 +884,7 @@ html.native-app .passkey-device-key__icon {
   height: 3rem !important;
 }
 
-/* Native modals — close (X) in top-right with equal inset from popup corner */
+/* Native modals – close (X) in top-right with equal inset from popup corner */
 html.native-app {
   --modal-close-inset: 1.25rem;
 }
@@ -1186,7 +1187,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     line-height: 1.38;
   }
 
-  /* Setup passkey — “This device” key icon (2× base size on desktop web) */
+  /* Setup passkey – “This device” key icon (2× base size on desktop web) */
   html:not(.native-app) .passkey-device-key__badge {
     width: 4rem;
     height: 4rem;
@@ -1197,7 +1198,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     height: 3rem !important;
   }
 
-  /* Modal header close (X) — slightly larger on desktop web */
+  /* Modal header close (X) – slightly larger on desktop web */
   html:not(.native-app) .modal-close-btn__icon {
     width: 1.375rem !important;
     height: 1.375rem !important;
@@ -1218,7 +1219,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   }
 }
 
-/* Admin customers table — fixed column widths; actions stay on one row */
+/* Admin customers table – fixed column widths; actions stay on one row */
 @media (min-width: 768px) {
   .admin-customers-table {
     table-layout: fixed;
@@ -1281,7 +1282,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
 
 /* ── Mobile typography + controls (scoped; does not remap global desktop text) ── */
 @media (max-width: 767px) {
-  /* Narrow mobile web (browser, not Capacitor) — touch-friendly without iOS chrome */
+  /* Narrow mobile web (browser, not Capacitor) – touch-friendly without iOS chrome */
   html:not(.native-app) {
     --type-caption: 0.8125rem;
     --type-sub: 0.9375rem;
@@ -1401,7 +1402,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html.native-app .setup-shell-intro h1 {
     font-size: var(--type-headline);
     line-height: 1.25;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: #121216;
   }
@@ -1560,7 +1561,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .setup-shell-intro h1 {
     font-size: var(--type-headline);
     line-height: 1.25;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: #121216;
   }
@@ -1578,7 +1579,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     line-height: 1.35;
   }
 
-  /* Field inputs — global selectors cover portaled overlays (createPortal → body) */
+  /* Field inputs – global selectors cover portaled overlays (createPortal → body) */
   html.native-app .input:not(textarea),
   html.native-app .vault-page .input:not(textarea),
   html.native-app .settings-page .input:not(textarea),
@@ -1595,7 +1596,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     padding: 0.625rem 1rem;
     font-size: var(--type-body) !important;
     line-height: var(--leading-body) !important;
-    font-weight: 400;
+    font-weight: 300;
   }
 
   html.native-app textarea.input,
@@ -1613,7 +1614,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     padding: 0.625rem 1rem;
     font-size: var(--type-body) !important;
     line-height: var(--leading-body) !important;
-    font-weight: 400;
+    font-weight: 300;
   }
 
   .vault-mobile-memo {
@@ -1660,7 +1661,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .native-screen .btn-danger-soft {
     font-size: var(--btn-font-size) !important;
     line-height: var(--btn-line-height) !important;
-    font-weight: 500;
+    font-weight: 400;
     min-height: var(--btn-min-height);
     border-radius: var(--btn-radius);
     padding-left: var(--btn-padding-inline);
@@ -1696,7 +1697,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .native-screen .mobile-field-label {
     font-size: var(--type-field-label) !important;
     line-height: var(--leading-field-label) !important;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   html.native-app .label.text-xs,
@@ -1816,7 +1817,7 @@ html.native-app .settings-native-back {
   gap: 0.125rem;
   padding: 0;
   font-size: var(--type-sub) !important;
-  font-weight: 500;
+  font-weight: 400;
   line-height: var(--leading-sub) !important;
   color: #111827;
   text-decoration: none;
@@ -1913,7 +1914,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
   .vault-sort-label {
     font-size: var(--type-caption);
     line-height: var(--leading-caption);
-    font-weight: 500;
+    font-weight: 400;
     color: #9494a0;
   }
 
@@ -1941,7 +1942,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     min-height: 100%;
     width: 5.5rem;
     font-size: var(--type-body);
-    font-weight: 500;
+    font-weight: 400;
     border-radius: 0;
   }
 
@@ -1957,7 +1958,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     border-bottom-right-radius: calc(var(--mobile-swipe-radius) - 1px);
   }
 
-  /* Square overlay when closed — parent overflow clips corners (avoids red delete bleed). */
+  /* Square overlay when closed – parent overflow clips corners (avoids red delete bleed). */
   .mobile-swipe-row__content {
     position: relative;
     z-index: 1;
@@ -2054,7 +2055,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     @apply btn bg-red-50 text-red-700 border border-red-300 hover:bg-red-100 hover:border-red-400;
   }
 
-  /* Small tier — combine with .btn-primary | .btn-secondary | .btn-ghost | .btn-danger */
+  /* Small tier – combine with .btn-primary | .btn-secondary | .btn-ghost | .btn-danger */
   .btn-sm {
     font-size: var(--btn-sm-font-size) !important;
     line-height: var(--btn-sm-line-height);
@@ -2242,7 +2243,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     height: var(--app-brand-logo-height-topbar, var(--app-brand-logo-height));
   }
 
-  /** Inline caution copy (setup warnings, etc.) — change color/size here only. */
+  /** Inline caution copy (setup warnings, etc.) – change color/size here only. */
   .caution-notice {
     @apply text-xs text-red-600 leading-snug;
   }
@@ -2383,7 +2384,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 }
 .cell-input::placeholder {
   color: #b5b5c0;
-  font-weight: 400;
+  font-weight: 300;
 }
 .cell-input:focus {
   background: #fff;

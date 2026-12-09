@@ -3,11 +3,11 @@ import QRCode from "qrcode";
 
 const ISSUER = "My Password Vault";
 
-/** Backup TOTP account — separate from passkey (Apple Passwords cannot add TOTP to passkeys). */
+/** Backup TOTP account – separate from passkey (Apple Passwords cannot add TOTP to passkeys). */
 export const TOTP_BACKUP_ACCOUNT = "backup@mypasswordvault.app";
 
 export function generateTotpSecretBase32(): string {
-  // 160-bit secret, base32 encoded — standard for TOTP
+  // 160-bit secret, base32 encoded – standard for TOTP
   return new OTPAuth.Secret({ size: 20 }).base32;
 }
 

@@ -2,9 +2,9 @@
  * Master-password vault continuity (confirm-then-map).
  *
  * Body:
- *  { action: "register", proof } — bind proof → this user (must have vault data)
- *  { action: "check", proof }    — empty caller + matching proof → match:true (no moves)
- *  { action: "absorb", proof }   — empty caller + matching proof → move logins onto
+ *  { action: "register", proof } – bind proof → this user (must have vault data)
+ *  { action: "check", proof }    – empty caller + matching proof → match:true (no moves)
+ *  { action: "absorb", proof }   – empty caller + matching proof → move logins onto
  *                                  vault owner, delete empty Auth user, return session
  */
 import { isEmptyClaimableAccount } from "../_shared/emptyAccount.ts";

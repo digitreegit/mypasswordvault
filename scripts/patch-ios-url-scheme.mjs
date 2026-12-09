@@ -9,7 +9,7 @@ const plistPath = join(process.cwd(), "ios/App/App/Info.plist");
 const scheme = "com.skyface.mypasswordvault";
 
 if (!existsSync(plistPath)) {
-  console.log("patch-ios-url-scheme: ios/App/App/Info.plist not found — skip");
+  console.log("patch-ios-url-scheme: ios/App/App/Info.plist not found – skip");
   process.exit(0);
 }
 
@@ -33,7 +33,7 @@ const block = `	<key>CFBundleURLTypes</key>
 `;
 
 if (xml.includes("<key>CFBundleURLTypes</key>")) {
-  console.log("patch-ios-url-scheme: CFBundleURLTypes exists but scheme missing — edit Info.plist manually");
+  console.log("patch-ios-url-scheme: CFBundleURLTypes exists but scheme missing – edit Info.plist manually");
   process.exit(1);
 }
 

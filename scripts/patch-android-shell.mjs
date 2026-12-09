@@ -85,7 +85,7 @@ function patchLauncherBackground() {
 
 function patchManifest() {
   if (!existsSync(manifestPath)) {
-    console.log("patch-android-shell: AndroidManifest.xml not found — skip");
+    console.log("patch-android-shell: AndroidManifest.xml not found – skip");
     return;
   }
 
@@ -208,7 +208,7 @@ function patchBuildGradleWebkit() {
   const needle =
     'implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"';
   if (!gradle.includes(needle)) {
-    console.log("patch-android-shell: build.gradle layout changed — add webkit manually");
+    console.log("patch-android-shell: build.gradle layout changed – add webkit manually");
     return;
   }
   gradle = gradle.replace(
@@ -228,7 +228,7 @@ function patchMainActivity() {
 }
 
 if (!existsSync(join(root, "android"))) {
-  console.log("patch-android-shell: android/ not found — skip");
+  console.log("patch-android-shell: android/ not found – skip");
   process.exit(0);
 }
 

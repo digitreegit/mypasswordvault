@@ -71,7 +71,7 @@ supabase secrets set RESET_EMAIL_SUBJECT="Reset your My Password Vault password"
 
 ---
 
-## 3. Sign up 확인 메일 (Send Email Hook) — **Forgot password와 별도**
+## 3. Sign up 확인 메일 (Send Email Hook) – **Forgot password와 별도**
 
 `send-password-reset`만 배포한 상태에서는 **가입 확인 메일은 나가지 않습니다.**  
 Sign up 후 파란 안내 문구만 보이고 메일이 없다면 아래 Hook 설정이 필요합니다.

@@ -1,6 +1,6 @@
 import React from "react";
 
-/** App shield + lock symbol (#6366F1) — splash & onboarding brand mark. */
+/** App shield + lock symbol (#6366F1) – splash & onboarding brand mark. */
 export function BrandSplashSymbol({
   className = "",
   "aria-label": ariaLabel,

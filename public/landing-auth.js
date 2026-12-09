@@ -1,6 +1,6 @@
 /**
  * Landing header: Sign In vs signed-in user menu (Supabase session).
- * Copy via data-i18n — refreshed on locale change (landing-lang.js).
+ * Copy via data-i18n – refreshed on locale change (landing-lang.js).
  */
 (function () {
   var root = document.getElementById("landing-auth-root");

@@ -30,7 +30,7 @@ node scripts/generate-apple-oauth-secret.mjs ~/Downloads/AuthKey_KWBH5GD5AS.p8
 ```
 
 Copy the single long `eyJ...` line into **Secret Key (for OAuth)**. Regenerate every ~6 months (Apple limit).
-4. **Authentication → URL configuration → Redirect URLs** — ensure this is listed:
+4. **Authentication → URL configuration → Redirect URLs** – ensure this is listed:
    - `com.skyface.mypasswordvault://auth/callback`
 
 ### 3. Rebuild iOS

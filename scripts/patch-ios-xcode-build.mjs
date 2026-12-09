@@ -12,7 +12,7 @@ import { join } from "node:path";
 const pbxPath = join(process.cwd(), "ios/App/App.xcodeproj/project.pbxproj");
 
 if (!existsSync(pbxPath)) {
-  console.log("patch-ios-xcode-build: project.pbxproj not found — skip");
+  console.log("patch-ios-xcode-build: project.pbxproj not found – skip");
   process.exit(0);
 }
 

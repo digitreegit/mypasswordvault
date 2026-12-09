@@ -1,22 +1,22 @@
 /** Indonesian legal copy. */
 export default {
-  metaTitlePrivacy: "Kebijakan Privasi — My Password Vault",
+  metaTitlePrivacy: "Kebijakan Privasi – My Password Vault",
   metaDescriptionPrivacy:
-    "Kebijakan Privasi My Password Vault oleh Skyface, LLC — enkripsi lokal-first, sinkron hanya ciphertext, dan apa yang tidak pernah kami simpan.",
-  metaTitleTerms: "Ketentuan Penggunaan — My Password Vault",
+    "Kebijakan Privasi My Password Vault oleh Skyface, LLC – enkripsi lokal-first, sinkron hanya ciphertext, dan apa yang tidak pernah kami simpan.",
+  metaTitleTerms: "Ketentuan Penggunaan – My Password Vault",
   metaDescriptionTerms:
-    "Ketentuan Penggunaan My Password Vault oleh Skyface, LLC — akun, pembelian, penggunaan yang dapat diterima, dan tanggung jawab.",
+    "Ketentuan Penggunaan My Password Vault oleh Skyface, LLC – akun, pembelian, penggunaan yang dapat diterima, dan tanggung jawab.",
   legalPrivacyEyebrow: "Kebijakan privasi",
   legalPrivacyTitle: "Kebijakan Privasi My Password Vault",
   legalPrivacyIntro_html:
     'Berlaku untuk <strong>My Password Vault</strong> (「Produk」), termasuk aplikasi web dan klien pendamping yang didistribusikan oleh <strong>Skyface, LLC</strong> («kami»).',
   legalPrivacyBody_html: `<h2>Ringkasan</h2>
-        <p>My Password Vault dirancang sebagai <strong>brankas local-first</strong>: entri Anda dienkripsi di perangkat sebelum keluar dari kendali Anda. Sinkronisasi cloud opsional menyimpan <strong>hanya ciphertext</strong> yang terikat ke sign-in Anda — kami sengaja merancang sistem agar <strong>kami tidak dapat membaca kata sandi terdekripsi Anda</strong>.</p>
-        <p>Kebijakan ini menjelaskan kategori informasi, lokasi penyimpanan, mitra yang kami andalkan, dan batas tanggung jawab, agar Anda tahu apa yang kami dukung — dan apa yang tetap bersama Anda by design atau oleh hukum.</p>
+        <p>My Password Vault dirancang sebagai <strong>brankas local-first</strong>: entri Anda dienkripsi di perangkat sebelum keluar dari kendali Anda. Sinkronisasi cloud opsional menyimpan <strong>hanya ciphertext</strong> yang terikat ke sign-in Anda – kami sengaja merancang sistem agar <strong>kami tidak dapat membaca kata sandi terdekripsi Anda</strong>.</p>
+        <p>Kebijakan ini menjelaskan kategori informasi, lokasi penyimpanan, mitra yang kami andalkan, dan batas tanggung jawab, agar Anda tahu apa yang kami dukung – dan apa yang tetap bersama Anda by design atau oleh hukum.</p>
         <h2>1. Data yang kami sentuh (dan tujuan)</h2>
         <ul>
           <li><strong>Akun &amp; sign-in:</strong> Saat membuat akun (email/kata sandi dan/atau sign-in Google), kami memproses ID pengguna, email, dan metadata metode sign-in untuk autentikasi dan operasi akun.</li>
-          <li><strong>Payload brankas terenkripsi:</strong> Dengan sync cloud, kami menyimpan blob terenkripsi dan metadata kasar untuk rekonsiliasi versi — bukan kata sandi plaintext atau rahasia TOTP.</li>
+          <li><strong>Payload brankas terenkripsi:</strong> Dengan sync cloud, kami menyimpan blob terenkripsi dan metadata kasar untuk rekonsiliasi versi – bukan kata sandi plaintext atau rahasia TOTP.</li>
           <li><strong>Lisensi &amp; pembelian:</strong> Untuk upgrade PRO permanen, kami menyimpan status lisensi, tanggal, referensi sesi Stripe Checkout, dan jumlah terkait email akun. <strong>Stripe</strong> memproses pembayaran kartu; kami tidak menerima atau menyimpan nomor kartu lengkap.</li>
           <li><strong>Email transaksional:</strong> Sign-in email atau reset kata sandi: penyedia email mengirim pesan ke alamat yang Anda berikan.</li>
           <li><strong>Operasional &amp; dukungan:</strong> Email ke <a href="mailto:contact@skyface.com">contact@skyface.com</a> diproses untuk membalas dan meningkatkan Produk.</li>
@@ -24,7 +24,7 @@ export default {
         </ul>
         <h2>2. Apa yang tetap di perangkat &amp; apa yang sengaja tidak kami miliki</h2>
         <p>Produk menurunkan kunci enkripsi secara lokal dari kata sandi master Anda. <strong>Kami tidak mengumpulkan, menyimpan, atau menerima kata sandi master dalam plaintext.</strong> Kami juga tidak menerima kunci dekripsi untuk entri di perangkat.</p>
-        <p>Field terlindungi — termasuk kata sandi entri dan rahasia TOTP — dienkripsi di hardware dengan <strong>AES-GCM-256</strong> dan derivasi PBKDF2-SHA-256 di klien. Saat sync, <strong>server mencerminkan ciphertext</strong>; tanpa rahasia Anda, server tidak dapat mendekripsi brankas secara bermakna.</p>
+        <p>Field terlindungi – termasuk kata sandi entri dan rahasia TOTP – dienkripsi di hardware dengan <strong>AES-GCM-256</strong> dan derivasi PBKDF2-SHA-256 di klien. Saat sync, <strong>server mencerminkan ciphertext</strong>; tanpa rahasia Anda, server tidak dapat mendekripsi brankas secara bermakna.</p>
         <h2>3. Layanan pihak ketiga</h2>
         <ul>
           <li><strong>Autentikasi &amp; database (Supabase):</strong> Sign-in akun dan penyimpanan record brankas terenkripsi serta metadata lisensi.</li>
@@ -35,7 +35,7 @@ export default {
         </ul>
         <p>Vendor ini memproses data terbatas sebagai processor/sub-processor; ketentuan mereka juga berlaku.</p>
         <h2>4. Analitik, iklan, penjualan data</h2>
-        <p>Kami <strong>tidak menjual informasi pribadi</strong> dan <strong>tidak</strong> menampilkan iklan pihak ketiga dalam pengalaman brankas. Kami tidak dengan sengaja membeli/menjual daftar kredensial — kata sandi Anda milik Anda.</p>
+        <p>Kami <strong>tidak menjual informasi pribadi</strong> dan <strong>tidak</strong> menampilkan iklan pihak ketiga dalam pengalaman brankas. Kami tidak dengan sengaja membeli/menjual daftar kredensial – kata sandi Anda milik Anda.</p>
         <h2>5. Backup &amp; ekspor</h2>
         <p>Backup lokal opsional (ekspor JSON offline) berada di bawah kendali Anda. Jika dilampirkan ke email atau cloud, risiko itu pilihan Anda; kami tidak dapat mengamankan salinan yang Anda salin ke tempat lain.</p>
         <h2>6. Retensi &amp; penghapusan akun</h2>
@@ -47,7 +47,7 @@ export default {
         <p>Produk <strong>tidak ditujukan untuk anak di bawah 13 tahun</strong> (atau ambang usia lokal). Kami tidak dengan sengaja mengumpulkan informasi pribadi anak.</p>
         <h2>9. Keamanan &amp; tanggung jawab Anda</h2>
         <p>Keamanan berlapis: kriptografi di browser, TLS in transit (HTTPS), kontrol akses database. <strong>Tidak ada sistem yang sempurna.</strong></p>
-        <p>Tanggung jawab Anda: kata sandi master kuat, melindungi perangkat, mengamankan ekspor, memverifikasi authenticator setelah kehilangan, kesadaran phishing. <strong>Konfigurasi salah, malware, phishing, reuse kata sandi, kehilangan authenticator/backup</strong>, atau <strong>situs HTTP</strong> dapat mengalahkan desain baik — risiko di luar kendali kami setelah data meninggalkan perlindungan default.</p>
+        <p>Tanggung jawab Anda: kata sandi master kuat, melindungi perangkat, mengamankan ekspor, memverifikasi authenticator setelah kehilangan, kesadaran phishing. <strong>Konfigurasi salah, malware, phishing, reuse kata sandi, kehilangan authenticator/backup</strong>, atau <strong>situs HTTP</strong> dapat mengalahkan desain baik – risiko di luar kendali kami setelah data meninggalkan perlindungan default.</p>
         <h2>10. Jaminan &amp; disclaimer Skyface (ringkas)</h2>
         <p><strong>Kami berkomitmen pada kejujuran dan safeguard standar industri</strong>, termasuk enkripsi sisi klien dan pengetahuan server minimal.</p>
         <ul>
@@ -76,7 +76,7 @@ export default {
           <h2>4. Paket, pembayaran &amp; refund</h2>
           <p>Paket gratis mencakup jumlah entri kata sandi terbatas. Upgrade <strong>sekali bayar</strong> membuka entri tak terbatas; harga ditampilkan di Produk (saat ini <strong>USD 4,99</strong> kecuali diubah di halaman harga). Pembayaran diproses <strong>Stripe</strong>; kami tidak menyimpan nomor kartu lengkap. Pembelian umumnya <strong>bukan langganan</strong> dan final kecuali diwajibkan hukum atau refund disetujui atas kebijakan kami. Permintaan refund ke <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>5. Penggunaan yang dapat diterima</h2>
-          <p>Gunakan Produk hanya untuk manajemen kata sandi pribadi atau bisnis internal yang sah menurut hukum. Dilarang menyalahgunakan — termasuk akses tidak sah, mengganggu pengguna lain, scraping, reverse engineering untuk bypass keamanan, atau melanggar hukum. Kami dapat menangguhkan atau mengakhiri akses jika perlu.</p>
+          <p>Gunakan Produk hanya untuk manajemen kata sandi pribadi atau bisnis internal yang sah menurut hukum. Dilarang menyalahgunakan – termasuk akses tidak sah, mengganggu pengguna lain, scraping, reverse engineering untuk bypass keamanan, atau melanggar hukum. Kami dapat menangguhkan atau mengakhiri akses jika perlu.</p>
           <h2>6. Data &amp; tanggung jawab keamanan Anda</h2>
           <p>Produk dirancang sebagai <strong>brankas terenkripsi local-first</strong>. Kami tidak dapat memulihkan kata sandi master atau mendekripsi entri tanpanya. Anda bertanggung jawab atas keamanan perangkat, backup, dan ekspor di luar Produk. Lihat <a href="./privacy.html">Kebijakan Privasi</a>.</p>
           <h2>7. Penghapusan akun</h2>

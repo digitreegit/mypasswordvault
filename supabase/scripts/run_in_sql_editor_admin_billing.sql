@@ -1,5 +1,5 @@
 -- Run once in Supabase Dashboard → SQL Editor (production: fzwkemfytbaymkjrygpb).
--- Same as migration 20260602120000_admin_billing.sql — safe to re-run (IF NOT EXISTS / OR REPLACE).
+-- Same as migration 20260602120000_admin_billing.sql – safe to re-run (IF NOT EXISTS / OR REPLACE).
 
 alter table public.user_entitlements
   add column if not exists account_email text,

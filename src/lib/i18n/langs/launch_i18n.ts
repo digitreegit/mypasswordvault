@@ -45,7 +45,7 @@ export const LAUNCH_DE: Record<string, string> = {
   "launch.onboard4ArtLabel": "Tresor-Illustration (Platzhalter)",
   "launch.onboard4Title": "Ein Tresor für alle Passwörter",
   "launch.onboard4Body":
-    "Logins in einem verschlüsselten Tresor organisieren — kostenlos starten, bei Bedarf upgraden.",
+    "Logins in einem verschlüsselten Tresor organisieren – kostenlos starten, bei Bedarf upgraden.",
 };
 
 export const LAUNCH_FR: Record<string, string> = {
@@ -69,7 +69,7 @@ export const LAUNCH_FR: Record<string, string> = {
   "launch.onboard4ArtLabel": "Illustration coffre (placeholder)",
   "launch.onboard4Title": "Un coffre pour tous vos mots de passe",
   "launch.onboard4Body":
-    "Gardez vos identifiants dans un coffre chiffré que vous contrôlez — gratuit au départ, mise à niveau si besoin.",
+    "Gardez vos identifiants dans un coffre chiffré que vous contrôlez – gratuit au départ, mise à niveau si besoin.",
 };
 
 export const LAUNCH_IT: Record<string, string> = {
@@ -93,7 +93,7 @@ export const LAUNCH_IT: Record<string, string> = {
   "launch.onboard4ArtLabel": "Illustrazione cassaforte (segnaposto)",
   "launch.onboard4Title": "Una cassaforte per ogni password",
   "launch.onboard4Body":
-    "Organizza gli accessi in una cassaforte crittografata sotto il tuo controllo — gratis all'inizio, upgrade quando serve.",
+    "Organizza gli accessi in una cassaforte crittografata sotto il tuo controllo – gratis all'inizio, upgrade quando serve.",
 };
 
 export const LAUNCH_CN: Record<string, string> = {
@@ -116,7 +116,7 @@ export const LAUNCH_CN: Record<string, string> = {
   "launch.onboard4ArtLabel": "保险库插图（占位）",
   "launch.onboard4Title": "一个保险库管理所有密码",
   "launch.onboard4Body":
-    "在您掌控的加密保险库中整理登录信息——免费起步，需要时再升级。",
+    "在您掌控的加密保险库中整理登录信息––免费起步，需要时再升级。",
 };
 
 export const LAUNCH_JP: Record<string, string> = {
@@ -140,7 +140,7 @@ export const LAUNCH_JP: Record<string, string> = {
   "launch.onboard4ArtLabel": "ボールトのイラスト（プレースホルダー）",
   "launch.onboard4Title": "すべてのパスワードをひとつのボールトに",
   "launch.onboard4Body":
-    "暗号化ボールトでログイン情報を整理——無料で始め、必要ならアップグレード。",
+    "暗号化ボールトでログイン情報を整理––無料で始め、必要ならアップグレード。",
 };
 
 export const LAUNCH_ID: Record<string, string> = {
@@ -152,7 +152,7 @@ export const LAUNCH_ID: Record<string, string> = {
   "launch.onboard1ArtLabel": "Ilustrasi spreadsheet (placeholder)",
   "launch.onboard1Title": "Brankas lokal seperti spreadsheet",
   "launch.onboard1Body":
-    "Tinggalkan spreadsheet dan catatan—pindah ke brankas yang dibuat untuk kata sandi.",
+    "Tinggalkan spreadsheet dan catatan–pindah ke brankas yang dibuat untuk kata sandi.",
   "launch.onboard2ArtLabel": "Ilustrasi keamanan (placeholder)",
   "launch.onboard2Title": "Terenkripsi dan siap passkey",
   "launch.onboard2Body":
@@ -164,5 +164,5 @@ export const LAUNCH_ID: Record<string, string> = {
   "launch.onboard4ArtLabel": "Ilustrasi brankas (placeholder)",
   "launch.onboard4Title": "Satu brankas untuk setiap kata sandi",
   "launch.onboard4Body":
-    "Atur login dalam brankas terenkripsi yang Anda kendalikan—gratis untuk memulai, upgrade saat diperlukan.",
+    "Atur login dalam brankas terenkripsi yang Anda kendalikan–gratis untuk memulai, upgrade saat diperlukan.",
 };

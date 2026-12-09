@@ -54,7 +54,7 @@ export async function isEmptyClaimableAccount(
       .is("revoked_at", null)
       .limit(1);
     if (grantErr) {
-      // Table may be missing on some envs — ignore schema errors, fail closed on others.
+      // Table may be missing on some envs – ignore schema errors, fail closed on others.
       const m = grantErr.message ?? "";
       if (!/does not exist|42P01|schema cache|PGRST204/i.test(m)) {
         console.error("emptyAccount: complimentary", grantErr);

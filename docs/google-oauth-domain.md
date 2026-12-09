@@ -15,7 +15,7 @@ Google 계정 선택 화면의 **"to continue to …"** 문구는 앱 소스가 
 
 Google에는 보통 **커스텀 도메인 전체 호스트**가 표시됩니다(예: `auth.mypasswordvault.app`). 마케팅 사이트와 같은 **apex**(`mypasswordvault.app`)만 단독으로 Auth API에 쓰는 구성은 Supabase 기본 패턴과 맞지 않는 경우가 많습니다. apex와 동일한 **등록 도메인**으로 보이게 하려면 `auth.mypasswordvault.app` 같은 서브도메인을 쓰는 것이 일반적입니다.
 
-참고: [Supabase — Login with Google](https://supabase.com/docs/guides/auth/social-login/auth-google), [Custom Domains](https://supabase.com/docs/guides/platform/custom-domains)
+참고: [Supabase – Login with Google](https://supabase.com/docs/guides/auth/social-login/auth-google), [Custom Domains](https://supabase.com/docs/guides/platform/custom-domains)
 
 ---
 

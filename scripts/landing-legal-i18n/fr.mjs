@@ -1,22 +1,22 @@
 /** French legal copy. */
 export default {
-  metaTitlePrivacy: "Politique de confidentialité — My Password Vault",
+  metaTitlePrivacy: "Politique de confidentialité – My Password Vault",
   metaDescriptionPrivacy:
-    "Politique de confidentialité My Password Vault par Skyface, LLC — chiffrement local-first, sync texte chiffré uniquement et ce que nous ne stockons jamais.",
-  metaTitleTerms: "Conditions d'utilisation — My Password Vault",
+    "Politique de confidentialité My Password Vault par Skyface, LLC – chiffrement local-first, sync texte chiffré uniquement et ce que nous ne stockons jamais.",
+  metaTitleTerms: "Conditions d'utilisation – My Password Vault",
   metaDescriptionTerms:
-    "Conditions d'utilisation My Password Vault par Skyface, LLC — comptes, achats, usage acceptable et responsabilité.",
+    "Conditions d'utilisation My Password Vault par Skyface, LLC – comptes, achats, usage acceptable et responsabilité.",
   legalPrivacyEyebrow: "Politique de confidentialité",
   legalPrivacyTitle: "Politique de confidentialité de My Password Vault",
   legalPrivacyIntro_html:
     'S\'applique à <strong>My Password Vault</strong> (le « Produit »), y compris son application web et clients associés, distribués par <strong>Skyface, LLC</strong> (« nous »).',
   legalPrivacyBody_html: `<h2>Résumé</h2>
-        <p>My Password Vault est conçu comme <strong>un coffre local-first</strong> : vos entrées sont chiffrées sur votre appareil avant de quitter votre contrôle. La synchronisation cloud optionnelle stocke <strong>uniquement du texte chiffré</strong> lié à votre connexion — nous concevons le système pour que <strong>nous ne puissions pas lire vos mots de passe déchiffrés</strong>.</p>
-        <p>Cette politique explique les catégories d'information, leur emplacement, nos partenaires et les limites de responsabilité, afin que vous sachiez ce que nous garantissons — et ce qui reste avec vous par conception ou par la loi.</p>
+        <p>My Password Vault est conçu comme <strong>un coffre local-first</strong> : vos entrées sont chiffrées sur votre appareil avant de quitter votre contrôle. La synchronisation cloud optionnelle stocke <strong>uniquement du texte chiffré</strong> lié à votre connexion – nous concevons le système pour que <strong>nous ne puissions pas lire vos mots de passe déchiffrés</strong>.</p>
+        <p>Cette politique explique les catégories d'information, leur emplacement, nos partenaires et les limites de responsabilité, afin que vous sachiez ce que nous garantissons – et ce qui reste avec vous par conception ou par la loi.</p>
         <h2>1. Données que nous traitons (et finalité)</h2>
         <ul>
           <li><strong>Compte et connexion :</strong> Lors de la création d'un compte (e-mail/mot de passe et/ou connexion Google), nous traitons identifiants, e-mail et métadonnées de connexion pour vous authentifier et gérer le compte.</li>
-          <li><strong>Charges chiffrées du coffre :</strong> Avec la sync cloud, nous stockons des blobs chiffrés et métadonnées grossières pour réconcilier les versions — pas de mots de passe en clair ni secrets TOTP.</li>
+          <li><strong>Charges chiffrées du coffre :</strong> Avec la sync cloud, nous stockons des blobs chiffrés et métadonnées grossières pour réconcilier les versions – pas de mots de passe en clair ni secrets TOTP.</li>
           <li><strong>Licence et achats :</strong> Pour l'upgrade PRO permanent, nous stockons statut de licence, date, référence de session Stripe Checkout et montant liés à votre e-mail. <strong>Stripe</strong> traite les paiements par carte ; nous ne recevons ni ne stockons les numéros complets.</li>
           <li><strong>E-mails transactionnels :</strong> Connexion par e-mail ou réinitialisation : notre fournisseur envoie des messages à l'adresse fournie.</li>
           <li><strong>Exploitation et support :</strong> E-mails à <a href="mailto:contact@skyface.com">contact@skyface.com</a> traités pour répondre et améliorer le Produit.</li>
@@ -24,7 +24,7 @@ export default {
         </ul>
         <h2>2. Ce qui reste sur votre appareil et ce que nous n'avons pas</h2>
         <p>Le Produit dérive les clés localement à partir de votre mot de passe maître. <strong>Nous ne collectons, stockons ni recevons votre mot de passe maître en clair.</strong> Nous ne recevons pas non plus de clés de déchiffrement pour lire les entrées sur l'appareil.</p>
-        <p>Les champs protégés — mots de passe d'entrée et secrets TOTP — sont chiffrés sur votre matériel avec <strong>AES-GCM-256</strong> et dérivation PBKDF2-SHA-256 côté client. En sync, <strong>le serveur reflète le texte chiffré</strong> ; sans vos secrets, il ne peut pas déchiffrer le coffre.</p>
+        <p>Les champs protégés – mots de passe d'entrée et secrets TOTP – sont chiffrés sur votre matériel avec <strong>AES-GCM-256</strong> et dérivation PBKDF2-SHA-256 côté client. En sync, <strong>le serveur reflète le texte chiffré</strong> ; sans vos secrets, il ne peut pas déchiffrer le coffre.</p>
         <h2>3. Services tiers</h2>
         <ul>
           <li><strong>Authentification et base de données (Supabase) :</strong> Connexion et stockage des enregistrements chiffrés et métadonnées de licence.</li>
@@ -35,7 +35,7 @@ export default {
         </ul>
         <p>Ces prestataires traitent des données limitées en tant que sous-traitants ; leurs conditions s'appliquent également.</p>
         <h2>4. Analyse, publicité, vente de données</h2>
-        <p>Nous <strong>ne vendons pas d'informations personnelles</strong> et <strong>n'affichons pas</strong> de publicité tierce dans l'expérience coffre. Nous n'achetons ni ne vendons de listes d'identifiants — vos mots de passe vous appartiennent.</p>
+        <p>Nous <strong>ne vendons pas d'informations personnelles</strong> et <strong>n'affichons pas</strong> de publicité tierce dans l'expérience coffre. Nous n'achetons ni ne vendons de listes d'identifiants – vos mots de passe vous appartiennent.</p>
         <h2>5. Sauvegardes et exportations</h2>
         <p>Les sauvegardes locales optionnelles (export JSON hors ligne) sont sous votre contrôle. Si vous les joignez à des e-mails ou clouds, vous assumez ce risque ; nous ne pouvons pas sécuriser les copies que vous dupliquez ailleurs.</p>
         <h2>6. Conservation et suppression de compte</h2>
@@ -47,7 +47,7 @@ export default {
         <p>Le Produit <strong>n'est pas destiné aux enfants de moins de 13 ans</strong> (ou l'âge minimum local). Nous ne collectons pas sciemment d'informations personnelles d'enfants.</p>
         <h2>9. Sécurité et vos responsabilités</h2>
         <p>La sécurité est multicouche : cryptographie navigateur, TLS en transit (HTTPS), contrôles d'accès base de données. <strong>Aucun système n'est parfait.</strong></p>
-        <p>Vos responsabilités : mot de passe maître fort, protection des appareils, exportations sécurisées, vérification de l'authentificateur après perte, sensibilisation au phishing. <strong>Mauvaise configuration, malware, phishing, réutilisation de mots de passe, perte d'authentificateur/sauvegardes</strong> ou <strong>sites HTTP</strong> peuvent compromettre de bons designs — risques hors de notre contrôle.</p>
+        <p>Vos responsabilités : mot de passe maître fort, protection des appareils, exportations sécurisées, vérification de l'authentificateur après perte, sensibilisation au phishing. <strong>Mauvaise configuration, malware, phishing, réutilisation de mots de passe, perte d'authentificateur/sauvegardes</strong> ou <strong>sites HTTP</strong> peuvent compromettre de bons designs – risques hors de notre contrôle.</p>
         <h2>10. Garanties et exclusions de Skyface (résumé)</h2>
         <p><strong>Nous nous engageons à la transparence et aux garanties standard du secteur</strong>, y compris chiffrement côté client et connaissance serveur minimale.</p>
         <ul>
@@ -76,7 +76,7 @@ export default {
           <h2>4. Offres, paiements et remboursements</h2>
           <p>L'offre gratuite inclut un nombre limité d'entrées. Un upgrade <strong>unique</strong> débloque des entrées illimitées ; prix affiché dans le Produit (actuellement <strong>4,99 USD</strong> sauf changement sur la page tarifs). Paiements via <strong>Stripe</strong> ; nous ne stockons pas les numéros complets de carte. Achats généralement <strong>sans abonnement</strong> et définitifs sauf obligation légale ou remboursement approuvé à notre discrétion. Demandes à <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>5. Utilisation acceptable</h2>
-          <p>Utilisez le Produit uniquement pour une gestion légale de mots de passe personnelle ou interne. Pas d'usage abusif — accès non autorisé, perturbation d'autres utilisateurs, scraping, ingénierie inverse pour contourner la sécurité ou violation de la loi. Nous pouvons suspendre ou résilier l'accès si nécessaire.</p>
+          <p>Utilisez le Produit uniquement pour une gestion légale de mots de passe personnelle ou interne. Pas d'usage abusif – accès non autorisé, perturbation d'autres utilisateurs, scraping, ingénierie inverse pour contourner la sécurité ou violation de la loi. Nous pouvons suspendre ou résilier l'accès si nécessaire.</p>
           <h2>6. Vos données et responsabilités de sécurité</h2>
           <p>Le Produit est un <strong>coffre chiffré local-first</strong>. Nous ne pouvons pas récupérer votre mot de passe maître ni déchiffrer sans lui. Vous êtes responsable de la sécurité des appareils, des sauvegardes et des exportations hors Produit. Voir la <a href="./privacy.html">Politique de confidentialité</a>.</p>
           <h2>7. Suppression de compte</h2>

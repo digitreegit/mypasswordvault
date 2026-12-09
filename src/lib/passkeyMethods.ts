@@ -1,7 +1,7 @@
 import type { PasskeyKind, StoredPasskey } from "./storage";
 import { isNativeApp } from "./platform";
 
-/** WebAuthn registration hint groups — one credential per group per setup pass. */
+/** WebAuthn registration hint groups – one credential per group per setup pass. */
 export type PasskeyRegistrationGroup = "platform";
 
 export type PasskeyMethodId = "touch-id" | "face-id" | "fingerprint" | "windows-hello" | "device-pin";
@@ -32,7 +32,7 @@ const PLATFORM_AUTH_PROBE_MS = 2500;
 
 /**
  * WKWebView (Capacitor iOS) and Android WebView often mis-report
- * `isUserVerifyingPlatformAuthenticatorAvailable()` — trust native shells.
+ * `isUserVerifyingPlatformAuthenticatorAvailable()` – trust native shells.
  */
 export async function isPlatformAuthenticatorAvailable(): Promise<boolean> {
   if (isNativeApp()) {
@@ -60,7 +60,7 @@ export async function isPlatformAuthenticatorAvailable(): Promise<boolean> {
 
 /**
  * Setup offers one platform passkey (Touch ID / Face ID / etc.).
- * Device PIN is not a separate credential — the OS uses it as fallback UV.
+ * Device PIN is not a separate credential – the OS uses it as fallback UV.
  */
 export async function getPasskeyMethodOptions(): Promise<PasskeyMethodOption[]> {
   const options: PasskeyMethodOption[] = [];
@@ -159,7 +159,7 @@ export interface SettingsPasskeyAddOption {
   hints: ("client-device" | "security-key" | "hybrid")[];
 }
 
-/** Platform passkey (Touch ID, Windows Hello, etc.) — not a security key or phone. */
+/** Platform passkey (Touch ID, Windows Hello, etc.) – not a security key or phone. */
 export function resolvePasskeyKind(passkey: StoredPasskey): PasskeyKind {
   if (passkey.kind) return passkey.kind;
   const tr = passkey.transports ?? [];

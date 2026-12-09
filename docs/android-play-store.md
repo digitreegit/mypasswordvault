@@ -1,6 +1,6 @@
 # Google Play (Capacitor Android)
 
-My Password Vault runs inside a native shell via [Capacitor](https://capacitorjs.com/). The React app is built to `dist-capacitor/` and embedded in the Gradle project under `android/`. **Release builds have no marketing landing page** — the WebView loads the vault app entry directly.
+My Password Vault runs inside a native shell via [Capacitor](https://capacitorjs.com/). The React app is built to `dist-capacitor/` and embedded in the Gradle project under `android/`. **Release builds have no marketing landing page** – the WebView loads the vault app entry directly.
 
 The Android app follows the **same flow as iOS**: splash → Getting Started (4 slides) → sign-up → setup → vault. **PRO** is sold via **Google Play Billing** (not Stripe in the app).
 
@@ -32,9 +32,9 @@ com.skyface.mypasswordvault://auth/callback
 2. Confirm **applicationId** is `com.skyface.mypasswordvault` (`android/app/build.gradle`).
 3. Choose a device or emulator (API 23+), then **Run** (▶).
 
-For release builds you need an upload keystore and Play App Signing — see [Play Console help](https://support.google.com/googleplay/android-developer/answer/9842756).
+For release builds you need an upload keystore and Play App Signing – see [Play Console help](https://support.google.com/googleplay/android-developer/answer/9842756).
 
-## In-app purchase (PRO) — Google Play Billing
+## In-app purchase (PRO) – Google Play Billing
 
 Product ID (one-time / non-consumable): `com.skyface.mypasswordvault.pro_lifetime`
 
@@ -55,7 +55,7 @@ npm run mobile:deploy
 
 Create a **service account** in Google Cloud, enable **Google Play Android Developer API**, and grant it access in Play Console → **Users and permissions** (View financial data + Manage orders).
 
-**Dev only** (never production): `STORE_VERIFY_DEV_BYPASS=1` — see `docs/mobile.md`.
+**Dev only** (never production): `STORE_VERIFY_DEV_BYPASS=1` – see `docs/mobile.md`.
 
 ## Environment variables for release builds
 
@@ -95,7 +95,7 @@ Android passkeys use the same `rpId` as iOS: `mypasswordvault.app` (Capacitor `s
    `https://mypasswordvault.app/.well-known/assetlinks.json`
 3. Rebuild the Android app: `npm run cap:sync` → Run in Android Studio.
 
-**Debug builds** use `~/.android/debug.keystore` — the script picks up that fingerprint automatically. **Play Store builds** need the Play App Signing SHA-256 added via `ANDROID_EXTRA_SHA256_FINGERPRINTS`.
+**Debug builds** use `~/.android/debug.keystore` – the script picks up that fingerprint automatically. **Play Store builds** need the Play App Signing SHA-256 added via `ANDROID_EXTRA_SHA256_FINGERPRINTS`.
 
 Use a **physical device or emulator with Google Play** and a screen lock / fingerprint enrolled. After asset links propagate (can take a few minutes), tap **Continue** on the passkey step and approve the system prompt.
 

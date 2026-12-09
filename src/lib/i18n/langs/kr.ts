@@ -106,7 +106,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "패스키 기기를 잃었을 때는 마스터 비밀번호 + 백업 인증 앱(TOTP) 또는 일회용 복구 코드로 잠금 해제할 수 있습니다. 복구 코드는 설정 시 한 번만 표시되니 안전한 곳에 보관하세요.",
   "auth.faqIosSyncQ": "iOS 앱과 웹 금고를 어떻게 동기화하나요?",
   "auth.faqIosSyncA":
-    "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 계속하기</strong>를 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다—<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
+    "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 계속하기</strong>를 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다–<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
   "auth.faqPricingQ": "유료인가요, 무료인가요?",
   "auth.faqPricingA":
     "비밀번호 항목은 무료로 최대 25개까지 저장할 수 있습니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이 계속 쓸 수 있습니다. 앱에서 __PRICING_LINK__를 열어 결제할 수 있습니다.",
@@ -146,7 +146,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "패스키는 기기의 보안 칩(Secure Enclave, TPM 등)으로 본인임을 증명합니다. Touch ID, Face ID, 지문, 또는 기기 PIN으로 승인합니다. 개인 키는 기기 밖으로 나가지 않으며, 서버에는 공개 키만 저장됩니다.\n\n매일 vault를 열 때 생체 인식이나 PIN만 사용하면 됩니다. 마스터 비밀번호나 OTP를 매번 입력할 필요가 없습니다.",
   "setup.passkeyHelpGotIt": "알겠습니다",
   "setup.backupTotpRecommend":
-    "안전을 위해 권장합니다 — 패스키를 쓸 수 없을 때 쓰는 백업입니다.",
+    "안전을 위해 권장합니다 – 패스키를 쓸 수 없을 때 쓰는 백업입니다.",
   "setup.recoveryCalloutTitle": "이 코드를 안전한 곳에 보관하세요",
   "setup.recoveryCalloutBody":
     "아래 일회용 코드는 패스키·인증 앱과 별도로 제공됩니다. 기기를 잃었을 때 마스터 비밀번호와 함께 사용할 수 있으며, 각 코드는 한 번만 쓸 수 있습니다. 비밀번호 관리 앱이나 인쇄본 등 오프라인에 보관하세요.",
@@ -162,17 +162,17 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.masterPwConfirm": "마스터 비밀번호 확인",
   "setup.placeholderMin": "10자 이상",
   "setup.autoLock": "자동 잠금 (분)",
-  "setup.nextPasskey": "다음 — 패스키 등록",
+  "setup.nextPasskey": "다음 – 패스키 등록",
   "setup.next": "계속",
-  "setup.next2fa": "다음 — 2단계 인증 설정",
-  "setup.nextRecovery": "다음 — 복구 코드 저장",
+  "setup.next2fa": "다음 – 2단계 인증 설정",
+  "setup.nextRecovery": "다음 – 복구 코드 저장",
   "setup.passkeyIntro":
     "계속을 누른 뒤 브라우저나 기기에서 표시되는 안내를 승인하세요.",
   "setup.passkeyIntroOptional":
     "더 빠른 잠금 해제를 위해 권장합니다. Face ID·Windows Hello·패스키를 쓸 수 없으면 건너뛰고 마스터 비밀번호로 잠금을 해제하세요.",
   "setup.passkeyOptionalHint":
-    "선택 사항 — 건너뛴 뒤 설정에서 나중에 패스키를 추가할 수 있습니다.",
-  "setup.skipPasskey": "건너뛰기 — 패스키 없이 계속",
+    "선택 사항 – 건너뛴 뒤 설정에서 나중에 패스키를 추가할 수 있습니다.",
+  "setup.skipPasskey": "건너뛰기 – 패스키 없이 계속",
   "setup.registerPasskey": "패스키 등록",
   "setup.passkeyDeviceTitle": "이 기기",
   "setup.passkeyDeviceBody":
@@ -188,7 +188,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "Android에서는 지문 인식 뒤 Google이 6자리 PIN을 추가로 물을 수 있습니다. 휴대폰 잠금 해제 번호가 아니라 Google 비밀번호 관리자용 PIN이니, 안내가 나오면 끝까지 완료하세요.",
   "setup.passkeyMethodAdded": "등록됨",
   "setup.passkeyPinIncluded":
-    "자동 포함 — 생체 인식을 사용할 수 없을 때 이 기기 PIN으로 잠금 해제합니다.",
+    "자동 포함 – 생체 인식을 사용할 수 없을 때 이 기기 PIN으로 잠금 해제합니다.",
   "setup.passkeyPinIncludedBadge": "포함",
   "setup.passkeyMethodTouchId": "Touch ID",
   "setup.passkeyMethodFaceId": "Face ID",
@@ -212,9 +212,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.copyRecoveryCodesDone": "복사됨",
   "setup.downloadRecoveryCodes": "복구 코드 텍스트 파일로 다운로드",
   "setup.downloadRecoveryCodesDone": "다운로드됨",
-  "setup.skipBackupTotp": "건너뛰기 — 인증 앱 없이 계속",
+  "setup.skipBackupTotp": "건너뛰기 – 인증 앱 없이 계속",
   "setup.backupTotpSkipWarn":
-    "안전을 위해 권장합니다 — 패스키를 쓸 수 없을 때 쓰는 백업입니다. 건너뛸 수 있지만, 설정은 약 1분이면 됩니다.",
+    "안전을 위해 권장합니다 – 패스키를 쓸 수 없을 때 쓰는 백업입니다. 건너뛸 수 있지만, 설정은 약 1분이면 됩니다.",
   "setup.forgetWarn":
     "비밀번호를 잊으면 vault를 복구할 수 없습니다. 잊은 경우 데이터를 모두 잃고 새로 시작해야 합니다.",
   "setup.2faIntro":
@@ -298,7 +298,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "errors.passkeyWrongDomain":
     "이 사이트에서는 등록한 패스키를 사용할 수 없습니다(패스키는 등록한 도메인에 묶입니다).",
   "errors.passkeySetupSecurity":
-    "이 환경에서 패스키를 등록하지 못했습니다. Safari 또는 Chrome을 쓰고, Touch ID / Face ID 안내를 끝까지 완료하세요. 주소도 항상 같게 쓰세요(127.0.0.1 vs localhost — 하나만 고르고 계속 쓰세요).",
+    "이 환경에서 패스키를 등록하지 못했습니다. Safari 또는 Chrome을 쓰고, Touch ID / Face ID 안내를 끝까지 완료하세요. 주소도 항상 같게 쓰세요(127.0.0.1 vs localhost – 하나만 고르고 계속 쓰세요).",
   "errors.passkeySetupSecurityNative":
     "앱에서 패스키를 등록하지 못했습니다. Continue를 누른 뒤 Face ID 또는 기기 암호 안내가 뜨면 끝까지 완료하세요.",
   "errors.passkeySetupOrigin":
@@ -608,7 +608,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "vault.categoryName": "카테고리 이름",
   "vault.dragToReorder": "끌어서 순서 변경",
   "vault.newCategory": "새 카테고리",
-  "vault.uncategorized": "—",
+  "vault.uncategorized": "–",
   "vault.ttPasswords": "표의 모든 비밀번호 보이기/가리기",
   "vault.revealAll": "모두 보기",
   "vault.maskAll": "모두 숨기기",
@@ -731,24 +731,24 @@ export const MESSAGES_KR: Record<string, string> = {
     "{{limit}}개에 도달하면 새 행 추가가 일시 중지됩니다. 업그레이드하거나 항목을 삭제하세요.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "가장 인기",
-  "pricing.paidOnce": "일회 USD 4.99 — 구독 없음",
+  "pricing.paidOnce": "일회 USD 4.99 – 구독 없음",
   "pricing.paidDesc": "이 계정에서 비밀번호 항목을 영구적으로 무제한으로 저장합니다.",
   "pricing.paidF1": "25개 한도 없이 비밀번호 항목 무제한",
   "pricing.paidTierUnlimited": "비밀번호 항목 무제한",
   "pricing.paidF2": "무료 플랜 포함, 추가로:",
-  "pricing.paidF3": "일회 결제 — 구독 없음",
+  "pricing.paidF3": "일회 결제 – 구독 없음",
   "pricing.paidF4": "이 계정에 영구 라이선스",
   "pricing.paidF5": "로그인하는 모든 기기에서 동기화되고 그대로 사용할 수 있습니다",
   "pricing.signInToBuy": "Google로 로그인한 뒤 결제로 이동",
   "pricing.signInHint": "Google 계정은 라이선스와 암호화 금고를 연결하는 데만 사용됩니다.",
-  "pricing.alreadyLicensed": "라이선스 적용됨 — 감사합니다",
+  "pricing.alreadyLicensed": "라이선스 적용됨 – 감사합니다",
   "pricing.ctaBuy": "안전한 결제 페이지로 이동",
   "pricing.stripeNote": "결제는 Stripe 보안 모달에서 처리됩니다.",
   "pricing.ctaBuyAppStore": "App Store에서 PRO 구매",
   "pricing.upgradeToPro": "Pro로 업그레이드",
   "pricing.ctaPay": "{{price}} 결제",
   "pricing.ctaPayGeneric": "구매하기",
-  "pricing.paidOnceStore": "일회 구매 — 구독 없음",
+  "pricing.paidOnceStore": "일회 구매 – 구독 없음",
   "pricing.ctaBuyPlay": "Google Play에서 PRO 구매",
   "pricing.storeNote":
     "앱 내 일회 구매입니다. 같은 이메일 계정이면 웹·다른 기기에서도 동기화 후 PRO가 적용됩니다.",
@@ -822,7 +822,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "admin.statsFreeSignupsToday": "오늘 가입 (UTC)",
   "admin.statsSignupsTotal": "총 계정 수",
   "admin.statsSignupsPlatformHint": "iOS {{ios}} · Android {{android}} · 웹 {{web}}",
-  "admin.statsSignupsTodayHint": "UTC 자정 이후 신규 계정 — App Store 다운로드 수가 아님",
+  "admin.statsSignupsTodayHint": "UTC 자정 이후 신규 계정 – App Store 다운로드 수가 아님",
   "admin.statsSignupsTodayDetail":
     "App Store / Play 다운로드 ≠ 계정 가입입니다. 계정을 만든 사용자만 여기 집계됩니다.",
   "admin.statsDownloadsVsSignupsHint":
@@ -900,7 +900,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "admin.refundModalSessionLabel": "Checkout 세션",
   "admin.refundConfirmAction": "환불 진행",
   "admin.refundConfirm":
-    "{{label}} — Stripe 환불 후 PRO 라이선스를 해제합니다.\n\n세션: {{session}}\n\n계속할까요?",
+    "{{label}} – Stripe 환불 후 PRO 라이선스를 해제합니다.\n\n세션: {{session}}\n\n계속할까요?",
   "admin.refundFailed": "환불 실패: {{error}}",
   "admin.storeRefundIos": "Apple 환불",
   "admin.storeRefundIosHint":
@@ -937,7 +937,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "admin.err.delete_failed": "계정을 삭제하지 못했습니다.",
   "admin.err.already_granted": "이미 무료 PRO가 부여된 이메일입니다.",
   "admin.err.invalid_email": "올바른 이메일을 입력하세요.",
-  "admin.err.db_error": "데이터베이스 오류 — 마이그레이션 20260602120000_admin_billing.sql을 실행하세요.",
+  "admin.err.db_error": "데이터베이스 오류 – 마이그레이션 20260602120000_admin_billing.sql을 실행하세요.",
   "admin.err.function_not_deployed": "admin-api가 배포되지 않았습니다. supabase functions deploy admin-api 실행",
   "admin.err.function_error": "Admin API 요청 실패. Edge Function 로그를 확인하세요.",
   "admin.err.admin_not_configured": "ADMIN_EMAILS 시크릿이 설정되지 않았습니다.",

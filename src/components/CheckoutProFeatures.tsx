@@ -35,7 +35,7 @@ export const SETTINGS_FREE_UPGRADE_PRO_KEYS = [
   "pricing.paidF4",
 ] as const;
 
-/** Pricing page / drawer PRO tier — short bullet list. */
+/** Pricing page / drawer PRO tier – short bullet list. */
 export const PRICING_PAID_FEATURE_KEYS = [
   "pricing.paidF2",
   "pricing.paidTierUnlimited",
@@ -71,7 +71,7 @@ export function ProFeaturesBulletList({
   );
 }
 
-/** PRO plan features on Settings → Plan (licensed / admin) — bullet list only. */
+/** PRO plan features on Settings → Plan (licensed / admin) – bullet list only. */
 export function SettingsProFeatures({ t }: { t: TFn }) {
   return (
     <div className="border-t border-ink-100 pt-4">
