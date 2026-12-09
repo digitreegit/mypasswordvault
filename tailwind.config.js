@@ -2,16 +2,16 @@
 export default {
   content: ["./index.html", "./app/index.html", "./src/**/*.{ts,tsx}"],
   theme: {
-    // Square-cornered UI. `full` stays round for spinners, dots, and progress rings only.
+    // Match landing: uniform 0.25rem on buttons/boxes. `full` stays for spinners/dots/rings.
     borderRadius: {
-      none: "0",
-      sm: "0",
-      DEFAULT: "0",
-      md: "0",
-      lg: "0",
-      xl: "0",
-      "2xl": "0",
-      "3xl": "0",
+      none: "0.25rem",
+      sm: "0.25rem",
+      DEFAULT: "0.25rem",
+      md: "0.25rem",
+      lg: "0.25rem",
+      xl: "0.25rem",
+      "2xl": "0.25rem",
+      "3xl": "0.25rem",
       full: "9999px",
     },
     extend: {
@@ -29,9 +29,9 @@ export default {
           900: "#121216",
         },
         accent: {
-          500: "#6366f1",
-          600: "#4f46e5",
-          700: "#4338ca",
+          500: "#2997ff",
+          600: "#0071e3",
+          700: "#0058b0",
         },
       },
       fontFamily: {

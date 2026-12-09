@@ -205,7 +205,7 @@ function AdminCustomerPlanBadges({
 }) {
   if (row.isAdmin) {
     return (
-      <span className="inline-flex rounded-none bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+      <span className="inline-flex rounded-none bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800">
         {t("admin.badgeAdmin")}
       </span>
     );

@@ -7,7 +7,7 @@ export const BRAND_NAME = "My Password Vault";
 /** Recommended secret: `My Password Vault <noreply@mypasswordvault.app>` */
 export const DEFAULT_RESEND_FROM = `${BRAND_NAME} <noreply@mypasswordvault.app>`;
 
-const BRAND_ACCENT = "#6366f1";
+const BRAND_ACCENT = "#0071e3";
 const BRAND_TEXT = "#1f1f24";
 const BODY_PADDING_X = "32px";
 /** symbol-mypasswordvault.png → vault-icon.png 80×80; display 40×40 in mail */
@@ -99,14 +99,14 @@ export function buildBrandedEmailHtml(opts: BrandedEmailOptions): string {
           </tr>
           <tr>
             <td style="padding:28px ${BODY_PADDING_X} 0;" align="left">
-              <a href="${url}" style="display:inline-block;padding:14px 28px;background-color:#4f46e5;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;">${buttonLabel}</a>
+              <a href="${url}" style="display:inline-block;padding:14px 28px;background-color:#0071e3;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;">${buttonLabel}</a>
             </td>
           </tr>
           ${otpBlock}
           <tr>
             <td style="padding:24px ${BODY_PADDING_X} 0;">
               <p style="margin:0;font-size:12px;line-height:1.5;color:#86868f;text-align:left;">If the button does not work, copy and paste this link into your browser:</p>
-              <p style="margin:8px 0 0;font-size:12px;line-height:1.5;word-break:break-all;text-align:left;"><a href="${url}" style="color:#4f46e5;">${url}</a></p>
+              <p style="margin:8px 0 0;font-size:12px;line-height:1.5;word-break:break-all;text-align:left;"><a href="${url}" style="color:#0071e3;">${url}</a></p>
             </td>
           </tr>
           <tr>
