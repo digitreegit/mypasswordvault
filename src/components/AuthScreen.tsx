@@ -13,11 +13,10 @@ import {
   detectBrowserLocale,
   localeToHtmlLang,
   normalizeLocale,
-  persistStoredLocale,
   readStoredLocale,
   type Locale,
 } from "../lib/i18n/locale";
-import { LOCALE_CHANGED, notifyLocaleChanged } from "../lib/appLocale";
+import { LOCALE_CHANGED } from "../lib/appLocale";
 import { isNativeApp, getNativePlatform } from "../lib/platform";
 import { requestPasswordResetEmail } from "../lib/passwordReset";
 import {
@@ -88,7 +87,7 @@ function LastUsedBadge({
 }) {
   return (
     <span
-      className={`absolute z-10 rounded-none border border-sky-300 bg-sky-50 px-2.5 py-1 text-[8px] font-semibold tracking-wide text-accent-700 uppercase leading-none ${positionClassName}`}
+      className={`absolute z-10 rounded-[0.25rem] border border-[#7dc1ff] bg-[#eff6ff] px-2.5 py-1 text-[8px] font-semibold tracking-wide text-[#0058b0] uppercase leading-none ${positionClassName}`}
     >
       {label}
     </span>
@@ -189,15 +188,6 @@ export function AuthScreen({
   const brandHomeHref = isNativeApp() ? undefined : "/";
 
   const refreshLastUsed = () => setLastUsedRevision((n) => n + 1);
-
-  const handleLocaleChange = (next: Locale) => {
-    const L = normalizeLocale(next);
-    setLocale(L);
-    persistStoredLocale(L);
-    notifyLocaleChanged(L);
-    setError(null);
-    setInfo(null);
-  };
 
   useEffect(() => {
     document.documentElement.lang = localeToHtmlLang(locale);
@@ -355,9 +345,7 @@ export function AuthScreen({
         brandName={t("app.brandName")}
         pageTitle={t("auth.notConfiguredTitle")}
         hideTitle={isNativeApp()}
-        locale={locale}
-        onLocaleChange={handleLocaleChange}
-        languageAriaLabel={t("settings.language")}
+        showLanguageMenu={false}
         brandHomeHref={brandHomeHref}
         brandHomeAriaLabel={brandHomeHref ? t("auth.brandHomeAria") : undefined}
         className={isNativeApp() ? "mb-0" : undefined}
@@ -388,9 +376,7 @@ export function AuthScreen({
       subtitle={isNativeApp() ? undefined : pageSubtitle}
       titleClassName="text-2xl font-bold text-ink-900 tracking-tight"
       hideTitle={isNativeApp()}
-      locale={locale}
-      onLocaleChange={handleLocaleChange}
-      languageAriaLabel={t("settings.language")}
+      showLanguageMenu={false}
       brandHomeHref={brandHomeHref}
       brandHomeAriaLabel={brandHomeHref ? t("auth.brandHomeAria") : undefined}
       className={isNativeApp() ? "mb-0" : undefined}
