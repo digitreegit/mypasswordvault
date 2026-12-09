@@ -317,6 +317,18 @@ html.native-app .native-scroll {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }
 
+/* Web auth: same backdrop language as the landing site */
+html:not(.native-app) .app-shell--landing {
+  background-color: #0a0a0f;
+  background-image:
+    radial-gradient(ellipse 50% 40% at 85% 0%, rgb(99 102 241 / 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 10% 100%, rgb(99 102 241 / 0.16), transparent 70%),
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+  background-attachment: fixed;
+}
+
 html.native-app .app-shell {
   position: absolute;
   inset: 0;
@@ -858,7 +870,7 @@ html.native-app [data-categories-dialog]:has(input:focus) .keyboard-scroll-root 
 html.native-app .native-onboard__footer .btn-primary {
   font-size: var(--btn-font-size) !important;
   line-height: var(--btn-line-height) !important;
-  font-weight: 400;
+  font-weight: 500;
   min-height: var(--btn-min-height) !important;
   border-radius: var(--btn-radius) !important;
   padding-left: var(--btn-padding-inline);
@@ -1661,7 +1673,7 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   html:not(.native-app) .native-screen .btn-danger-soft {
     font-size: var(--btn-font-size) !important;
     line-height: var(--btn-line-height) !important;
-    font-weight: 400;
+    font-weight: 500;
     min-height: var(--btn-min-height);
     border-radius: var(--btn-radius);
     padding-left: var(--btn-padding-inline);
@@ -2031,7 +2043,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 py-2 font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 py-2 font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
     font-size: var(--btn-font-size, 0.875rem);
     line-height: var(--btn-line-height, 1.43);
     min-height: var(--btn-min-height, 2.5rem);

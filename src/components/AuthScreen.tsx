@@ -140,7 +140,7 @@ function AuthScreenLayout({
       </NativePinnedAppShell>
     );
   }
-  return <AppShell>{children}</AppShell>;
+  return <AppShell variant="landing">{children}</AppShell>;
 }
 
 export function AuthScreen({

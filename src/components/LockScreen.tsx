@@ -428,7 +428,7 @@ export function LockScreen() {
   }
 
   return (
-    <AppShell>
+    <AppShell variant="landing">
       <div className="space-y-4">
         {lockHeader}
         {lockBody}

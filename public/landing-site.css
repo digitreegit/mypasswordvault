@@ -467,7 +467,7 @@
         border-radius: 0;
         font-family: inherit;
         font-size: 0.9rem;
-        font-weight: 400;
+        font-weight: 500;
         text-decoration: none;
         border: 1px solid transparent;
         cursor: pointer;
@@ -903,30 +903,31 @@
       }
       .steps li {
         position: relative;
-        padding-left: 3.25rem;
-        margin-bottom: 1.35rem;
-        min-height: 2.5rem;
+        padding-left: 2.75rem;
+        margin-bottom: 1.5rem;
+        min-height: 0;
       }
       .steps li::before {
         counter-increment: step;
-        content: counter(step);
+        content: counter(step, decimal-leading-zero);
         position: absolute;
         left: 0;
-        top: 0;
-        width: 2.25rem;
-        height: 2.25rem;
-        border-radius: 0;
-        background: linear-gradient(135deg, var(--accent), #4f46e5);
-        color: white;
-        font-weight: 500;
-        font-size: 0.9rem;
-        display: grid;
-        place-items: center;
+        top: 0.1rem;
+        width: auto;
+        height: auto;
+        background: none;
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        display: block;
       }
       .steps li strong {
         display: block;
         color: var(--ink);
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
       }
       .steps li span {
         color: var(--muted);
@@ -1337,6 +1338,13 @@
         color: var(--ink);
         border-color: rgba(255, 255, 255, 0.22);
         background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Header Sign In – compact vs hero CTA */
+      .landing-header-band .nav-actions .btn-primary {
+        padding: 0.35rem 0.8rem;
+        font-size: 0.8rem;
+        box-shadow: 0 2px 12px var(--glow);
       }
 
       /* Header row only: nav links + language – no box outline, transparent fill */
