@@ -1597,11 +1597,11 @@ export function VaultScreen() {
           <div className="overflow-x-auto overscroll-x-contain">
             <table className="vault-desktop-table w-full min-w-[48rem] table-fixed">
               <colgroup>
-                <col style={{ width: "10%" }} />
-                <col style={{ width: "24%" }} />
+                <col style={{ width: "13%" }} />
                 <col style={{ width: "28%" }} />
-                <col style={{ width: "26%" }} />
-                <col style={{ width: "12%" }} />
+                <col style={{ width: "28%" }} />
+                <col style={{ width: "24%" }} />
+                <col style={{ width: "7%" }} />
               </colgroup>
               <thead className="border-b border-ink-200 bg-white text-ink-400 text-xs">
                 <tr className="text-left">
@@ -1629,7 +1629,7 @@ export function VaultScreen() {
                   <th className="px-3 py-1 sm:px-4 text-xs font-medium">
                     {t("vault.colPass")}
                   </th>
-                  <th className="pl-3 pr-4 sm:pr-5 py-1 text-xs font-medium text-right">
+                  <th className="pl-1 pr-3 sm:pr-4 py-1 text-xs font-medium text-right">
                     {t("vault.colAction")}
                   </th>
                 </tr>
@@ -3077,15 +3077,11 @@ function Row({
             </button>
           </div>
         </td>
-        <td className="w-[1%] whitespace-nowrap pl-2 pr-3 sm:pr-4 py-1 align-middle">
-          <div className="flex w-full flex-nowrap items-center justify-end gap-2.5">
-            <span
-              className="h-5 w-px bg-ink-100 shrink-0 self-center"
-              aria-hidden
-            />
+        <td className="w-[1%] whitespace-nowrap pl-1 pr-2 sm:pr-3 py-1 align-middle">
+          <div className="flex w-full flex-nowrap items-center justify-end gap-0.5">
             <button
               type="button"
-              className="text-ink-400 hover:text-red-600 p-2 sm:p-1 touch-manipulation min-w-8 min-h-8 inline-flex items-center justify-center"
+              className="text-ink-400 hover:text-red-600 p-1 touch-manipulation min-w-7 min-h-7 inline-flex items-center justify-center"
               onClick={() => setConfirmDel(true)}
               title={t("vault.ttDelete")}
               aria-label={t("vault.ttDelete")}
@@ -3094,7 +3090,7 @@ function Row({
             </button>
             <button
               type="button"
-              className="inline-flex shrink-0 items-center justify-center leading-none text-ink-500 hover:text-ink-800 p-2 sm:p-1 rounded-md hover:bg-ink-100 touch-manipulation min-w-8 min-h-8"
+              className="inline-flex shrink-0 items-center justify-center leading-none text-ink-500 hover:text-ink-800 p-1 rounded-md hover:bg-ink-100 touch-manipulation min-w-7 min-h-7"
               onClick={onToggleExpand}
               aria-expanded={expanded}
               title={
