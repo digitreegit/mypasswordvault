@@ -1279,21 +1279,21 @@ export function VaultScreen() {
           <div
             role="region"
             aria-label={t("vault.devicePasskeyTitle", { method: passkeyMethodName(t) })}
-            className="border-b border-yellow-200 bg-yellow-50 pt-[env(safe-area-inset-top,0px)]"
+            className="border-b border-accent-200 bg-accent-50 pt-[env(safe-area-inset-top,0px)]"
           >
             <div
-              className={`${VAULT_PAGE} flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between`}
+              className={`${VAULT_PAGE} flex flex-col gap-3 py-1.5 sm:flex-row sm:items-center sm:justify-between`}
             >
               {devicePasskeyDone ? (
-                <p className="text-sm font-medium text-yellow-950">
+                <p className="text-sm font-medium text-accent-900">
                   {t("vault.devicePasskeyDone", { method: passkeyMethodName(t) })}
                 </p>
               ) : (
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-sm font-semibold text-yellow-950">
+                  <p className="text-sm font-semibold text-accent-900">
                     {t("vault.devicePasskeyTitle", { method: passkeyMethodName(t) })}
                   </p>
-                  <p className="text-xs leading-snug text-yellow-800 sm:text-sm">
+                  <p className="text-xs leading-snug text-accent-800 sm:text-sm">
                     {t("vault.devicePasskeyBody")}
                   </p>
                   {devicePasskeyError ? (
@@ -1307,7 +1307,7 @@ export function VaultScreen() {
                 {devicePasskeyDone ? (
                   <button
                     type="button"
-                    className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-yellow-700 hover:bg-yellow-100 sm:text-sm"
+                    className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-accent-700 hover:bg-accent-100 sm:text-sm"
                     onClick={() => closeDevicePasskeyOffer(false)}
                   >
                     {t("common.close")}
@@ -1316,7 +1316,7 @@ export function VaultScreen() {
                   <>
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-lg bg-yellow-600 px-3 py-2 text-xs font-medium text-white hover:bg-yellow-700 disabled:opacity-60 sm:text-sm"
+                      className="inline-flex items-center justify-center rounded-lg bg-accent-600 px-3 py-2 text-xs font-medium text-white hover:bg-accent-700 disabled:opacity-60 sm:text-sm"
                       disabled={devicePasskeyBusy}
                       onClick={() => void enableDevicePasskey()}
                     >
@@ -1326,7 +1326,7 @@ export function VaultScreen() {
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-yellow-700 hover:bg-yellow-100 sm:text-sm"
+                      className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-accent-700 hover:bg-accent-100 sm:text-sm"
                       disabled={devicePasskeyBusy}
                       onClick={() => closeDevicePasskeyOffer(true)}
                     >
@@ -1342,16 +1342,16 @@ export function VaultScreen() {
           <div
             role="region"
             aria-label={t("vault.securityUpsellTitle")}
-            className="border-b border-yellow-200 bg-yellow-50 pt-[env(safe-area-inset-top,0px)]"
+            className="border-b border-accent-200 bg-accent-50 pt-[env(safe-area-inset-top,0px)]"
           >
             <div
-              className={`${VAULT_PAGE} flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between`}
+              className={`${VAULT_PAGE} flex flex-col gap-3 py-1.5 sm:flex-row sm:items-center sm:justify-between`}
             >
               <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="text-sm font-semibold text-yellow-950">
+                <p className="text-sm font-semibold text-accent-900">
                   {t("vault.securityUpsellTitle")}
                 </p>
-                <p className="text-xs leading-snug text-ink-600 sm:text-sm">
+                <p className="text-xs leading-snug text-accent-800 sm:text-sm">
                   {t("vault.securityUpsellBody")}
                 </p>
               </div>
@@ -1359,7 +1359,7 @@ export function VaultScreen() {
                 {!hasPasskey && isPasskeySupported ? (
                   <a
                     href="#/settings/security"
-                    className="inline-flex items-center justify-center rounded-md bg-yellow-600 px-3 py-2 text-xs font-medium text-white hover:bg-yellow-700"
+                    className="inline-flex items-center justify-center rounded-md bg-accent-600 px-3 py-2 text-xs font-medium text-white hover:bg-accent-700"
                   >
                     {t("vault.securityUpsellPasskey")}
                   </a>
@@ -1367,21 +1367,21 @@ export function VaultScreen() {
                 {!backupTotpEnabled ? (
                   <a
                     href="#/settings/security"
-                    className="inline-flex items-center justify-center rounded-md border border-yellow-300 bg-white px-3 py-2 text-xs font-medium text-yellow-900 hover:bg-yellow-100"
+                    className="inline-flex items-center justify-center rounded-md border border-accent-300 bg-white px-3 py-2 text-xs font-medium text-accent-900 hover:bg-accent-100"
                   >
                     {t("vault.securityUpsellTotp")}
                   </a>
                 ) : null}
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-yellow-700 hover:bg-yellow-100 sm:text-sm"
+                  className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-accent-700 hover:bg-accent-100"
                   onClick={dismissSecurityUpsell}
                 >
                   {t("vault.securityUpsellDismiss")}
                 </button>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-md p-1.5 text-yellow-700 hover:bg-yellow-100"
+                  className="inline-flex items-center justify-center rounded-md p-1.5 text-accent-700 hover:bg-accent-100"
                   onClick={dismissSecurityUpsell}
                   aria-label={t("vault.entryLimitBannerDismiss")}
                 >
@@ -1691,6 +1691,9 @@ export function VaultScreen() {
             </table>
           </div>
         </div>
+        <p className="mt-4 mb-1 hidden text-center text-sm text-ink-500 tabular-nums leading-snug md:block">
+          {t("vault.itemsCount", { count: displayEntries.length })}
+        </p>
         </div>
 
         {mobileDetailEntry ? (

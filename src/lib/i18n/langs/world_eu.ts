@@ -119,6 +119,7 @@ export const MESSAGES_ES: Record<string, string> = {
   "vault.footer":
     "Las contraseñas se cifran con AES-GCM-256 y solo se guardan en este dispositivo. El portapapeles se borra a los 20 s.",
   "vault.totalItems": "Total: {{count}} entradas",
+  "vault.itemsCount": "{{count}} entradas",
   "vault.newEntry": "Nueva entrada",
   "vault.phUrl": "https://…",
   "vault.phUser": "usuario@ejemplo.com",
@@ -255,6 +256,7 @@ export const MESSAGES_DE: Record<string, string> = {
   "vault.footer":
     "Passwörter mit AES-GCM-256 verschlüsselt, nur lokal. Zwischenablage nach 20 s geleert.",
   "vault.totalItems": "Gesamt: {{count}} Einträge",
+  "vault.itemsCount": "{{count}} Einträge",
   "vault.newEntry": "Neuer Eintrag",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",
@@ -395,6 +397,7 @@ export const MESSAGES_FR: Record<string, string> = {
   "vault.footer":
     "Mots de passe chiffrés en AES-GCM-256, stockés localement. Presse-papiers effacé après 20 s.",
   "vault.totalItems": "Total : {{count}} entrées",
+  "vault.itemsCount": "{{count}} entrées",
   "vault.newEntry": "Nouvelle entrée",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",
@@ -533,6 +536,7 @@ export const MESSAGES_IT: Record<string, string> = {
   "vault.footer":
     "Password crittografate con AES-GCM-256 solo in locale. Appunti cancellati dopo 20 s.",
   "vault.totalItems": "Totale: {{count}} voci",
+  "vault.itemsCount": "{{count}} voci",
   "vault.newEntry": "Nuova voce",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",

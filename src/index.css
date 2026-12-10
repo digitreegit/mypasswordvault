@@ -43,16 +43,16 @@ html.native-app #root {
   --btn-sm-padding-inline: 0.625rem;
 }
 
-/* Desktop web (≥768px): match body text-sm, slightly tighter chrome */
+/* Desktop web (≥768px): shared button scale */
 @media (min-width: 768px) {
   html:not(.native-app) {
-    --btn-font-size: 0.875rem;
-    --btn-line-height: 1.43;
-    --btn-min-height: 2.25rem;
+    --btn-font-size: 0.9rem;
+    --btn-line-height: 1.4;
+    --btn-min-height: 2.15rem;
     --btn-radius: 0.25rem;
     --btn-padding-inline: 0.7rem;
-    --btn-sm-font-size: 0.75rem;
-    --btn-sm-line-height: 1.33;
+    --btn-sm-font-size: 0.8125rem;
+    --btn-sm-line-height: 1.38;
     --btn-sm-min-height: 1.875rem;
     --btn-sm-padding-inline: 0.55rem;
     --language-menu-globe-size: 1.25rem;
@@ -996,6 +996,9 @@ html.native-app .modal-close-btn {
   min-width: 0 !important;
   width: auto;
   height: auto;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
   border-radius: 0.25rem;
 }
 
@@ -1233,18 +1236,23 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     font-size: var(--btn-font-size) !important;
     line-height: var(--btn-line-height);
     min-height: var(--btn-min-height);
+    height: var(--btn-min-height);
+    box-sizing: border-box;
     border-radius: var(--btn-radius);
+    padding-top: 0;
+    padding-bottom: 0;
     padding-left: var(--btn-padding-inline);
     padding-right: var(--btn-padding-inline);
   }
 
-  /* Desktop vault "+ Add" – slightly smaller than default primary */
+  /* Desktop vault "+ Add" – same scale as other primary buttons */
   html:not(.native-app) .vault-page .vault-toolbar-add-cta.btn-primary {
-    font-size: 0.75rem !important;
-    line-height: 1.33;
-    min-height: 1.875rem;
-    padding: 0.25rem 0.625rem;
-    gap: 0.3rem;
+    font-size: var(--btn-font-size) !important;
+    line-height: var(--btn-line-height);
+    min-height: var(--btn-min-height);
+    height: var(--btn-min-height);
+    padding: 0 var(--btn-padding-inline);
+    gap: 0.35rem;
   }
 
   html:not(.native-app) .settings-back-to-vault-btn {
@@ -1288,24 +1296,36 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     height: 3rem !important;
   }
 
-  /* Modal header close (X) – slightly larger on desktop web */
+  /* Modal header close (X) – no outline, slightly larger on desktop web */
+  html:not(.native-app) .modal-close-btn {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+  }
+
+  html:not(.native-app) .modal-close-btn:hover:not(:disabled) {
+    background: #f7f7f8 !important;
+  }
+
   html:not(.native-app) .modal-close-btn__icon {
     width: 1.375rem !important;
     height: 1.375rem !important;
   }
 
-  /* Desktop modals/dialogs: compact footer actions (Add / Cancel / Save) */
+  /* Desktop modals/dialogs: match default button scale */
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn,
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn-primary,
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn-secondary,
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn-ghost,
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn-danger,
   html:not(.native-app) .action-modal__footer:not(.action-modal__footer--normal-btns) .btn-danger-soft {
-    font-size: var(--btn-sm-font-size) !important;
-    line-height: var(--btn-sm-line-height);
-    min-height: var(--btn-sm-min-height);
-    border-radius: var(--btn-sm-radius);
-    padding: 0.25rem var(--btn-sm-padding-inline);
+    font-size: var(--btn-font-size) !important;
+    line-height: var(--btn-line-height);
+    min-height: var(--btn-min-height);
+    height: var(--btn-min-height);
+    border-radius: var(--btn-radius);
+    padding: 0 var(--btn-padding-inline);
   }
 }
 

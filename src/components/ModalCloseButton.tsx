@@ -18,7 +18,7 @@ export function ModalCloseButton({
     <button
       type="button"
       className={[
-        "modal-close-btn btn-ghost p-1.5 -mr-1 text-ink-500 shrink-0 disabled:opacity-50 disabled:pointer-events-none",
+        "modal-close-btn inline-flex items-center justify-center rounded-[0.25rem] border-0 bg-transparent p-1.5 -mr-1 text-ink-500 shrink-0 hover:bg-ink-100 hover:text-ink-800 disabled:opacity-50 disabled:pointer-events-none",
         className,
       ]
         .filter(Boolean)

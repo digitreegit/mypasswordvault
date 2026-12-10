@@ -110,6 +110,7 @@ export const MESSAGES_CN: Record<string, string> = {
   "vault.footer":
     "密码使用 AES-GCM-256 加密，仅保存在本机。复制后 20 秒清除剪贴板。",
   "vault.totalItems": "共 {{count}} 条",
+  "vault.itemsCount": "{{count}} 条",
   "vault.newEntry": "新条目",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",
@@ -244,6 +245,7 @@ export const MESSAGES_JP: Record<string, string> = {
   "vault.footer":
     "パスワードは AES-GCM-256 で暗号化され、この端末のみに保存されます。コピー後 20 秒でクリップボードを消去します。",
   "vault.totalItems": "合計 {{count}} 件",
+  "vault.itemsCount": "{{count}} 件",
   "vault.newEntry": "新しいエントリ",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",
@@ -382,6 +384,7 @@ export const MESSAGES_ID: Record<string, string> = {
   "vault.footer":
     "Kata sandi dienkripsi AES-GCM-256 hanya di perangkat ini. Papan klip dikosongkan setelah 20 dtk.",
   "vault.totalItems": "Total: {{count}} entri",
+  "vault.itemsCount": "{{count}} entri",
   "vault.newEntry": "Entri baru",
   "vault.phUrl": "https://…",
   "vault.phUser": "user@example.com",
