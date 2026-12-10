@@ -504,7 +504,7 @@ const VAULT_PAGE =
   "vault-page max-w-6xl mx-auto w-full min-w-0 box-border pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:pl-[max(1rem,env(safe-area-inset-left,0px))] sm:pr-[max(1rem,env(safe-area-inset-right,0px))] md:pl-[max(1.5rem,env(safe-area-inset-left,0px))] md:pr-[max(1.5rem,env(safe-area-inset-right,0px))] lg:pl-[max(2rem,env(safe-area-inset-left,0px))] lg:pr-[max(2rem,env(safe-area-inset-right,0px))]";
 /** Figma toolbar: white pill buttons with light border */
 const VAULT_TOOLBAR_BTN_PRIMARY =
-  "btn-primary shrink-0 px-4 md:px-3 py-2.5 md:py-2 min-h-[2.75rem] md:min-h-[2.5rem] text-base md:text-sm disabled:pointer-events-none";
+  "btn-primary vault-toolbar-add-cta shrink-0 disabled:pointer-events-none";
 const VAULT_TOOLBAR_BTN_ICON =
   "ui-icon-btn ui-icon-btn--bordered text-ink-600 shadow-sm transition-colors shrink-0";
 const VAULT_TOOLBAR_BTN_ICON_MOBILE =
@@ -1595,7 +1595,7 @@ export function VaultScreen() {
 
         <div className="overflow-hidden rounded-lg border border-ink-200 bg-white shadow-sm hidden md:block">
           <div className="overflow-x-auto overscroll-x-contain">
-            <table className="w-full min-w-[48rem] table-fixed">
+            <table className="vault-desktop-table w-full min-w-[48rem] table-fixed">
               <colgroup>
                 <col style={{ width: "10%" }} />
                 <col style={{ width: "24%" }} />
