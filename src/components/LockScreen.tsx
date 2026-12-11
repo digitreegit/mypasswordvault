@@ -384,21 +384,21 @@ export function LockScreen() {
                 autoCorrect="off"
                 spellCheck={false}
               />
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2">
                 <button
                   type="button"
-                  className="btn-secondary flex-1"
-                  onClick={() => setResetOpen(false)}
-                >
-                  {t("common.cancel")}
-                </button>
-                <button
-                  type="button"
-                  className="btn-danger flex-1"
+                  className="btn-danger w-full"
                   disabled={resetConfirm.trim() !== resetWord}
                   onClick={() => void resetVault()}
                 >
                   {t("lock.deleteAll")}
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary w-full"
+                  onClick={() => setResetOpen(false)}
+                >
+                  {t("common.cancel")}
                 </button>
               </div>
             </div>
