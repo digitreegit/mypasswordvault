@@ -29,6 +29,9 @@ html.native-app #root {
   --ui-icon-size: 1rem;
   --ui-icon-size-sm: 1.125rem;
   --ui-icon-btn-size: 2.25rem;
+  /* Wordmark height – keep on :root so web (non-native) always resolves. */
+  --app-brand-logo-height: 2rem;
+  --app-brand-logo-height-topbar: 1.875rem;
 
   /* Button tokens – S / M (default) / L */
   --btn-font-size: 0.875rem; /* M */
@@ -2430,9 +2433,11 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 
   .app-brand__logo {
     display: block;
-    height: var(--app-brand-logo-height);
-    width: auto;
-    max-width: 100%;
+    /* Beat Tailwind preflight `img { height: auto }` if layers flatten in prod. */
+    height: var(--app-brand-logo-height, 2rem) !important;
+    width: auto !important;
+    max-width: min(100%, 16rem) !important;
+    max-height: var(--app-brand-logo-height, 2rem) !important;
     flex-shrink: 1;
     min-width: 0;
     object-fit: contain;
@@ -2441,7 +2446,8 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
   }
 
   .app-brand__logo--topbar {
-    height: var(--app-brand-logo-height-topbar, var(--app-brand-logo-height));
+    height: var(--app-brand-logo-height-topbar, var(--app-brand-logo-height, 1.875rem)) !important;
+    max-height: var(--app-brand-logo-height-topbar, var(--app-brand-logo-height, 1.875rem)) !important;
   }
 
   /** Inline caution copy (setup warnings, etc.) – change color/size here only. */
