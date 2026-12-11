@@ -2358,6 +2358,13 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     height: var(--ui-icon-size);
   }
 
+  /* Header user menu: circle glyph (desktop + mobile). */
+  .ui-icon-btn--compact > svg.ui-icon--user-menu,
+  #root .ui-icon-btn--compact > svg.ui-icon--user-menu[aria-hidden] {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+
   .ui-icon-btn--bordered {
     border: 1px solid rgb(217 217 223 / 1);
     background: #fff;

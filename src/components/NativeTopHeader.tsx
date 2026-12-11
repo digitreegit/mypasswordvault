@@ -8,7 +8,7 @@ export const NATIVE_TOP_HEADER_ROW_CLASS =
   "vault-page max-w-6xl mx-auto w-full min-w-0 box-border pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:pl-[max(1rem,env(safe-area-inset-left,0px))] sm:pr-[max(1rem,env(safe-area-inset-right,0px))] md:pl-[max(1.5rem,env(safe-area-inset-left,0px))] md:pr-[max(1.5rem,env(safe-area-inset-right,0px))] lg:pl-[max(2rem,env(safe-area-inset-left,0px))] lg:pr-[max(2rem,env(safe-area-inset-right,0px))]";
 
 export const NATIVE_HEADER_ICON_BTN =
-  "ui-icon-btn ui-icon-btn--compact ui-icon-btn--round text-ink-600 shrink-0";
+  "ui-icon-btn ui-icon-btn--compact text-ink-600 shrink-0";
 
 type NativeTopHeaderProps = {
   brandName: string;
