@@ -30,23 +30,36 @@ html.native-app #root {
   --ui-icon-size-sm: 1.125rem;
   --ui-icon-btn-size: 2.25rem;
 
-  /* Button tokens – normal (default) and small (modals, compact chrome) */
-  --btn-font-size: 0.875rem;
+  /* Button tokens – S / M (default) / L */
+  --btn-font-size: 0.875rem; /* M */
   --btn-line-height: 1.43;
   --btn-min-height: 2.5rem;
   --btn-radius: 0.25rem;
   --btn-padding-inline: 0.75rem;
+  /* Compact (existing btn-sm usages) */
   --btn-sm-font-size: 0.8125rem;
   --btn-sm-line-height: 1.38;
   --btn-sm-min-height: 2rem;
   --btn-sm-radius: 0.25rem;
   --btn-sm-padding-inline: 0.625rem;
+  /* S – ADMIN / plan badge */
+  --btn-s-font-size: 0.625rem;
+  --btn-s-line-height: 1.2;
+  --btn-s-min-height: 1.375rem;
+  --btn-s-padding-inline: 0.5rem;
+  --btn-s-padding-block: 0.25rem;
+  /* L – auth / lock CTAs */
+  --btn-l-font-size: 0.875rem;
+  --btn-l-line-height: 1.43;
+  --btn-l-min-height: 2.85rem;
+  --btn-l-padding-inline: 0.85rem;
+  --btn-l-padding-block: 0.55rem;
 }
 
 /* Desktop web (≥768px): shared button scale */
 @media (min-width: 768px) {
   html:not(.native-app) {
-    --btn-font-size: 0.9rem;
+    --btn-font-size: 0.9rem; /* M */
     --btn-line-height: 1.4;
     --btn-min-height: 2.15rem;
     --btn-radius: 0.25rem;
@@ -55,6 +68,16 @@ html.native-app #root {
     --btn-sm-line-height: 1.38;
     --btn-sm-min-height: 1.875rem;
     --btn-sm-padding-inline: 0.55rem;
+    --btn-s-font-size: 0.625rem; /* S */
+    --btn-s-line-height: 1.2;
+    --btn-s-min-height: 1.375rem;
+    --btn-s-padding-inline: 0.5rem;
+    --btn-s-padding-block: 0.25rem;
+    --btn-l-font-size: 0.9rem; /* L */
+    --btn-l-line-height: 1.4;
+    --btn-l-min-height: 2.55rem;
+    --btn-l-padding-inline: 0.85rem;
+    --btn-l-padding-block: 0.5rem;
     --language-menu-globe-size: 1.25rem;
   }
 
@@ -1255,6 +1278,21 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     gap: 0.35rem;
   }
 
+  html:not(.native-app) .btn-l {
+    font-size: var(--btn-l-font-size) !important;
+    line-height: var(--btn-l-line-height) !important;
+    min-height: var(--btn-l-min-height) !important;
+    height: var(--btn-l-min-height) !important;
+    padding: var(--btn-l-padding-block) var(--btn-l-padding-inline) !important;
+  }
+
+  html:not(.native-app) .btn-s {
+    font-size: var(--btn-s-font-size) !important;
+    min-height: var(--btn-s-min-height) !important;
+    height: auto !important;
+    padding: var(--btn-s-padding-block) var(--btn-s-padding-inline) !important;
+  }
+
   html:not(.native-app) .settings-back-to-vault-btn {
     min-height: 1.875rem !important;
     padding: 0.25rem 0.625rem !important;
@@ -2181,7 +2219,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     @apply btn bg-red-50 text-red-700 border border-red-300 hover:bg-red-100 hover:border-red-400;
   }
 
-  /* Small tier – combine with .btn-primary | .btn-secondary | .btn-ghost | .btn-danger */
+  /* Existing compact tier (empty states, dense chrome) */
   .btn-sm {
     font-size: var(--btn-sm-font-size) !important;
     line-height: var(--btn-sm-line-height);
@@ -2189,6 +2227,29 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     border-radius: var(--btn-sm-radius);
     padding: 0.25rem var(--btn-sm-padding-inline);
     gap: 0.375rem;
+  }
+
+  /* S – ADMIN / plan badge scale */
+  .btn-s {
+    font-size: var(--btn-s-font-size) !important;
+    line-height: var(--btn-s-line-height);
+    min-height: var(--btn-s-min-height) !important;
+    height: auto !important;
+    border-radius: var(--btn-radius);
+    padding: var(--btn-s-padding-block) var(--btn-s-padding-inline) !important;
+    gap: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* L – auth / lock primary CTAs (taller vertical padding) */
+  .btn-l {
+    font-size: var(--btn-l-font-size) !important;
+    line-height: var(--btn-l-line-height) !important;
+    min-height: var(--btn-l-min-height) !important;
+    height: var(--btn-l-min-height) !important;
+    border-radius: var(--btn-radius);
+    padding: var(--btn-l-padding-block) var(--btn-l-padding-inline) !important;
+    gap: 0.45rem;
   }
 
   .input {

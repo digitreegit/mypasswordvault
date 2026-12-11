@@ -414,7 +414,7 @@ export function AuthScreen({
             )}
             <button
               type="submit"
-              className="btn-primary w-full"
+              className="btn-primary btn-l w-full"
               disabled={busy || !password || !passwordConfirm}
             >
               {busy ? t("app.loading") : t("auth.saveNewPassword")}
@@ -437,7 +437,7 @@ export function AuthScreen({
             {info && <p className={authInfoBoxClass}>{info}</p>}
             <button
               type="submit"
-              className="btn-primary w-full"
+              className="btn-primary btn-l w-full"
               disabled={busy || !email.trim()}
             >
               {busy ? t("app.loading") : t("auth.sendResetLink")}
@@ -466,7 +466,7 @@ export function AuthScreen({
               )}
               <button
                 type="button"
-                className="auth-google-btn btn-secondary w-full justify-center border-ink-200 bg-white shadow-sm hover:bg-ink-50"
+                className="auth-google-btn btn-secondary btn-l w-full justify-center border-ink-200 bg-white shadow-sm hover:bg-ink-50"
                 onClick={() => void onGoogle()}
                 disabled={busy}
               >
@@ -484,7 +484,7 @@ export function AuthScreen({
                 )}
                 <button
                   type="button"
-                  className="auth-apple-btn btn w-full justify-center border border-black bg-black text-white shadow-sm hover:bg-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-60"
+                  className="auth-apple-btn btn btn-l w-full justify-center border border-black bg-black text-white shadow-sm hover:bg-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-60"
                   onClick={() => void onApple()}
                   disabled={busy}
                 >
@@ -558,7 +558,7 @@ export function AuthScreen({
 
               <button
                 type="submit"
-                className="btn-primary w-full mt-5"
+                className="btn-primary btn-l w-full mt-5"
                 disabled={busy || !email.trim() || !password}
               >
                 {busy

@@ -203,7 +203,7 @@ export function LockScreen() {
         <>
           <button
             type="button"
-            className="btn-primary w-full inline-flex items-center justify-center gap-2"
+            className="btn-primary btn-l w-full inline-flex items-center justify-center gap-2"
             onClick={() => void handlePasskey()}
             disabled={busy}
           >
@@ -339,7 +339,7 @@ export function LockScreen() {
 
             <button
               type="submit"
-              className="btn-primary w-full inline-flex items-center justify-center gap-2"
+              className="btn-primary btn-l w-full inline-flex items-center justify-center gap-2"
               disabled={
                 busy ||
                 !pw ||
