@@ -110,6 +110,8 @@ const ROW_UNPIN_DELAY_MS = 1000;
 
 const ENTRY_LIMIT_BANNER_DISMISSED_KEY = "mpv_entry_limit_banner_dismissed";
 const SECURITY_UPSELL_DISMISSED_KEY = "mpv_security_upsell_dismissed";
+/** After "Not now" / close, wait this long before showing the security upsell again. */
+const SECURITY_UPSELL_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function readEntryLimitBannerDismissed(userId?: string | null): boolean {
   if (typeof window === "undefined" || !userId) return false;
@@ -119,12 +121,18 @@ function readEntryLimitBannerDismissed(userId?: string | null): boolean {
   );
 }
 
+/** True while snoozed; false once the 7-day window has passed (or legacy permanent dismiss). */
 function readSecurityUpsellDismissed(userId?: string | null): boolean {
   if (typeof window === "undefined" || !userId) return false;
-  return (
-    window.localStorage.getItem(`${SECURITY_UPSELL_DISMISSED_KEY}:${userId}`) ===
-    "1"
+  const raw = window.localStorage.getItem(
+    `${SECURITY_UPSELL_DISMISSED_KEY}:${userId}`
   );
+  if (!raw) return false;
+  // Legacy permanent "1" → treat as expired so the banner can resurface.
+  if (raw === "1") return false;
+  const dismissedAt = Number(raw);
+  if (!Number.isFinite(dismissedAt) || dismissedAt <= 0) return false;
+  return Date.now() - dismissedAt < SECURITY_UPSELL_SNOOZE_MS;
 }
 
 function entryCategoryLabel(
@@ -627,6 +635,7 @@ export function VaultScreen() {
 
   useEffect(() => {
     setEntryLimitBannerDismissed(readEntryLimitBannerDismissed(user?.id));
+    setSecurityUpsellDismissed(readSecurityUpsellDismissed(user?.id));
   }, [user?.id]);
 
   const cancelScheduledUnpin = useCallback((id: string) => {
@@ -1067,7 +1076,7 @@ export function VaultScreen() {
     if (user?.id) {
       window.localStorage.setItem(
         `${SECURITY_UPSELL_DISMISSED_KEY}:${user.id}`,
-        "1"
+        String(Date.now())
       );
     }
   }
