@@ -1597,10 +1597,10 @@ export function VaultScreen() {
           <div className="overflow-x-auto overscroll-x-contain">
             <table className="vault-desktop-table w-full min-w-[48rem] table-fixed">
               <colgroup>
-                <col style={{ width: "13%" }} />
-                <col style={{ width: "28%" }} />
-                <col style={{ width: "28%" }} />
-                <col style={{ width: "24%" }} />
+                <col style={{ width: "12%" }} />
+                <col style={{ width: "27%" }} />
+                <col style={{ width: "27%" }} />
+                <col style={{ width: "27%" }} />
                 <col style={{ width: "7%" }} />
               </colgroup>
               <thead className="border-b border-ink-200 bg-white text-ink-400 text-xs">
