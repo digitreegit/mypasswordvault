@@ -137,7 +137,7 @@ export function LanguageMenu({
           appearance === "compact"
             ? "input text-sm py-1.5 pl-3 pr-9 max-w-[12rem] w-full min-w-0 text-left relative flex items-center text-ink-800 hover:bg-ink-50/80"
             : triggerClassName ??
-              "btn-ghost p-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-100"
+              "inline-flex items-center justify-center border-0 bg-transparent p-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-100"
         }
         aria-expanded={open}
         aria-haspopup="listbox"
