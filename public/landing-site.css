@@ -1389,6 +1389,11 @@
         border: none;
         background: transparent;
       }
+      .landing-header-band .landing-user-menu-btn svg,
+      .landing-user-menu-btn svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
       .landing-header-band .landing-user-menu-btn:hover {
         color: var(--ink);
         border: none;
