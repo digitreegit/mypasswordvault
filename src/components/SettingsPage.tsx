@@ -15,7 +15,6 @@ import { AccountCredentialPanel } from "./AccountCredentialPanel";
 import { PlanBadge } from "./PlanBadge";
 import { UserMenuDropdown } from "./UserMenuDropdown";
 import { NativeTopHeader, NATIVE_HEADER_ICON_BTN } from "./NativeTopHeader";
-import { LanguageMenu } from "./LanguageMenu";
 import {
   SettingsFreeFeatures,
   SettingsFreePlanUpgrade,
@@ -837,13 +836,6 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                   <NativeBackChevronMark />
                   {t("account.backToVault")}
                 </a>
-                <LanguageMenu
-                  value={locale}
-                  onChange={(l) => void setLocale(l)}
-                  ariaLabel={t("settings.language")}
-                  align="right"
-                  triggerClassName={SETTINGS_HEADER_ICON_BTN}
-                />
               </div>
             </div>
             <div className="settings-native-tabs">
@@ -887,9 +879,6 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                 </>
               ) : null
             }
-            locale={locale}
-            onLocaleChange={(l) => void setLocale(l)}
-            languageAriaLabel={t("settings.language")}
           />
         )}
       </div>
