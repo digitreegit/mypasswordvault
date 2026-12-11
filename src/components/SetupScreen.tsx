@@ -156,7 +156,7 @@ export function SetupScreen() {
         </div>
         {error && <div className="text-sm text-red-600">{error}</div>}
         <button
-          className="btn-primary w-full"
+          className="btn-primary btn-l w-full"
           onClick={() => void handleCreateVault()}
           disabled={busy}
         >
