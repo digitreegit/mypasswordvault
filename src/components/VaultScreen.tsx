@@ -2788,6 +2788,7 @@ function MobileEntryDetail({
                   onLiveCommit={(url) => patchDraft({ url })}
                   onCommit={(url) => patchDraft({ url: normalizeVaultUrl(url) })}
                   placeholder={t("vault.phUrl")}
+                  seedHttpsPrefix
                   onEditFocus={onEditFocus}
                   onEditBlur={onEditBlur}
                 />
@@ -3168,6 +3169,7 @@ function Row({
                     value={entry.url}
                     onCommit={(url) => onChange({ url: normalizeVaultUrl(url) })}
                     placeholder={t("vault.phUrl")}
+                    seedHttpsPrefix
                     onEditFocus={onEditFocus}
                     onEditBlur={onEditBlur}
                   />
@@ -3221,6 +3223,7 @@ function ExpandTextInput({
   onCommit,
   onLiveCommit,
   placeholder,
+  seedHttpsPrefix = false,
   onEditFocus,
   onEditBlur,
 }: {
@@ -3229,6 +3232,8 @@ function ExpandTextInput({
   onCommit: (v: string) => void;
   onLiveCommit?: (v: string) => void;
   placeholder: string;
+  /** Empty focus seeds https://; blur normalizes / clears bare scheme. */
+  seedHttpsPrefix?: boolean;
   onEditFocus?: () => void;
   onEditBlur?: () => void;
 }) {
@@ -3243,6 +3248,8 @@ function ExpandTextInput({
       id={id}
       className="input min-w-0 w-full flex-1"
       value={local}
+      inputMode={seedHttpsPrefix ? "url" : undefined}
+      autoComplete={seedHttpsPrefix ? "url" : undefined}
       onChange={(e) => {
         setLocal(e.target.value);
         userEditedRef.current = true;
@@ -3250,12 +3257,29 @@ function ExpandTextInput({
       }}
       placeholder={placeholder}
       spellCheck={false}
-      onFocus={onEditFocus}
+      onFocus={(e) => {
+        onEditFocus?.();
+        if (seedHttpsPrefix && !local.trim()) {
+          setLocal("https://");
+          userEditedRef.current = true;
+          onLiveCommit?.("https://");
+          requestAnimationFrame(() => {
+            const el = e.currentTarget;
+            if (!el) return;
+            const n = el.value.length;
+            el.setSelectionRange(n, n);
+          });
+        }
+      }}
       onPointerDown={(e) => {
         if (e.button === 0) onEditFocus?.();
       }}
       onBlur={() => {
-        if (userEditedRef.current && local !== value) onCommit(local);
+        if (userEditedRef.current) {
+          const next = seedHttpsPrefix ? normalizeVaultUrl(local) : local;
+          if (next !== local) setLocal(next);
+          if (next !== value) onCommit(next);
+        }
         userEditedRef.current = false;
         onEditBlur?.();
       }}
