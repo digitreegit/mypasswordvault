@@ -64,6 +64,16 @@ import {
 
 type SortKey = "category" | "site" | "username" | "updatedAt";
 
+/** Prepend https:// when the user enters a host/path without a scheme. Bare scheme-only → empty. */
+function normalizeVaultUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\/$/i.test(trimmed)) return "";
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("//")) return `https:${trimmed}`;
+  return `https://${trimmed}`;
+}
+
 function emptyDraftEntry(id: string): DecryptedEntry {
   return {
     id,
@@ -1722,7 +1732,7 @@ export function VaultScreen() {
                 categoryId: draft.categoryId,
                 username: draft.username,
                 password: draft.password,
-                url: draft.url,
+                url: normalizeVaultUrl(draft.url),
                 memo: draft.memo,
               });
               if (draftEntryIds.includes(draft.id)) {
@@ -1775,7 +1785,7 @@ export function VaultScreen() {
                 categoryId: draft.categoryId,
                 username: draft.username,
                 password: draft.password,
-                url: draft.url,
+                url: normalizeVaultUrl(draft.url),
                 memo: draft.memo,
               });
               handleSaveDraftEntry(draft.id);
@@ -2359,7 +2369,22 @@ function AddEntryModal({
                 placeholder={t("vault.phUrl")}
                 inputMode="url"
                 autoComplete="url"
+                onFocus={(e) => {
+                  if (!draft.url.trim()) {
+                    patchDraft({ url: "https://" });
+                    requestAnimationFrame(() => {
+                      const el = e.currentTarget;
+                      if (!el) return;
+                      const n = el.value.length;
+                      el.setSelectionRange(n, n);
+                    });
+                  }
+                }}
                 onChange={(e) => patchDraft({ url: e.target.value })}
+                onBlur={(e) => {
+                  const next = normalizeVaultUrl(e.currentTarget.value);
+                  if (next !== draft.url) patchDraft({ url: next });
+                }}
               />
             </div>
 
@@ -2761,7 +2786,7 @@ function MobileEntryDetail({
                   id={`m-url-${entry.id}`}
                   value={draft.url}
                   onLiveCommit={(url) => patchDraft({ url })}
-                  onCommit={(url) => patchDraft({ url })}
+                  onCommit={(url) => patchDraft({ url: normalizeVaultUrl(url) })}
                   placeholder={t("vault.phUrl")}
                   onEditFocus={onEditFocus}
                   onEditBlur={onEditBlur}
@@ -3141,7 +3166,7 @@ function Row({
                   <ExpandTextInput
                     id={`vault-url-${entry.id}`}
                     value={entry.url}
-                    onCommit={(url) => onChange({ url })}
+                    onCommit={(url) => onChange({ url: normalizeVaultUrl(url) })}
                     placeholder={t("vault.phUrl")}
                     onEditFocus={onEditFocus}
                     onEditBlur={onEditBlur}
