@@ -434,32 +434,27 @@ function adminErrorLabel(
   return code;
 }
 
-type AdminStatAccordionKey =
-  | "salesToday"
-  | "salesTotal"
-  | "salesTotalExtra";
-
-function StatBox({
+function AnalyticsMetric({
   label,
   value,
   amount,
   amountClassName = "text-emerald-600",
   hint,
-  children,
+  footer,
 }: {
   label: string;
   value: string | number;
   amount?: string;
   amountClassName?: string;
   hint?: string;
-  children?: React.ReactNode;
+  footer?: React.ReactNode;
 }) {
   return (
-    <div className={`${ADMIN_CARD} p-5`}>
+    <div className="px-5 py-5 min-w-0">
       <p className="text-[11px] font-medium uppercase tracking-wider text-ink-400">
         {label}
       </p>
-      <div className="mt-3 flex items-baseline justify-between gap-3">
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <p className="text-3xl font-semibold tracking-tight text-ink-900 tabular-nums">
           {value}
         </p>
@@ -474,78 +469,7 @@ function StatBox({
       {hint ? (
         <p className="mt-2 text-xs text-ink-400 leading-snug">{hint}</p>
       ) : null}
-      {children ? <div className="mt-4">{children}</div> : null}
-    </div>
-  );
-}
-
-function AccordionStatBox({
-  panelId,
-  label,
-  value,
-  amount,
-  amountClassName = "text-emerald-600",
-  hint,
-  expanded,
-  onToggle,
-  children,
-}: {
-  panelId: string;
-  label: string;
-  value: string | number;
-  amount?: string;
-  amountClassName?: string;
-  hint?: string;
-  expanded: boolean;
-  onToggle: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`${ADMIN_CARD} overflow-hidden`}>
-      <button
-        type="button"
-        className="w-full p-5 text-left hover:bg-ink-50/40 transition-colors"
-        aria-expanded={expanded}
-        aria-controls={panelId}
-        onClick={onToggle}
-      >
-        <div className="flex items-start gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-ink-400">
-              {label}
-            </p>
-            <div className="mt-3 flex items-baseline justify-between gap-3">
-              <p className="text-3xl font-semibold tracking-tight text-ink-900 tabular-nums">
-                {value}
-              </p>
-              {amount ? (
-                <p
-                  className={`text-sm font-medium tabular-nums shrink-0 ${amountClassName}`}
-                >
-                  {amount}
-                </p>
-              ) : null}
-            </div>
-            {hint ? (
-              <p className="mt-2 text-xs text-ink-400 leading-snug">{hint}</p>
-            ) : null}
-          </div>
-          <ChevronDownIcon
-            className={`h-5 w-5 shrink-0 text-ink-300 transition-transform duration-200 ${
-              expanded ? "rotate-180" : ""
-            }`}
-            aria-hidden
-          />
-        </div>
-      </button>
-      {expanded ? (
-        <div
-          id={panelId}
-          className="px-5 pb-5 border-t border-ink-100"
-        >
-          {children}
-        </div>
-      ) : null}
+      {footer ? <div className="mt-3">{footer}</div> : null}
     </div>
   );
 }
@@ -728,18 +652,6 @@ export function AdminDashboard() {
   const [notice, setNotice] = useState<{ title: string; message: string } | null>(
     null,
   );
-  const [expandedStats, setExpandedStats] = useState<Set<AdminStatAccordionKey>>(
-    () => new Set(),
-  );
-
-  const toggleStatAccordion = useCallback((key: AdminStatAccordionKey) => {
-    setExpandedStats((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  }, []);
 
   useEffect(() => subscribeLocaleChanged(setLocale), []);
 
@@ -1135,71 +1047,78 @@ export function AdminDashboard() {
 
         {stats ? (
           <div className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatBox
-                label={t("admin.statsSignupsTotal")}
-                value={
-                  stats.signups_total ??
-                  stats.free_members + stats.paid_members
-                }
-                hint={t("admin.statsSignupsPlatformHint", {
-                  ios: stats.signups_by_platform?.ios ?? 0,
-                  android: stats.signups_by_platform?.android ?? 0,
-                  web: stats.signups_by_platform?.web ?? 0,
-                })}
-              >
-                <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-ink-100 bg-ink-100 text-center">
-                  <div className="bg-white px-2 py-2.5">
-                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
-                      {t("admin.platformIos")}
-                    </p>
-                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
-                      {stats.signups_by_platform?.ios ?? 0}
-                    </p>
-                  </div>
-                  <div className="bg-white px-2 py-2.5">
-                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
-                      {t("admin.platformAndroid")}
-                    </p>
-                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
-                      {stats.signups_by_platform?.android ?? 0}
-                    </p>
-                  </div>
-                  <div className="bg-white px-2 py-2.5">
-                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
-                      {t("admin.platformWeb")}
-                    </p>
-                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
-                      {stats.signups_by_platform?.web ?? 0}
-                    </p>
-                  </div>
+            <section className={`${ADMIN_CARD} overflow-hidden`}>
+              <div className="px-5 pt-5 pb-3">
+                <h2 className="text-sm font-semibold tracking-tight text-ink-900">
+                  {t("admin.analytics")}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-ink-100">
+                <div className="border-b border-ink-100 sm:border-r lg:border-b-0">
+                  <AnalyticsMetric
+                    label={t("admin.statsSignupsTotal")}
+                    value={
+                      stats.signups_total ??
+                      stats.free_members + stats.paid_members
+                    }
+                    hint={t("admin.statsSignupsPlatformHint", {
+                      ios: stats.signups_by_platform?.ios ?? 0,
+                      android: stats.signups_by_platform?.android ?? 0,
+                      web: stats.signups_by_platform?.web ?? 0,
+                    })}
+                    footer={
+                      <p className="text-[11px] text-ink-400 leading-snug">
+                        {t("admin.statsDownloadsVsSignupsHint")}
+                      </p>
+                    }
+                  />
                 </div>
-                <p className="mt-2 text-[11px] text-ink-400 leading-snug">
-                  {t("admin.statsDownloadsVsSignupsHint")}
-                </p>
-              </StatBox>
-              <AccordionStatBox
-                panelId="admin-stat-signups-today"
-                label={t("admin.statsFreeSignupsToday")}
-                value={stats.free_signups_today}
-                hint={t("admin.statsSignupsTodayHint")}
-                expanded={expandedStats.has("salesToday")}
-                onToggle={() => toggleStatAccordion("salesToday")}
-              >
-                <p className="text-xs text-ink-600 leading-relaxed">
-                  {t("admin.statsSignupsTodayDetail")}
-                </p>
-              </AccordionStatBox>
-              <AccordionStatBox
-                panelId="admin-stat-sales-today"
-                label={t("admin.statsSalesProToday")}
-                value={stats.sales_today}
-                amount={formatMoney(stats.sales_amount_cents_today, "usd")}
-                expanded={expandedStats.has("salesTotal")}
-                onToggle={() => toggleStatAccordion("salesTotal")}
-              >
+                <div className="border-b border-ink-100 lg:border-r lg:border-b-0">
+                  <AnalyticsMetric
+                    label={t("admin.statsFreeSignupsToday")}
+                    value={stats.free_signups_today}
+                    hint={t("admin.statsSignupsTodayHint")}
+                  />
+                </div>
+                <div className="border-b border-ink-100 sm:border-r sm:border-b-0 lg:border-b-0">
+                  <AnalyticsMetric
+                    label={t("admin.statsSalesProToday")}
+                    value={stats.sales_today}
+                    amount={formatMoney(stats.sales_amount_cents_today, "usd")}
+                  />
+                </div>
+                <div>
+                  <AnalyticsMetric
+                    label={t("admin.statsSalesProTotal")}
+                    value={stats.sales_total ?? 0}
+                    amount={formatMoney(
+                      stats.sales_amount_cents_total ?? 0,
+                      "usd",
+                    )}
+                  />
+                </div>
+              </div>
+            </section>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+              <AdminRegionBarChart
+                variant="ranking"
+                title={t("admin.statsByRegionSignups")}
+                summaryKey="admin.chartSignupRegionSummary"
+                items={signupRegionStats}
+                labelForCountry={(country) =>
+                  countryStatLabel(country, locale, t)
+                }
+                t={t}
+              />
+              <div className="space-y-5 min-w-0">
+                <AdminSalesBarChart
+                  stats={stats}
+                  t={t}
+                  formatMoney={formatMoney}
+                />
                 <AdminRegionBarChart
-                  variant="embedded"
+                  variant="ranking"
                   title={t("admin.statsByRegion")}
                   items={regionStats}
                   labelForCountry={(country) =>
@@ -1207,34 +1126,8 @@ export function AdminDashboard() {
                   }
                   t={t}
                 />
-              </AccordionStatBox>
-              <AccordionStatBox
-                panelId="admin-stat-sales-total"
-                label={t("admin.statsSalesProTotal")}
-                value={stats.sales_total ?? 0}
-                amount={formatMoney(stats.sales_amount_cents_total ?? 0, "usd")}
-                expanded={expandedStats.has("salesTotalExtra")}
-                onToggle={() => toggleStatAccordion("salesTotalExtra")}
-              >
-                <AdminSalesBarChart
-                  variant="embedded"
-                  stats={stats}
-                  t={t}
-                  formatMoney={formatMoney}
-                />
-              </AccordionStatBox>
+              </div>
             </div>
-
-            <AdminRegionBarChart
-              variant="ranking"
-              title={t("admin.statsByRegionSignups")}
-              summaryKey="admin.chartSignupRegionSummary"
-              items={signupRegionStats}
-              labelForCountry={(country) =>
-                countryStatLabel(country, locale, t)
-              }
-              t={t}
-            />
           </div>
         ) : null}
 
@@ -1275,7 +1168,24 @@ export function AdminDashboard() {
         ) : null}
 
         <section className={`${ADMIN_CARD} overflow-hidden`}>
-          <div className="p-5 border-b border-ink-100 space-y-3">
+          <div className="p-5 border-b border-ink-100 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-sm font-semibold tracking-tight text-ink-900">
+                {t("admin.customersHeading")}
+              </h2>
+              <p className="text-xs text-ink-400 tabular-nums">
+                {loading
+                  ? t("admin.loading")
+                  : t("admin.totalCount", {
+                      total,
+                      shown: rows.length,
+                      from: rangeFrom,
+                      to: rangeTo,
+                      page: page + 1,
+                      pages: pageCount,
+                    })}
+              </p>
+            </div>
             <div className="flex flex-wrap items-end gap-3">
               <div className="flex-1 min-w-[12rem]">
                 <label className="label text-xs" htmlFor="admin-search">
@@ -1326,18 +1236,6 @@ export function AdminDashboard() {
                 {t("admin.apply")}
               </button>
             </div>
-            <p className="text-xs text-ink-400 tabular-nums">
-              {loading
-                ? t("admin.loading")
-                : t("admin.totalCount", {
-                    total,
-                    shown: rows.length,
-                    from: rangeFrom,
-                    to: rangeTo,
-                    page: page + 1,
-                    pages: pageCount,
-                  })}
-            </p>
           </div>
 
           <ul className="md:hidden divide-y divide-ink-100 list-none m-0 p-0">

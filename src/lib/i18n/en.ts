@@ -833,6 +833,8 @@ export const MESSAGES_EN: Record<string, string> = {
     "Set the ADMIN_EMAILS secret on Supabase Edge Functions, deploy admin-api, and run migration 20260602120000_admin_billing.sql.",
   "admin.backToApp": "Back to app",
   "admin.errorPrefix": "Error",
+  "admin.analytics": "Analytics",
+  "admin.customersHeading": "Customers",
   "admin.statsSalesProToday": "Sales (pro) today",
   "admin.statsSalesProTotal": "Sales (pro) total",
   "admin.statsFreeSignupsToday": "Sign-ups today (UTC)",

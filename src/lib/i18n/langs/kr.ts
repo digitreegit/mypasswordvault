@@ -818,6 +818,8 @@ export const MESSAGES_KR: Record<string, string> = {
     "Supabase Edge Function 시크릿 ADMIN_EMAILS를 설정하고 admin-api를 배포한 뒤 마이그레이션 20260602120000_admin_billing.sql을 실행하세요.",
   "admin.backToApp": "앱으로 돌아가기",
   "admin.errorPrefix": "오류",
+  "admin.analytics": "분석",
+  "admin.customersHeading": "고객",
   "admin.statsSalesProToday": "오늘 PRO 판매",
   "admin.statsSalesProTotal": "PRO 판매 합계",
   "admin.statsFreeSignupsToday": "오늘 가입 (UTC)",

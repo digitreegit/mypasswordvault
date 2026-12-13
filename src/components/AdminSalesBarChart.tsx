@@ -147,10 +147,10 @@ export function AdminSalesBarChart({
         </p>
       ) : (
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-sm font-semibold text-ink-900">
-            {t("admin.statsSalesProTotal")}
+          <h2 className="text-sm font-semibold tracking-tight text-ink-900">
+            {t("admin.statsByPlatform")}
           </h2>
-          <p className="text-sm text-ink-600 tabular-nums">
+          <p className="text-xs tabular-nums text-ink-400">
             {t("admin.chartSalesSummary", {
               total,
               amount: "",
@@ -271,7 +271,7 @@ export function AdminRegionBarChart({
         aria-label={title}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-base font-semibold tracking-tight text-ink-900">
+          <h2 className="text-sm font-semibold tracking-tight text-ink-900">
             {title}
           </h2>
           {items.length > 0 ? (
