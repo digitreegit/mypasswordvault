@@ -4,12 +4,12 @@ import type { AdminStats } from "../lib/adminApi";
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
 
 const PLATFORM_SEGMENTS = [
-  { key: "web", labelKey: "admin.platformWeb", colorClass: "bg-sky-500" },
-  { key: "ios", labelKey: "admin.platformIos", colorClass: "bg-red-500" },
+  { key: "web", labelKey: "admin.platformWeb", colorClass: "bg-ink-700" },
+  { key: "ios", labelKey: "admin.platformIos", colorClass: "bg-ink-400" },
   {
     key: "android",
     labelKey: "admin.platformAndroid",
-    colorClass: "bg-emerald-500",
+    colorClass: "bg-ink-200",
   },
 ] as const;
 
@@ -70,7 +70,7 @@ function StackedStorageBar({
 
   return (
     <div
-      className="h-2 w-full overflow-hidden rounded-sm bg-ink-100 flex"
+      className="h-1.5 w-full overflow-hidden rounded-sm bg-ink-100 flex"
       role="img"
       aria-label={ariaLabel}
     >
@@ -204,7 +204,7 @@ export function AdminSalesBarChart({
 
   return (
     <section
-      className="rounded-xl border border-ink-200 bg-white p-4 sm:p-5 shadow-sm"
+      className="rounded-lg border border-ink-200 bg-white p-5 sm:p-6"
       aria-label={t("admin.chartSalesTitle")}
     >
       {chartBody}
@@ -212,25 +212,14 @@ export function AdminSalesBarChart({
   );
 }
 
-const UNKNOWN_REGION_COLOR = "bg-ink-300";
-
+/** Quiet IRIS-like bars – soft ink fills, no rainbow. */
+const UNKNOWN_REGION_COLOR = "bg-ink-200";
+const REGION_BAR_COLOR = "bg-ink-300";
 const REGION_SEGMENT_COLORS = [
-  "bg-amber-500",
-  "bg-orange-500",
-  "bg-rose-500",
-  "bg-pink-500",
-  "bg-fuchsia-500",
-  "bg-violet-500",
-  "bg-accent-600",
-  "bg-sky-500",
-  "bg-teal-500",
-  "bg-emerald-500",
-  "bg-lime-500",
-  "bg-yellow-500",
-  "bg-red-500",
-  "bg-cyan-500",
-  "bg-blue-500",
-  "bg-purple-500",
+  "bg-ink-500",
+  "bg-ink-400",
+  "bg-ink-300",
+  "bg-ink-200",
 ] as const;
 
 export function AdminRegionBarChart({
@@ -278,13 +267,15 @@ export function AdminRegionBarChart({
   if (variant === "ranking") {
     return (
       <section
-        className="rounded-xl border border-ink-200 bg-white p-4 sm:p-5 shadow-sm"
+        className="rounded-lg border border-ink-200 bg-white p-5 sm:p-6"
         aria-label={title}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-base font-semibold text-ink-900">{title}</h2>
+          <h2 className="text-base font-semibold tracking-tight text-ink-900">
+            {title}
+          </h2>
           {items.length > 0 ? (
-            <p className="text-sm tabular-nums text-ink-600">
+            <p className="text-xs tabular-nums text-ink-400">
               {t(summaryKey, {
                 total,
                 regions: items.length,
@@ -294,38 +285,36 @@ export function AdminRegionBarChart({
         </div>
 
         {items.length === 0 ? (
-          <p className="mt-4 text-sm text-ink-400">{t("admin.chartSalesEmpty")}</p>
+          <p className="mt-5 text-sm text-ink-400">{t("admin.chartSalesEmpty")}</p>
         ) : (
-          <ul className="mt-4 space-y-3" role="list">
+          <ul className="mt-6 space-y-3.5" role="list">
             {segments.map((seg) => {
-              const pct = Math.max(6, (seg.value / max) * 100);
+              const pct = Math.max(4, (seg.value / max) * 100);
               return (
                 <li key={seg.key}>
-                  <div className="flex items-center justify-between gap-3 mb-1.5">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${seg.colorClass}`}
-                        aria-hidden
-                      />
-                      <span
-                        className={`text-sm truncate ${
-                          seg.key === "unknown" ? "text-ink-500" : "text-ink-800"
-                        }`}
-                      >
-                        {seg.label}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-3 mb-1">
+                    <span
+                      className={`text-sm truncate ${
+                        seg.key === "unknown"
+                          ? "font-medium text-ink-400"
+                          : "font-medium text-ink-800"
+                      }`}
+                    >
+                      {seg.label}
+                    </span>
                     <span className="text-sm font-semibold tabular-nums text-ink-900 shrink-0">
                       {seg.value}
                     </span>
                   </div>
                   <div
-                    className="h-3 w-full overflow-hidden rounded-full bg-ink-100"
+                    className="h-1.5 w-full overflow-hidden rounded-sm bg-ink-100"
                     role="img"
                     aria-label={`${seg.label}: ${seg.value}`}
                   >
                     <div
-                      className={`h-full rounded-full ${seg.colorClass}`}
+                      className={`h-full rounded-sm ${
+                        seg.key === "unknown" ? UNKNOWN_REGION_COLOR : REGION_BAR_COLOR
+                      }`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -404,7 +393,7 @@ export function AdminRegionBarChart({
 
   return (
     <section
-      className="rounded-xl border border-ink-200 bg-white p-4 sm:p-5 shadow-sm"
+      className="rounded-lg border border-ink-200 bg-white p-5 sm:p-6"
       aria-label={title}
     >
       {chartBody}

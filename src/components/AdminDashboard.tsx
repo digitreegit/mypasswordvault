@@ -103,21 +103,25 @@ function regionStatsForDisplay(
 const LICENSE_AMOUNT_CENTS = 499;
 const CUSTOMERS_PAGE_SIZE = 10;
 
+/** Shared surface – IRIS-like: thin border, no shadow. */
+const ADMIN_CARD =
+  "rounded-lg border border-ink-200 bg-white";
+
 const ADMIN_HEADER_ICON_BTN =
-  "inline-flex h-8 w-8 items-center justify-center rounded-none border border-ink-200 bg-white text-ink-600 hover:bg-ink-50 transition-colors shrink-0";
+  "ui-icon-btn ui-icon-btn--compact text-ink-600 shrink-0";
 
 const ADMIN_BTN =
   "inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0";
 const ADMIN_BTN_TABLE =
-  "inline-flex items-center justify-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] leading-tight font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[11px] leading-tight font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0 whitespace-nowrap";
 const ADMIN_BTN_FIELD =
   "inline-flex items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0 self-end";
 const ADMIN_BTN_PRIMARY = `${ADMIN_BTN} btn-primary border-0`;
 const ADMIN_BTN_PRIMARY_FIELD = `${ADMIN_BTN_FIELD} btn-primary border-0`;
-const ADMIN_BTN_SECONDARY = `${ADMIN_BTN} bg-white text-ink-800 hover:bg-ink-50 border border-ink-200`;
-const ADMIN_BTN_SECONDARY_TABLE = `${ADMIN_BTN_TABLE} bg-white text-ink-800 hover:bg-ink-50 border border-ink-200`;
-const ADMIN_BTN_SECONDARY_DANGER = `${ADMIN_BTN_SECONDARY} text-red-700 border-red-200 hover:bg-red-50`;
-const ADMIN_BTN_SECONDARY_DANGER_TABLE = `${ADMIN_BTN_SECONDARY_TABLE} text-red-700 border-red-200 hover:bg-red-50`;
+const ADMIN_BTN_SECONDARY = `${ADMIN_BTN} bg-transparent text-ink-700 hover:bg-ink-50 border border-ink-200`;
+const ADMIN_BTN_SECONDARY_TABLE = `${ADMIN_BTN_TABLE} bg-transparent text-ink-600 hover:bg-ink-50 border border-ink-200`;
+const ADMIN_BTN_SECONDARY_DANGER = `${ADMIN_BTN_SECONDARY} text-red-600 border-red-200 hover:bg-red-50`;
+const ADMIN_BTN_SECONDARY_DANGER_TABLE = `${ADMIN_BTN_SECONDARY_TABLE} text-red-600 border-red-200 hover:bg-red-50`;
 
 function formatMoney(cents: number | null, currency: string) {
   if (cents == null) return "–";
@@ -205,14 +209,14 @@ function AdminCustomerPlanBadges({
 }) {
   if (row.isAdmin) {
     return (
-      <span className="inline-flex rounded-none bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800">
+      <span className="inline-flex rounded-md bg-ink-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
         {t("admin.badgeAdmin")}
       </span>
     );
   }
   if (row.refunded) {
     return (
-      <span className="inline-flex rounded-none bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
+      <span className="inline-flex rounded-md bg-red-50 px-2 py-0.5 text-[10px] font-medium text-red-700">
         {t("admin.badgeRefunded")}
       </span>
     );
@@ -220,11 +224,11 @@ function AdminCustomerPlanBadges({
   if (row.plan === "pro") {
     return (
       <span className="inline-flex flex-wrap items-center gap-1">
-        <span className="inline-flex rounded-none border border-ink-200 bg-white px-2 py-0.5 text-xs font-medium text-ink-700">
+        <span className="inline-flex rounded-md border border-ink-200 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-800">
           {planBadge.pro}
         </span>
         {row.complimentary ? (
-          <span className="inline-flex rounded-none bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-800">
+          <span className="inline-flex rounded-md bg-ink-100 px-2 py-0.5 text-[10px] font-medium text-ink-600">
             {t("admin.badgeComplimentary")}
           </span>
         ) : null}
@@ -232,7 +236,7 @@ function AdminCustomerPlanBadges({
     );
   }
   return (
-    <span className="inline-flex rounded-none bg-ink-100 px-2 py-0.5 text-xs text-ink-600">
+    <span className="inline-flex rounded-md bg-ink-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-500">
       {planBadge.free}
     </span>
   );
@@ -267,7 +271,7 @@ function AdminCustomerActions({
 
   return (
     <div
-      className={`admin-customers-actions flex flex-row flex-nowrap gap-0.5 justify-end items-center ${className}`.trim()}
+      className={`admin-customers-actions flex flex-row flex-nowrap gap-1.5 justify-end items-center ${className}`.trim()}
     >
       {!row.isAdmin ? (
         <button
@@ -451,26 +455,26 @@ function StatBox({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-ink-200 bg-white shadow-sm p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink-500">
+    <div className={`${ADMIN_CARD} p-5`}>
+      <p className="text-[11px] font-medium uppercase tracking-wider text-ink-400">
         {label}
       </p>
-      <div className="mt-2 flex items-baseline justify-between gap-3">
-        <p className="text-2xl font-semibold text-ink-900 tabular-nums">
+      <div className="mt-3 flex items-baseline justify-between gap-3">
+        <p className="text-3xl font-semibold tracking-tight text-ink-900 tabular-nums">
           {value}
         </p>
         {amount ? (
           <p
-            className={`text-base font-medium tabular-nums shrink-0 ${amountClassName}`}
+            className={`text-sm font-medium tabular-nums shrink-0 ${amountClassName}`}
           >
             {amount}
           </p>
         ) : null}
       </div>
       {hint ? (
-        <p className="mt-1.5 text-xs text-ink-500 leading-snug">{hint}</p>
+        <p className="mt-2 text-xs text-ink-400 leading-snug">{hint}</p>
       ) : null}
-      {children ? <div className="mt-3">{children}</div> : null}
+      {children ? <div className="mt-4">{children}</div> : null}
     </div>
   );
 }
@@ -497,37 +501,37 @@ function AccordionStatBox({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-ink-200 bg-white shadow-sm overflow-hidden">
+    <div className={`${ADMIN_CARD} overflow-hidden`}>
       <button
         type="button"
-        className="w-full p-4 text-left hover:bg-ink-50/60 transition-colors"
+        className="w-full p-5 text-left hover:bg-ink-50/40 transition-colors"
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={onToggle}
       >
         <div className="flex items-start gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-500">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-ink-400">
               {label}
             </p>
-            <div className="mt-2 flex items-baseline justify-between gap-3">
-              <p className="text-2xl font-semibold text-ink-900 tabular-nums">
+            <div className="mt-3 flex items-baseline justify-between gap-3">
+              <p className="text-3xl font-semibold tracking-tight text-ink-900 tabular-nums">
                 {value}
               </p>
               {amount ? (
                 <p
-                  className={`text-base font-medium tabular-nums shrink-0 ${amountClassName}`}
+                  className={`text-sm font-medium tabular-nums shrink-0 ${amountClassName}`}
                 >
                   {amount}
                 </p>
               ) : null}
             </div>
             {hint ? (
-              <p className="mt-1.5 text-xs text-ink-500 leading-snug">{hint}</p>
+              <p className="mt-2 text-xs text-ink-400 leading-snug">{hint}</p>
             ) : null}
           </div>
           <ChevronDownIcon
-            className={`h-5 w-5 shrink-0 text-ink-400 transition-transform duration-200 ${
+            className={`h-5 w-5 shrink-0 text-ink-300 transition-transform duration-200 ${
               expanded ? "rotate-180" : ""
             }`}
             aria-hidden
@@ -537,7 +541,7 @@ function AccordionStatBox({
       {expanded ? (
         <div
           id={panelId}
-          className="px-4 pb-4 border-t border-ink-100"
+          className="px-5 pb-5 border-t border-ink-100"
         >
           {children}
         </div>
@@ -1054,21 +1058,28 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className={nativeScreenRootClass("bg-ink-50 text-ink-900")}>
+    <div className={nativeScreenRootClass("bg-[#f7f7f8] text-ink-900")}>
       <header
         className={`${nativeFixedHeaderClass()} border-b border-ink-200 bg-white`}
       >
-        <div className="admin-page max-w-7xl mx-auto w-full min-w-0 box-border py-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-lg font-semibold">{t("admin.title")}</h1>
-            <p className="text-xs text-ink-500 mt-0.5">
+        <div className="admin-page max-w-7xl mx-auto w-full min-w-0 box-border py-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-xl font-semibold tracking-tight text-ink-900">
+                {t("admin.title")}
+              </h1>
+              <span className="inline-flex rounded-full bg-ink-900 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                {t("admin.badgeAdmin")}
+              </span>
+            </div>
+            <p className="text-xs text-ink-400 mt-1.5">
               {session?.user?.email ?? "–"} · {t("admin.subtitle")}
             </p>
           </div>
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-2 items-center flex-wrap justify-end">
             <button
               type="button"
-              className="btn-secondary p-2"
+              className={ADMIN_HEADER_ICON_BTN}
               aria-label={t("admin.refresh")}
               title={t("admin.refresh")}
               onClick={() => void load()}
@@ -1077,22 +1088,25 @@ export function AdminDashboard() {
             </button>
             <button
               type="button"
-              className="btn-secondary text-sm"
+              className="inline-flex items-center rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-ink-50 transition-colors"
               onClick={openComplimentaryModal}
             >
               {t("admin.complimentaryButton")}
               {grants.length > 0 ? (
-                <span className="ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-none bg-violet-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-violet-800">
+                <span className="ml-1.5 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-ink-900 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
                   {grants.length}
                 </span>
               ) : null}
             </button>
-            <a href="#/" className="btn-primary text-sm">
+            <a
+              href="#/"
+              className="inline-flex items-center rounded-md bg-accent-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-accent-700 transition-colors"
+            >
               {t("admin.app")}
             </a>
             <button
               type="button"
-              className="btn-ghost text-sm"
+              className="inline-flex items-center rounded-md px-2.5 py-1.5 text-xs font-medium text-ink-500 hover:text-ink-800 hover:bg-ink-50 transition-colors"
               onClick={() => void signOut()}
             >
               {t("admin.signOut")}
@@ -1110,7 +1124,7 @@ export function AdminDashboard() {
 
       <main
         className={nativeMainScrollClass(
-          "admin-page max-w-7xl mx-auto w-full min-w-0 box-border py-6 space-y-6"
+          "admin-page max-w-7xl mx-auto w-full min-w-0 box-border py-8 space-y-8"
         )}
       >
         {error ? (
@@ -1120,8 +1134,8 @@ export function AdminDashboard() {
         ) : null}
 
         {stats ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatBox
                 label={t("admin.statsSignupsTotal")}
                 value={
@@ -1134,33 +1148,33 @@ export function AdminDashboard() {
                   web: stats.signups_by_platform?.web ?? 0,
                 })}
               >
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-lg bg-ink-50 px-2 py-2">
-                    <p className="text-[10px] uppercase tracking-wide text-ink-500">
+                <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-ink-100 bg-ink-100 text-center">
+                  <div className="bg-white px-2 py-2.5">
+                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
                       {t("admin.platformIos")}
                     </p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums text-ink-900">
+                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
                       {stats.signups_by_platform?.ios ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-ink-50 px-2 py-2">
-                    <p className="text-[10px] uppercase tracking-wide text-ink-500">
+                  <div className="bg-white px-2 py-2.5">
+                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
                       {t("admin.platformAndroid")}
                     </p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums text-ink-900">
+                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
                       {stats.signups_by_platform?.android ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-ink-50 px-2 py-2">
-                    <p className="text-[10px] uppercase tracking-wide text-ink-500">
+                  <div className="bg-white px-2 py-2.5">
+                    <p className="text-[10px] uppercase tracking-wider text-ink-400">
                       {t("admin.platformWeb")}
                     </p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums text-ink-900">
+                    <p className="mt-1 text-base font-semibold tabular-nums text-ink-900">
                       {stats.signups_by_platform?.web ?? 0}
                     </p>
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] text-ink-500 leading-snug">
+                <p className="mt-2 text-[11px] text-ink-400 leading-snug">
                   {t("admin.statsDownloadsVsSignupsHint")}
                 </p>
               </StatBox>
@@ -1225,15 +1239,15 @@ export function AdminDashboard() {
         ) : null}
 
         {complaints.length > 0 ? (
-          <section className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 sm:p-5">
-            <h2 className="text-sm font-semibold text-amber-900 mb-3">
+          <section className={`${ADMIN_CARD} border-amber-200 bg-amber-50/50 p-5`}>
+            <h2 className="text-sm font-semibold text-ink-900 mb-4">
               {t("admin.openComplaints")}
             </h2>
             <ul className="space-y-2">
               {complaints.map((c) => (
                 <li
                   key={c.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-100 bg-white/90 px-3 py-2 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-ink-100 bg-white px-3.5 py-2.5 text-sm"
                 >
                   <div className="min-w-0">
                     <p className="font-medium text-ink-800">
@@ -1260,8 +1274,8 @@ export function AdminDashboard() {
           </section>
         ) : null}
 
-        <section className="rounded-xl border border-ink-200 bg-white shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-ink-100 space-y-3">
+        <section className={`${ADMIN_CARD} overflow-hidden`}>
+          <div className="p-5 border-b border-ink-100 space-y-3">
             <div className="flex flex-wrap items-end gap-3">
               <div className="flex-1 min-w-[12rem]">
                 <label className="label text-xs" htmlFor="admin-search">
@@ -1312,7 +1326,7 @@ export function AdminDashboard() {
                 {t("admin.apply")}
               </button>
             </div>
-            <p className="text-xs text-ink-500">
+            <p className="text-xs text-ink-400 tabular-nums">
               {loading
                 ? t("admin.loading")
                 : t("admin.totalCount", {
@@ -1358,27 +1372,27 @@ export function AdminDashboard() {
                 <col className="admin-customers-col-license" />
                 <col className="admin-customers-col-actions" />
               </colgroup>
-              <thead className="bg-ink-50 text-ink-500 text-xs">
+              <thead className="border-b border-ink-100 bg-white text-ink-400">
                 <tr>
-                  <th className="admin-customers-email-cell px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="admin-customers-email-cell px-4 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colEmail")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colPlan")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colPlatform")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colPurchased")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colAmount")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider">
                     {t("admin.colLicenseKey")}
                   </th>
-                  <th className="px-3 py-2 font-medium text-xs text-ink-500 text-right">
+                  <th className="px-3 py-3 text-[11px] font-medium uppercase tracking-wider text-right">
                     {t("admin.colActions")}
                   </th>
                 </tr>
@@ -1386,14 +1400,14 @@ export function AdminDashboard() {
               <tbody className="divide-y divide-ink-100 text-sm">
                 {rows.length === 0 && !loading ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-ink-500">
+                    <td colSpan={7} className="px-4 py-10 text-center text-ink-400">
                       {t("admin.noResults")}
                     </td>
                   </tr>
                 ) : null}
                 {rows.map((row) => (
-                  <tr key={row.userId} className="hover:bg-ink-50/50">
-                    <td className="admin-customers-email-cell px-3 py-3 align-middle overflow-hidden">
+                  <tr key={row.userId} className="hover:bg-ink-50/40 transition-colors">
+                    <td className="admin-customers-email-cell px-4 py-3.5 align-middle overflow-hidden">
                       {row.email ? (
                         <div
                           className="font-medium text-ink-800 truncate"
@@ -1405,19 +1419,19 @@ export function AdminDashboard() {
                         <AdminEmptyMark />
                       )}
                     </td>
-                    <td className="px-4 py-3 align-middle whitespace-nowrap overflow-hidden">
+                    <td className="px-3 py-3.5 align-middle whitespace-nowrap overflow-hidden">
                       <AdminCustomerPlanBadges
                         row={row}
                         planBadge={planBadge}
                         t={t}
                       />
                     </td>
-                    <td className="px-3 py-3 align-middle whitespace-nowrap overflow-hidden text-ink-700">
+                    <td className="px-3 py-3.5 align-middle whitespace-nowrap overflow-hidden text-ink-600">
                       {platformLabel(displayPlatform(row), t) ?? (
                         <AdminEmptyMark />
                       )}
                     </td>
-                    <td className="px-3 py-3 align-middle whitespace-nowrap overflow-hidden text-ink-700">
+                    <td className="px-3 py-3.5 align-middle whitespace-nowrap overflow-hidden text-ink-600">
                       {displayRowDate(row) ? (
                         formatDate(displayRowDate(row))
                       ) : (
@@ -1425,9 +1439,9 @@ export function AdminDashboard() {
                       )}
                     </td>
                     <td
-                      className={`px-3 py-3 align-middle whitespace-nowrap tabular-nums ${
+                      className={`px-3 py-3.5 align-middle whitespace-nowrap tabular-nums ${
                         row.refunded && !row.isAdmin
-                          ? "text-red-700 font-medium"
+                          ? "text-red-600 font-medium"
                           : rowAmount(row) != null
                             ? "text-emerald-600 font-medium"
                             : ""
@@ -1439,14 +1453,14 @@ export function AdminDashboard() {
                         <AdminEmptyMark />
                       )}
                     </td>
-                    <td className="px-3 py-3 align-middle overflow-hidden">
+                    <td className="px-3 py-3.5 align-middle overflow-hidden">
                       {row.licenseKey ? (
                         <LicenseKeyCell licenseKey={row.licenseKey} t={t} />
                       ) : (
                         <AdminEmptyMark />
                       )}
                     </td>
-                    <td className="admin-customers-actions-cell px-3 py-3 align-middle text-right whitespace-nowrap">
+                    <td className="admin-customers-actions-cell px-3 py-3.5 align-middle text-right whitespace-nowrap">
                       <AdminCustomerActions
                         row={row}
                         sessionUserId={session?.user?.id}
@@ -1465,8 +1479,8 @@ export function AdminDashboard() {
           </div>
 
           {total > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 px-4 py-3">
-              <p className="text-xs text-ink-500">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 px-5 py-4">
+              <p className="text-xs text-ink-400">
                 {t("admin.pageRange", {
                   from: rangeFrom,
                   to: rangeTo,
@@ -1482,7 +1496,7 @@ export function AdminDashboard() {
                 >
                   {t("admin.prevPage")}
                 </button>
-                <span className="text-xs tabular-nums text-ink-600 px-1">
+                <span className="text-xs tabular-nums text-ink-500 px-1">
                   {t("admin.pageOf", { page: page + 1, pages: pageCount })}
                 </span>
                 <button
