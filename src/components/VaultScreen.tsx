@@ -2624,7 +2624,7 @@ function MobileEntryDetail({
         {isNewEntry ? (
           <button
             type="button"
-            className="btn-ghost shrink-0 px-2 py-1 text-sm font-medium text-ink-600"
+            className="shrink-0 inline-flex items-center justify-center min-h-[2.375rem] px-2 text-sm font-medium text-ink-600 hover:text-ink-900 active:opacity-70 bg-transparent border-0 shadow-none touch-manipulation"
             onClick={requestClose}
           >
             {t("common.cancel")}
