@@ -593,24 +593,9 @@ export function AccountCredentialPanel({
                 </div>
               ) : (
                 <div className="border-t border-ink-100 pt-3 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-ink-900">
-                      {t("account.passwordTitle")}
-                    </p>
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-ink-500 hover:text-ink-800"
-                      onClick={() => {
-                        setChangePwExpanded(false);
-                        setCurrentPw("");
-                        setNewPw("");
-                        setShowCurrentPw(false);
-                        setShowNewPw(false);
-                      }}
-                    >
-                      {t("common.cancel")}
-                    </button>
-                  </div>
+                  <p className="text-sm font-semibold text-ink-900">
+                    {t("account.passwordTitle")}
+                  </p>
                   {displayEmail ? (
                     <PasswordInput
                       id="account-current-pw"

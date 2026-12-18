@@ -1143,11 +1143,11 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   position: fixed;
   left: max(
     var(--keyboard-accessory-margin-x),
-    env(safe-area-inset-left, 0px)
+    var(--app-safe-left, env(safe-area-inset-left, 0px))
   );
   right: max(
     var(--keyboard-accessory-margin-x),
-    env(safe-area-inset-right, 0px)
+    var(--app-safe-right, env(safe-area-inset-right, 0px))
   );
   bottom: calc(
     var(--native-keyboard-inset, 0px) + var(--keyboard-accessory-gap)

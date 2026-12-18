@@ -4,6 +4,12 @@ export const KEYBOARD_ACCESSORY_GAP_PX = 8;
 export const KEYBOARD_ACCESSORY_HEIGHT_PX = 44;
 export const KEYBOARD_INSET_THRESHOLD_PX = 40;
 
+let keyboardSessionOpen = false;
+
+export function setKeyboardOpenFlag(open: boolean): void {
+  keyboardSessionOpen = open;
+}
+
 export function readKeyboardInset(): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(
     "--native-keyboard-inset",
@@ -17,7 +23,7 @@ export function readKeyboardInset(): number {
 }
 
 export function keyboardAccessoryClearance(inset: number): number {
-  if (inset < KEYBOARD_INSET_THRESHOLD_PX) return 0;
+  if (!keyboardSessionOpen && inset < KEYBOARD_INSET_THRESHOLD_PX) return 0;
   return KEYBOARD_ACCESSORY_HEIGHT_PX + KEYBOARD_ACCESSORY_GAP_PX;
 }
 

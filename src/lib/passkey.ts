@@ -62,16 +62,26 @@ export function passkeyRegisteredForCurrentSite(meta: VaultMeta): boolean {
   return meta.passkeyRpId === currentPasskeyRpId();
 }
 
+function isAndroidNative(): boolean {
+  return isNativeApp() && Capacitor.getPlatform() === "android";
+}
+
 function passkeyCancelledKey(context: "setup" | "unlock"): string {
-  return context === "setup"
-    ? "errors.passkeyCancelledSetup"
-    : "errors.passkeyCancelled";
+  if (context === "setup") {
+    return isAndroidNative()
+      ? "errors.passkeyCancelledSetupAndroid"
+      : "errors.passkeyCancelledSetup";
+  }
+  return "errors.passkeyCancelled";
 }
 
 function passkeyTimeoutKey(context: "setup" | "unlock"): string {
-  return context === "setup"
-    ? "errors.passkeyTimeoutSetup"
-    : "errors.passkeyTimeout";
+  if (context === "setup") {
+    return isAndroidNative()
+      ? "errors.passkeyTimeoutSetupAndroid"
+      : "errors.passkeyTimeoutSetup";
+  }
+  return "errors.passkeyTimeout";
 }
 
 export function mapPasskeyClientError(
@@ -90,7 +100,12 @@ export function mapPasskeyClientError(
         typeof window !== "undefined" &&
         !isPasskeyOriginHost(window.location.hostname);
       if (isNativeApp() && context === "setup") {
-        return new AppError("errors.passkeySetupSecurityNative", detail);
+        return new AppError(
+          isAndroidNative()
+            ? "errors.passkeySetupSecurityNativeAndroid"
+            : "errors.passkeySetupSecurityNative",
+          detail,
+        );
       }
       return new AppError(
         onIp
@@ -127,7 +142,12 @@ export function mapPasskeyClientError(
     );
   }
   if (/user verification required/i.test(msg)) {
-    return new AppError("errors.passkeySetupUv", detail);
+    return new AppError(
+      isAndroidNative()
+        ? "errors.passkeySetupUvAndroid"
+        : "errors.passkeySetupUv",
+      detail,
+    );
   }
   if (/security|domain|rpid|relying party|rpidhash/i.test(msg)) {
     return new AppError(
@@ -446,6 +466,17 @@ export async function registerVaultPasskey(opts: {
       break;
     } catch (err) {
       lastErr = err;
+      if (isNativeApp()) {
+        const name = err instanceof Error ? err.name : typeof err;
+        const message = err instanceof Error ? err.message : String(err);
+        console.warn("[MPVPasskey] createRegistration failed", {
+          name,
+          message,
+          strategy,
+          rpId: rpId(),
+          origin: typeof window !== "undefined" ? window.location.origin : "",
+        });
+      }
       if (err instanceof DOMException && err.name === "InvalidStateError") {
         throw mapPasskeyClientError(err, "setup");
       }

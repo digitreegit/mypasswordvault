@@ -299,16 +299,22 @@ export const MESSAGES_EN: Record<string, string> = {
     "Passkey unlock was cancelled. Tap the passkey button to try again.",
   "errors.passkeyCancelledSetup":
     "Passkey registration was cancelled or timed out. Tap Continue and complete the Face ID or device passcode prompt.",
+  "errors.passkeyCancelledSetupAndroid":
+    "Passkey registration was cancelled or timed out. Try again and complete the biometrics or device PIN prompt.",
   "errors.passkeyTimeout":
     "Passkey unlock timed out. Tap the passkey button to try again.",
   "errors.passkeyTimeoutSetup":
     "Passkey registration timed out. Tap Continue and complete the Face ID or device passcode prompt.",
+  "errors.passkeyTimeoutSetupAndroid":
+    "Passkey registration timed out. Try again and complete the biometrics or device PIN prompt.",
   "errors.passkeyWrongDomain":
     "This passkey does not apply on this site (passkeys are tied to where you registered them).",
   "errors.passkeySetupSecurity":
     "Could not register a passkey on this site. Use Safari or Chrome, complete the Touch ID / Face ID prompt, and always use the same address (127.0.0.1 vs localhost – pick one and stick to it).",
   "errors.passkeySetupSecurityNative":
     "Could not register a passkey in the app. Tap Continue, then approve the Face ID or device passcode prompt when it appears.",
+  "errors.passkeySetupSecurityNativeAndroid":
+    "Could not register a passkey in the app. Try again and approve the biometrics or device PIN prompt when it appears.",
   "errors.passkeySetupOrigin":
     "The browser address does not match where this app is running. Open the vault at the same URL you started setup with (including 127.0.0.1 vs localhost).",
   "errors.passkeySetupOriginAndroid":
@@ -317,6 +323,8 @@ export const MESSAGES_EN: Record<string, string> = {
     "Passkey was created but passwordless encryption needs one more Face ID / Touch ID confirmation. Tap Continue and approve the second prompt, or Skip and unlock with your master password for now.",
   "errors.passkeySetupUv":
     "Touch ID / Face ID did not complete verification. Try again and finish the system prompt.",
+  "errors.passkeySetupUvAndroid":
+    "Biometric or device PIN verification did not complete. Try again and finish the system prompt.",
   "errors.passkeyInvalidState":
     "A passkey for this site already exists in your password manager (often from a previous attempt). On Mac: System Settings → General → AutoFill & Passwords, search {{host}}, and remove duplicate Phone passkey entries, then try again.",
   "errors.passkeyHybridPrfPending":

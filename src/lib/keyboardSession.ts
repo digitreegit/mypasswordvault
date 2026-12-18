@@ -2,6 +2,7 @@ import {
   KEYBOARD_INSET_THRESHOLD_PX,
   readKeyboardInset,
   setKeyboardInsetPx,
+  setKeyboardOpenFlag,
 } from "./keyboardInset";
 
 export type KeyboardSessionState = {
@@ -37,12 +38,19 @@ export function subscribeKeyboardSession(
 }
 
 /** Keyboard opened (Capacitor or visualViewport). */
-export function notifyKeyboardShow(height: number): void {
+export function notifyKeyboardShow(height: number, insetOverride?: number): void {
   window.clearTimeout(hideTimer);
-  const inset =
-    height > 0 ? height : Math.max(readKeyboardInset(), state.inset);
-  if (inset > 0) setKeyboardInsetPx(inset);
-  patchState({ open: true, inset: Math.max(inset, KEYBOARD_INSET_THRESHOLD_PX) });
+  const cssInset =
+    typeof insetOverride === "number"
+      ? Math.max(0, insetOverride)
+      : height > 0
+        ? height
+        : Math.max(readKeyboardInset(), state.inset);
+  setKeyboardInsetPx(cssInset);
+  setKeyboardOpenFlag(true);
+  const logicalHeight =
+    height > 0 ? height : Math.max(cssInset, state.inset, KEYBOARD_INSET_THRESHOLD_PX);
+  patchState({ open: true, inset: logicalHeight });
 }
 
 /** Keyboard closed – only call from explicit hide events. */
@@ -50,6 +58,7 @@ export function notifyKeyboardHide(): void {
   window.clearTimeout(hideTimer);
   hideTimer = window.setTimeout(() => {
     setKeyboardInsetPx(0);
+    setKeyboardOpenFlag(false);
     patchState({ open: false, inset: 0 });
   }, 80);
 }
@@ -64,6 +73,7 @@ export function syncKeyboardSessionFromViewport(): void {
   if (inset >= KEYBOARD_INSET_THRESHOLD_PX) {
     window.clearTimeout(hideTimer);
     setKeyboardInsetPx(inset);
+    setKeyboardOpenFlag(true);
     patchState({ open: true, inset });
     return;
   }
@@ -73,6 +83,7 @@ export function syncKeyboardSessionFromViewport(): void {
     const again = readKeyboardInset();
     if (again < KEYBOARD_INSET_THRESHOLD_PX) {
       setKeyboardInsetPx(0);
+      setKeyboardOpenFlag(false);
       patchState({ open: false, inset: 0 });
     }
   }, 280);

@@ -9,8 +9,71 @@ import { setKeyboardInsetPx } from "./keyboardInset";
 import { reflowFocusedFieldScroll } from "./nativeScrollFocus";
 import { getNativePlatform, isNativeApp } from "./platform";
 
+declare global {
+  interface Window {
+    __mpvAndroidKeyboardOverlap?: number;
+    __mpvAndroidImeVisible?: boolean;
+  }
+}
+
 let initialized = false;
 let pluginKeyboardHeight = 0;
+let androidKeyboardDidShow = false;
+let baselineViewportHeight = 0;
+let baselineViewportWidth = 0;
+
+function updateBaselineViewport(vvKeyboardInset: number): void {
+  const w = window.innerWidth;
+  const h = Math.max(window.innerHeight, window.visualViewport?.height ?? 0);
+  if (w !== baselineViewportWidth) {
+    baselineViewportWidth = w;
+    // Never overwrite baseline with an already-shrunken height if rotated while keyboard is open.
+    baselineViewportHeight = pluginKeyboardHeight > 0 ? 0 : h;
+    return;
+  }
+  if (pluginKeyboardHeight === 0 && vvKeyboardInset < 40) {
+    baselineViewportHeight = Math.max(baselineViewportHeight, h);
+  }
+}
+
+/**
+ * Compute how many px of the current WebView viewport (`window.innerHeight`)
+ * are still occluded by the keyboard.
+ *
+ * On iOS (`KeyboardResize.None`), the WebView never shrinks so this equals
+ * `pluginKeyboardHeight`. On Android, MainActivity computes the exact screen-space
+ * overlap between the WebView bottom and the IME top (`__mpvAndroidKeyboardOverlap`),
+ * which is independent of resolution, DPI, nav bar style, rotation, or split-screen.
+ */
+function computeEffectiveKeyboardInset(vvKeyboardInset: number): number {
+  if (getNativePlatform() !== "android") {
+    return Math.max(vvKeyboardInset, pluginKeyboardHeight);
+  }
+
+  // Primary: exact screen-coordinate overlap reported by MainActivity.java.
+  const nativeOverlap = window.__mpvAndroidKeyboardOverlap;
+  if (typeof nativeOverlap === "number" && Number.isFinite(nativeOverlap)) {
+    const measured = Math.max(vvKeyboardInset, Math.max(0, nativeOverlap));
+    // Safety clamp: bar can never be pushed above the visible viewport.
+    const maxSafe = Math.max(0, window.innerHeight - 120);
+    return Math.min(measured, maxSafe);
+  }
+
+  // Fallback if MainActivity bridge hasn't fired yet.
+  if (pluginKeyboardHeight <= 0) {
+    return vvKeyboardInset >= 40 ? vvKeyboardInset : 0;
+  }
+  const webviewShrunkBy =
+    baselineViewportHeight > 0
+      ? Math.max(0, baselineViewportHeight - window.innerHeight)
+      : 0;
+  if (webviewShrunkBy >= 40) {
+    return Math.max(vvKeyboardInset, Math.max(0, pluginKeyboardHeight - webviewShrunkBy));
+  }
+  return androidKeyboardDidShow
+    ? Math.min(Math.max(vvKeyboardInset, pluginKeyboardHeight), Math.max(0, window.innerHeight - 120))
+    : vvKeyboardInset;
+}
 
 /** Pin the document – iOS WKWebView shifts scroll offset when the keyboard opens. */
 function pinDocumentScroll(): void {
@@ -64,10 +127,23 @@ function syncVisualViewportVars(): void {
     0,
     window.innerHeight - vv.offsetTop - vv.height,
   );
-  setKeyboardInsetPx(Math.max(vvKeyboardInset, pluginKeyboardHeight));
+  updateBaselineViewport(vvKeyboardInset);
+  const effectiveInset = computeEffectiveKeyboardInset(vvKeyboardInset);
+  setKeyboardInsetPx(effectiveInset);
   syncAndroidBottomInset(vvKeyboardInset);
-  if (Math.max(vvKeyboardInset, pluginKeyboardHeight) >= 40) {
-    notifyKeyboardShow(Math.max(vvKeyboardInset, pluginKeyboardHeight));
+  const openHeight = Math.max(vvKeyboardInset, pluginKeyboardHeight);
+  if (
+    getNativePlatform() === "android" &&
+    androidKeyboardDidShow &&
+    window.__mpvAndroidImeVisible === false &&
+    vvKeyboardInset < 40 &&
+    !isKeyboardNavLocked()
+  ) {
+    pluginKeyboardHeight = 0;
+    androidKeyboardDidShow = false;
+    notifyKeyboardHide();
+  } else if (openHeight >= 40) {
+    notifyKeyboardShow(openHeight, effectiveInset);
   }
   pinDocumentScroll();
   reflowFocusedFieldScroll();
@@ -98,17 +174,19 @@ export async function initNativeKeyboard(): Promise<void> {
   const vv = window.visualViewport;
   vv?.addEventListener("resize", syncVisualViewportVars);
   vv?.addEventListener("scroll", syncVisualViewportVars);
+  window.addEventListener("resize", syncVisualViewportVars);
+  window.addEventListener("mpv:android-insets", syncVisualViewportVars);
 
   try {
     await Keyboard.addListener("keyboardWillShow", (info) => {
       pluginKeyboardHeight = info.keyboardHeight;
-      notifyKeyboardShow(info.keyboardHeight);
+      androidKeyboardDidShow = false;
       syncVisualViewportVars();
       pinDocumentScroll();
     });
     await Keyboard.addListener("keyboardDidShow", (info) => {
       pluginKeyboardHeight = info.keyboardHeight;
-      notifyKeyboardShow(info.keyboardHeight);
+      androidKeyboardDidShow = true;
       syncVisualViewportVars();
       pinDocumentScroll();
     });
@@ -118,6 +196,18 @@ export async function initNativeKeyboard(): Promise<void> {
         return;
       }
       pluginKeyboardHeight = 0;
+      androidKeyboardDidShow = false;
+      notifyKeyboardHide();
+      syncVisualViewportVars();
+      pinDocumentScroll();
+    });
+    await Keyboard.addListener("keyboardDidHide", () => {
+      if (isKeyboardNavLocked()) {
+        cancelPendingKeyboardHide();
+        return;
+      }
+      pluginKeyboardHeight = 0;
+      androidKeyboardDidShow = false;
       notifyKeyboardHide();
       syncVisualViewportVars();
       pinDocumentScroll();
@@ -150,7 +240,7 @@ export function subscribeNativeKeyboardInsets(
 
   void Keyboard.addListener("keyboardWillShow", (info) => {
     pluginKeyboardHeight = info.keyboardHeight;
-    notifyKeyboardShow(info.keyboardHeight);
+    androidKeyboardDidShow = false;
     syncVisualViewportVars();
     pinDocumentScroll();
   }).then((h) => {
@@ -159,7 +249,7 @@ export function subscribeNativeKeyboardInsets(
 
   void Keyboard.addListener("keyboardDidShow", (info) => {
     pluginKeyboardHeight = info.keyboardHeight;
-    notifyKeyboardShow(info.keyboardHeight);
+    androidKeyboardDidShow = true;
     syncVisualViewportVars();
     pinDocumentScroll();
   }).then((h) => {
@@ -172,6 +262,21 @@ export function subscribeNativeKeyboardInsets(
       return;
     }
     pluginKeyboardHeight = 0;
+    androidKeyboardDidShow = false;
+    notifyKeyboardHide();
+    syncVisualViewportVars();
+    pinDocumentScroll();
+  }).then((h) => {
+    removers.push(() => void h.remove());
+  });
+
+  void Keyboard.addListener("keyboardDidHide", () => {
+    if (isKeyboardNavLocked()) {
+      cancelPendingKeyboardHide();
+      return;
+    }
+    pluginKeyboardHeight = 0;
+    androidKeyboardDidShow = false;
     notifyKeyboardHide();
     syncVisualViewportVars();
     pinDocumentScroll();

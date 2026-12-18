@@ -293,16 +293,22 @@ export const MESSAGES_KR: Record<string, string> = {
     "패스키 잠금 해제가 취소되었습니다. 패스키 버튼을 눌러 다시 시도하세요.",
   "errors.passkeyCancelledSetup":
     "패스키 등록이 취소되었거나 시간이 초과되었습니다. Continue를 누른 뒤 Face ID 또는 기기 암호 안내를 끝까지 완료하세요.",
+  "errors.passkeyCancelledSetupAndroid":
+    "패스키 등록이 취소되었거나 시간이 초과되었습니다. 다시 시도해 생체 인식 또는 기기 PIN 안내를 끝까지 완료하세요.",
   "errors.passkeyTimeout":
     "패스키 잠금 해제 시간이 초과되었습니다. 패스키 버튼을 눌러 다시 시도하세요.",
   "errors.passkeyTimeoutSetup":
     "패스키 등록 시간이 초과되었습니다. Continue를 누른 뒤 Face ID 또는 기기 암호 안내를 끝까지 완료하세요.",
+  "errors.passkeyTimeoutSetupAndroid":
+    "패스키 등록 시간이 초과되었습니다. 다시 시도해 생체 인식 또는 기기 PIN 안내를 끝까지 완료하세요.",
   "errors.passkeyWrongDomain":
     "이 사이트에서는 등록한 패스키를 사용할 수 없습니다(패스키는 등록한 도메인에 묶입니다).",
   "errors.passkeySetupSecurity":
     "이 환경에서 패스키를 등록하지 못했습니다. Safari 또는 Chrome을 쓰고, Touch ID / Face ID 안내를 끝까지 완료하세요. 주소도 항상 같게 쓰세요(127.0.0.1 vs localhost – 하나만 고르고 계속 쓰세요).",
   "errors.passkeySetupSecurityNative":
     "앱에서 패스키를 등록하지 못했습니다. Continue를 누른 뒤 Face ID 또는 기기 암호 안내가 뜨면 끝까지 완료하세요.",
+  "errors.passkeySetupSecurityNativeAndroid":
+    "앱에서 패스키를 등록하지 못했습니다. 다시 시도해 생체 인식 또는 기기 PIN 안내가 뜨면 끝까지 완료하세요.",
   "errors.passkeySetupOrigin":
     "브라우저 주소가 이 앱과 맞지 않습니다. 설정을 시작한 것과 같은 URL로 금고를 여세요(127.0.0.1 vs localhost 포함).",
   "errors.passkeySetupOriginAndroid":
@@ -311,6 +317,8 @@ export const MESSAGES_KR: Record<string, string> = {
     "패스키는 만들어졌지만 비밀번호 없는 잠금 해제를 위해 Face ID / Touch ID 확인이 한 번 더 필요합니다. Continue를 눌러 두 번째 안내를 완료하거나, Skip으로 건너뛰고 마스터 비밀번호로 잠금 해제하세요.",
   "errors.passkeySetupUv":
     "Touch ID / Face ID 확인이 끝나지 않았습니다. 시스템 안내를 끝까지 완료한 뒤 다시 시도하세요.",
+  "errors.passkeySetupUvAndroid":
+    "생체 인식 또는 기기 PIN 확인이 끝나지 않았습니다. 시스템 안내를 끝까지 완료한 뒤 다시 시도하세요.",
   "errors.passkeyInvalidState":
     "이 사이트용 패스키가 비밀번호 관리자에 이미 있습니다. Mac: 시스템 설정 → 일반 → 자동 완성 및 비밀번호에서 {{host}}를 검색해 중복 휴대폰 패스키를 삭제한 뒤 다시 시도하세요.",
   "errors.passkeyHybridPrfPending":
