@@ -21,54 +21,89 @@ function identityEmail(identity: UserIdentity | undefined): string {
 }
 
 /**
- * Resolve which linked sign-in method is currently marked Primary.
+ * Resolve the exact single `identity.id` currently marked Primary.
+ * Guaranteed to match at most one identity even when multiple identities share
+ * the same provider (e.g. two linked Google accounts).
  * - Single identity: automatically Primary.
- * - Multiple identities: respects user_metadata.primary_identity_provider when present,
- *   otherwise prefers a non-Apple-Private-Relay identity (matching user.email first).
+ * - Multiple identities: respects user_metadata.primary_identity_id first,
+ *   then legacy user_metadata.primary_identity_provider, then user.email /
+ *   first non-Apple-Private-Relay identity.
  */
-export function resolvePrimaryIdentityProvider(
+export function resolvePrimaryIdentityId(
   user: User | null | undefined,
-): PrimaryIdentityProvider | null {
+): string | null {
   if (!user) return null;
   const identities = (user.identities ?? []).filter(
     (i): i is UserIdentity & { provider: PrimaryIdentityProvider } =>
       i.provider === "google" || i.provider === "apple" || i.provider === "email",
   );
   if (identities.length === 0) return null;
-  if (identities.length === 1) return identities[0].provider;
+  if (identities.length === 1) return identities[0].id;
 
-  const stored = user.user_metadata?.primary_identity_provider;
-  if (
-    (stored === "google" || stored === "apple" || stored === "email") &&
-    identities.some((i) => i.provider === stored)
-  ) {
-    return stored;
+  const storedId = user.user_metadata?.primary_identity_id;
+  if (typeof storedId === "string" && storedId.length > 0) {
+    const exactId = identities.find((i) => i.id === storedId);
+    if (exactId) return exactId.id;
   }
 
   const authEmail = (user.email ?? "").trim().toLowerCase();
-  if (authEmail && !isApplePrivateRelayEmail(authEmail)) {
-    const exact = identities.find(
-      (i) => identityEmail(i).toLowerCase() === authEmail,
+  const pickBest = (
+    pool: Array<UserIdentity & { provider: PrimaryIdentityProvider }>,
+  ): string => {
+    if (authEmail && !isApplePrivateRelayEmail(authEmail)) {
+      const exactEmail = pool.find(
+        (i) => identityEmail(i).toLowerCase() === authEmail,
+      );
+      if (exactEmail) return exactEmail.id;
+    }
+    const nonRelay = pool.find(
+      (i) => !isApplePrivateRelayEmail(identityEmail(i)),
     );
-    if (exact) return exact.provider;
+    if (nonRelay) return nonRelay.id;
+    return pool[0].id;
+  };
+
+  const storedProvider = user.user_metadata?.primary_identity_provider;
+  if (
+    storedProvider === "google" ||
+    storedProvider === "apple" ||
+    storedProvider === "email"
+  ) {
+    const byProvider = identities.filter((i) => i.provider === storedProvider);
+    if (byProvider.length > 0) return pickBest(byProvider);
   }
 
-  const nonRelay = identities.find(
-    (i) => !isApplePrivateRelayEmail(identityEmail(i)),
-  );
-  if (nonRelay) return nonRelay.provider;
+  return pickBest(identities);
+}
 
-  return identities[0].provider;
+/**
+ * Resolve which provider is currently marked Primary.
+ * Derived from `resolvePrimaryIdentityId` so it stays 100% consistent.
+ */
+export function resolvePrimaryIdentityProvider(
+  user: User | null | undefined,
+): PrimaryIdentityProvider | null {
+  if (!user) return null;
+  const primaryId = resolvePrimaryIdentityId(user);
+  if (!primaryId) return null;
+  const match = (user.identities ?? []).find((i) => i.id === primaryId);
+  if (
+    match &&
+    (match.provider === "google" ||
+      match.provider === "apple" ||
+      match.provider === "email")
+  ) {
+    return match.provider;
+  }
+  return null;
 }
 
 /** Primary display email resolved from the active Primary sign-in method. */
 export function getPrimaryAccountEmail(user: User | null | undefined): string {
   if (!user) return "";
-  const primaryProvider = resolvePrimaryIdentityProvider(user);
-  if (primaryProvider) {
-    const match = (user.identities ?? []).find(
-      (i) => i.provider === primaryProvider,
-    );
+  const primaryId = resolvePrimaryIdentityId(user);
+  if (primaryId) {
+    const match = (user.identities ?? []).find((i) => i.id === primaryId);
     const email = identityEmail(match);
     if (email) return email;
   }

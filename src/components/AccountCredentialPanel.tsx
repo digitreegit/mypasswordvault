@@ -3,12 +3,14 @@ import type { User, UserIdentity } from "@supabase/supabase-js";
 import {
   ChevronRightIcon,
   EnvelopeIcon,
+  LinkSlashIcon,
+  PencilSquareIcon,
 } from "@heroicons/react/24/outline";
 import { ModalCloseButton } from "./ModalCloseButton";
 import { AUTH_LAST_METHOD_CHANGED } from "../lib/authLastUsed";
 import {
   getUserSignInMethod,
-  resolvePrimaryIdentityProvider,
+  resolvePrimaryIdentityId,
   userSupportsEmailPassword,
   useAuth,
   type PrimaryIdentityProvider,
@@ -58,7 +60,9 @@ function ModalShell({
           </h2>
           <ModalCloseButton onClick={onClose} ariaLabel={closeAriaLabel} />
         </div>
-        <div className="px-5 py-4 min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div
+          className={`px-5 pt-4 ${footer ? "pb-4" : "pb-5"} min-h-0 flex-1 overflow-y-auto overscroll-contain`}
+        >
           {children}
         </div>
         {footer ? (
@@ -168,7 +172,7 @@ export function AccountCredentialPanel({
     signInWithEmail,
     updatePassword,
     setPrimaryEmail,
-    setPrimaryIdentityProvider,
+    setPrimaryIdentity,
     linkOAuthIdentity,
     unlinkIdentity,
     refreshUser,
@@ -189,18 +193,18 @@ export function AccountCredentialPanel({
     () => user.identities ?? [],
     [user.identities],
   );
-  const primaryProvider = useMemo(
-    () => resolvePrimaryIdentityProvider(user),
+  const primaryIdentityId = useMemo(
+    () => resolvePrimaryIdentityId(user),
     [user],
   );
   const sortedIdentities = useMemo(() => {
-    if (!primaryProvider) return rawIdentities;
+    if (!primaryIdentityId) return rawIdentities;
     return [...rawIdentities].sort((a, b) => {
-      const aPrimary = a.provider === primaryProvider ? 0 : 1;
-      const bPrimary = b.provider === primaryProvider ? 0 : 1;
+      const aPrimary = a.id === primaryIdentityId ? 0 : 1;
+      const bPrimary = b.id === primaryIdentityId ? 0 : 1;
       return aPrimary - bPrimary;
     });
-  }, [rawIdentities, primaryProvider]);
+  }, [rawIdentities, primaryIdentityId]);
 
   const hasGoogle = rawIdentities.some((i) => i.provider === "google");
   const hasApple = rawIdentities.some((i) => i.provider === "apple");
@@ -226,16 +230,17 @@ export function AccountCredentialPanel({
     [rawIdentities, selectedIdentityId],
   );
 
+  const [emailEditOpen, setEmailEditOpen] = useState(false);
   const [addEmailOpen, setAddEmailOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [detailNotice, setDetailNotice] = useState<string | null>(null);
   const [unlinkConfirming, setUnlinkConfirming] = useState(false);
 
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
   const [showCurrentPw, setShowCurrentPw] = useState(false);
   const [showNewPw, setShowNewPw] = useState(false);
-  const [changePwExpanded, setChangePwExpanded] = useState(false);
 
   const [emailDraft, setEmailDraft] = useState("");
   const [emailPassword, setEmailPassword] = useState("");
@@ -262,21 +267,34 @@ export function AccountCredentialPanel({
     setNewPw("");
     setShowCurrentPw(false);
     setShowNewPw(false);
-    setChangePwExpanded(false);
     setUnlinkConfirming(false);
   }
 
   function openIdentityDetail(identity: UserIdentity) {
     resetFormState();
-    if (identity.provider === "email") {
-      const addr = identityEmail(identity) || authEmail;
-      setEmailDraft(isApplePrivateRelayEmail(addr) ? "" : addr);
-    }
+    setDetailNotice(null);
+    setEmailEditOpen(false);
     setSelectedIdentityId(identity.id);
   }
 
   function closeIdentityDetail() {
     setSelectedIdentityId(null);
+    setEmailEditOpen(false);
+    setDetailNotice(null);
+    resetFormState();
+  }
+
+  function openEmailEditModal() {
+    if (!selectedIdentity || selectedIdentity.provider !== "email") return;
+    resetFormState();
+    setDetailNotice(null);
+    const addr = identityEmail(selectedIdentity) || authEmail;
+    setEmailDraft(isApplePrivateRelayEmail(addr) ? "" : addr);
+    setEmailEditOpen(true);
+  }
+
+  function closeEmailEditModal() {
+    setEmailEditOpen(false);
     resetFormState();
   }
 
@@ -313,7 +331,7 @@ export function AccountCredentialPanel({
     emailTrimmed.toLowerCase() !== selectedEmailAddress.trim().toLowerCase();
   const wantsPasswordChange =
     selectedIdentity?.provider === "email" &&
-    changePwExpanded &&
+    emailEditOpen &&
     (currentPw.length > 0 || newPw.length > 0);
   const passwordChangeReady =
     !wantsPasswordChange ||
@@ -340,23 +358,28 @@ export function AccountCredentialPanel({
     }
     setBusy(true);
     try {
-      // Preserve the existing primary provider (e.g. Google) if it is a real email
-      // so adding an email sign-in does not silently hijack Primary.
+      // Preserve the existing primary identity (e.g. a specific Google account)
+      // if it has a real email so adding an email sign-in does not silently hijack Primary.
       const existingPrimaryIdentity = rawIdentities.find(
-        (i) => i.provider === primaryProvider,
+        (i) => i.id === primaryIdentityId,
       );
-      const preservePrimaryProvider =
-        primaryProvider &&
+      const preservePrimaryIdentity =
+        existingPrimaryIdentity &&
+        isPrimaryProviderValue(existingPrimaryIdentity.provider) &&
         !isApplePrivateRelayEmail(identityEmail(existingPrimaryIdentity))
-          ? primaryProvider
+          ? {
+              id: existingPrimaryIdentity.id,
+              provider: existingPrimaryIdentity.provider,
+            }
           : undefined;
 
       if (!addEmailChanged) {
         await updatePassword(emailPassword);
-        if (preservePrimaryProvider && preservePrimaryProvider !== "email") {
-          await setPrimaryIdentityProvider(preservePrimaryProvider).catch(
-            () => {},
-          );
+        if (
+          preservePrimaryIdentity &&
+          preservePrimaryIdentity.provider !== "email"
+        ) {
+          await setPrimaryIdentity(preservePrimaryIdentity).catch(() => {});
         } else {
           await refreshUser();
         }
@@ -364,7 +387,7 @@ export function AccountCredentialPanel({
         onMessage(t("account.passwordUpdated"));
       } else {
         await setPrimaryEmail(emailTrimmed, emailPassword, {
-          preservePrimaryProvider,
+          preservePrimaryIdentity,
         });
         const refreshed = await refreshUser().catch(() => null);
         closeAddEmailModal();
@@ -397,7 +420,8 @@ export function AccountCredentialPanel({
           await signInWithEmail(selectedEmailAddress, currentPw);
         }
         await updatePassword(newPw);
-        closeIdentityDetail();
+        closeEmailEditModal();
+        setDetailNotice(t("account.passwordUpdated"));
         onMessage(t("account.passwordUpdated"));
       } else if (editEmailChanged && wantsPasswordChange) {
         if (selectedEmailAddress) {
@@ -425,7 +449,10 @@ export function AccountCredentialPanel({
     setError(null);
     setBusy(true);
     try {
-      await setPrimaryIdentityProvider(identity.provider);
+      await setPrimaryIdentity({
+        id: identity.id,
+        provider: identity.provider,
+      });
       closeIdentityDetail();
       onMessage(t("account.primaryUpdated"));
     } catch (err: unknown) {
@@ -470,7 +497,7 @@ export function AccountCredentialPanel({
   const methodLabel = providerLabel(getUserSignInMethod(user), t);
   const isSelectedPrimary =
     selectedIdentity !== null &&
-    selectedIdentity.provider === primaryProvider;
+    selectedIdentity.id === primaryIdentityId;
 
   return (
     <>
@@ -498,7 +525,7 @@ export function AccountCredentialPanel({
             aria-label={t("account.linkedMethods")}
           >
             {sortedIdentities.map((identity) => {
-              const isPrimary = identity.provider === primaryProvider;
+              const isPrimary = identity.id === primaryIdentityId;
               const email = identityEmail(identity);
               return (
                 <li key={identity.id}>
@@ -594,38 +621,22 @@ export function AccountCredentialPanel({
         </div>
       </div>
 
-      {selectedIdentity ? (
+      {selectedIdentity && !emailEditOpen ? (
         <ModalShell
           title={providerLabel(selectedIdentity.provider, t)}
           onClose={closeIdentityDetail}
           closeAriaLabel={t("common.close")}
-          footer={
-            selectedIdentity.provider === "email" ? (
-              <>
-                <button
-                  type="button"
-                  className="btn-ghost text-sm"
-                  onClick={closeIdentityDetail}
-                  disabled={busy}
-                >
-                  {t("common.cancel")}
-                </button>
-                <button
-                  type="submit"
-                  form="account-edit-email"
-                  className="btn-primary text-sm"
-                  disabled={busy || !editEmailFormReady}
-                >
-                  {busy ? t("app.loading") : t("settings.updateEmailConfirm")}
-                </button>
-              </>
-            ) : undefined
-          }
         >
           <div className="space-y-4">
             {error ? (
               <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
                 {error}
+              </p>
+            ) : null}
+
+            {detailNotice ? (
+              <p className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
+                {detailNotice}
               </p>
             ) : null}
 
@@ -648,6 +659,18 @@ export function AccountCredentialPanel({
                   </p>
                 ) : null}
               </div>
+              {selectedIdentity.provider === "email" ? (
+                <button
+                  type="button"
+                  className="ui-icon-btn ui-icon-btn--compact ui-icon-btn--bordered shrink-0"
+                  disabled={busy}
+                  onClick={openEmailEditModal}
+                  aria-label={t("account.emailAndPasswordTitle")}
+                  title={t("account.emailAndPasswordTitle")}
+                >
+                  <PencilSquareIcon className="w-4 h-4" aria-hidden />
+                </button>
+              ) : null}
             </div>
 
             {!isSelectedPrimary &&
@@ -661,80 +684,6 @@ export function AccountCredentialPanel({
               >
                 {busy ? t("app.loading") : t("account.setPrimary")}
               </button>
-            ) : null}
-
-            {selectedIdentity.provider === "email" ? (
-              <form
-                id="account-edit-email"
-                onSubmit={handleEditEmailSave}
-                className="border-t border-ink-100 pt-4 space-y-3"
-              >
-                <div>
-                  <label className="label" htmlFor="account-edit-email-input">
-                    {t("settings.updateEmailLabel")}
-                  </label>
-                  <input
-                    id="account-edit-email-input"
-                    type="email"
-                    className="input w-full"
-                    value={emailDraft}
-                    onChange={(e) => setEmailDraft(e.target.value)}
-                    placeholder={t("settings.updateEmailPlaceholder")}
-                    autoComplete="email"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    required
-                  />
-                </div>
-                {editEmailChanged ? (
-                  <p className="text-xs text-ink-500 leading-snug">
-                    {t("account.primaryEmailModalHint")}
-                  </p>
-                ) : null}
-                {!changePwExpanded ? (
-                  <div className="pt-1">
-                    <button
-                      type="button"
-                      className="text-sm font-medium text-accent-600 hover:text-accent-700"
-                      onClick={() => setChangePwExpanded(true)}
-                    >
-                      {t("account.changePasswordCta")}
-                    </button>
-                  </div>
-                ) : (
-                  <div className="border-t border-ink-100 pt-3 space-y-3">
-                    <p className="text-sm font-semibold text-ink-900">
-                      {t("account.passwordTitle")}
-                    </p>
-                    {selectedEmailAddress ? (
-                      <PasswordInput
-                        id="account-current-pw"
-                        label={t("settings.currentPassword")}
-                        value={currentPw}
-                        onChange={setCurrentPw}
-                        show={showCurrentPw}
-                        onToggleShow={() => setShowCurrentPw((v) => !v)}
-                        showAria={t("vault.show")}
-                        hideAria={t("vault.hide")}
-                        autoComplete="current-password"
-                        required={wantsPasswordChange}
-                      />
-                    ) : null}
-                    <PasswordInput
-                      id="account-new-pw"
-                      label={t("account.newPassword")}
-                      value={newPw}
-                      onChange={setNewPw}
-                      show={showNewPw}
-                      onToggleShow={() => setShowNewPw((v) => !v)}
-                      showAria={t("vault.show")}
-                      hideAria={t("vault.hide")}
-                      autoComplete="new-password"
-                      required={wantsPasswordChange}
-                    />
-                  </div>
-                )}
-              </form>
             ) : null}
 
             <div className="border-t border-ink-100 pt-4">
@@ -761,10 +710,11 @@ export function AccountCredentialPanel({
                 ) : (
                   <button
                     type="button"
-                    className="btn-secondary w-full text-sm text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+                    className="btn-secondary inline-flex w-full items-center justify-center gap-2 text-sm text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
                     disabled={busy}
                     onClick={() => setUnlinkConfirming(true)}
                   >
+                    <LinkSlashIcon className="h-4 w-4 shrink-0" aria-hidden />
                     {t("account.unlink")}
                   </button>
                 )
@@ -775,6 +725,113 @@ export function AccountCredentialPanel({
               )}
             </div>
           </div>
+        </ModalShell>
+      ) : null}
+
+      {selectedIdentity &&
+      selectedIdentity.provider === "email" &&
+      emailEditOpen ? (
+        <ModalShell
+          title={t("account.emailAndPasswordTitle")}
+          onClose={closeEmailEditModal}
+          closeAriaLabel={t("common.close")}
+          footer={
+            <>
+              <button
+                type="button"
+                className="btn-ghost text-sm"
+                onClick={closeEmailEditModal}
+                disabled={busy}
+              >
+                {t("common.cancel")}
+              </button>
+              <button
+                type="submit"
+                form="account-edit-email"
+                className="btn-primary text-sm"
+                disabled={busy || !editEmailFormReady}
+              >
+                {busy ? t("app.loading") : t("settings.updateEmailConfirm")}
+              </button>
+            </>
+          }
+        >
+          <form
+            id="account-edit-email"
+            onSubmit={handleEditEmailSave}
+            className="space-y-4"
+          >
+            {error ? (
+              <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                {error}
+              </p>
+            ) : null}
+
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-ink-900">
+                {t("settings.updateEmailTitle")}
+              </p>
+              <div>
+                <label className="label" htmlFor="account-edit-email-input">
+                  {t("settings.updateEmailLabel")}
+                </label>
+                <input
+                  id="account-edit-email-input"
+                  type="email"
+                  className="input w-full"
+                  value={emailDraft}
+                  onChange={(e) => setEmailDraft(e.target.value)}
+                  placeholder={t("settings.updateEmailPlaceholder")}
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  required
+                />
+              </div>
+              {editEmailChanged ? (
+                <p className="text-xs text-ink-500 leading-snug">
+                  {t("account.primaryEmailModalHint")}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="border-t border-ink-100 pt-4 space-y-3">
+              <div>
+                <p className="text-sm font-semibold text-ink-900">
+                  {t("account.passwordTitle")}
+                </p>
+                <p className="mt-0.5 text-xs text-ink-500 leading-snug">
+                  {t("account.changePasswordOptionalHint")}
+                </p>
+              </div>
+              {selectedEmailAddress ? (
+                <PasswordInput
+                  id="account-current-pw"
+                  label={t("settings.currentPassword")}
+                  value={currentPw}
+                  onChange={setCurrentPw}
+                  show={showCurrentPw}
+                  onToggleShow={() => setShowCurrentPw((v) => !v)}
+                  showAria={t("vault.show")}
+                  hideAria={t("vault.hide")}
+                  autoComplete="current-password"
+                  required={wantsPasswordChange}
+                />
+              ) : null}
+              <PasswordInput
+                id="account-new-pw"
+                label={t("account.newPassword")}
+                value={newPw}
+                onChange={setNewPw}
+                show={showNewPw}
+                onToggleShow={() => setShowNewPw((v) => !v)}
+                showAria={t("vault.show")}
+                hideAria={t("vault.hide")}
+                autoComplete="new-password"
+                required={wantsPasswordChange}
+              />
+            </div>
+          </form>
         </ModalShell>
       ) : null}
 

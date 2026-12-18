@@ -107,7 +107,7 @@ export function LinkConflictDialog({ provider }: { provider: MergeProvider }) {
             </p>
           ) : null}
         </div>
-        <div className="px-5 py-3 border-t border-ink-100 flex justify-end gap-2">
+        <div className="action-modal__footer px-5 py-3 border-t border-ink-100 flex justify-end gap-2">
           <button
             type="button"
             className="btn-ghost text-sm"

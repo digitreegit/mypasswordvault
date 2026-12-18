@@ -1108,6 +1108,10 @@ html.native-app .action-modal__header:has(.modal-close-btn) > .flex {
   align-items: flex-start !important;
 }
 
+html.native-app .action-modal__footer {
+  padding-bottom: 1.25rem !important;
+}
+
 html.native-app .modal-panel:has(.modal-close-btn) > .flex:first-child {
   padding-right: calc(1.25rem + 0.5rem);
 }
@@ -2566,7 +2570,7 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
     background-color: rgba(0, 0, 0, 0.08);
   }
   .vault-header-upgrade-btn {
-    @apply inline-flex shrink-0 items-center justify-center rounded-none border px-2 py-1 text-[0.5625rem] font-semibold transition-colors sm:text-[0.625rem];
+    @apply inline-flex shrink-0 items-center justify-center border font-semibold uppercase tracking-[0.04em] whitespace-nowrap leading-none transition-colors;
     border-color: #bfdbfe;
     background-color: #eff6ff;
     color: #0058b0;

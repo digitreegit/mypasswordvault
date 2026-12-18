@@ -911,7 +911,7 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                   {showHeaderUpgrade ? (
                     <button
                       type="button"
-                      className="vault-header-upgrade-btn"
+                      className="btn-s vault-header-upgrade-btn"
                       onClick={openPricingDrawer}
                     >
                       {t("vault.entryLimitUpgrade")}
