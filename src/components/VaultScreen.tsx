@@ -1621,8 +1621,8 @@ export function VaultScreen() {
             <table className="vault-desktop-table w-full min-w-[48rem] table-fixed">
               <colgroup>
                 <col style={{ width: "12%" }} />
-                <col style={{ width: "23%" }} />
-                <col style={{ width: "31%" }} />
+                <col style={{ width: "24%" }} />
+                <col style={{ width: "30%" }} />
                 <col style={{ width: "27%" }} />
                 <col style={{ width: "7%" }} />
               </colgroup>
