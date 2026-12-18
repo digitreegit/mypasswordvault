@@ -6,6 +6,7 @@ import gs04 from "../assets/onboarding/gs04.png";
 import { translate } from "../lib/i18n/bundles";
 import {
   detectBrowserLocale,
+  localeToHtmlLang,
   normalizeLocale,
   readStoredLocale,
   type Locale,
@@ -236,7 +237,7 @@ function NativeGettingStartedScreen({
             ) : (
               <button
                 type="button"
-                className="text-sm font-medium text-ink-500 hover:text-ink-800 transition-colors px-3 py-1 self-center"
+                className="text-sm font-medium text-ink-500 hover:text-ink-800 transition-colors min-h-11 min-w-[5.5rem] px-4 self-center"
                 onClick={onContinue}
               >
                 {t("launch.skip")}
@@ -247,6 +248,24 @@ function NativeGettingStartedScreen({
       </div>
     </div>
   );
+}
+
+const ONBOARDING_SEEN_KEY = "mpv.onboardingSeen";
+
+function readOnboardingSeen(): boolean {
+  try {
+    return localStorage.getItem(ONBOARDING_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markOnboardingSeen(): void {
+  try {
+    localStorage.setItem(ONBOARDING_SEEN_KEY, "1");
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 function withSignUpAuthView(children: React.ReactNode): React.ReactNode {
@@ -275,25 +294,38 @@ export function NativeLaunchGate({
   const [phase, setPhase] = useState<LaunchPhase>(() =>
     isNativeApp() && !skip ? "splash" : "done",
   );
+  const [seenBefore] = useState(readOnboardingSeen);
+  const afterSplash: LaunchPhase = seenBefore ? "done" : "intro";
 
   useEffect(() => {
     if (phase !== "splash") return;
-    const timer = window.setTimeout(() => setPhase("intro"), SPLASH_AUTO_MS);
+    const timer = window.setTimeout(() => setPhase(afterSplash), SPLASH_AUTO_MS);
     return () => window.clearTimeout(timer);
-  }, [phase]);
+  }, [phase, afterSplash]);
+
+  useEffect(() => {
+    const lang = localeToHtmlLang(locale);
+    if (lang) document.documentElement.lang = lang;
+  }, [locale]);
 
   if (!isNativeApp() || skip || phase === "done") {
-    if (isNativeApp() && !skip && phase === "done") {
+    if (isNativeApp() && !skip && phase === "done" && !seenBefore) {
       return <>{withSignUpAuthView(children)}</>;
     }
     return <>{children}</>;
   }
 
   if (phase === "splash") {
-    return <NativeSplashScreen onContinue={() => setPhase("intro")} />;
+    return <NativeSplashScreen onContinue={() => setPhase(afterSplash)} />;
   }
 
   return (
-    <NativeGettingStartedScreen onContinue={() => setPhase("done")} t={t} />
+    <NativeGettingStartedScreen
+      onContinue={() => {
+        markOnboardingSeen();
+        setPhase("done");
+      }}
+      t={t}
+    />
   );
 }

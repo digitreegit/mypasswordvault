@@ -17,6 +17,27 @@ body {
   font-weight: 400;
 }
 
+/* Korean: wrap between words, not mid-syllable-cluster (빠르/게). */
+html:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* iPad / wide native: keep form screens and onboarding at phone width. */
+@media (min-width: 768px) {
+  html.native-app .native-screen.setup-screen .setup-screen__body--fixed {
+    padding-left: max(1.25rem, calc((100% - 30rem) / 2));
+    padding-right: max(1.25rem, calc((100% - 30rem) / 2));
+  }
+
+  html.native-app .native-onboard__copy,
+  html.native-app .native-onboard__footer {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
+
 /* Capacitor WebView: pin Latin UI to Geist (same stack as web vault). */
 html.native-app,
 html.native-app body,

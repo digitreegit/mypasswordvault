@@ -508,7 +508,11 @@ export function AuthScreen({
                   label={t("auth.email")}
                   placeholder={t("auth.emailPlaceholder")}
                   value={email}
-                  onChange={setEmail}
+                  onChange={(v) => {
+                    setEmail(v);
+                    if (error) setError(null);
+                  }}
+                  onEnter={() => document.getElementById("auth-password")?.focus()}
                   lastUsedLabel={
                     view === "signin" && lastUsed === "email"
                       ? t("auth.lastUsed")
@@ -537,7 +541,11 @@ export function AuthScreen({
                     id="auth-password"
                     suppressLabel
                     value={password}
-                    onChange={setPassword}
+                    onChange={(v) => {
+                      setPassword(v);
+                      if (error) setError(null);
+                    }}
+                    enterKeyHint={view === "signup" ? "done" : "go"}
                     show={showPassword}
                     onToggleShow={() => setShowPassword((v) => !v)}
                     showAria={t("vault.show")}
@@ -696,6 +704,7 @@ function EmailField({
   placeholder,
   value,
   onChange,
+  onEnter,
   lastUsedLabel,
 }: {
   id: string;
@@ -703,6 +712,8 @@ function EmailField({
   placeholder: string;
   value: string;
   onChange: (v: string) => void;
+  /** Return key moves to the next field instead of a blocked implicit submit. */
+  onEnter?: () => void;
   /** When set, shows LAST USED on the input’s top-right corner (sign-in email). */
   lastUsedLabel?: string;
 }) {
@@ -722,7 +733,19 @@ function EmailField({
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onKeyDown={
+            onEnter
+              ? (e) => {
+                  if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  onEnter();
+                }
+              : undefined
+          }
+          enterKeyHint={onEnter ? "next" : undefined}
           autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
         />
       </div>
@@ -741,6 +764,7 @@ function PasswordField({
   showAria,
   hideAria,
   autoComplete,
+  enterKeyHint,
 }: {
   id: string;
   label?: string;
@@ -752,6 +776,7 @@ function PasswordField({
   showAria: string;
   hideAria: string;
   autoComplete?: string;
+  enterKeyHint?: React.InputHTMLAttributes<HTMLInputElement>["enterKeyHint"];
 }) {
   return (
     <div>
@@ -764,10 +789,11 @@ function PasswordField({
         <input
           id={id}
           type={show ? "text" : "password"}
-          className="input pr-10"
+          className={`input pr-12 ${show ? "[font-feature-settings:'zero'] tracking-wide" : ""}`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
+          enterKeyHint={enterKeyHint}
           spellCheck={false}
           autoCapitalize="none"
           autoCorrect="off"

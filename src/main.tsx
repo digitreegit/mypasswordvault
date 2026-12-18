@@ -19,7 +19,6 @@ import { ensureOAuthSessionFromUrl } from "./lib/supabaseAuthRedirect";
 import { getNativePlatform, isNativeApp } from "./lib/platform";
 import { initNativeScrollFocus } from "./lib/nativeScrollFocus";
 import { initNativeViewportLock } from "./lib/nativeViewportLock";
-import { initNativeStoreBridge } from "./lib/initNativeStoreBridge";
 import { initNativeKeyboard } from "./lib/initNativeKeyboard";
 import {
   captureMarketingAttributionFromUrl,
@@ -41,9 +40,8 @@ if (isNativeApp()) {
   void initNativeKeyboard().catch((e) => {
     console.error("initNativeKeyboard", e);
   });
-  void initNativeStoreBridge().catch((e) => {
-    console.error("initNativeStoreBridge", e);
-  });
+  // StoreKit starts lazily from the pricing UI: initializing at launch makes iOS
+  // show "Sign in to Apple Account" on devices without a cached App Store receipt.
 }
 
 setupNativeAuthListener();

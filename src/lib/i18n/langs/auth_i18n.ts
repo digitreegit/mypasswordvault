@@ -22,6 +22,8 @@ export const AUTH_ES: Record<string, string> = {
   "auth.subtitle": "Inicia sesión en tu cuenta",
   "auth.google": "Continuar con Google",
   "auth.apple": "Continuar con Apple",
+  "auth.appleShareEmailTip":
+    "Cuando Apple te pregunte, elige “Compartir mi correo” para registrarte con tu correo real desde el principio y usar la misma cuenta en la web y en Android.",
   "auth.lastUsed": "USADO RECIENTEMENTE",
   "auth.or": "o",
   "auth.email": "Correo electrónico",
@@ -79,6 +81,8 @@ export const AUTH_DE: Record<string, string> = {
   "auth.subtitle": "Melde dich in deinem Konto an",
   "auth.google": "Mit Google fortfahren",
   "auth.apple": "Mit Apple fortfahren",
+  "auth.appleShareEmailTip":
+    "Wähle bei der Apple-Abfrage „E-Mail teilen“, damit du dich von Anfang an mit deiner echten E-Mail registrierst und dasselbe Konto im Web und auf Android nutzt.",
   "auth.lastUsed": "ZULETZT GENUTZT",
   "auth.or": "oder",
   "auth.email": "E-Mail",
@@ -136,6 +140,8 @@ export const AUTH_FR: Record<string, string> = {
   "auth.subtitle": "Connectez-vous à votre compte",
   "auth.google": "Continuer avec Google",
   "auth.apple": "Continuer avec Apple",
+  "auth.appleShareEmailTip":
+    "Quand Apple vous le demande, choisissez « Partager mon e-mail » pour vous inscrire dès le départ avec votre vraie adresse et utiliser le même compte sur le web et Android.",
   "auth.lastUsed": "UTILISÉ RÉCEMMENT",
   "auth.or": "ou",
   "auth.email": "E-mail",
@@ -193,6 +199,8 @@ export const AUTH_IT: Record<string, string> = {
   "auth.subtitle": "Accedi al tuo account",
   "auth.google": "Continua con Google",
   "auth.apple": "Continua con Apple",
+  "auth.appleShareEmailTip":
+    "Quando Apple te lo chiede, scegli “Condividi la mia email” per registrarti fin da subito con la tua email reale e usare lo stesso account sul web e su Android.",
   "auth.lastUsed": "USATO DI RECENTE",
   "auth.or": "oppure",
   "auth.email": "E-mail",
@@ -249,6 +257,8 @@ export const AUTH_CN: Record<string, string> = {
   "auth.subtitle": "登录你的账号",
   "auth.google": "使用 Google 继续",
   "auth.apple": "通过 Apple 继续",
+  "auth.appleShareEmailTip":
+    "当 Apple 询问时，请选择“共享我的电子邮件”，这样从一开始就用真实邮箱注册，网页版和 Android 也能使用同一账户。",
   "auth.lastUsed": "最近使用",
   "auth.or": "或",
   "auth.email": "电子邮箱",
@@ -304,6 +314,8 @@ export const AUTH_JP: Record<string, string> = {
   "auth.subtitle": "アカウントにサインイン",
   "auth.google": "Google で続行",
   "auth.apple": "Apple で続行",
+  "auth.appleShareEmailTip":
+    "Apple に確認されたら「メールを共有」を選んでください。最初から実際のメールで登録され、Web や Android でも同じアカウントを使えます。",
   "auth.lastUsed": "最近の利用",
   "auth.or": "または",
   "auth.email": "メールアドレス",
@@ -361,6 +373,8 @@ export const AUTH_ID: Record<string, string> = {
   "auth.subtitle": "Masuk ke akun Anda",
   "auth.google": "Lanjutkan dengan Google",
   "auth.apple": "Lanjutkan dengan Apple",
+  "auth.appleShareEmailTip":
+    "Saat Apple bertanya, pilih “Bagikan Email Saya” agar Anda mendaftar dengan email asli sejak awal dan akun yang sama bisa dipakai di web dan Android.",
   "auth.lastUsed": "TERAKHIR DIGUNAKAN",
   "auth.or": "atau",
   "auth.email": "Email",
