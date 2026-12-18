@@ -60,6 +60,10 @@ function ModalShell({
   );
 }
 
+function isApplePrivateRelay(email: string): boolean {
+  return /@privaterelay\.appleid\.com$/i.test(email.trim());
+}
+
 function PasswordInput({
   id,
   label,
@@ -70,6 +74,8 @@ function PasswordInput({
   showAria,
   hideAria,
   autoComplete,
+  required,
+  hint,
 }: {
   id: string;
   label: string;
@@ -80,6 +86,8 @@ function PasswordInput({
   showAria: string;
   hideAria: string;
   autoComplete?: string;
+  required?: boolean;
+  hint?: string;
 }) {
   return (
     <div>
@@ -90,10 +98,11 @@ function PasswordInput({
         <input
           id={id}
           type={show ? "text" : "password"}
-          className="input w-full pr-10"
+          className={`input w-full pr-12 ${show ? "font-mono [font-feature-settings:'zero']" : ""}`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
+          required={required}
           spellCheck={false}
           autoCapitalize="none"
           autoCorrect="off"
@@ -107,6 +116,9 @@ function PasswordInput({
           {show ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
         </button>
       </div>
+      {hint ? (
+        <p className="mt-1 text-xs text-ink-500 leading-snug">{hint}</p>
+      ) : null}
     </div>
   );
 }
@@ -142,8 +154,13 @@ export function AccountCredentialPanel({
     setPrimaryEmail,
     linkOAuthIdentity,
     unlinkIdentity,
+    refreshUser,
   } = useAuth();
   const [, bumpAuthMethod] = useState(0);
+
+  useEffect(() => {
+    void refreshUser().catch(() => {});
+  }, [refreshUser]);
 
   useEffect(() => {
     const onChange = () => bumpAuthMethod((n) => n + 1);
@@ -180,6 +197,23 @@ export function AccountCredentialPanel({
   const [pendingConfirmEmail, setPendingConfirmEmail] = useState<string | null>(
     null,
   );
+
+  useEffect(() => {
+    if (
+      pendingConfirmEmail &&
+      user.email?.trim().toLowerCase() === pendingConfirmEmail
+    ) {
+      setPendingConfirmEmail(null);
+    }
+  }, [pendingConfirmEmail, user.email]);
+
+  function openEmailModal() {
+    setError(null);
+    setEmailDraft(isApplePrivateRelay(displayEmail) ? "" : displayEmail);
+    setEmailPassword("");
+    setShowEmailPassword(false);
+    setEmailOpen(true);
+  }
 
   function formatErr(err: unknown): string {
     if (isAppError(err)) return t(err.code);
@@ -233,17 +267,37 @@ export function AccountCredentialPanel({
     }
   }
 
+  const emailTrimmed = emailDraft.trim();
+  const isRelayDraft = isApplePrivateRelay(emailTrimmed);
+  const needsEmailPassword =
+    !hasEmailIdentity && emailTrimmed.length > 0 && !isRelayDraft;
+
   async function handleEmailSave(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const trimmed = emailDraft.trim();
-    if (!trimmed) return;
+    if (!emailTrimmed || isRelayDraft) return;
+    if (needsEmailPassword && emailPassword.length < 6) {
+      setError(t("auth.errWeakPassword"));
+      return;
+    }
     setBusy(true);
     try {
-      await setPrimaryEmail(trimmed, emailPassword.trim() || undefined);
-      closeEmailModal();
-      setPendingConfirmEmail(trimmed.toLowerCase());
-      onMessage(null);
+      const sameEmail =
+        emailTrimmed.toLowerCase() === displayEmail.trim().toLowerCase();
+      if (!hasEmailIdentity && sameEmail) {
+        await updatePassword(emailPassword);
+        await refreshUser();
+        closeEmailModal();
+        onMessage(t("account.passwordUpdated"));
+      } else {
+        await setPrimaryEmail(
+          emailTrimmed,
+          needsEmailPassword ? emailPassword : undefined,
+        );
+        closeEmailModal();
+        setPendingConfirmEmail(emailTrimmed.toLowerCase());
+        onMessage(null);
+      }
     } catch (err: unknown) {
       setError(formatErr(err));
     } finally {
@@ -282,7 +336,12 @@ export function AccountCredentialPanel({
   const passwordFormReady =
     (!canUseEmailPassword || currentPw.trim().length > 0) &&
     newPw.trim().length > 0;
-  const emailFormReady = emailDraft.trim().length > 0;
+  const emailChanged =
+    emailTrimmed.toLowerCase() !== displayEmail.trim().toLowerCase();
+  const emailFormReady =
+    emailTrimmed.length > 0 &&
+    !isRelayDraft &&
+    (hasEmailIdentity ? emailChanged : emailPassword.length >= 6);
   const methodLabel = providerLabel(getUserSignInMethod(user), t);
 
   return (
@@ -304,11 +363,7 @@ export function AccountCredentialPanel({
             <button
               type="button"
               className="ui-icon-btn ui-icon-btn--compact ui-icon-btn--header text-ink-600 shrink-0"
-              onClick={() => {
-                setError(null);
-                setEmailDraft(displayEmail);
-                setEmailOpen(true);
-              }}
+              onClick={openEmailModal}
               title={t("settings.updateEmailTooltip")}
               aria-label={t("settings.updateEmailTooltip")}
             >
@@ -419,11 +474,7 @@ export function AccountCredentialPanel({
                 type="button"
                 className="btn-secondary text-sm inline-flex w-full items-center justify-center gap-2"
                 disabled={busy}
-                onClick={() => {
-                  setError(null);
-                  setEmailDraft(displayEmail);
-                  setEmailOpen(true);
-                }}
+                onClick={openEmailModal}
               >
                 <EnvelopeIcon className="h-4 w-4" />
                 {t("account.linkEmail")}
@@ -552,10 +603,10 @@ export function AccountCredentialPanel({
                 required
               />
             </div>
-            {!hasEmailIdentity ? (
+            {needsEmailPassword ? (
               <PasswordInput
                 id="account-email-pw"
-                label={t("account.emailPasswordOptional")}
+                label={t("account.emailPasswordRequired")}
                 value={emailPassword}
                 onChange={setEmailPassword}
                 show={showEmailPassword}
@@ -563,6 +614,8 @@ export function AccountCredentialPanel({
                 showAria={t("vault.show")}
                 hideAria={t("vault.hide")}
                 autoComplete="new-password"
+                required
+                hint={t("account.emailPasswordRequiredHint")}
               />
             ) : null}
             <p className="text-xs text-ink-500 leading-snug">

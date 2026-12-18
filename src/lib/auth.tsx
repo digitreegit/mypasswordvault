@@ -19,6 +19,7 @@ import {
   signInWithAppleNative,
   signInWithGoogleNative,
 } from "./nativeAuth";
+import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import {
   AuthEmailTakenError,
@@ -138,9 +139,60 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
+    let lastResumeSyncAt = 0;
+    const syncUserOnResume = async () => {
+      const now = Date.now();
+      if (now - lastResumeSyncAt < 3000) return;
+      lastResumeSyncAt = now;
+      try {
+        const { data: current } = await supabase.auth.getSession();
+        const cached = current.session;
+        if (!cached) return;
+        const { data: server, error } = await supabase.auth.getUser();
+        if (error || !server.user || !mounted) return;
+        const changed =
+          server.user.email !== cached.user.email ||
+          server.user.new_email !== cached.user.new_email ||
+          (server.user.identities?.length ?? 0) !== (cached.user.identities?.length ?? 0);
+        if (changed) {
+          const { data: refreshed } = await supabase.auth.refreshSession();
+          if (!mounted) return;
+          if (refreshed.session) {
+            setSession(refreshed.session);
+          } else {
+            setSession((prev) => (prev ? { ...prev, user: server.user } : prev));
+          }
+        }
+      } catch {
+        /* best effort on resume */
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncUserOnResume();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    let appStateHandle: { remove: () => Promise<void> } | null = null;
+    if (isNativeApp()) {
+      void App.addListener("appStateChange", ({ isActive }) => {
+        if (isActive) void syncUserOnResume();
+      }).then((h) => {
+        if (!mounted) {
+          void h.remove();
+        } else {
+          appStateHandle = h;
+        }
+      });
+    }
+
     return () => {
       mounted = false;
       subscription.unsubscribe();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (appStateHandle) void appStateHandle.remove();
     };
   }, []);
 
@@ -240,10 +292,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshUser = useCallback(async (): Promise<User | null> => {
     const supabase = getSupabase();
     if (!supabase) return null;
+    // refreshSession mints a new JWT with the latest email/identities and updates
+    // cached storage (unlike getUser(), which leaves getSession().user stale).
+    const { data: refreshed, error: refreshErr } =
+      await supabase.auth.refreshSession();
+    if (!refreshErr && refreshed.session) {
+      setSession(refreshed.session);
+      return refreshed.session.user ?? null;
+    }
     const { data, error } = await supabase.auth.getUser();
     if (error) throw error;
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (sessionData.session) setSession(sessionData.session);
+    if (data.user) {
+      setSession((prev) => (prev ? { ...prev, user: data.user } : prev));
+    }
     return data.user ?? null;
   }, []);
 

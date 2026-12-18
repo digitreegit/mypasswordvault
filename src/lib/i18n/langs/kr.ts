@@ -517,7 +517,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.emailConfirmSentBody":
     "{{email}} 으로 확인 링크를 보냈습니다. 받은편지함에서 “Confirm new email”을 누른 뒤 이 앱으로 돌아오세요.",
   "account.emailConfirmSentHint":
-    "확인이 끝나면 계정 화면을 다시 열면 대표 이메일이 바뀌어 있습니다. 웹의 Welcome back 화면에서 로그인하려 하지 마세요.",
+    "확인이 끝나고 이 앱으로 돌아오면 대표 이메일이 자동으로 바뀝니다. 웹의 Welcome back 화면에서 로그인하려 하지 마세요.",
   "account.emailConfirmSentOk": "확인",
   "account.emailChangeHint":
     "이메일 변경은 받은편지함의 확인 링크를 눌러야 적용됩니다.",
@@ -536,6 +536,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.primaryEmailModalHint":
     "새 주소로 확인 메일을 보냅니다. 링크를 누른 뒤 이 앱으로 돌아오세요. 웹에서 다시 로그인하지 마세요. 이 이메일로 된 빈 계정이 있으면 이 금고로 합칩니다.",
   "account.emailPasswordOptional": "비밀번호 설정 (선택)",
+  "account.emailPasswordRequired": "비밀번호 설정",
+  "account.emailPasswordRequiredHint":
+    "웹이나 다른 기기에서 이 이메일로 로그인할 때 사용할 비밀번호입니다. (6자 이상)",
   "account.linkedMethods": "로그인 방법",
   "account.linkedMethodsHint":
     "Google, Apple, 이메일을 연결하면 어떤 방법으로든 같은 금고를 열 수 있습니다.",

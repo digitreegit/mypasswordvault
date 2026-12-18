@@ -524,7 +524,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.emailConfirmSentBody":
     "We sent a confirmation link to {{email}}. Open that inbox, tap Confirm new email, then return to this app.",
   "account.emailConfirmSentHint":
-    "After you confirm, pull to refresh or reopen Account – the primary email updates there. Don’t stay on the web Welcome back page.",
+    "Once confirmed, return to this app – your primary email updates automatically. Don’t stay on the web Welcome back page.",
   "account.emailConfirmSentOk": "Got it",
   "account.emailChangeHint":
     "Changing your email requires a confirmation link from your inbox before it takes effect.",
@@ -546,6 +546,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.primaryEmailModalHint":
     "We’ll send a confirmation link to the new address. Tap it, then return to this app – don’t sign in again on the web. If that address already has an empty account, it’s merged into this vault.",
   "account.emailPasswordOptional": "Set a password (optional)",
+  "account.emailPasswordRequired": "Set a password",
+  "account.emailPasswordRequiredHint":
+    "Required (at least 6 characters) so you can sign in with this email on the web or other devices.",
   "account.linkedMethods": "Sign-in methods",
   "account.linkedMethodsHint":
     "Link Google, Apple, or email so you can open the same vault with any of them.",

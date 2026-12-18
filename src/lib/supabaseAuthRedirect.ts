@@ -62,32 +62,65 @@ export async function completeOAuthFromUrl(url?: string): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
 
   let code: string | null = null;
+  let linkType: string | null = null;
   if (url) {
     try {
       const parsed = new URL(url);
       code = parsed.searchParams.get("code");
-      if (!code && parsed.hash) {
-        const hash = parsed.hash.replace(/^#/, "");
-        code = new URLSearchParams(hash).get("code");
+      linkType = parsed.searchParams.get("type");
+      if (parsed.hash) {
+        const hash = new URLSearchParams(parsed.hash.replace(/^#/, ""));
+        if (!code) code = hash.get("code");
+        if (!linkType) linkType = hash.get("type");
       }
     } catch {
       code = null;
     }
   } else {
     code = parseOAuthCodeFromLocation();
+    if (typeof window !== "undefined") {
+      linkType = new URLSearchParams(window.location.search).get("type");
+    }
   }
+
+  const supabase = getSupabase();
+  if (!supabase) return false;
+
+  if (linkType === "email_change") {
+    try {
+      let exchanged = false;
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+        exchanged = !error;
+      }
+      if (!exchanged) {
+        await supabase.auth.refreshSession();
+      }
+      if (typeof window !== "undefined" && !url?.includes("://")) {
+        stripAuthParamsFromUrl();
+      }
+      return true;
+    } catch (e) {
+      console.error("Email change return refresh failed", e);
+      return false;
+    }
+  }
+
   if (!code) {
     captureLinkConflictFromUrl(url);
     return false;
   }
 
   try {
-    const supabase = getSupabase();
-    if (!supabase) return false;
-
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (error) {
       console.error("OAuth code exchange failed", error);
+      // If the user is already signed in (e.g. email confirmation without type param),
+      // refresh the existing session so updated email/identities appear right away.
+      const { data: existing } = await supabase.auth.getSession();
+      if (existing.session) {
+        await supabase.auth.refreshSession().catch(() => {});
+      }
       return false;
     }
 

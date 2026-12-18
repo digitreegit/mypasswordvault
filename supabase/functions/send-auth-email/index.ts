@@ -122,6 +122,11 @@ const LINK_COPY: Record<
     intro: `We received a request to reset the password for your ${BRAND_NAME} account.`,
     button: "Set a new password",
   },
+  email_change: {
+    title: "Confirm your new email",
+    intro: `Confirm this new email address for your ${BRAND_NAME} account using the button below.`,
+    button: "Confirm new email",
+  },
   email: {
     title: "Confirm sign-in",
     intro: `Use the button below to continue signing in to ${BRAND_NAME}.`,
