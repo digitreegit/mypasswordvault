@@ -177,10 +177,10 @@ export function AccountCredentialPanel({
   const hasEmailIdentity = identities.some((i) => i.provider === "email");
   const canUnlink = identities.length > 1;
   const canUseEmailPassword = userSupportsEmailPassword(user);
+  const canChangeExistingPassword = hasEmailIdentity || canUseEmailPassword;
   const canLinkApple = getNativePlatform() === "ios";
   const displayEmail = user.email ?? "";
 
-  const [passwordOpen, setPasswordOpen] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -212,6 +212,10 @@ export function AccountCredentialPanel({
     setEmailDraft(isApplePrivateRelay(displayEmail) ? "" : displayEmail);
     setEmailPassword("");
     setShowEmailPassword(false);
+    setCurrentPw("");
+    setNewPw("");
+    setShowCurrentPw(false);
+    setShowNewPw(false);
     setEmailOpen(true);
   }
 
@@ -227,8 +231,11 @@ export function AccountCredentialPanel({
     return msg || t("setup.errGeneric");
   }
 
-  function closePasswordModal() {
-    setPasswordOpen(false);
+  function closeEmailModal() {
+    setEmailOpen(false);
+    setEmailDraft("");
+    setEmailPassword("");
+    setShowEmailPassword(false);
     setCurrentPw("");
     setNewPw("");
     setShowCurrentPw(false);
@@ -236,41 +243,14 @@ export function AccountCredentialPanel({
     setError(null);
   }
 
-  function closeEmailModal() {
-    setEmailOpen(false);
-    setEmailDraft("");
-    setEmailPassword("");
-    setShowEmailPassword(false);
-    setError(null);
-  }
-
-  async function handlePasswordSave(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user.email) return;
-    setError(null);
-    if (newPw.length < 6) {
-      setError(t("auth.errWeakPassword"));
-      return;
-    }
-    setBusy(true);
-    try {
-      if (canUseEmailPassword) {
-        await signInWithEmail(user.email, currentPw);
-      }
-      await updatePassword(newPw);
-      closePasswordModal();
-      onMessage(t("account.passwordUpdated"));
-    } catch (err: unknown) {
-      setError(formatErr(err));
-    } finally {
-      setBusy(false);
-    }
-  }
-
   const emailTrimmed = emailDraft.trim();
   const isRelayDraft = isApplePrivateRelay(emailTrimmed);
+  const emailChanged =
+    emailTrimmed.toLowerCase() !== displayEmail.trim().toLowerCase();
   const needsEmailPassword =
-    !hasEmailIdentity && emailTrimmed.length > 0 && !isRelayDraft;
+    !canChangeExistingPassword && emailTrimmed.length > 0 && !isRelayDraft;
+  const wantsPasswordChange =
+    canChangeExistingPassword && (currentPw.length > 0 || newPw.length > 0);
 
   async function handleEmailSave(e: React.FormEvent) {
     e.preventDefault();
@@ -280,11 +260,35 @@ export function AccountCredentialPanel({
       setError(t("auth.errWeakPassword"));
       return;
     }
+    if (wantsPasswordChange && newPw.length < 6) {
+      setError(t("auth.errWeakPassword"));
+      return;
+    }
     setBusy(true);
     try {
-      const sameEmail =
-        emailTrimmed.toLowerCase() === displayEmail.trim().toLowerCase();
-      if (!hasEmailIdentity && sameEmail) {
+      if (canChangeExistingPassword) {
+        if (wantsPasswordChange && !emailChanged) {
+          if (displayEmail) {
+            await signInWithEmail(displayEmail, currentPw);
+          }
+          await updatePassword(newPw);
+          closeEmailModal();
+          onMessage(t("account.passwordUpdated"));
+        } else if (emailChanged && wantsPasswordChange) {
+          if (displayEmail) {
+            await signInWithEmail(displayEmail, currentPw);
+          }
+          await setPrimaryEmail(emailTrimmed, newPw);
+          closeEmailModal();
+          setPendingConfirmEmail(emailTrimmed.toLowerCase());
+          onMessage(t("account.passwordUpdated"));
+        } else if (emailChanged) {
+          await setPrimaryEmail(emailTrimmed);
+          closeEmailModal();
+          setPendingConfirmEmail(emailTrimmed.toLowerCase());
+          onMessage(null);
+        }
+      } else if (!emailChanged) {
         await updatePassword(emailPassword);
         await refreshUser();
         closeEmailModal();
@@ -333,15 +337,15 @@ export function AccountCredentialPanel({
     }
   }
 
-  const passwordFormReady =
-    (!canUseEmailPassword || currentPw.trim().length > 0) &&
-    newPw.trim().length > 0;
-  const emailChanged =
-    emailTrimmed.toLowerCase() !== displayEmail.trim().toLowerCase();
+  const passwordChangeReady =
+    !wantsPasswordChange ||
+    ((!displayEmail || currentPw.trim().length > 0) && newPw.length >= 6);
   const emailFormReady =
     emailTrimmed.length > 0 &&
     !isRelayDraft &&
-    (hasEmailIdentity ? emailChanged : emailPassword.length >= 6);
+    (canChangeExistingPassword
+      ? (emailChanged || wantsPasswordChange) && passwordChangeReady
+      : emailPassword.length >= 6);
   const methodLabel = providerLabel(getUserSignInMethod(user), t);
 
   return (
@@ -482,81 +486,19 @@ export function AccountCredentialPanel({
             ) : null}
           </div>
 
-          {canUseEmailPassword || hasEmailIdentity ? (
-            <div className="border-t border-ink-100 pt-3">
-              <button
-                type="button"
-                className="btn-secondary text-sm"
-                onClick={() => {
-                  setError(null);
-                  setPasswordOpen(true);
-                }}
-              >
-                {t("account.passwordTitle")}
-              </button>
-            </div>
-          ) : null}
-
           <p className="text-xs text-ink-400">
             {t("account.lastUsedMethod", { method: methodLabel })}
           </p>
         </div>
       </div>
 
-      {passwordOpen ? (
-        <ModalShell
-          title={t("settings.changePasswordTitle")}
-          onClose={closePasswordModal}
-          closeAriaLabel={t("common.close")}
-        >
-          <form id="account-change-password" onSubmit={handlePasswordSave} className="space-y-4">
-            <p className="text-sm text-ink-600 leading-snug">
-              {t("settings.changePasswordSubtitle")}
-            </p>
-            {error ? (
-              <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
-                {error}
-              </p>
-            ) : null}
-            {canUseEmailPassword ? (
-              <PasswordInput
-                id="account-current-pw"
-                label={t("settings.currentPassword")}
-                value={currentPw}
-                onChange={setCurrentPw}
-                show={showCurrentPw}
-                onToggleShow={() => setShowCurrentPw((v) => !v)}
-                showAria={t("vault.show")}
-                hideAria={t("vault.hide")}
-                autoComplete="current-password"
-              />
-            ) : null}
-            <PasswordInput
-              id="account-new-pw"
-              label={t("auth.password")}
-              value={newPw}
-              onChange={setNewPw}
-              show={showNewPw}
-              onToggleShow={() => setShowNewPw((v) => !v)}
-              showAria={t("vault.show")}
-              hideAria={t("vault.hide")}
-              autoComplete="new-password"
-            />
-            <hr className="border-ink-200" />
-            <button
-              type="submit"
-              className="btn-primary text-sm w-full"
-              disabled={busy || !passwordFormReady}
-            >
-              {busy ? t("app.loading") : t("auth.saveNewPassword")}
-            </button>
-          </form>
-        </ModalShell>
-      ) : null}
-
       {emailOpen ? (
         <ModalShell
-          title={t("settings.updateEmailTitle")}
+          title={
+            canChangeExistingPassword
+              ? t("account.emailAndPasswordTitle")
+              : t("settings.updateEmailTitle")
+          }
           onClose={closeEmailModal}
           closeAriaLabel={t("common.close")}
           footer={
@@ -618,9 +560,49 @@ export function AccountCredentialPanel({
                 hint={t("account.emailPasswordRequiredHint")}
               />
             ) : null}
-            <p className="text-xs text-ink-500 leading-snug">
-              {t("account.primaryEmailModalHint")}
-            </p>
+            {emailChanged ? (
+              <p className="text-xs text-ink-500 leading-snug">
+                {t("account.primaryEmailModalHint")}
+              </p>
+            ) : null}
+            {canChangeExistingPassword ? (
+              <div className="border-t border-ink-100 pt-3 space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">
+                    {t("account.passwordTitle")}
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-500 leading-snug">
+                    {t("account.changePasswordOptionalHint")}
+                  </p>
+                </div>
+                {displayEmail ? (
+                  <PasswordInput
+                    id="account-current-pw"
+                    label={t("settings.currentPassword")}
+                    value={currentPw}
+                    onChange={setCurrentPw}
+                    show={showCurrentPw}
+                    onToggleShow={() => setShowCurrentPw((v) => !v)}
+                    showAria={t("vault.show")}
+                    hideAria={t("vault.hide")}
+                    autoComplete="current-password"
+                    required={wantsPasswordChange}
+                  />
+                ) : null}
+                <PasswordInput
+                  id="account-new-pw"
+                  label={t("account.newPassword")}
+                  value={newPw}
+                  onChange={setNewPw}
+                  show={showNewPw}
+                  onToggleShow={() => setShowNewPw((v) => !v)}
+                  showAria={t("vault.show")}
+                  hideAria={t("vault.hide")}
+                  autoComplete="new-password"
+                  required={wantsPasswordChange}
+                />
+              </div>
+            ) : null}
           </form>
         </ModalShell>
       ) : null}

@@ -539,6 +539,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.emailPasswordRequired": "비밀번호 설정",
   "account.emailPasswordRequiredHint":
     "웹이나 다른 기기에서 이 이메일로 로그인할 때 사용할 비밀번호입니다. (6자 이상)",
+  "account.emailAndPasswordTitle": "이메일 및 비밀번호",
+  "account.changePasswordOptionalHint":
+    "비밀번호를 바꾸지 않으려면 비워 두세요.",
   "account.linkedMethods": "로그인 방법",
   "account.linkedMethodsHint":
     "Google, Apple, 이메일을 연결하면 어떤 방법으로든 같은 금고를 열 수 있습니다.",

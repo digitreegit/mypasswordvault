@@ -549,6 +549,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.emailPasswordRequired": "Set a password",
   "account.emailPasswordRequiredHint":
     "Required (at least 6 characters) so you can sign in with this email on the web or other devices.",
+  "account.emailAndPasswordTitle": "Email & password",
+  "account.changePasswordOptionalHint":
+    "Leave blank to keep your current password.",
   "account.linkedMethods": "Sign-in methods",
   "account.linkedMethodsHint":
     "Link Google, Apple, or email so you can open the same vault with any of them.",
