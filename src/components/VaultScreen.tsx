@@ -2305,7 +2305,7 @@ function AddEntryModal({
                 <div className="relative min-w-0 flex-1">
                   <input
                     id={`add-pass-${entry.id}`}
-                    className={`${fieldBox} pr-10`}
+                    className={`${fieldBox} pr-12 ${passwordRevealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
                     type={passwordRevealed ? "text" : "password"}
                     value={draft.password}
                     placeholder={t("vault.phPass")}
@@ -2718,7 +2718,7 @@ function MobileEntryDetail({
               <div className="relative min-w-0 flex-1 w-0 vault-password-field">
                 <BlurInput
                   id={`m-pass-${entry.id}`}
-                  className="input min-w-0 w-full pr-14"
+                  className={`input min-w-0 w-full pr-14 ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
                   type={revealed ? "text" : "password"}
                   value={draft.password}
                   placeholder={t("vault.phPass")}
@@ -3055,7 +3055,7 @@ function Row({
             <div className="relative flex-1 min-w-0">
               <BlurCellInput
                 key={`pass-${entry.id}-${entry.password}`}
-                className="cell-input w-full pr-8"
+                className={`cell-input w-full pr-8 ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
                 type={revealed ? "text" : "password"}
                 value={entry.password}
                 onCommit={(password) => onChange({ password })}

@@ -91,7 +91,7 @@ export function SetupScreen() {
           <div className="relative">
             <input
               type={showMasterPw ? "text" : "password"}
-              className="input pr-10"
+              className={`input pr-12 ${showMasterPw ? "font-mono [font-feature-settings:'zero']" : ""}`}
               value={pw}
               onChange={(e) => setPw(e.target.value)}
               placeholder={t("setup.placeholderMin")}
@@ -136,7 +136,7 @@ export function SetupScreen() {
           <div className="relative">
             <input
               type={showConfirmPw ? "text" : "password"}
-              className="input pr-10"
+              className={`input pr-12 ${showConfirmPw ? "font-mono [font-feature-settings:'zero']" : ""}`}
               value={pw2}
               onChange={(e) => setPw2(e.target.value)}
               spellCheck={false}
