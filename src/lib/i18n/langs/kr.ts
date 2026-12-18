@@ -555,6 +555,11 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.setPrimary": "기본 이메일로 설정",
   "account.primaryUpdated": "기본 이메일이 변경되었습니다.",
   "account.emailPendingConfirm": "인증 대기 중 – 받은편지함을 확인하세요",
+  "account.pendingEmailTitle": "이메일 인증 대기 중",
+  "account.pendingEmailHint":
+    "인증 메일을 받지 못했거나 주소를 잘못 입력하셨나요? 대기 중인 이메일 변경을 삭제할 수 있습니다.",
+  "account.pendingEmailRemove": "대기 중인 이메일 삭제",
+  "account.pendingEmailRemoved": "대기 중인 이메일 변경을 삭제했습니다.",
   "account.changePasswordCta": "비밀번호를 변경하시겠어요?",
   "account.changePasswordOptionalHint":
     "비밀번호를 바꾸지 않으려면 비워 두세요.",

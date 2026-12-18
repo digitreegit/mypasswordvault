@@ -92,6 +92,7 @@ interface AuthContextValue {
     id: string;
     provider: PrimaryIdentityProvider;
   }) => Promise<void>;
+  cancelPendingEmailChange: () => Promise<void>;
   linkOAuthIdentity: (provider: LinkableOAuthProvider) => Promise<void>;
   unlinkIdentity: (identity: UserIdentity) => Promise<void>;
   refreshUser: () => Promise<User | null>;
@@ -360,6 +361,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [refreshUser],
   );
 
+  const cancelPendingEmailChange = useCallback(async () => {
+    const supabase = getSupabase();
+    if (!supabase) throw new Error("Supabase not configured");
+    const { error } = await supabase.rpc("cancel_pending_email_change");
+    if (error) throw error;
+    const { data: refreshed } = await supabase.auth.refreshSession();
+    if (refreshed.session) {
+      setSession(refreshed.session);
+    } else {
+      await refreshUser();
+    }
+  }, [refreshUser]);
+
   const setPrimaryEmail = useCallback(
     async (
       email: string,
@@ -582,6 +596,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       updateEmail,
       setPrimaryEmail,
       setPrimaryIdentity,
+      cancelPendingEmailChange,
       linkOAuthIdentity,
       unlinkIdentity,
       refreshUser,
@@ -600,6 +615,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       updateEmail,
       setPrimaryEmail,
       setPrimaryIdentity,
+      cancelPendingEmailChange,
       linkOAuthIdentity,
       unlinkIdentity,
       refreshUser,

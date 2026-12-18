@@ -5,6 +5,7 @@ import {
   EnvelopeIcon,
   LinkSlashIcon,
   PencilSquareIcon,
+  TrashIcon,
 } from "@heroicons/react/24/outline";
 import { ModalCloseButton } from "./ModalCloseButton";
 import { AUTH_LAST_METHOD_CHANGED } from "../lib/authLastUsed";
@@ -173,6 +174,7 @@ export function AccountCredentialPanel({
     updatePassword,
     setPrimaryEmail,
     setPrimaryIdentity,
+    cancelPendingEmailChange,
     linkOAuthIdentity,
     unlinkIdentity,
     refreshUser,
@@ -232,6 +234,7 @@ export function AccountCredentialPanel({
 
   const [emailEditOpen, setEmailEditOpen] = useState(false);
   const [addEmailOpen, setAddEmailOpen] = useState(false);
+  const [pendingModalOpen, setPendingModalOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [detailNotice, setDetailNotice] = useState<string | null>(null);
@@ -494,6 +497,21 @@ export function AccountCredentialPanel({
     }
   }
 
+  async function handleCancelPendingEmail() {
+    setError(null);
+    setBusy(true);
+    try {
+      await cancelPendingEmailChange();
+      setPendingModalOpen(false);
+      setPendingConfirmEmail(null);
+      onMessage(t("account.pendingEmailRemoved"));
+    } catch (err: unknown) {
+      setError(formatErr(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const methodLabel = providerLabel(getUserSignInMethod(user), t);
   const isSelectedPrimary =
     selectedIdentity !== null &&
@@ -514,7 +532,7 @@ export function AccountCredentialPanel({
             </p>
           </div>
 
-          {error && !selectedIdentity && !addEmailOpen ? (
+          {error && !selectedIdentity && !addEmailOpen && !pendingModalOpen ? (
             <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
               {error}
             </p>
@@ -562,19 +580,33 @@ export function AccountCredentialPanel({
               );
             })}
             {pendingNewEmail ? (
-              <li className="flex items-center gap-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5">
-                <EnvelopeIcon
-                  className="h-5 w-5 shrink-0 text-amber-600"
-                  aria-hidden
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-amber-900 truncate">
-                    {pendingNewEmail}
-                  </p>
-                  <p className="mt-0.5 text-xs text-amber-700 leading-snug">
-                    {t("account.emailPendingConfirm")}
-                  </p>
-                </div>
+              <li>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    setError(null);
+                    setPendingModalOpen(true);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5 text-left transition-colors hover:bg-amber-50 active:bg-amber-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/30 disabled:opacity-50"
+                >
+                  <EnvelopeIcon
+                    className="h-5 w-5 shrink-0 text-amber-600"
+                    aria-hidden
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-amber-900 truncate">
+                      {pendingNewEmail}
+                    </p>
+                    <p className="mt-0.5 text-xs text-amber-700 leading-snug">
+                      {t("account.emailPendingConfirm")}
+                    </p>
+                  </div>
+                  <ChevronRightIcon
+                    className="h-4 w-4 shrink-0 text-amber-500"
+                    aria-hidden
+                  />
+                </button>
               </li>
             ) : null}
           </ul>
@@ -907,6 +939,56 @@ export function AccountCredentialPanel({
               </p>
             ) : null}
           </form>
+        </ModalShell>
+      ) : null}
+
+      {pendingModalOpen && pendingNewEmail ? (
+        <ModalShell
+          title={t("account.pendingEmailTitle")}
+          onClose={() => {
+            setPendingModalOpen(false);
+            setError(null);
+          }}
+          closeAriaLabel={t("common.close")}
+        >
+          <div className="space-y-4">
+            {error ? (
+              <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                {error}
+              </p>
+            ) : null}
+
+            <div className="flex items-center gap-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5">
+              <EnvelopeIcon
+                className="h-5 w-5 shrink-0 text-amber-600"
+                aria-hidden
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-amber-900 break-all">
+                  {pendingNewEmail}
+                </p>
+                <p className="mt-0.5 text-xs text-amber-700 leading-snug">
+                  {t("account.emailPendingConfirm")}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm text-ink-600 leading-relaxed">
+              {t("account.pendingEmailHint")}
+            </p>
+
+            <div className="border-t border-ink-100 pt-4">
+              <button
+                type="button"
+                className="btn-secondary inline-flex w-full items-center justify-center gap-2 text-sm text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+                disabled={busy}
+                onClick={() => void handleCancelPendingEmail()}
+              >
+                <TrashIcon className="h-4 w-4 shrink-0" aria-hidden />
+                {busy ? t("app.loading") : t("account.pendingEmailRemove")}
+              </button>
+            </div>
+          </div>
         </ModalShell>
       ) : null}
 

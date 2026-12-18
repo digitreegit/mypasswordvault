@@ -565,6 +565,11 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.setPrimary": "Set as primary",
   "account.primaryUpdated": "Primary email updated.",
   "account.emailPendingConfirm": "Confirmation pending – check your inbox",
+  "account.pendingEmailTitle": "Pending email confirmation",
+  "account.pendingEmailHint":
+    "Didn't receive the confirmation email or entered the wrong address? Remove this pending change to clear it.",
+  "account.pendingEmailRemove": "Remove pending email",
+  "account.pendingEmailRemoved": "Pending email change removed.",
   "account.changePasswordCta": "Change password?",
   "account.changePasswordOptionalHint":
     "Leave blank to keep your current password.",
