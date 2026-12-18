@@ -26,6 +26,7 @@ interface ScreenHeaderProps {
   titleClassName?: string;
   /** When false, hides the top-right language menu. Defaults to true. */
   showLanguageMenu?: boolean;
+  languageTriggerClassName?: string;
   /** Hide the page title block (brand + beforeTitle still render). Used when title scrolls below a sticky chrome. */
   hideTitle?: boolean;
 }
@@ -45,6 +46,7 @@ export function ScreenHeader({
   subtitle,
   titleClassName = "font-semibold text-ink-900 tracking-tight",
   showLanguageMenu = true,
+  languageTriggerClassName,
   hideTitle = false,
 }: ScreenHeaderProps) {
   return (
@@ -63,6 +65,7 @@ export function ScreenHeader({
             onChange={(l) => void Promise.resolve(onLocaleChange(l))}
             ariaLabel={languageAriaLabel ?? "Language"}
             align="right"
+            triggerClassName={languageTriggerClassName}
           />
         ) : null}
       </div>

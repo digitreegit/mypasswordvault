@@ -13,10 +13,11 @@ import {
   detectBrowserLocale,
   localeToHtmlLang,
   normalizeLocale,
+  persistStoredLocale,
   readStoredLocale,
   type Locale,
 } from "../lib/i18n/locale";
-import { LOCALE_CHANGED } from "../lib/appLocale";
+import { LOCALE_CHANGED, notifyLocaleChanged } from "../lib/appLocale";
 import { isNativeApp, getNativePlatform } from "../lib/platform";
 import { requestPasswordResetEmail } from "../lib/passwordReset";
 import {
@@ -188,6 +189,11 @@ export function AuthScreen({
   const brandHomeHref = isNativeApp() ? undefined : "/";
 
   const refreshLastUsed = () => setLastUsedRevision((n) => n + 1);
+
+  const changeLocale = (next: Locale) => {
+    persistStoredLocale(next);
+    notifyLocaleChanged(next);
+  };
 
   useEffect(() => {
     document.documentElement.lang = localeToHtmlLang(locale);
@@ -376,7 +382,11 @@ export function AuthScreen({
       subtitle={isNativeApp() ? undefined : pageSubtitle}
       titleClassName="text-2xl font-bold text-ink-900 tracking-tight"
       hideTitle={isNativeApp()}
-      showLanguageMenu={false}
+      showLanguageMenu={isNativeApp()}
+      locale={locale}
+      onLocaleChange={changeLocale}
+      languageAriaLabel={t("settings.language")}
+      languageTriggerClassName="ui-icon-btn ui-icon-btn--compact ui-icon-btn--header"
       brandHomeHref={brandHomeHref}
       brandHomeAriaLabel={brandHomeHref ? t("auth.brandHomeAria") : undefined}
       className={isNativeApp() ? "mb-0" : undefined}

@@ -189,7 +189,7 @@ function NativeGettingStartedScreen({
             value={locale}
             onChange={changeLocale}
             ariaLabel={t("settings.language")}
-            appearance="compact"
+            triggerClassName="ui-icon-btn ui-icon-btn--compact ui-icon-btn--header"
           />
         </div>
         <div
