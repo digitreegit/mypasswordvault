@@ -566,11 +566,11 @@ html.native-app .settings-page {
 }
 
 html.native-app {
-  --native-top-header-row-min-height: calc(var(--ui-icon-btn-size-compact, 2.375rem) + 0.5rem);
+  --native-top-header-row-min-height: calc(var(--ui-icon-btn-size-compact, 2.375rem) + 0.875rem);
 }
 
 html.native-app .native-top-header-row,
-html.native-app .setup-screen__header--fixed header.space-y-3 > .flex.items-center {
+html.native-app .setup-screen__header--fixed header > .flex.items-center {
   min-height: var(--native-top-header-row-min-height);
 }
 
@@ -600,7 +600,7 @@ html:not(.native-app) header.space-y-3 > .flex.items-center.justify-between {
 
 html.native-app .native-top-header-fixed-host.setup-screen__header--fixed {
   padding: 0;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 0.375rem);
+  padding-top: calc(var(--app-safe-top, env(safe-area-inset-top, 0px)) + 0.375rem);
   border-bottom: none;
   background: #fff;
 }
@@ -755,8 +755,9 @@ html.native-app
 .mobile-entry-detail__header {
   flex: 0 0 auto;
   box-sizing: border-box;
-  min-height: calc(3rem + var(--app-safe-top, env(safe-area-inset-top, 0px)));
-  padding-top: var(--app-safe-top, env(safe-area-inset-top, 0px));
+  min-height: calc(3.375rem + var(--app-safe-top, env(safe-area-inset-top, 0px)));
+  padding-top: calc(var(--app-safe-top, env(safe-area-inset-top, 0px)) + 0.25rem);
+  padding-bottom: 0.25rem;
 }
 
 .mobile-entry-detail__footer {

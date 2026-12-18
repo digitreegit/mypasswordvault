@@ -2057,10 +2057,10 @@ function MobileSwipeEntryRow({
           onTouchEnd={onTouchEnd}
           onTouchCancel={onTouchEnd}
         >
-          <div className="w-full pl-4 pr-2 py-3 min-h-[3.25rem] flex items-center gap-1.5">
+          <div className="w-full pl-4 pr-2 py-2.5 min-h-[2.75rem] flex items-center gap-1.5">
             <button
               type="button"
-              className="flex-1 min-w-0 flex flex-col gap-0.5 text-left active:opacity-80 touch-manipulation py-0.5"
+              className="flex-1 min-w-0 flex flex-col gap-0.5 text-left active:opacity-80 touch-manipulation"
               onClick={handleOpen}
             >
               {catLabel ? (
