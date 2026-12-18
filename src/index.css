@@ -23,6 +23,25 @@ html:lang(ko) body {
   overflow-wrap: break-word;
 }
 
+@keyframes sync-cloud-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sync-cloud-pop {
+  animation: sync-cloud-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* iPad / wide native: keep form screens and onboarding at phone width. */
 @media (min-width: 768px) {
   html.native-app .native-screen.setup-screen .setup-screen__body--fixed {

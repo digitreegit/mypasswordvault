@@ -140,16 +140,38 @@ function PasskeyAddOptionBox({
 function SecuritySection({
   title,
   hint,
+  tone = "default",
   children,
 }: {
   title: string;
   hint: string;
+  tone?: "default" | "danger";
   children: React.ReactNode;
 }) {
+  const isDanger = tone === "danger";
   return (
-    <div className="card p-5 sm:p-6 space-y-3">
-      <h3 className="settings-card-title text-sm font-semibold text-ink-800">{title}</h3>
-      <p className="settings-card-hint text-xs text-ink-600 leading-snug">{hint}</p>
+    <div
+      className={[
+        "card p-5 sm:p-6 space-y-3",
+        isDanger ? "!bg-red-50/70 !border-red-300" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <h3
+        className={`settings-card-title text-sm font-semibold ${
+          isDanger ? "text-red-900" : "text-ink-800"
+        }`}
+      >
+        {title}
+      </h3>
+      <p
+        className={`settings-card-hint text-xs leading-snug ${
+          isDanger ? "text-red-800/85" : "text-ink-600"
+        }`}
+      >
+        {hint}
+      </p>
       {children}
     </div>
   );
@@ -808,11 +830,12 @@ export function SecuritySettingsPanel() {
       <SecuritySection
         title={t("settings.dangerZoneTitle")}
         hint={t("settings.dangerZoneHint")}
+        tone="danger"
       >
         {!resetOpen ? (
           <button
             type="button"
-            className="text-sm font-medium text-red-600 hover:text-red-700"
+            className="text-sm font-medium text-red-700 hover:text-red-800"
             onClick={() => {
               setResetConfirm("");
               setResetOpen(true);
@@ -822,14 +845,14 @@ export function SecuritySettingsPanel() {
           </button>
         ) : (
           <div className="space-y-3">
-            <p className="text-sm text-red-700 leading-snug">{t("lock.resetWarn")}</p>
+            <p className="text-sm text-red-800 leading-snug">{t("lock.resetWarn")}</p>
             <div>
-              <label className="label" htmlFor="settings-reset-confirm">
+              <label className="label !text-red-900" htmlFor="settings-reset-confirm">
                 {t("lock.resetConfirmLabel")}
               </label>
               <input
                 id="settings-reset-confirm"
-                className="input w-full font-mono tracking-widest"
+                className="input w-full bg-white border-red-300 font-mono tracking-widest"
                 value={resetConfirm}
                 onChange={(e) => setResetConfirm(e.target.value)}
                 autoCapitalize="characters"

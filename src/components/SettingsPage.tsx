@@ -4,6 +4,7 @@ import { useVault } from "../lib/vault";
 import { useAuth } from "../lib/auth";
 import {
   ArrowLeftIcon,
+  ArrowPathIcon,
   CheckIcon,
   ClipboardDocumentIcon,
   XMarkIcon,
@@ -123,8 +124,44 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
   }, [section]);
   const [licenseKeyCopied, setLicenseKeyCopied] = useState(false);
   const [pricingDrawerOpen, setPricingDrawerOpen] = useState(false);
+  const [manualSyncing, setManualSyncing] = useState(false);
+  const [syncPulseKey, setSyncPulseKey] = useState(0);
+  const [syncJustCompleted, setSyncJustCompleted] = useState(false);
+  const syncDoneTimerRef = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const spreadsheetFileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (syncDoneTimerRef.current) window.clearTimeout(syncDoneTimerRef.current);
+    };
+  }, []);
+
+  async function handleManualSync() {
+    if (manualSyncing || cloudSync.state === "syncing") return;
+    if (syncDoneTimerRef.current) {
+      window.clearTimeout(syncDoneTimerRef.current);
+      syncDoneTimerRef.current = null;
+    }
+    setSyncJustCompleted(false);
+    setManualSyncing(true);
+    try {
+      const [result] = await Promise.all([
+        syncVaultNow(),
+        new Promise((resolve) => window.setTimeout(resolve, 650)),
+      ]);
+      if (result !== "error") {
+        setSyncPulseKey((k) => k + 1);
+        setSyncJustCompleted(true);
+        syncDoneTimerRef.current = window.setTimeout(() => {
+          setSyncJustCompleted(false);
+          syncDoneTimerRef.current = null;
+        }, 2500);
+      }
+    } finally {
+      setManualSyncing(false);
+    }
+  }
 
   const vaultHref = vaultHomeHref();
   const native = isNativeApp();
@@ -553,13 +590,25 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                className="btn-secondary text-sm"
-                disabled={cloudSync.state === "syncing"}
-                onClick={() => void syncVaultNow()}
+                className="btn-secondary text-sm inline-flex items-center gap-2"
+                disabled={manualSyncing || cloudSync.state === "syncing"}
+                onClick={() => void handleManualSync()}
               >
+                <ArrowPathIcon
+                  className={`h-4 w-4 shrink-0 ${
+                    manualSyncing || cloudSync.state === "syncing"
+                      ? "animate-spin text-accent-600"
+                      : "text-ink-500"
+                  }`}
+                  aria-hidden
+                />
                 {t("vault.syncNow")}
               </button>
-              <SyncStatusText />
+              <SyncStatusText
+                forceSyncing={manualSyncing}
+                justSynced={syncJustCompleted}
+                pulseKey={syncPulseKey}
+              />
             </div>
           ) : null}
         </div>

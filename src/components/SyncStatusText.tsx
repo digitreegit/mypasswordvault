@@ -1,17 +1,32 @@
 import { useState } from "react";
+import { ArrowPathIcon } from "@heroicons/react/24/outline";
 import { CloudCheck } from "./Icons";
 import { useVault } from "../lib/vault";
 
-export function SyncStatusText({ className = "" }: { className?: string }) {
+export function SyncStatusText({
+  className = "",
+  forceSyncing = false,
+  justSynced = false,
+  pulseKey = 0,
+}: {
+  className?: string;
+  forceSyncing?: boolean;
+  justSynced?: boolean;
+  pulseKey?: number;
+}) {
   const { cloudSync, syncVaultNow, t } = useVault();
   const [retrying, setRetrying] = useState(false);
   const [hoverToast, setHoverToast] = useState(false);
 
-  if (cloudSync.state === "idle") return null;
+  if (cloudSync.state === "idle" && !forceSyncing) return null;
 
-  if (cloudSync.state === "syncing" || retrying) {
+  if (cloudSync.state === "syncing" || retrying || forceSyncing) {
     return (
-      <span className={`text-caption text-ink-500 ${className}`} role="status">
+      <span
+        className={`inline-flex items-center gap-1.5 text-caption text-ink-500 ${className}`}
+        role="status"
+      >
+        <ArrowPathIcon className="h-4 w-4 shrink-0 animate-spin text-ink-400" aria-hidden />
         {t("vault.syncing")}
       </span>
     );
@@ -43,7 +58,10 @@ export function SyncStatusText({ className = "" }: { className?: string }) {
 
   return (
     <span
-      className={`relative inline-flex items-center text-ink-500 ${className}`}
+      key={pulseKey}
+      className={`relative inline-flex items-center gap-1.5 transition-colors duration-300 ${
+        justSynced ? "text-teal-600 sync-cloud-pop" : "text-ink-500"
+      } ${className}`}
       role="status"
       aria-label={label}
       onMouseEnter={() => setHoverToast(true)}
@@ -52,8 +70,11 @@ export function SyncStatusText({ className = "" }: { className?: string }) {
       onBlur={() => setHoverToast(false)}
       tabIndex={0}
     >
-      <CloudCheck className="!h-5 !w-5" aria-hidden />
-      {hoverToast ? (
+      <CloudCheck className="!h-5 !w-5 shrink-0" aria-hidden />
+      {justSynced ? (
+        <span className="text-caption font-medium text-teal-700">{label}</span>
+      ) : null}
+      {hoverToast && !justSynced ? (
         <span
           role="tooltip"
           className="pointer-events-none absolute left-1/2 bottom-full z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-medium text-ink-700 shadow-md"
