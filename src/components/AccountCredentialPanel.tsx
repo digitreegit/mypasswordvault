@@ -299,6 +299,21 @@ export function AccountCredentialPanel({
   function closeEmailEditModal() {
     setEmailEditOpen(false);
     resetFormState();
+    if (pendingNewEmail) {
+      setSelectedIdentityId(null);
+      setPendingModalOpen(true);
+    }
+  }
+
+  function openEditFromPending() {
+    const emailIdentity = rawIdentities.find((i) => i.provider === "email");
+    if (!emailIdentity) return;
+    resetFormState();
+    setDetailNotice(null);
+    setPendingModalOpen(false);
+    setSelectedIdentityId(emailIdentity.id);
+    setEmailDraft(pendingNewEmail ?? "");
+    setEmailEditOpen(true);
   }
 
   function openAddEmailModal() {
@@ -544,7 +559,51 @@ export function AccountCredentialPanel({
           >
             {sortedIdentities.map((identity) => {
               const isPrimary = identity.id === primaryIdentityId;
+              const isEmailPending =
+                identity.provider === "email" && Boolean(pendingNewEmail);
               const email = identityEmail(identity);
+              if (isEmailPending && pendingNewEmail) {
+                return (
+                  <li key={identity.id}>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => {
+                        setError(null);
+                        setPendingModalOpen(true);
+                      }}
+                      className="flex w-full items-center gap-3 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5 text-left transition-colors hover:bg-amber-50 active:bg-amber-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/30 disabled:opacity-50"
+                    >
+                      <EnvelopeIcon
+                        className="h-5 w-5 shrink-0 text-amber-600"
+                        aria-hidden
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <p className="text-sm font-medium text-amber-900 truncate">
+                            {providerLabel("email", t)}
+                          </p>
+                          {isPrimary ? (
+                            <span className="inline-flex shrink-0 items-center rounded-full border border-accent-200 bg-accent-50 px-2 py-0.5 text-[11px] font-medium leading-none text-accent-700">
+                              {t("account.primaryBadge")}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-0.5 text-xs font-medium text-amber-900 truncate">
+                          {pendingNewEmail}
+                        </p>
+                        <p className="mt-0.5 text-xs text-amber-700 leading-snug">
+                          {t("account.emailPendingConfirm")}
+                        </p>
+                      </div>
+                      <ChevronRightIcon
+                        className="h-4 w-4 shrink-0 text-amber-500"
+                        aria-hidden
+                      />
+                    </button>
+                  </li>
+                );
+              }
               return (
                 <li key={identity.id}>
                   <button
@@ -579,7 +638,7 @@ export function AccountCredentialPanel({
                 </li>
               );
             })}
-            {pendingNewEmail ? (
+            {pendingNewEmail && !hasEmailIdentity ? (
               <li>
                 <button
                   type="button"
@@ -596,6 +655,9 @@ export function AccountCredentialPanel({
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-amber-900 truncate">
+                      {providerLabel("email", t)}
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-amber-900 truncate">
                       {pendingNewEmail}
                     </p>
                     <p className="mt-0.5 text-xs text-amber-700 leading-snug">
@@ -971,6 +1033,18 @@ export function AccountCredentialPanel({
                   {t("account.emailPendingConfirm")}
                 </p>
               </div>
+              {hasEmailIdentity ? (
+                <button
+                  type="button"
+                  className="ui-icon-btn ui-icon-btn--compact ui-icon-btn--bordered shrink-0"
+                  disabled={busy}
+                  onClick={openEditFromPending}
+                  aria-label={t("account.emailAndPasswordTitle")}
+                  title={t("account.emailAndPasswordTitle")}
+                >
+                  <PencilSquareIcon className="w-4 h-4" aria-hidden />
+                </button>
+              ) : null}
             </div>
 
             <p className="text-sm text-ink-600 leading-relaxed">
