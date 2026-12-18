@@ -1922,20 +1922,28 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
     line-height: var(--leading-body);
   }
 
-  /* Keep password dots/text clear of the in-field reveal control (web + native). */
+  /* Keep password dots/text clear of the in-field regenerate + reveal controls (web + native). */
   .vault-password-field .input,
   html.native-app .vault-password-field .input,
   html.native-app .mobile-entry-detail .vault-password-field .input,
   html:not(.native-app) .vault-password-field .input,
   html:not(.native-app) .mobile-entry-detail .vault-password-field .input {
-    padding-right: 3.25rem !important;
+    padding-right: 5rem !important;
+  }
+
+  .vault-password-actions,
+  html.native-app .vault-password-actions,
+  html:not(.native-app) .vault-password-actions {
+    z-index: 2;
+    background: rgb(255 255 255 / 0.96);
+    padding-left: 0.125rem;
   }
 
   .vault-password-toggle,
   html.native-app .vault-password-toggle,
   html:not(.native-app) .vault-password-toggle {
     z-index: 2;
-    background: rgb(255 255 255 / 0.96);
+    background: transparent;
     pointer-events: auto;
   }
 
@@ -2651,6 +2659,13 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
 .vault-desktop-table > thead > tr > th:not(:last-child),
 .vault-desktop-table > tbody > tr > td:not(:last-child) {
   border-right: 1px solid #eeeef1;
+}
+
+.vault-table-copy-btn > svg,
+.vault-table-copy-btn > .ui-icon {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  flex-shrink: 0;
 }
 
 .cell-input {

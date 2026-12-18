@@ -2685,7 +2685,7 @@ function MobileEntryDetail({
             >
               {t("vault.colUser")}
             </label>
-            <div className="flex w-full min-w-0 items-center gap-0.5">
+            <div className="flex w-full min-w-0 items-center gap-2">
               <BlurInput
                 id={`m-user-${entry.id}`}
                 className="input min-w-0 flex-1 w-0"
@@ -2696,12 +2696,19 @@ function MobileEntryDetail({
                 onEditFocus={onEditFocus}
                 onEditBlur={onEditBlur}
               />
-              <IconBtn
+              <button
+                type="button"
+                className={`ui-icon-btn ui-icon-btn--bordered rounded-[0.25rem] shrink-0 touch-manipulation ${
+                  copiedKey === `un:${entry.id}`
+                    ? "!border-emerald-300 !bg-emerald-50 !text-emerald-700"
+                    : ""
+                }`}
                 onClick={() => onCopy(draft.username, `un:${entry.id}`)}
                 title={t("vault.ttCopyUser")}
+                aria-label={t("vault.ttCopyUser")}
               >
                 {copiedKey === `un:${entry.id}` ? <Check /> : <Copy />}
-              </IconBtn>
+              </button>
             </div>
           </div>
 
@@ -2712,11 +2719,11 @@ function MobileEntryDetail({
             >
               {t("vault.colPass")}
             </label>
-            <div className="flex w-full min-w-0 items-center gap-0.5">
+            <div className="flex w-full min-w-0 items-center gap-2">
               <div className="relative min-w-0 flex-1 w-0 vault-password-field">
                 <BlurInput
                   id={`m-pass-${entry.id}`}
-                  className={`input min-w-0 w-full pr-14 ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
+                  className={`input min-w-0 w-full pr-[5rem] ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
                   type={revealed ? "text" : "password"}
                   value={draft.password}
                   placeholder={t("vault.phPass")}
@@ -2727,25 +2734,40 @@ function MobileEntryDetail({
                   onEditFocus={onEditFocus}
                   onEditBlur={onEditBlur}
                 />
-                <button
-                  type="button"
-                  className="vault-password-toggle absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center p-2 rounded-md text-ink-500 hover:text-ink-700 active:text-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30 touch-manipulation"
-                  onClick={toggleReveal}
-                  title={revealed ? t("vault.hide") : t("vault.show")}
-                  aria-label={revealed ? t("vault.hide") : t("vault.show")}
-                >
-                  {revealed ? <EyeOff /> : <Eye />}
-                </button>
+                <div className="vault-password-actions absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                  <button
+                    type="button"
+                    className="vault-password-toggle inline-flex items-center justify-center p-1.5 rounded-md text-ink-500 hover:text-ink-700 active:text-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30 touch-manipulation"
+                    onClick={onGenerate}
+                    title={t("vault.ttGenPass")}
+                    aria-label={t("vault.ttGenPass")}
+                  >
+                    <Refresh />
+                  </button>
+                  <button
+                    type="button"
+                    className="vault-password-toggle inline-flex items-center justify-center p-1.5 rounded-md text-ink-500 hover:text-ink-700 active:text-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30 touch-manipulation"
+                    onClick={toggleReveal}
+                    title={revealed ? t("vault.hide") : t("vault.show")}
+                    aria-label={revealed ? t("vault.hide") : t("vault.show")}
+                  >
+                    {revealed ? <EyeOff /> : <Eye />}
+                  </button>
+                </div>
               </div>
-              <IconBtn
+              <button
+                type="button"
+                className={`ui-icon-btn ui-icon-btn--bordered rounded-[0.25rem] shrink-0 touch-manipulation ${
+                  copiedKey === `pw:${entry.id}`
+                    ? "!border-emerald-300 !bg-emerald-50 !text-emerald-700"
+                    : ""
+                }`}
                 onClick={() => onCopy(draft.password, `pw:${entry.id}`)}
                 title={t("vault.ttCopyPass")}
+                aria-label={t("vault.ttCopyPass")}
               >
                 {copiedKey === `pw:${entry.id}` ? <Check /> : <Copy />}
-              </IconBtn>
-              <IconBtn onClick={onGenerate} title={t("vault.ttGenPass")}>
-                <Refresh />
-              </IconBtn>
+              </button>
             </div>
           </div>
 
@@ -2841,27 +2863,6 @@ function MobileEntryDetail({
       />
     </>,
     document.body
-  );
-}
-
-function IconBtn({
-  children,
-  onClick,
-  title,
-}: {
-  children: React.ReactNode;
-  onClick: () => void;
-  title: string;
-}) {
-  return (
-    <button
-      type="button"
-      className="ui-icon-btn shrink-0"
-      onClick={onClick}
-      title={title}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -3028,9 +3029,9 @@ function Row({
           onEditBlur={onEditBlur}
         />
         <td className="px-0 py-1 align-middle">
-          <div className="flex items-center">
+          <div className="flex items-center gap-1 pr-2">
             <BlurCellInput
-              className="cell-input flex-1"
+              className="cell-input flex-1 min-w-0"
               value={entry.username}
               onCommit={(username) => onChange({ username })}
               placeholder={t("vault.phUser")}
@@ -3039,53 +3040,71 @@ function Row({
             />
             <button
               type="button"
-              className="px-2 sm:px-2 text-ink-400 hover:text-accent-600 shrink-0 touch-manipulation"
+              className={`vault-table-copy-btn inline-flex items-center gap-1 shrink-0 whitespace-nowrap rounded border px-2 py-1 text-xs font-medium leading-none transition-colors touch-manipulation ${
+                copiedKey === `un:${entry.id}`
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                  : "border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:bg-ink-50 hover:text-ink-800"
+              }`}
               onClick={() => onCopy(entry.username, `un:${entry.id}`)}
               title={t("vault.ttCopyUser")}
               aria-label={t("vault.ttCopyUser")}
             >
               {copiedKey === `un:${entry.id}` ? <Check /> : <Copy />}
+              <span>
+                {copiedKey === `un:${entry.id}`
+                  ? t("pwdGen.copied")
+                  : t("pwdGen.copy")}
+              </span>
             </button>
           </div>
         </td>
         <td className="px-0 py-1 align-middle">
-          <div className="flex items-center">
-            <div className="relative flex-1 min-w-0">
-              <BlurCellInput
-                key={`pass-${entry.id}-${entry.password}`}
-                className={`cell-input w-full pr-8 ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
-                type={revealed ? "text" : "password"}
-                value={entry.password}
-                onCommit={(password) => onChange({ password })}
-                placeholder={t("vault.phPass")}
-                spellCheck={false}
-                autoComplete="off"
-                onEditFocus={onEditFocus}
-                onEditBlur={onEditBlur}
-              />
-              <button
-                type="button"
-                className="absolute right-0.5 top-1/2 -translate-y-1/2 p-1 text-ink-400 hover:text-accent-600 touch-manipulation inline-flex items-center justify-center"
-                onClick={toggleReveal}
-                title={revealed ? t("vault.hide") : t("vault.show")}
-                aria-label={revealed ? t("vault.hide") : t("vault.show")}
-              >
-                {revealed ? <EyeOff /> : <Eye />}
-              </button>
-            </div>
+          <div className="flex items-center gap-1 pr-1.5">
+            <BlurCellInput
+              key={`pass-${entry.id}-${entry.password}`}
+              className={`cell-input flex-1 min-w-0 ${revealed ? "font-mono [font-feature-settings:'zero']" : ""}`}
+              type={revealed ? "text" : "password"}
+              value={entry.password}
+              onCommit={(password) => onChange({ password })}
+              placeholder={t("vault.phPass")}
+              spellCheck={false}
+              autoComplete="off"
+              onEditFocus={onEditFocus}
+              onEditBlur={onEditBlur}
+            />
             <button
               type="button"
-              className="px-1.5 text-ink-400 hover:text-accent-600 touch-manipulation min-w-8 min-h-8 inline-flex items-center justify-center"
+              className={`vault-table-copy-btn inline-flex items-center gap-1 shrink-0 whitespace-nowrap rounded border px-2 py-1 text-xs font-medium leading-none transition-colors touch-manipulation ${
+                copiedKey === `pw:${entry.id}`
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                  : "border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:bg-ink-50 hover:text-ink-800"
+              }`}
               onClick={() => onCopy(entry.password, `pw:${entry.id}`)}
               title={t("vault.ttCopyPass")}
+              aria-label={t("vault.ttCopyPass")}
             >
               {copiedKey === `pw:${entry.id}` ? <Check /> : <Copy />}
+              <span>
+                {copiedKey === `pw:${entry.id}`
+                  ? t("pwdGen.copied")
+                  : t("pwdGen.copy")}
+              </span>
             </button>
             <button
               type="button"
-              className="px-1.5 text-ink-400 hover:text-accent-600 touch-manipulation min-w-8 min-h-8 inline-flex items-center justify-center"
+              className="px-1 text-ink-400 hover:text-accent-600 touch-manipulation min-w-7 min-h-7 inline-flex items-center justify-center shrink-0"
+              onClick={toggleReveal}
+              title={revealed ? t("vault.hide") : t("vault.show")}
+              aria-label={revealed ? t("vault.hide") : t("vault.show")}
+            >
+              {revealed ? <EyeOff /> : <Eye />}
+            </button>
+            <button
+              type="button"
+              className="px-1 text-ink-400 hover:text-accent-600 touch-manipulation min-w-7 min-h-7 inline-flex items-center justify-center shrink-0"
               onClick={onGenerate}
               title={t("vault.ttGenPass")}
+              aria-label={t("vault.ttGenPass")}
             >
               <Refresh />
             </button>
