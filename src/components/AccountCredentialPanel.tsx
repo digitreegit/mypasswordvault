@@ -47,7 +47,7 @@ function ModalShell({
           </h2>
           <ModalCloseButton onClick={onClose} ariaLabel={closeAriaLabel} />
         </div>
-        <div className="px-5 py-4 keyboard-scroll-root min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="px-5 py-4 min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {children}
         </div>
         {footer ? (
@@ -190,6 +190,7 @@ export function AccountCredentialPanel({
   const [newPw, setNewPw] = useState("");
   const [showCurrentPw, setShowCurrentPw] = useState(false);
   const [showNewPw, setShowNewPw] = useState(false);
+  const [changePwExpanded, setChangePwExpanded] = useState(false);
 
   const [emailDraft, setEmailDraft] = useState("");
   const [emailPassword, setEmailPassword] = useState("");
@@ -216,6 +217,7 @@ export function AccountCredentialPanel({
     setNewPw("");
     setShowCurrentPw(false);
     setShowNewPw(false);
+    setChangePwExpanded(false);
     setEmailOpen(true);
   }
 
@@ -240,6 +242,7 @@ export function AccountCredentialPanel({
     setNewPw("");
     setShowCurrentPw(false);
     setShowNewPw(false);
+    setChangePwExpanded(false);
     setError(null);
   }
 
@@ -250,7 +253,9 @@ export function AccountCredentialPanel({
   const needsEmailPassword =
     !canChangeExistingPassword && emailTrimmed.length > 0 && !isRelayDraft;
   const wantsPasswordChange =
-    canChangeExistingPassword && (currentPw.length > 0 || newPw.length > 0);
+    canChangeExistingPassword &&
+    changePwExpanded &&
+    (currentPw.length > 0 || newPw.length > 0);
 
   async function handleEmailSave(e: React.FormEvent) {
     e.preventDefault();
@@ -566,42 +571,64 @@ export function AccountCredentialPanel({
               </p>
             ) : null}
             {canChangeExistingPassword ? (
-              <div className="border-t border-ink-100 pt-3 space-y-3">
-                <div>
-                  <p className="text-sm font-semibold text-ink-900">
-                    {t("account.passwordTitle")}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-500 leading-snug">
-                    {t("account.changePasswordOptionalHint")}
-                  </p>
+              !changePwExpanded ? (
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    className="text-sm font-medium text-accent-600 hover:text-accent-700"
+                    onClick={() => setChangePwExpanded(true)}
+                  >
+                    {t("account.changePasswordCta")}
+                  </button>
                 </div>
-                {displayEmail ? (
+              ) : (
+                <div className="border-t border-ink-100 pt-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-ink-900">
+                      {t("account.passwordTitle")}
+                    </p>
+                    <button
+                      type="button"
+                      className="text-xs font-medium text-ink-500 hover:text-ink-800"
+                      onClick={() => {
+                        setChangePwExpanded(false);
+                        setCurrentPw("");
+                        setNewPw("");
+                        setShowCurrentPw(false);
+                        setShowNewPw(false);
+                      }}
+                    >
+                      {t("common.cancel")}
+                    </button>
+                  </div>
+                  {displayEmail ? (
+                    <PasswordInput
+                      id="account-current-pw"
+                      label={t("settings.currentPassword")}
+                      value={currentPw}
+                      onChange={setCurrentPw}
+                      show={showCurrentPw}
+                      onToggleShow={() => setShowCurrentPw((v) => !v)}
+                      showAria={t("vault.show")}
+                      hideAria={t("vault.hide")}
+                      autoComplete="current-password"
+                      required={wantsPasswordChange}
+                    />
+                  ) : null}
                   <PasswordInput
-                    id="account-current-pw"
-                    label={t("settings.currentPassword")}
-                    value={currentPw}
-                    onChange={setCurrentPw}
-                    show={showCurrentPw}
-                    onToggleShow={() => setShowCurrentPw((v) => !v)}
+                    id="account-new-pw"
+                    label={t("account.newPassword")}
+                    value={newPw}
+                    onChange={setNewPw}
+                    show={showNewPw}
+                    onToggleShow={() => setShowNewPw((v) => !v)}
                     showAria={t("vault.show")}
                     hideAria={t("vault.hide")}
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     required={wantsPasswordChange}
                   />
-                ) : null}
-                <PasswordInput
-                  id="account-new-pw"
-                  label={t("account.newPassword")}
-                  value={newPw}
-                  onChange={setNewPw}
-                  show={showNewPw}
-                  onToggleShow={() => setShowNewPw((v) => !v)}
-                  showAria={t("vault.show")}
-                  hideAria={t("vault.hide")}
-                  autoComplete="new-password"
-                  required={wantsPasswordChange}
-                />
-              </div>
+                </div>
+              )
             ) : null}
           </form>
         </ModalShell>

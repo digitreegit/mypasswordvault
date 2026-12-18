@@ -540,6 +540,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.emailPasswordRequiredHint":
     "웹이나 다른 기기에서 이 이메일로 로그인할 때 사용할 비밀번호입니다. (6자 이상)",
   "account.emailAndPasswordTitle": "이메일 및 비밀번호",
+  "account.changePasswordCta": "비밀번호를 변경하시겠어요?",
   "account.changePasswordOptionalHint":
     "비밀번호를 바꾸지 않으려면 비워 두세요.",
   "account.linkedMethods": "로그인 방법",
