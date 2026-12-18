@@ -6,7 +6,7 @@ import { ScreenHeader } from "./ScreenHeader";
 import { AppShell } from "./AppShell";
 import { NativePinnedAppShell } from "./NativePinnedAppShell";
 import { isAppError } from "../lib/errors";
-import { isNativeApp } from "../lib/platform";
+import { getNativePlatform, isNativeApp } from "../lib/platform";
 
 /** Default idle lock; change later in Settings. */
 const DEFAULT_AUTO_LOCK_MINUTES = 5;
@@ -163,7 +163,9 @@ export function SetupScreen() {
           {busy ? t("setup.creating") : t("setup.createVault")}
         </button>
         <p className="text-xs text-ink-500 leading-snug">
-          {t("setup.laterSecurityHint")}
+          {getNativePlatform() === "android"
+            ? t("setup.laterSecurityHintAndroid")
+            : t("setup.laterSecurityHint")}
         </p>
       </div>
     </>

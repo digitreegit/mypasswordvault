@@ -378,8 +378,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (provider: LinkableOAuthProvider) => {
       const supabase = getSupabase();
       if (!supabase) throw new Error("Supabase not configured");
-      if (provider === "apple" && getNativePlatform() !== "ios" && !isNativeApp()) {
-        // Web Apple OAuth is not offered for sign-in; keep linking consistent.
+      if (provider === "apple" && getNativePlatform() !== "ios") {
+        // Sign in with Apple is only offered on iOS; keep linking consistent on web and Android.
         throw new Error("Sign in with Apple is only available on iOS");
       }
       markPendingLink(provider);

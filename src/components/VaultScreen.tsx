@@ -10,6 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { NativeTopHeader, NATIVE_HEADER_ICON_BTN } from "./NativeTopHeader";
 import { NativeBackIconButton } from "./NativeBackButton";
+import { getNativePlatform } from "../lib/platform";
 import { useCheckoutReturn } from "../hooks/useCheckoutReturn";
 import {
   clearCheckoutPending,
@@ -1416,7 +1417,9 @@ export function VaultScreen() {
                   {t("vault.securityUpsellTitle")}
                 </p>
                 <p className="text-xs leading-snug text-teal-800">
-                  {t("vault.securityUpsellBody")}
+                  {getNativePlatform() === "android"
+                    ? t("vault.securityUpsellBodyAndroid")
+                    : t("vault.securityUpsellBody")}
                 </p>
               </div>
               <div className="flex flex-wrap items-stretch gap-2 shrink-0 sm:flex-nowrap sm:items-center">
@@ -1425,7 +1428,9 @@ export function VaultScreen() {
                     href="#/settings/security"
                     className="inline-flex flex-1 min-w-[10rem] items-center justify-center rounded-md bg-teal-600 px-2.5 py-1.5 text-center text-xs font-medium leading-tight text-white hover:bg-teal-700 sm:flex-none sm:min-w-0 sm:px-3"
                   >
-                    {t("vault.securityUpsellPasskey")}
+                    {getNativePlatform() === "android"
+                      ? t("vault.securityUpsellPasskeyAndroid")
+                      : t("vault.securityUpsellPasskey")}
                   </a>
                 ) : null}
                 {!backupTotpEnabled ? (

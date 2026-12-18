@@ -158,6 +158,8 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.creating": "만드는 중…",
   "setup.laterSecurityHint":
     "Face ID, Touch ID, 인증 앱은 나중에 설정에서 추가할 수 있습니다.",
+  "setup.laterSecurityHintAndroid":
+    "생체 인증이나 인증 앱은 나중에 설정에서 추가할 수 있습니다.",
   "setup.masterPw": "마스터 비밀번호",
   "setup.masterPwConfirm": "마스터 비밀번호 확인",
   "setup.placeholderMin": "10자 이상",
@@ -546,6 +548,8 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.linkedMethods": "로그인 방법",
   "account.linkedMethodsHint":
     "Google, Apple, 이메일을 연결하면 어떤 방법으로든 같은 금고를 열 수 있습니다.",
+  "account.linkedMethodsHintNoApple":
+    "Google이나 이메일을 연결하면 어느 쪽으로든 같은 금고를 열 수 있습니다.",
   "account.linkGoogle": "Google 연결",
   "account.linkApple": "Apple 연결",
   "account.linkEmail": "이메일 로그인 추가",
@@ -692,7 +696,10 @@ export const MESSAGES_KR: Record<string, string> = {
   "vault.securityUpsellTitle": "잠금 해제를 더 쉽고 안전하게",
   "vault.securityUpsellBody":
     "마스터 비밀번호만으로도 금고를 쓸 수 있습니다. Face ID·Touch ID나 인증 앱은 언제든 추가하세요.",
+  "vault.securityUpsellBodyAndroid":
+    "마스터 비밀번호만으로도 금고를 쓸 수 있습니다. 생체 인증이나 인증 앱은 언제든 추가하세요.",
   "vault.securityUpsellPasskey": "Face ID / Touch ID 켜기",
+  "vault.securityUpsellPasskeyAndroid": "생체 인증 켜기",
   "vault.securityUpsellTotp": "인증 앱 추가",
   "vault.securityUpsellDismiss": "나중에",
   "vault.devicePasskeyTitle": "이 기기에서도 {{method}}로 열까요?",

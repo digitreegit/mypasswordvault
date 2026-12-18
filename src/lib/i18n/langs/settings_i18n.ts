@@ -102,7 +102,10 @@ export const SETTINGS_CN: Record<string, string> = {
   "vault.securityUpsellTitle": "解锁更快、更安全",
   "vault.securityUpsellBody":
     "仅用主密码也能正常使用保险库。随时可添加通行密钥或验证器应用。",
+  "vault.securityUpsellBodyAndroid":
+    "仅用主密码也能正常使用保险库。随时可添加生物识别解锁或验证器应用。",
   "vault.securityUpsellPasskey": "开启 Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "开启生物识别解锁",
   "vault.securityUpsellTotp": "添加验证器应用",
   "vault.securityUpsellDismiss": "暂不",
   "vault.devicePasskeyTitle": "在此设备上使用 {{method}} 解锁？",
@@ -224,7 +227,10 @@ export const SETTINGS_JP: Record<string, string> = {
   "vault.securityUpsellTitle": "ロック解除をより速く、安全に",
   "vault.securityUpsellBody":
     "マスターパスワードだけでも Vault は使えます。パスキーや認証アプリはいつでも追加できます。",
+  "vault.securityUpsellBodyAndroid":
+    "マスターパスワードだけでも Vault は使えます。生体認証や認証アプリはいつでも追加できます。",
   "vault.securityUpsellPasskey": "Face ID / Touch ID を有効にする",
+  "vault.securityUpsellPasskeyAndroid": "生体認証を有効にする",
   "vault.securityUpsellTotp": "認証アプリを追加",
   "vault.securityUpsellDismiss": "今はしない",
   "vault.devicePasskeyTitle": "このデバイスでも {{method}} でロック解除しますか？",
@@ -349,7 +355,10 @@ export const SETTINGS_ID: Record<string, string> = {
   "vault.securityUpsellTitle": "Buka kunci lebih cepat dan aman",
   "vault.securityUpsellBody":
     "Brankas tetap berfungsi dengan kata sandi utama saja. Tambahkan kunci sandi atau aplikasi autentikator kapan saja.",
+  "vault.securityUpsellBodyAndroid":
+    "Brankas tetap berfungsi dengan kata sandi utama saja. Tambahkan buka kunci biometrik atau aplikasi autentikator kapan saja.",
   "vault.securityUpsellPasskey": "Aktifkan Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "Aktifkan buka kunci biometrik",
   "vault.securityUpsellTotp": "Tambah aplikasi autentikator",
   "vault.securityUpsellDismiss": "Nanti saja",
   "vault.devicePasskeyTitle": "Buka kunci dengan {{method}} di perangkat ini?",
@@ -474,7 +483,10 @@ export const SETTINGS_ES: Record<string, string> = {
   "vault.securityUpsellTitle": "Desbloquea más rápido y seguro",
   "vault.securityUpsellBody":
     "Tu bóveda funciona solo con la contraseña maestra. Puedes añadir una llave de acceso o una app autenticadora cuando quieras.",
+  "vault.securityUpsellBodyAndroid":
+    "Tu bóveda funciona solo con la contraseña maestra. Puedes añadir desbloqueo biométrico o una app autenticadora cuando quieras.",
   "vault.securityUpsellPasskey": "Activar Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "Activar desbloqueo biométrico",
   "vault.securityUpsellTotp": "Añadir app autenticadora",
   "vault.securityUpsellDismiss": "Ahora no",
   "vault.devicePasskeyTitle": "¿Desbloquear con {{method}} en este dispositivo?",
@@ -599,7 +611,10 @@ export const SETTINGS_DE: Record<string, string> = {
   "vault.securityUpsellTitle": "Schneller und sicherer entsperren",
   "vault.securityUpsellBody":
     "Ihr Tresor funktioniert auch allein mit dem Master-Passwort. Fügen Sie jederzeit einen Passkey oder eine Authenticator-App hinzu.",
+  "vault.securityUpsellBodyAndroid":
+    "Ihr Tresor funktioniert auch allein mit dem Master-Passwort. Fügen Sie jederzeit Biometrie oder eine Authenticator-App hinzu.",
   "vault.securityUpsellPasskey": "Face ID / Touch ID aktivieren",
+  "vault.securityUpsellPasskeyAndroid": "Biometrie aktivieren",
   "vault.securityUpsellTotp": "Authenticator-App hinzufügen",
   "vault.securityUpsellDismiss": "Nicht jetzt",
   "vault.devicePasskeyTitle": "Auf diesem Gerät mit {{method}} entsperren?",
@@ -724,7 +739,10 @@ export const SETTINGS_FR: Record<string, string> = {
   "vault.securityUpsellTitle": "Déverrouillage plus rapide et plus sûr",
   "vault.securityUpsellBody":
     "Votre coffre fonctionne déjà avec le mot de passe principal seul. Ajoutez une clé d’accès ou une app d’authentification à tout moment.",
+  "vault.securityUpsellBodyAndroid":
+    "Votre coffre fonctionne déjà avec le mot de passe principal seul. Ajoutez la biométrie ou une app d’authentification à tout moment.",
   "vault.securityUpsellPasskey": "Activer Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "Activer la biométrie",
   "vault.securityUpsellTotp": "Ajouter une app d’authentification",
   "vault.securityUpsellDismiss": "Plus tard",
   "vault.devicePasskeyTitle": "Déverrouiller avec {{method}} sur cet appareil ?",
@@ -849,7 +867,10 @@ export const SETTINGS_IT: Record<string, string> = {
   "vault.securityUpsellTitle": "Sblocco più rapido e sicuro",
   "vault.securityUpsellBody":
     "Il tuo vault funziona anche solo con la password principale. Aggiungi una passkey o un’app di autenticazione quando vuoi.",
+  "vault.securityUpsellBodyAndroid":
+    "Il tuo vault funziona anche solo con la password principale. Aggiungi lo sblocco biometrico o un’app di autenticazione quando vuoi.",
   "vault.securityUpsellPasskey": "Attiva Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "Attiva sblocco biometrico",
   "vault.securityUpsellTotp": "Aggiungi app di autenticazione",
   "vault.securityUpsellDismiss": "Non ora",
   "vault.devicePasskeyTitle": "Sbloccare con {{method}} su questo dispositivo?",

@@ -146,9 +146,14 @@ html.native-app.native-android {
   --app-safe-right: max(env(safe-area-inset-right, 0px), var(--native-inset-right, 0px));
 }
 
-html.native-app.native-android .native-screen {
+html.native-app.native-android .native-screen:not(.native-launch--intro) {
   padding-top: var(--app-safe-top);
   padding-bottom: var(--app-safe-bottom);
+  padding-left: var(--app-safe-left);
+  padding-right: var(--app-safe-right);
+}
+
+html.native-app.native-android .native-screen.native-launch--intro {
   padding-left: var(--app-safe-left);
   padding-right: var(--app-safe-right);
 }
@@ -895,12 +900,12 @@ html.native-app .mobile-swipe-row--revealed .mobile-swipe-row__content {
 }
 
 html.native-app .native-onboard__lang {
-  top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  top: calc(var(--app-safe-top) + 0.5rem);
 }
 
 html.native-app .native-onboard__art-band {
   width: 100%;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-top: calc(var(--app-safe-top) + 2.5rem);
   padding-bottom: 1.25rem;
 }
 

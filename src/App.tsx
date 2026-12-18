@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { App as CapApp } from "@capacitor/app";
 import { VaultProvider, useVault } from "./lib/vault";
 import { AuthProvider, useAuth } from "./lib/auth";
 import { translate } from "./lib/i18n/bundles";
@@ -22,7 +23,7 @@ import {
   parseCheckoutReturn,
 } from "./lib/checkoutReturn";
 import { nativeScreenRootClass } from "./lib/nativeLayout";
-import { isNativeApp } from "./lib/platform";
+import { getNativePlatform, isNativeApp } from "./lib/platform";
 import { KeyboardAccessoryBar } from "./components/KeyboardAccessoryBar";
 import { CloudSyncNotifier } from "./components/CloudSyncNotifier";
 import {
@@ -188,7 +189,37 @@ function AuthenticatedApp() {
   );
 }
 
+function useAndroidBackButton(): void {
+  useEffect(() => {
+    if (getNativePlatform() !== "android") return;
+    let active = true;
+    const handlePromise = CapApp.addListener("backButton", () => {
+      if (!active) return;
+      const openDialog = document.querySelector(
+        '[role="dialog"], [aria-modal="true"]',
+      );
+      if (openDialog) {
+        document.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+        );
+        return;
+      }
+      const route = parseHashPath();
+      if (route) {
+        window.location.hash = "#/";
+        return;
+      }
+      void CapApp.minimizeApp();
+    });
+    return () => {
+      active = false;
+      void handlePromise.then((h) => h.remove());
+    };
+  }, []);
+}
+
 export default function App() {
+  useAndroidBackButton();
   const tree = (
     <AuthProvider>
       <AuthenticatedApp />

@@ -30,6 +30,14 @@ function ModalShell({
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40">
       <div
@@ -387,7 +395,9 @@ export function AccountCredentialPanel({
               {t("account.linkedMethods")}
             </p>
             <p className="mt-0.5 text-xs text-ink-500 leading-snug">
-              {t("account.linkedMethodsHint")}
+              {canLinkApple
+                ? t("account.linkedMethodsHint")
+                : t("account.linkedMethodsHintNoApple")}
             </p>
           </div>
 

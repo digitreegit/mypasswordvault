@@ -160,6 +160,8 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.creating": "Creating…",
   "setup.laterSecurityHint":
     "You can add Face ID, Touch ID, or an authenticator app later in Settings.",
+  "setup.laterSecurityHintAndroid":
+    "You can add biometric unlock or an authenticator app later in Settings.",
   "setup.masterPw": "Master password",
   "setup.masterPwConfirm": "Confirm master password",
   "setup.placeholderMin": "At least 10 characters",
@@ -556,6 +558,8 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.linkedMethods": "Sign-in methods",
   "account.linkedMethodsHint":
     "Link Google, Apple, or email so you can open the same vault with any of them.",
+  "account.linkedMethodsHintNoApple":
+    "Link Google or email so you can open the same vault with either.",
   "account.linkGoogle": "Link Google",
   "account.linkApple": "Link Apple",
   "account.linkEmail": "Add email sign-in",
@@ -702,7 +706,10 @@ export const MESSAGES_EN: Record<string, string> = {
   "vault.securityUpsellTitle": "Make unlock faster and safer",
   "vault.securityUpsellBody":
     "Your vault works with the master password alone. Add a passkey or authenticator anytime.",
+  "vault.securityUpsellBodyAndroid":
+    "Your vault works with the master password alone. Add biometric unlock or an authenticator anytime.",
   "vault.securityUpsellPasskey": "Turn on Face ID / Touch ID",
+  "vault.securityUpsellPasskeyAndroid": "Turn on biometric unlock",
   "vault.securityUpsellTotp": "Add authenticator app",
   "vault.securityUpsellDismiss": "Not now",
   "vault.devicePasskeyTitle": "Unlock with {{method}} on this device?",
