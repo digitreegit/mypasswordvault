@@ -1621,8 +1621,8 @@ export function VaultScreen() {
             <table className="vault-desktop-table w-full min-w-[48rem] table-fixed">
               <colgroup>
                 <col style={{ width: "12%" }} />
-                <col style={{ width: "27%" }} />
-                <col style={{ width: "27%" }} />
+                <col style={{ width: "23%" }} />
+                <col style={{ width: "31%" }} />
                 <col style={{ width: "27%" }} />
                 <col style={{ width: "7%" }} />
               </colgroup>
@@ -2700,7 +2700,7 @@ function MobileEntryDetail({
                 type="button"
                 className={`ui-icon-btn ui-icon-btn--bordered rounded-[0.25rem] shrink-0 touch-manipulation ${
                   copiedKey === `un:${entry.id}`
-                    ? "!border-emerald-300 !bg-emerald-50 !text-emerald-700"
+                    ? "!border-accent-300 !bg-accent-50 !text-accent-600"
                     : ""
                 }`}
                 onClick={() => onCopy(draft.username, `un:${entry.id}`)}
@@ -2759,7 +2759,7 @@ function MobileEntryDetail({
                 type="button"
                 className={`ui-icon-btn ui-icon-btn--bordered rounded-[0.25rem] shrink-0 touch-manipulation ${
                   copiedKey === `pw:${entry.id}`
-                    ? "!border-emerald-300 !bg-emerald-50 !text-emerald-700"
+                    ? "!border-accent-300 !bg-accent-50 !text-accent-600"
                     : ""
                 }`}
                 onClick={() => onCopy(draft.password, `pw:${entry.id}`)}
@@ -3042,7 +3042,7 @@ function Row({
               type="button"
               className={`vault-table-copy-btn inline-flex items-center gap-1 shrink-0 whitespace-nowrap rounded border px-2 py-1 text-xs font-medium leading-none transition-colors touch-manipulation ${
                 copiedKey === `un:${entry.id}`
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                  ? "border-accent-300 bg-accent-50 text-accent-600"
                   : "border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:bg-ink-50 hover:text-ink-800"
               }`}
               onClick={() => onCopy(entry.username, `un:${entry.id}`)}
@@ -3076,7 +3076,7 @@ function Row({
               type="button"
               className={`vault-table-copy-btn inline-flex items-center gap-1 shrink-0 whitespace-nowrap rounded border px-2 py-1 text-xs font-medium leading-none transition-colors touch-manipulation ${
                 copiedKey === `pw:${entry.id}`
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                  ? "border-accent-300 bg-accent-50 text-accent-600"
                   : "border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:bg-ink-50 hover:text-ink-800"
               }`}
               onClick={() => onCopy(entry.password, `pw:${entry.id}`)}
