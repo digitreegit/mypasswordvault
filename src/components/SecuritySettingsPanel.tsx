@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CheckIcon,
   ExclamationTriangleIcon,
@@ -141,18 +141,21 @@ function SecuritySection({
   title,
   hint,
   tone = "default",
+  sectionRef,
   children,
 }: {
   title: string;
   hint: string;
   tone?: "default" | "danger";
+  sectionRef?: React.Ref<HTMLDivElement>;
   children: React.ReactNode;
 }) {
   const isDanger = tone === "danger";
   return (
     <div
+      ref={sectionRef}
       className={[
-        "card p-5 sm:p-6 space-y-3",
+        "card p-5 sm:p-6 space-y-3 scroll-mt-4 sm:scroll-mt-20",
         isDanger ? "!bg-red-50/70 !border-red-300" : "",
       ]
         .filter(Boolean)
@@ -225,6 +228,7 @@ export function SecuritySettingsPanel() {
   } = useVault();
 
   const [totpEnrolling, setTotpEnrolling] = useState(false);
+  const totpSectionRef = useRef<HTMLDivElement>(null);
   const [totpSecret, setTotpSecret] = useState("");
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   const [totpCode, setTotpCode] = useState("");
@@ -337,6 +341,38 @@ export function SecuritySettingsPanel() {
       setPasskeyBusy(false);
     }
   }
+
+  useEffect(() => {
+    if (!totpEnrolling) return;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const el = totpSectionRef.current;
+        if (!el) return;
+        const container = el.closest(
+          ".native-screen__scroll",
+        ) as HTMLElement | null;
+        if (container) {
+          const topGap = 16;
+          const targetTop =
+            container.scrollTop +
+            el.getBoundingClientRect().top -
+            container.getBoundingClientRect().top -
+            topGap;
+          container.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: "smooth",
+          });
+        } else {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [totpEnrolling]);
 
   useEffect(() => {
     if (!totpEnrolling || !totpSecret) {
@@ -591,6 +627,7 @@ export function SecuritySettingsPanel() {
       ) : null}
 
       <SecuritySection
+        sectionRef={totpSectionRef}
         title={t("settings.securityTotpTitle")}
         hint={t("settings.securityTotpHint")}
       >

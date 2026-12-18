@@ -121,6 +121,15 @@ function patchManifest() {
     console.log("patch-android-shell: added asset_statements meta-data");
   }
 
+  if (!xml.includes('android:screenOrientation="portrait"')) {
+    xml = xml.replace(
+      /(android:name="\.MainActivity")/,
+      `$1\n            android:screenOrientation="portrait"`,
+    );
+    changed = true;
+    console.log("patch-android-shell: locked MainActivity to portrait");
+  }
+
   if (changed) writeFileSync(manifestPath, xml);
 }
 
