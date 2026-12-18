@@ -1357,67 +1357,6 @@ export function VaultScreen() {
             </div>
           </div>
         ) : null}
-        {showSecurityUpsell ? (
-          <div
-            role="region"
-            aria-label={t("vault.securityUpsellTitle")}
-            className="vault-header-banner border-b border-teal-200 bg-teal-50"
-          >
-            <div
-              className={`${VAULT_PAGE} relative flex flex-col gap-3 pt-5 pb-3 sm:flex-row sm:items-center sm:justify-between sm:py-1.5`}
-            >
-              <button
-                type="button"
-                className="absolute right-1.5 top-3.5 inline-flex items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:hidden"
-                onClick={dismissSecurityUpsell}
-                aria-label={t("vault.entryLimitBannerDismiss")}
-              >
-                <XMarkIcon className="h-4 w-4" aria-hidden />
-              </button>
-              <div className="min-w-0 flex-1 space-y-0.5 pr-7 sm:pr-0">
-                <p className="text-sm font-semibold text-teal-950">
-                  {t("vault.securityUpsellTitle")}
-                </p>
-                <p className="text-xs leading-snug text-teal-800 sm:text-sm">
-                  {t("vault.securityUpsellBody")}
-                </p>
-              </div>
-              <div className="flex flex-col items-stretch gap-2 shrink-0 sm:flex-row sm:flex-wrap sm:items-center">
-                {!hasPasskey && isPasskeySupported ? (
-                  <a
-                    href="#/settings/security"
-                    className="inline-flex w-full items-center justify-center rounded-md bg-teal-600 px-3 py-2 text-xs font-medium text-white hover:bg-teal-700 sm:w-auto"
-                  >
-                    {t("vault.securityUpsellPasskey")}
-                  </a>
-                ) : null}
-                {!backupTotpEnabled ? (
-                  <a
-                    href="#/settings/security"
-                    className="inline-flex w-full items-center justify-center rounded-md border border-teal-300 bg-white px-3 py-2 text-xs font-medium text-teal-900 hover:bg-teal-100 sm:w-auto"
-                  >
-                    {t("vault.securityUpsellTotp")}
-                  </a>
-                ) : null}
-                <button
-                  type="button"
-                  className="inline-flex items-center justify-center self-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-teal-700 hover:bg-teal-100 sm:self-auto sm:py-2"
-                  onClick={dismissSecurityUpsell}
-                >
-                  {t("vault.securityUpsellDismiss")}
-                </button>
-                <button
-                  type="button"
-                  className="hidden items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:inline-flex"
-                  onClick={dismissSecurityUpsell}
-                  aria-label={t("vault.entryLimitBannerDismiss")}
-                >
-                  <XMarkIcon className="h-4 w-4" aria-hidden />
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
         <NativeTopHeader
           brandName={t("app.brandName")}
           trailing={
@@ -1455,6 +1394,60 @@ export function VaultScreen() {
             ) : null
           }
         />
+        {showSecurityUpsell ? (
+          <div
+            role="region"
+            aria-label={t("vault.securityUpsellTitle")}
+            className="border-b border-teal-200 bg-teal-50"
+          >
+            <div
+              className={`${VAULT_PAGE} relative flex flex-col gap-2 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:py-2`}
+            >
+              <button
+                type="button"
+                className="absolute right-2 top-1.5 inline-flex items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:hidden"
+                onClick={dismissSecurityUpsell}
+                aria-label={t("vault.entryLimitBannerDismiss")}
+              >
+                <XMarkIcon className="h-4 w-4" aria-hidden />
+              </button>
+              <div className="min-w-0 flex-1 space-y-0.5 pr-7 sm:pr-0">
+                <p className="text-xs font-semibold text-teal-950 sm:text-sm">
+                  {t("vault.securityUpsellTitle")}
+                </p>
+                <p className="text-xs leading-snug text-teal-800">
+                  {t("vault.securityUpsellBody")}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-stretch gap-2 shrink-0 sm:flex-nowrap sm:items-center">
+                {!hasPasskey && isPasskeySupported ? (
+                  <a
+                    href="#/settings/security"
+                    className="inline-flex flex-1 min-w-[10rem] items-center justify-center rounded-md bg-teal-600 px-2.5 py-1.5 text-center text-xs font-medium leading-tight text-white hover:bg-teal-700 sm:flex-none sm:min-w-0 sm:px-3"
+                  >
+                    {t("vault.securityUpsellPasskey")}
+                  </a>
+                ) : null}
+                {!backupTotpEnabled ? (
+                  <a
+                    href="#/settings/security"
+                    className="inline-flex flex-1 min-w-[10rem] items-center justify-center rounded-md border border-teal-300 bg-white px-2.5 py-1.5 text-center text-xs font-medium leading-tight text-teal-900 hover:bg-teal-100 sm:flex-none sm:min-w-0 sm:px-3"
+                  >
+                    {t("vault.securityUpsellTotp")}
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  className="hidden items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:inline-flex"
+                  onClick={dismissSecurityUpsell}
+                  aria-label={t("vault.entryLimitBannerDismiss")}
+                >
+                  <XMarkIcon className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <main className={nativeMainScrollClass("pb-3 sm:pb-6")}>

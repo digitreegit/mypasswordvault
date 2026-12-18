@@ -95,7 +95,27 @@ export const SETTINGS_CN: Record<string, string> = {
   "settings.licenseCopyKey": "复制",
   "settings.licenseKeyCopied": "已复制",
   "settings.licenseNoSessionId": "许可证已激活，但此账户尚无保存的付款参考。",
+  "vault.entryLimitBanner":
+    "此账户已达到免费版 {{limit}} 条密码上限。一次性升级即可无限添加。",
   "vault.entryLimitUpgrade": "升级",
+  "vault.entryLimitBannerDismiss": "关闭通知",
+  "vault.securityUpsellTitle": "解锁更快、更安全",
+  "vault.securityUpsellBody":
+    "仅用主密码也能正常使用保险库。随时可添加通行密钥或验证器应用。",
+  "vault.securityUpsellPasskey": "开启 Face ID / Touch ID",
+  "vault.securityUpsellTotp": "添加验证器应用",
+  "vault.securityUpsellDismiss": "暂不",
+  "vault.devicePasskeyTitle": "在此设备上使用 {{method}} 解锁？",
+  "vault.devicePasskeyBody":
+    "下次无需输入主密码即可解锁。主密码仍可作为备用方式使用。",
+  "vault.devicePasskeyAdd": "开启",
+  "vault.devicePasskeyAdding": "正在设置…",
+  "vault.devicePasskeyDone": "已完成。下次可使用 {{method}} 解锁。",
+  "vault.syncNow": "立即同步",
+  "vault.syncing": "正在同步…",
+  "vault.syncedJustNow": "刚刚已同步",
+  "vault.syncFailed": "同步失败",
+  "vault.syncRetry": "重试",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -197,7 +217,27 @@ export const SETTINGS_JP: Record<string, string> = {
   "settings.licenseKeyCopied": "コピーしました",
   "settings.licenseNoSessionId":
     "ライセンスは有効ですが、このアカウントに保存された支払い参照はまだありません。",
+  "vault.entryLimitBanner":
+    "このアカウントは無料プランの上限（{{limit}} 件）に達しました。一度アップグレードすると無制限に追加できます。",
   "vault.entryLimitUpgrade": "アップグレード",
+  "vault.entryLimitBannerDismiss": "通知を閉じる",
+  "vault.securityUpsellTitle": "ロック解除をより速く、安全に",
+  "vault.securityUpsellBody":
+    "マスターパスワードだけでも Vault は使えます。パスキーや認証アプリはいつでも追加できます。",
+  "vault.securityUpsellPasskey": "Face ID / Touch ID を有効にする",
+  "vault.securityUpsellTotp": "認証アプリを追加",
+  "vault.securityUpsellDismiss": "今はしない",
+  "vault.devicePasskeyTitle": "このデバイスでも {{method}} でロック解除しますか？",
+  "vault.devicePasskeyBody":
+    "次回からマスターパスワードの入力を省けます。パスワードもバックアップとして引き続き使えます。",
+  "vault.devicePasskeyAdd": "有効にする",
+  "vault.devicePasskeyAdding": "設定中…",
+  "vault.devicePasskeyDone": "完了しました。次回から {{method}} でロック解除できます。",
+  "vault.syncNow": "今すぐ同期",
+  "vault.syncing": "同期中…",
+  "vault.syncedJustNow": "たった今同期しました",
+  "vault.syncFailed": "同期に失敗しました",
+  "vault.syncRetry": "再試行",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -302,7 +342,27 @@ export const SETTINGS_ID: Record<string, string> = {
   "settings.licenseKeyCopied": "Disalin",
   "settings.licenseNoSessionId":
     "Lisensi aktif, tetapi belum ada referensi pembayaran tersimpan untuk akun ini.",
+  "vault.entryLimitBanner":
+    "Akun ini telah mencapai batas gratis {{limit}} entri sandi. Tingkatkan sekali untuk menambah tanpa batas.",
   "vault.entryLimitUpgrade": "Tingkatkan",
+  "vault.entryLimitBannerDismiss": "Tutup notifikasi",
+  "vault.securityUpsellTitle": "Buka kunci lebih cepat dan aman",
+  "vault.securityUpsellBody":
+    "Brankas tetap berfungsi dengan kata sandi utama saja. Tambahkan kunci sandi atau aplikasi autentikator kapan saja.",
+  "vault.securityUpsellPasskey": "Aktifkan Face ID / Touch ID",
+  "vault.securityUpsellTotp": "Tambah aplikasi autentikator",
+  "vault.securityUpsellDismiss": "Nanti saja",
+  "vault.devicePasskeyTitle": "Buka kunci dengan {{method}} di perangkat ini?",
+  "vault.devicePasskeyBody":
+    "Lewati mengetik kata sandi utama lain kali. Kata sandi tetap berfungsi sebagai cadangan.",
+  "vault.devicePasskeyAdd": "Aktifkan",
+  "vault.devicePasskeyAdding": "Menyiapkan…",
+  "vault.devicePasskeyDone": "Selesai. Lain kali buka kunci dengan {{method}}.",
+  "vault.syncNow": "Sinkronkan sekarang",
+  "vault.syncing": "Menyinkronkan…",
+  "vault.syncedJustNow": "Baru saja disinkronkan",
+  "vault.syncFailed": "Sinkronisasi gagal",
+  "vault.syncRetry": "Coba lagi",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -407,7 +467,27 @@ export const SETTINGS_ES: Record<string, string> = {
   "settings.licenseKeyCopied": "Copiado",
   "settings.licenseNoSessionId":
     "La licencia está activa, pero aún no hay referencia de pago guardada para esta cuenta.",
+  "vault.entryLimitBanner":
+    "Has alcanzado el límite gratuito de {{limit}} contraseñas en esta cuenta. Actualiza una vez para añadir sin límite.",
   "vault.entryLimitUpgrade": "Mejorar",
+  "vault.entryLimitBannerDismiss": "Cerrar notificación",
+  "vault.securityUpsellTitle": "Desbloquea más rápido y seguro",
+  "vault.securityUpsellBody":
+    "Tu bóveda funciona solo con la contraseña maestra. Puedes añadir una llave de acceso o una app autenticadora cuando quieras.",
+  "vault.securityUpsellPasskey": "Activar Face ID / Touch ID",
+  "vault.securityUpsellTotp": "Añadir app autenticadora",
+  "vault.securityUpsellDismiss": "Ahora no",
+  "vault.devicePasskeyTitle": "¿Desbloquear con {{method}} en este dispositivo?",
+  "vault.devicePasskeyBody":
+    "Evita escribir tu contraseña maestra la próxima vez. Tu contraseña seguirá funcionando como respaldo.",
+  "vault.devicePasskeyAdd": "Activar",
+  "vault.devicePasskeyAdding": "Configurando…",
+  "vault.devicePasskeyDone": "Listo. La próxima vez desbloquea con {{method}}.",
+  "vault.syncNow": "Sincronizar ahora",
+  "vault.syncing": "Sincronizando…",
+  "vault.syncedJustNow": "Sincronizado ahora mismo",
+  "vault.syncFailed": "Error de sincronización",
+  "vault.syncRetry": "Reintentar",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -512,7 +592,27 @@ export const SETTINGS_DE: Record<string, string> = {
   "settings.licenseKeyCopied": "Kopiert",
   "settings.licenseNoSessionId":
     "Lizenz ist aktiv, aber für dieses Konto ist noch keine Zahlungsreferenz gespeichert.",
+  "vault.entryLimitBanner":
+    "Sie haben das kostenlose Limit von {{limit}} Einträgen erreicht. Einmaliges Upgrade für unbegrenzte Einträge.",
   "vault.entryLimitUpgrade": "Upgrade",
+  "vault.entryLimitBannerDismiss": "Benachrichtigung schließen",
+  "vault.securityUpsellTitle": "Schneller und sicherer entsperren",
+  "vault.securityUpsellBody":
+    "Ihr Tresor funktioniert auch allein mit dem Master-Passwort. Fügen Sie jederzeit einen Passkey oder eine Authenticator-App hinzu.",
+  "vault.securityUpsellPasskey": "Face ID / Touch ID aktivieren",
+  "vault.securityUpsellTotp": "Authenticator-App hinzufügen",
+  "vault.securityUpsellDismiss": "Nicht jetzt",
+  "vault.devicePasskeyTitle": "Auf diesem Gerät mit {{method}} entsperren?",
+  "vault.devicePasskeyBody":
+    "Sparen Sie sich beim nächsten Mal das Master-Passwort. Ihr Passwort bleibt als Backup aktiv.",
+  "vault.devicePasskeyAdd": "Aktivieren",
+  "vault.devicePasskeyAdding": "Wird eingerichtet…",
+  "vault.devicePasskeyDone": "Fertig. Beim nächsten Mal mit {{method}} entsperren.",
+  "vault.syncNow": "Jetzt synchronisieren",
+  "vault.syncing": "Wird synchronisiert…",
+  "vault.syncedJustNow": "Gerade synchronisiert",
+  "vault.syncFailed": "Synchronisierung fehlgeschlagen",
+  "vault.syncRetry": "Erneut versuchen",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -617,7 +717,27 @@ export const SETTINGS_FR: Record<string, string> = {
   "settings.licenseKeyCopied": "Copié",
   "settings.licenseNoSessionId":
     "La licence est active, mais aucune référence de paiement n'est encore enregistrée pour ce compte.",
+  "vault.entryLimitBanner":
+    "Vous avez atteint la limite gratuite de {{limit}} entrées sur ce compte. Passez à la version Pro une fois pour un ajout illimité.",
   "vault.entryLimitUpgrade": "Mettre à niveau",
+  "vault.entryLimitBannerDismiss": "Fermer la notification",
+  "vault.securityUpsellTitle": "Déverrouillage plus rapide et plus sûr",
+  "vault.securityUpsellBody":
+    "Votre coffre fonctionne déjà avec le mot de passe principal seul. Ajoutez une clé d’accès ou une app d’authentification à tout moment.",
+  "vault.securityUpsellPasskey": "Activer Face ID / Touch ID",
+  "vault.securityUpsellTotp": "Ajouter une app d’authentification",
+  "vault.securityUpsellDismiss": "Plus tard",
+  "vault.devicePasskeyTitle": "Déverrouiller avec {{method}} sur cet appareil ?",
+  "vault.devicePasskeyBody":
+    "Évitez de saisir votre mot de passe principal la prochaine fois. Il reste disponible en secours.",
+  "vault.devicePasskeyAdd": "Activer",
+  "vault.devicePasskeyAdding": "Configuration…",
+  "vault.devicePasskeyDone": "Terminé. Déverrouillez désormais avec {{method}}.",
+  "vault.syncNow": "Synchroniser",
+  "vault.syncing": "Synchronisation…",
+  "vault.syncedJustNow": "Synchronisé à l’instant",
+  "vault.syncFailed": "Échec de synchronisation",
+  "vault.syncRetry": "Réessayer",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };
@@ -722,7 +842,27 @@ export const SETTINGS_IT: Record<string, string> = {
   "settings.licenseKeyCopied": "Copiato",
   "settings.licenseNoSessionId":
     "La licenza è attiva, ma non c'è ancora un riferimento di pagamento salvato per questo account.",
+  "vault.entryLimitBanner":
+    "Hai raggiunto il limite gratuito di {{limit}} voci su questo account. Esegui l’upgrade una volta per voci illimitate.",
   "vault.entryLimitUpgrade": "Upgrade",
+  "vault.entryLimitBannerDismiss": "Chiudi notifica",
+  "vault.securityUpsellTitle": "Sblocco più rapido e sicuro",
+  "vault.securityUpsellBody":
+    "Il tuo vault funziona anche solo con la password principale. Aggiungi una passkey o un’app di autenticazione quando vuoi.",
+  "vault.securityUpsellPasskey": "Attiva Face ID / Touch ID",
+  "vault.securityUpsellTotp": "Aggiungi app di autenticazione",
+  "vault.securityUpsellDismiss": "Non ora",
+  "vault.devicePasskeyTitle": "Sbloccare con {{method}} su questo dispositivo?",
+  "vault.devicePasskeyBody":
+    "Evita di digitare la password principale la prossima volta. La password resta comunque valida come riserva.",
+  "vault.devicePasskeyAdd": "Attiva",
+  "vault.devicePasskeyAdding": "Configurazione…",
+  "vault.devicePasskeyDone": "Fatto. La prossima volta sblocca con {{method}}.",
+  "vault.syncNow": "Sincronizza ora",
+  "vault.syncing": "Sincronizzazione…",
+  "vault.syncedJustNow": "Sincronizzato ora",
+  "vault.syncFailed": "Sincronizzazione non riuscita",
+  "vault.syncRetry": "Riprova",
   "vault.licenseBadgeFree": "FREE",
   "vault.licenseBadgePro": "PRO",
 };

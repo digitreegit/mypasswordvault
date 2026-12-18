@@ -10,6 +10,7 @@ import {
 } from "./settings_security_i18n";
 import { PWDGEN_CN, PWDGEN_ID, PWDGEN_JP } from "./pwd_gen_i18n";
 import { SETUP_CN, SETUP_ID, SETUP_JP } from "./setup_i18n";
+import { APP_EXTRA_CN, APP_EXTRA_ID, APP_EXTRA_JP } from "./app_extra_asia";
 
 export const MESSAGES_CN: Record<string, string> = {
   ...en,
@@ -136,6 +137,7 @@ export const MESSAGES_CN: Record<string, string> = {
   ...SETUP_CN,
   ...AUTH_CN,
   ...LAUNCH_CN,
+  ...APP_EXTRA_CN,
   ...PRICING_CN,
   ...SETTINGS_CN,
   ...SETTINGS_SECURITY_CN,
@@ -271,6 +273,7 @@ export const MESSAGES_JP: Record<string, string> = {
   ...SETUP_JP,
   ...AUTH_JP,
   ...LAUNCH_JP,
+  ...APP_EXTRA_JP,
   ...PRICING_JP,
   ...SETTINGS_JP,
   ...SETTINGS_SECURITY_JP,
@@ -410,6 +413,7 @@ export const MESSAGES_ID: Record<string, string> = {
   ...SETUP_ID,
   ...AUTH_ID,
   ...LAUNCH_ID,
+  ...APP_EXTRA_ID,
   ...PRICING_ID,
   ...SETTINGS_ID,
   ...SETTINGS_SECURITY_ID,

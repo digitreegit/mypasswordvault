@@ -11,6 +11,7 @@ import {
 } from "./settings_security_i18n";
 import { PWDGEN_DE, PWDGEN_ES, PWDGEN_FR, PWDGEN_IT } from "./pwd_gen_i18n";
 import { SETUP_DE, SETUP_ES, SETUP_FR, SETUP_IT } from "./setup_i18n";
+import { APP_EXTRA_DE, APP_EXTRA_ES, APP_EXTRA_FR, APP_EXTRA_IT } from "./app_extra_eu";
 
 export const MESSAGES_ES: Record<string, string> = {
   ...en,
@@ -145,6 +146,7 @@ export const MESSAGES_ES: Record<string, string> = {
   ...SETUP_ES,
   ...AUTH_ES,
   ...LAUNCH_ES,
+  ...APP_EXTRA_ES,
   ...PRICING_ES,
   ...SETTINGS_ES,
   ...SETTINGS_SECURITY_ES,
@@ -282,6 +284,7 @@ export const MESSAGES_DE: Record<string, string> = {
   ...SETUP_DE,
   ...AUTH_DE,
   ...LAUNCH_DE,
+  ...APP_EXTRA_DE,
   ...PRICING_DE,
   ...SETTINGS_DE,
   ...SETTINGS_SECURITY_DE,
@@ -423,6 +426,7 @@ export const MESSAGES_FR: Record<string, string> = {
   ...SETUP_FR,
   ...AUTH_FR,
   ...LAUNCH_FR,
+  ...APP_EXTRA_FR,
   ...PRICING_FR,
   ...SETTINGS_FR,
   ...SETTINGS_SECURITY_FR,
@@ -562,6 +566,7 @@ export const MESSAGES_IT: Record<string, string> = {
   ...SETUP_IT,
   ...AUTH_IT,
   ...LAUNCH_IT,
+  ...APP_EXTRA_IT,
   ...PRICING_IT,
   ...SETTINGS_IT,
   ...SETTINGS_SECURITY_IT,
