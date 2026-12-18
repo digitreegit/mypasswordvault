@@ -177,6 +177,9 @@ export function AccountCredentialPanel({
   const [emailDraft, setEmailDraft] = useState("");
   const [emailPassword, setEmailPassword] = useState("");
   const [showEmailPassword, setShowEmailPassword] = useState(false);
+  const [pendingConfirmEmail, setPendingConfirmEmail] = useState<string | null>(
+    null,
+  );
 
   function formatErr(err: unknown): string {
     if (isAppError(err)) return t(err.code);
@@ -237,16 +240,10 @@ export function AccountCredentialPanel({
     if (!trimmed) return;
     setBusy(true);
     try {
-      const result = await setPrimaryEmail(
-        trimmed,
-        emailPassword.trim() || undefined,
-      );
+      await setPrimaryEmail(trimmed, emailPassword.trim() || undefined);
       closeEmailModal();
-      onMessage(
-        result === "claimed"
-          ? t("account.emailClaimed")
-          : t("account.emailUpdated"),
-      );
+      setPendingConfirmEmail(trimmed.toLowerCase());
+      onMessage(null);
     } catch (err: unknown) {
       setError(formatErr(err));
     } finally {
@@ -306,7 +303,7 @@ export function AccountCredentialPanel({
             </div>
             <button
               type="button"
-              className="btn-secondary h-10 min-w-10 px-0 shrink-0"
+              className="ui-icon-btn ui-icon-btn--compact ui-icon-btn--header text-ink-600 shrink-0"
               onClick={() => {
                 setError(null);
                 setEmailDraft(displayEmail);
@@ -315,7 +312,7 @@ export function AccountCredentialPanel({
               title={t("settings.updateEmailTooltip")}
               aria-label={t("settings.updateEmailTooltip")}
             >
-              <PencilSquareIcon className="h-4 w-4 text-ink-600" aria-hidden />
+              <PencilSquareIcon className="h-5 w-5" aria-hidden />
             </button>
           </div>
         </div>
@@ -394,11 +391,11 @@ export function AccountCredentialPanel({
             })}
           </ul>
 
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-col gap-2 pt-1">
             {!hasGoogle ? (
               <button
                 type="button"
-                className="btn-secondary text-sm inline-flex items-center gap-2"
+                className="btn-secondary text-sm inline-flex w-full items-center justify-center gap-2"
                 disabled={busy}
                 onClick={() => void handleLink("google")}
               >
@@ -409,7 +406,7 @@ export function AccountCredentialPanel({
             {!hasApple && canLinkApple ? (
               <button
                 type="button"
-                className="btn-secondary text-sm inline-flex items-center gap-2"
+                className="btn-secondary text-sm inline-flex w-full items-center justify-center gap-2"
                 disabled={busy}
                 onClick={() => void handleLink("apple")}
               >
@@ -420,7 +417,7 @@ export function AccountCredentialPanel({
             {!hasEmailIdentity ? (
               <button
                 type="button"
-                className="btn-secondary text-sm inline-flex items-center gap-2"
+                className="btn-secondary text-sm inline-flex w-full items-center justify-center gap-2"
                 disabled={busy}
                 onClick={() => {
                   setError(null);
@@ -572,6 +569,34 @@ export function AccountCredentialPanel({
               {t("account.primaryEmailModalHint")}
             </p>
           </form>
+        </ModalShell>
+      ) : null}
+
+      {pendingConfirmEmail ? (
+        <ModalShell
+          title={t("account.emailConfirmSentTitle")}
+          onClose={() => setPendingConfirmEmail(null)}
+          closeAriaLabel={t("common.close")}
+          footer={
+            <button
+              type="button"
+              className="btn-primary text-sm w-full sm:w-auto"
+              onClick={() => setPendingConfirmEmail(null)}
+            >
+              {t("account.emailConfirmSentOk")}
+            </button>
+          }
+        >
+          <div className="space-y-3">
+            <p className="text-sm text-ink-700 leading-relaxed">
+              {t("account.emailConfirmSentBody", {
+                email: pendingConfirmEmail,
+              })}
+            </p>
+            <p className="text-xs text-ink-500 leading-snug">
+              {t("account.emailConfirmSentHint")}
+            </p>
+          </div>
         </ModalShell>
       ) : null}
     </>

@@ -19,16 +19,16 @@ const launcherBgPath = join(
   "android/app/src/main/res/values/ic_launcher_background.xml",
 );
 
-const BRAND_LAUNCHER_BG = "#3B5BDB";
+const BRAND_LAUNCHER_BG = "#0071E3";
 
 const colorsXml = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#42424A</color>
     <color name="colorPrimaryDark">#121216</color>
     <color name="colorAccent">#42424A</color>
-    <color name="brandGradientTop">#4C85FF</color>
-    <color name="brandGradientBottom">#322793</color>
-    <color name="splashBackground">#4C85FF</color>
+    <color name="brandGradientTop">#2997FF</color>
+    <color name="brandGradientBottom">#0058B0</color>
+    <color name="splashBackground">#2997FF</color>
 </resources>
 `;
 

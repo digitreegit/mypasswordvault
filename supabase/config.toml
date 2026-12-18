@@ -32,3 +32,7 @@ verify_jwt = true
 # App Store / Play purchase verification → user_entitlements (JWT).
 [functions.verify-store-purchase]
 verify_jwt = true
+
+# Merge two accounts the user owns (signed ticket from one, JWT from the other).
+[functions.account-merge]
+verify_jwt = true

@@ -11,7 +11,7 @@ const MENU_DIVIDER = "border-t border-ink-200";
 
 export function UserMenuDropdown({
   className = "",
-  triggerClassName = "ui-icon-btn ui-icon-btn--compact text-ink-600 shrink-0",
+  triggerClassName = "ui-icon-btn ui-icon-btn--compact ui-icon-btn--header text-ink-800 shrink-0",
 }: {
   className?: string;
   triggerClassName?: string;

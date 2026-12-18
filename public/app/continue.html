@@ -23,10 +23,10 @@
   h1 { font-size: 22px; margin: 20px 0 10px; }
   p { font-size: 15px; line-height: 1.55; color: #55555f; margin: 0 0 8px; }
   .btn {
-    display: block; margin-top: 24px; padding: 14px 18px; border-radius: 12px; background: #3b47d6;
+    display: block; margin-top: 24px; padding: 14px 18px; border-radius: 12px; background: #0071e3;
     color: #fff; font-weight: 600; font-size: 16px; text-decoration: none;
   }
-  .link { display: inline-block; margin-top: 16px; font-size: 14px; color: #3b47d6; text-decoration: none; }
+  .link { display: inline-block; margin-top: 16px; font-size: 14px; color: #0071e3; text-decoration: none; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -43,8 +43,11 @@
   var ko = /^ko\b/i.test(navigator.language || "");
   var T = ko ? {
     confirmedTitle: "이메일이 확인됐습니다",
-    confirmedMobile: "아래 버튼을 눌러 My Password Vault 앱으로 돌아가세요.",
-    confirmedDesktop: "가입하신 휴대폰의 My Password Vault 앱으로 돌아가 로그인하세요.",
+    confirmedMobile: "아래 버튼을 눌러 My Password Vault 앱으로 돌아가세요. 계정 화면에서 새 이메일을 확인할 수 있습니다.",
+    confirmedDesktop: "가입하신 휴대폰의 My Password Vault 앱으로 돌아가세요. 웹 Welcome back 화면에서 다시 로그인할 필요 없습니다.",
+    emailChangeTitle: "새 이메일이 확인됐습니다",
+    emailChangeMobile: "아래 버튼을 눌러 앱으로 돌아가세요. 대표 이메일이 바로 반영됩니다.",
+    emailChangeDesktop: "휴대폰 앱으로 돌아가 계정 화면을 열어 주세요. 웹에서 다시 로그인하지 마세요.",
     recoveryTitle: "비밀번호 재설정",
     recoveryMobile: "아래 버튼을 눌러 앱에서 새 비밀번호를 설정하세요.",
     recoveryDesktop: "재설정을 요청한 휴대폰에서 이 메일의 링크를 다시 열어 주세요. 새 비밀번호는 그 앱에서 설정합니다.",
@@ -54,8 +57,11 @@
     web: "웹에서 열기"
   } : {
     confirmedTitle: "Your email is confirmed",
-    confirmedMobile: "Tap the button below to return to the My Password Vault app.",
-    confirmedDesktop: "Go back to the My Password Vault app on the phone you signed up with and sign in.",
+    confirmedMobile: "Tap the button below to return to the My Password Vault app. Check Account for your updated email.",
+    confirmedDesktop: "Go back to the My Password Vault app on your phone. You don’t need to sign in again on this web Welcome back page.",
+    emailChangeTitle: "Your new email is confirmed",
+    emailChangeMobile: "Tap below to return to the app. Your primary email updates there right away.",
+    emailChangeDesktop: "Return to the app on your phone and open Account. Don’t sign in again on this web page.",
     recoveryTitle: "Reset your password",
     recoveryMobile: "Tap the button below to set a new password in the app.",
     recoveryDesktop: "Open the link in this email on the phone where you requested the reset. You'll set the new password in the app there.",
@@ -68,12 +74,13 @@
 
   var search = new URLSearchParams(location.search);
   var hash = new URLSearchParams(location.hash.replace(/^#/, ""));
-  var code = search.get("code");
-  var type = search.get("type") || "";
+  var code = search.get("code") || hash.get("code");
+  var type = search.get("type") || hash.get("type") || "";
   var failed = Boolean(search.get("error") || hash.get("error")) || !code;
   var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var recovery = type === "recovery";
+  var emailChange = type === "email_change";
 
   var $ = function (id) { return document.getElementById(id); };
   if (failed) {
@@ -82,9 +89,18 @@
     return;
   }
 
-  $("title").textContent = recovery ? T.recoveryTitle : T.confirmedTitle;
+  if (emailChange) {
+    $("title").textContent = T.emailChangeTitle;
+  } else {
+    $("title").textContent = recovery ? T.recoveryTitle : T.confirmedTitle;
+  }
+
   if (!mobile) {
-    $("body").textContent = recovery ? T.recoveryDesktop : T.confirmedDesktop;
+    $("body").textContent = emailChange
+      ? T.emailChangeDesktop
+      : recovery
+        ? T.recoveryDesktop
+        : T.confirmedDesktop;
     if (!recovery) {
       $("web").textContent = T.web;
       $("web").hidden = false;
@@ -92,8 +108,13 @@
     return;
   }
 
-  $("body").textContent = recovery ? T.recoveryMobile : T.confirmedMobile;
+  $("body").textContent = emailChange
+    ? T.emailChangeMobile
+    : recovery
+      ? T.recoveryMobile
+      : T.confirmedMobile;
   var appUrl = "com.skyface.mypasswordvault://auth/callback?code=" + encodeURIComponent(code);
+  if (type) appUrl += "&type=" + encodeURIComponent(type);
   var open = $("open");
   open.href = appUrl;
   open.textContent = T.open;

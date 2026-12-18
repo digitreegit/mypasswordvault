@@ -51,7 +51,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "auth.google": "Google로 계속하기",
   "auth.apple": "Apple로 계속하기",
   "auth.appleShareEmailTip":
-    "Apple이 물을 때 “이메일 공유”를 고르세요. 나중에 설정에서 평소 쓰는 이메일을 연결할 수 있습니다. “이메일 가리기”는 임의의 별도 주소로 계정이 만들어집니다.",
+    "Apple이 물으면 “이메일 공유”를 고르세요. 처음부터 실제 이메일로 가입되어 웹과 Android에서도 같은 계정을 씁니다.",
   "auth.lastUsed": "최근 사용",
   "auth.or": "또는",
   "auth.email": "이메일",
@@ -512,9 +512,15 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.profileTitle": "프로필",
   "account.saveEmail": "이메일 저장",
   "account.emailUpdated":
-    "제공자에 따라 새 이메일 확인 메일이 올 수 있습니다.",
+    "받은편지함에서 확인 링크를 누른 뒤 이 앱으로 돌아오세요.",
+  "account.emailConfirmSentTitle": "확인 메일을 보냈습니다",
+  "account.emailConfirmSentBody":
+    "{{email}} 으로 확인 링크를 보냈습니다. 받은편지함에서 “Confirm new email”을 누른 뒤 이 앱으로 돌아오세요.",
+  "account.emailConfirmSentHint":
+    "확인이 끝나면 계정 화면을 다시 열면 대표 이메일이 바뀌어 있습니다. 웹의 Welcome back 화면에서 로그인하려 하지 마세요.",
+  "account.emailConfirmSentOk": "확인",
   "account.emailChangeHint":
-    "이메일 변경은 받은 편지함에서 확인해야 적용될 수 있습니다.",
+    "이메일 변경은 받은편지함의 확인 링크를 눌러야 적용됩니다.",
   "account.passwordTitle": "비밀번호 변경",
   "account.newPassword": "새 비밀번호",
   "account.savePassword": "비밀번호 업데이트",
@@ -528,7 +534,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.primaryEmailHint":
     "화면 표시, 이메일 로그인, 비밀번호 재설정에 쓰입니다. 어떤 이메일이든 가능합니다.",
   "account.primaryEmailModalHint":
-    "필요하면 확인 메일을 보냅니다. 이 이메일로 된 빈 계정이 있으면 이 금고로 합칩니다.",
+    "새 주소로 확인 메일을 보냅니다. 링크를 누른 뒤 이 앱으로 돌아오세요. 웹에서 다시 로그인하지 마세요. 이 이메일로 된 빈 계정이 있으면 이 금고로 합칩니다.",
   "account.emailPasswordOptional": "비밀번호 설정 (선택)",
   "account.linkedMethods": "로그인 방법",
   "account.linkedMethodsHint":
@@ -542,10 +548,39 @@ export const MESSAGES_KR: Record<string, string> = {
   "account.unlinked": "{{provider}} 연결을 해제했습니다.",
   "account.linkStarted": "{{provider}} 창에서 연결을 완료하세요.",
   "account.emailClaimed":
-    "이메일을 연결했습니다. 이제 이 주소로 이 금고를 열 수 있습니다.",
+    "받은편지함에서 확인 링크를 눌러 주세요. 확인 후 이 주소로 이 금고를 열 수 있습니다.",
   "account.emailHasVault":
-    "그 이메일은 이미 다른 금고에 쓰이고 있습니다. 그 계정으로 따로 로그인하거나 다른 이메일을 쓰세요.",
+    "그 이메일에는 이미 별도 금고가 있습니다. Google 계정이라면 'Google 연결'로 두 금고를 합칠 수 있습니다.",
   "account.lastUsedMethod": "이 기기에서 최근 사용: {{method}}",
+
+  "merge.conflictTitle": "이 {{provider}} 계정은 이미 별도 계정이 있어요",
+  "merge.conflictBody":
+    "예전에 이 {{provider}} 계정으로 따로 가입한 적이 있습니다. {{provider}}로 한 번 더 로그인해 본인임을 확인하면 두 계정을 하나로 합칩니다. 한쪽이 비어 있으면 자동으로 합치고, 양쪽 모두 금고가 있으면 남길 금고를 고르게 됩니다.",
+  "merge.conflictConfirm": "{{provider}}로 계속",
+  "merge.checking": "두 계정을 확인하는 중…",
+  "merge.merging": "계정을 합치는 중…",
+  "merge.chooseTitle": "두 계정 모두 금고가 있어요",
+  "merge.chooseBody":
+    "남길 금고를 고르세요. 합친 뒤에는 연결된 모든 로그인 방법이 이 금고를 엽니다.",
+  "merge.chooseWarning":
+    "고르지 않은 금고는 영구 삭제됩니다. 무료든 PRO든, 항목 수와 상관없이 합칠 수 있어요. 둘 중 한 계정이라도 PRO면 합친 계정에 PRO가 유지됩니다.",
+  "merge.pickFirst": "위에서 남길 금고를 고르세요",
+  "merge.optionSource": "현재 계정",
+  "merge.optionTarget": "{{provider}} 계정",
+  "merge.proBadge": "PRO",
+  "merge.keepConfirm": "이 금고를 남기고 합치기",
+  "merge.cancel": "취소하고 로그아웃",
+  "merge.doneTitle": "계정을 합쳤습니다",
+  "merge.doneBody": "이제 연결된 모든 로그인 방법이 이 금고를 엽니다.",
+  "merge.doneEmail": "대표 이메일: {{email}}",
+  "merge.continue": "계속",
+  "merge.errTitle": "계정을 합치지 못했어요",
+  "merge.errExpired":
+    "확인 시간이 지났습니다. 다시 로그인한 뒤 설정 → 계정에서 'Google 연결'을 다시 시도하세요.",
+  "merge.errSameUser":
+    "같은 계정으로 로그인되었습니다. 다시 로그인해 다른 계정을 고르세요.",
+  "merge.errGeneric": "문제가 생겼습니다. 다시 로그인한 뒤 한 번 더 시도하세요.",
+  "merge.signOutRetry": "로그아웃",
 
   "settings.licenseTitle": "요금제·항목 제한",
   "settings.licenseFree":

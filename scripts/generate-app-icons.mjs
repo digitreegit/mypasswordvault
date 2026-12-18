@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Generate iOS + Android icons and splash assets.
- * - Foreground: resources/appicon.png (white shield, black keyed to alpha)
- * - Splash mark: resources/splash-mark.png (lavender shield, black keyed to alpha)
- * - Background: linear gradient #4C85FF → #322793
+ * - Foreground + splash mark: resources/appicon.png (white shield, black keyed to alpha)
+ * - Background: linear gradient #2997FF → #0058B0 (brand accent 500 → 700)
+ * - iOS master (resources/app-icon-1024.png) is rendered from the same mark + gradient
  *
  * Run: npm run app:icons
  */
@@ -15,10 +15,9 @@ import { PNG } from "pngjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const iosIconPath = join(root, "resources/app-icon-1024.png");
 const appIconPath = join(root, "resources/appicon.png");
-const splashMarkPath = join(root, "resources/splash-mark.png");
 
-const GRAD_TOP = { r: 0x4c, g: 0x85, b: 0xff };
-const GRAD_BOTTOM = { r: 0x32, g: 0x27, b: 0x93 };
+const GRAD_TOP = { r: 0x29, g: 0x97, b: 0xff };
+const GRAD_BOTTOM = { r: 0x00, g: 0x58, b: 0xb0 };
 
 const ANDROID_LAUNCHER = {
   "mipmap-mdpi": 48,
@@ -50,23 +49,22 @@ function loadPng(path) {
   return PNG.sync.read(readFileSync(path));
 }
 
-function keyedFromDarkBackground(src, threshold = 40) {
+/** Treat the black background as transparent; anti-aliased edges keep partial alpha. */
+function keyedFromDarkBackground(src) {
   const png = new PNG({ width: src.width, height: src.height });
   for (let i = 0; i < src.data.length; i += 4) {
     const r = src.data[i];
     const g = src.data[i + 1];
     const b = src.data[i + 2];
-    if (r <= threshold && g <= threshold && b <= threshold) {
-      png.data[i] = 0;
-      png.data[i + 1] = 0;
-      png.data[i + 2] = 0;
+    const a = Math.max(r, g, b);
+    if (a === 0) {
       png.data[i + 3] = 0;
-    } else {
-      png.data[i] = r;
-      png.data[i + 1] = g;
-      png.data[i + 2] = b;
-      png.data[i + 3] = 255;
+      continue;
     }
+    png.data[i] = Math.round((r * 255) / a);
+    png.data[i + 1] = Math.round((g * 255) / a);
+    png.data[i + 2] = Math.round((b * 255) / a);
+    png.data[i + 3] = a;
   }
   return png;
 }
@@ -197,19 +195,15 @@ function removeLegacySplashPngs() {
 }
 
 const appIconRaw = loadPng(appIconPath);
-const splashMarkRaw = loadPng(splashMarkPath);
 const appIconFg = keyedFromDarkBackground(appIconRaw);
-const splashMarkFg = keyedFromDarkBackground(splashMarkRaw);
+const splashMarkFg = appIconFg;
 
-if (existsSync(iosIconPath)) {
-  const iosMaster = loadPng(iosIconPath);
-  writePng(
-    join(root, "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"),
-    iosMaster.width === 1024 && iosMaster.height === 1024
-      ? iosMaster
-      : resizeRgba(iosMaster, 1024),
-  );
-}
+const iosMaster = compositeCentered(fillLinearGradient(1024), appIconFg, 1);
+writePng(iosIconPath, iosMaster);
+writePng(
+  join(root, "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"),
+  iosMaster,
+);
 
 for (const [folder, size] of Object.entries(ANDROID_LAUNCHER)) {
   const gradient = fillLinearGradient(size);

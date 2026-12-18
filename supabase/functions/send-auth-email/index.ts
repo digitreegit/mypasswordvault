@@ -43,14 +43,39 @@ function buildVerifyLink(
 
 /**
  * Emails opened on a computer can't follow the app's custom scheme and leave a blank tab.
- * Route app redirects through a web page that hands the code back to the app on phones.
+ * Route app / SITE_URL redirects through a web page that hands the code back to the app
+ * on phones. Without this, email-change links dump users on the SPA "Welcome back" screen.
  * The page must stay under GOTRUE_URI_ALLOW_LIST (`https://mypasswordvault.app/app/**`).
  */
 function webSafeRedirect(redirectTo: string, actionType: string): string {
-  if (/^https?:\/\//i.test(redirectTo)) return redirectTo;
-  const u = new URL(APP_CONTINUE_URL);
-  u.searchParams.set("type", actionType);
-  return u.toString();
+  const continueUrl = () => {
+    const u = new URL(APP_CONTINUE_URL);
+    u.searchParams.set("type", actionType);
+    return u.toString();
+  };
+  if (!redirectTo) return continueUrl();
+  if (!/^https?:\/\//i.test(redirectTo)) return continueUrl();
+  try {
+    const u = new URL(redirectTo);
+    const host = u.hostname.toLowerCase();
+    const path = u.pathname.replace(/\/+$/, "") || "/";
+    const isAppSite =
+      host === "mypasswordvault.app" ||
+      host === "www.mypasswordvault.app" ||
+      host === "auth.mypasswordvault.app";
+    const isBareApp =
+      path === "/app" ||
+      path === "/" ||
+      path === "/app/index.html";
+    // Keep an explicit /app/continue target; rewrite everything else on the app hosts.
+    if (isAppSite && !path.startsWith("/app/continue")) {
+      return continueUrl();
+    }
+    if (isBareApp) return continueUrl();
+  } catch {
+    return continueUrl();
+  }
+  return redirectTo;
 }
 
 const APP_CONTINUE_URL = "https://mypasswordvault.app/app/continue";

@@ -185,34 +185,13 @@ Deno.serve(async (req) => {
     return json({ error: result.error }, 500);
   }
 
-  if (provider === "email") {
-    const patch: { email: string; email_confirm: boolean; password?: string } = {
-      email,
-      email_confirm: true,
-    };
-    if (password.length >= 6) patch.password = password;
-    const { error: updErr } = await admin.auth.admin.updateUserById(
-      callerId,
-      patch,
-    );
-    if (updErr) {
-      console.error("claim-auth-identity: attach email", updErr);
-      return json(
-        {
-          error: "attach_email_failed",
-          message: updErr.message,
-          deletedUserId: emptyUserId,
-        },
-        500,
-      );
-    }
-  }
-
+  // Email is not attached here: the caller retries updateUser({ email }) so the
+  // new address still has to be confirmed from its inbox.
   return json({
     ok: true,
     deletedUserId: emptyUserId,
     provider,
     retryLink: provider !== "email",
-    emailAttached: provider === "email",
+    retryEmailUpdate: provider === "email",
   });
 });

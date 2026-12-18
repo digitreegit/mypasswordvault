@@ -1257,7 +1257,7 @@ export function VaultScreen() {
           <div className="overflow-hidden">
             <div
               role="status"
-              className={`vault-entry-limit-banner pt-[env(safe-area-inset-top,0px)] transition-transform duration-300 ease-out ${
+              className={`vault-entry-limit-banner vault-header-banner transition-transform duration-300 ease-out ${
                 entryLimitBannerEntered ? "translate-y-0" : "-translate-y-full"
               }`}
             >
@@ -1298,7 +1298,7 @@ export function VaultScreen() {
           <div
             role="region"
             aria-label={t("vault.devicePasskeyTitle", { method: passkeyMethodName(t) })}
-            className="border-b border-teal-200 bg-teal-50 pt-[env(safe-area-inset-top,0px)]"
+            className="vault-header-banner border-b border-teal-200 bg-teal-50"
           >
             <div
               className={`${VAULT_PAGE} flex flex-col gap-3 py-1.5 sm:flex-row sm:items-center sm:justify-between`}
@@ -1361,12 +1361,20 @@ export function VaultScreen() {
           <div
             role="region"
             aria-label={t("vault.securityUpsellTitle")}
-            className="border-b border-teal-200 bg-teal-50 pt-[env(safe-area-inset-top,0px)]"
+            className="vault-header-banner border-b border-teal-200 bg-teal-50"
           >
             <div
-              className={`${VAULT_PAGE} flex flex-col gap-3 py-1.5 sm:flex-row sm:items-center sm:justify-between`}
+              className={`${VAULT_PAGE} relative flex flex-col gap-3 pt-5 pb-3 sm:flex-row sm:items-center sm:justify-between sm:py-1.5`}
             >
-              <div className="min-w-0 flex-1 space-y-0.5">
+              <button
+                type="button"
+                className="absolute right-1.5 top-3.5 inline-flex items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:hidden"
+                onClick={dismissSecurityUpsell}
+                aria-label={t("vault.entryLimitBannerDismiss")}
+              >
+                <XMarkIcon className="h-4 w-4" aria-hidden />
+              </button>
+              <div className="min-w-0 flex-1 space-y-0.5 pr-7 sm:pr-0">
                 <p className="text-sm font-semibold text-teal-950">
                   {t("vault.securityUpsellTitle")}
                 </p>
@@ -1374,11 +1382,11 @@ export function VaultScreen() {
                   {t("vault.securityUpsellBody")}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex flex-col items-stretch gap-2 shrink-0 sm:flex-row sm:flex-wrap sm:items-center">
                 {!hasPasskey && isPasskeySupported ? (
                   <a
                     href="#/settings/security"
-                    className="inline-flex items-center justify-center rounded-md bg-teal-600 px-3 py-2 text-xs font-medium text-white hover:bg-teal-700"
+                    className="inline-flex w-full items-center justify-center rounded-md bg-teal-600 px-3 py-2 text-xs font-medium text-white hover:bg-teal-700 sm:w-auto"
                   >
                     {t("vault.securityUpsellPasskey")}
                   </a>
@@ -1386,21 +1394,21 @@ export function VaultScreen() {
                 {!backupTotpEnabled ? (
                   <a
                     href="#/settings/security"
-                    className="inline-flex items-center justify-center rounded-md border border-teal-300 bg-white px-3 py-2 text-xs font-medium text-teal-900 hover:bg-teal-100"
+                    className="inline-flex w-full items-center justify-center rounded-md border border-teal-300 bg-white px-3 py-2 text-xs font-medium text-teal-900 hover:bg-teal-100 sm:w-auto"
                   >
                     {t("vault.securityUpsellTotp")}
                   </a>
                 ) : null}
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-teal-700 hover:bg-teal-100"
+                  className="inline-flex items-center justify-center self-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-teal-700 hover:bg-teal-100 sm:self-auto sm:py-2"
                   onClick={dismissSecurityUpsell}
                 >
                   {t("vault.securityUpsellDismiss")}
                 </button>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100"
+                  className="hidden items-center justify-center rounded-md p-1.5 text-teal-700 hover:bg-teal-100 sm:inline-flex"
                   onClick={dismissSecurityUpsell}
                   aria-label={t("vault.entryLimitBannerDismiss")}
                 >
@@ -1482,6 +1490,7 @@ export function VaultScreen() {
           </div>
           <div className="md:hidden flex w-full min-w-0 flex-col gap-1.5 mb-1.5">
             <div className="flex w-full min-w-0 items-center justify-end gap-2 mb-2">
+              <SyncStatusText className="mr-1.5" />
               <VaultMobileSortMenu
                 sortKey={sortKey}
                 sortDir={sortDir}
@@ -1525,7 +1534,6 @@ export function VaultScreen() {
                 <span>{` (${categorySummaryParts.join(", ")})`}</span>
               )}
             </p>
-            <SyncStatusText className="block" />
           </div>
           <div className="hidden md:flex w-full items-center gap-2 ml-auto w-auto justify-end">
             <SyncStatusText className="mr-2 whitespace-nowrap" />
@@ -1581,7 +1589,7 @@ export function VaultScreen() {
               <div className="flex flex-col gap-2 items-stretch max-w-xs mx-auto">
                 <button
                   type="button"
-                  className="btn-primary btn-sm w-full justify-center disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center rounded-md border border-accent-600 bg-accent-600 px-3 py-2 text-xs font-medium text-white hover:bg-accent-700 disabled:opacity-60"
                   onClick={() => void addEntry()}
                   disabled={atEntryLimit && !licensed && !isAdmin}
                 >
@@ -1603,8 +1611,6 @@ export function VaultScreen() {
                   categories={categories}
                   onOpen={() => setMobileDetailId(e.id)}
                   onDelete={() => void handleRemoveEntry(e.id)}
-                  onCopy={copyText}
-                  copiedKey={copiedKey}
                   t={t}
                 />
               </li>
@@ -1971,16 +1977,12 @@ function MobileSwipeEntryRow({
   categories,
   onOpen,
   onDelete,
-  onCopy,
-  copiedKey,
   t,
 }: {
   entry: DecryptedEntry;
   categories: VaultCategory[];
   onOpen: () => void;
   onDelete: () => void;
-  onCopy: (text: string, key: string) => void;
-  copiedKey: string | null;
   t: TFn;
 }) {
   const catLabel = entry.categoryId
@@ -2069,30 +2071,6 @@ function MobileSwipeEntryRow({
               <span className="text-base font-medium text-ink-900 truncate">
                 {siteLabel}
               </span>
-            </button>
-            <button
-              type="button"
-              className="shrink-0 p-2 rounded-md text-ink-400 hover:text-accent-600 touch-manipulation"
-              onClick={(e) => {
-                e.stopPropagation();
-                onCopy(entry.username, `un:${entry.id}`);
-              }}
-              title={t("vault.ttCopyUser")}
-              aria-label={t("vault.ttCopyUser")}
-            >
-              {copiedKey === `un:${entry.id}` ? <Check /> : <Copy />}
-            </button>
-            <button
-              type="button"
-              className="shrink-0 p-2 rounded-md text-ink-400 hover:text-accent-600 touch-manipulation"
-              onClick={(e) => {
-                e.stopPropagation();
-                onCopy(entry.password, `pw:${entry.id}`);
-              }}
-              title={t("vault.ttCopyPass")}
-              aria-label={t("vault.ttCopyPass")}
-            >
-              {copiedKey === `pw:${entry.id}` ? <Check /> : <Copy />}
             </button>
             <button
               type="button"

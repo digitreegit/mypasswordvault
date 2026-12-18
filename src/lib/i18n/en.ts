@@ -49,7 +49,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "auth.google": "Continue with Google",
   "auth.apple": "Continue with Apple",
   "auth.appleShareEmailTip":
-    "When Apple asks, choose “Share My Email” so you can later link a normal email in Settings. “Hide My Email” creates a separate random address.",
+    "When Apple asks, choose “Share My Email” to sign up with your real email from the start, so the same account works on the web and Android.",
   "auth.lastUsed": "LAST USED",
   "auth.or": "or",
   "auth.email": "Email",
@@ -519,9 +519,15 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.profileTitle": "Profile",
   "account.saveEmail": "Save email",
   "account.emailUpdated":
-    "If your provider requires it, check your inbox to confirm the new email address.",
+    "Check your inbox and tap the confirmation link. Then return to this app.",
+  "account.emailConfirmSentTitle": "Confirmation email sent",
+  "account.emailConfirmSentBody":
+    "We sent a confirmation link to {{email}}. Open that inbox, tap Confirm new email, then return to this app.",
+  "account.emailConfirmSentHint":
+    "After you confirm, pull to refresh or reopen Account – the primary email updates there. Don’t stay on the web Welcome back page.",
+  "account.emailConfirmSentOk": "Got it",
   "account.emailChangeHint":
-    "Changing your email may require confirmation from your inbox before it takes effect.",
+    "Changing your email requires a confirmation link from your inbox before it takes effect.",
   "account.passwordTitle": "Change password",
   "account.newPassword": "New password",
   "account.savePassword": "Update password",
@@ -538,7 +544,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.primaryEmailHint":
     "Used for display, email sign-in, and password reset. Any email address works.",
   "account.primaryEmailModalHint":
-    "We’ll send a confirmation link if needed. If this email already has an empty account, we’ll merge it into this vault.",
+    "We’ll send a confirmation link to the new address. Tap it, then return to this app – don’t sign in again on the web. If that address already has an empty account, it’s merged into this vault.",
   "account.emailPasswordOptional": "Set a password (optional)",
   "account.linkedMethods": "Sign-in methods",
   "account.linkedMethodsHint":
@@ -552,10 +558,39 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.unlinked": "{{provider}} unlinked.",
   "account.linkStarted": "Continue in the {{provider}} window to finish linking.",
   "account.emailClaimed":
-    "Email linked. You can now use this address with this vault.",
+    "Check that inbox and tap the confirmation link. After that, this address opens this vault.",
   "account.emailHasVault":
-    "That email already belongs to another vault with data. Sign in with it separately, or choose a different email.",
+    "That email already has its own vault. If it’s your Google account, use Link Google to merge the two vaults.",
   "account.lastUsedMethod": "Last used here: {{method}}",
+
+  "merge.conflictTitle": "This {{provider}} account already has its own account",
+  "merge.conflictBody":
+    "You signed up separately with this {{provider}} account before. Sign in with {{provider}} once more to confirm it’s yours, and we’ll merge the two accounts. If one is empty, it’s merged automatically. If both have a vault, you choose which one to keep.",
+  "merge.conflictConfirm": "Continue with {{provider}}",
+  "merge.checking": "Checking both accounts…",
+  "merge.merging": "Merging accounts…",
+  "merge.chooseTitle": "Both accounts have a vault",
+  "merge.chooseBody":
+    "Choose the vault to keep. After merging, every linked sign-in opens the vault you keep.",
+  "merge.chooseWarning":
+    "The vault you don’t choose is permanently deleted. Any account can merge – free or PRO, any number of items. If either account has PRO, the merged account keeps it.",
+  "merge.pickFirst": "Choose a vault above",
+  "merge.optionSource": "Current account",
+  "merge.optionTarget": "{{provider}} account",
+  "merge.proBadge": "PRO",
+  "merge.keepConfirm": "Keep this vault and merge",
+  "merge.cancel": "Cancel and sign out",
+  "merge.doneTitle": "Accounts merged",
+  "merge.doneBody": "All your linked sign-ins now open this vault.",
+  "merge.doneEmail": "Primary email: {{email}}",
+  "merge.continue": "Continue",
+  "merge.errTitle": "Couldn’t merge accounts",
+  "merge.errExpired":
+    "The confirmation expired. Sign in again and try Link Google from Settings → Account.",
+  "merge.errSameUser":
+    "That sign-in opened the same account. Sign in again and pick a different account.",
+  "merge.errGeneric": "Something went wrong. Sign in again and try once more.",
+  "merge.signOutRetry": "Sign out",
 
   "settings.licenseTitle": "Plan & entry limit",
   "settings.licenseFree":

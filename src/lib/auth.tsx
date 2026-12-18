@@ -41,6 +41,7 @@ import {
   requestAccountDeletion,
 } from "./accountDeletion";
 import { stripAuthParamsFromUrl } from "./supabaseAuthRedirect";
+import { markPendingLink } from "./accountMerge";
 import { finalizeSignIn } from "./signInRecord";
 import { recordSignupPlatform } from "./recordSignupPlatform";
 import { getUserSignInMethod, userSupportsEmailPassword } from "./signInMethod";
@@ -229,7 +230,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!supabase) throw new Error("Supabase not configured");
     const trimmed = email.trim();
     if (!trimmed) throw new Error("Email required");
-    const { error } = await supabase.auth.updateUser({ email: trimmed });
+    const { error } = await supabase.auth.updateUser(
+      { email: trimmed },
+      { emailRedirectTo: getOAuthRedirectUrl() },
+    );
     if (error) throw error;
   }, []);
 
@@ -250,10 +254,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const trimmed = email.trim().toLowerCase();
       if (!trimmed || !trimmed.includes("@")) throw new Error("Email required");
 
-      const { error } = await supabase.auth.updateUser({
-        email: trimmed,
-        ...(password && password.length >= 6 ? { password } : {}),
-      });
+      const emailRedirectTo = getOAuthRedirectUrl();
+      const { error } = await supabase.auth.updateUser(
+        {
+          email: trimmed,
+          ...(password && password.length >= 6 ? { password } : {}),
+        },
+        { emailRedirectTo },
+      );
       if (!error) {
         await refreshUser();
         return "updated";
@@ -276,14 +284,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           },
         },
       );
-      if (claimErr) throw claimErr;
-      const payload = data as { error?: string; message?: string } | null;
+      let payload = data as { error?: string; message?: string } | null;
+      if (claimErr) {
+        const ctx = (claimErr as { context?: Response }).context;
+        payload =
+          ctx && typeof ctx.json === "function"
+            ? ((await ctx.json().catch(() => null)) as typeof payload)
+            : null;
+        if (!payload?.error) throw claimErr;
+      }
       if (payload?.error === "other_account_has_data") {
-        throw new Error(payload.message ?? "other_account_has_data");
+        throw new Error("other_account_has_data");
       }
       if (payload?.error && payload.error !== "ok") {
         throw new Error(payload.message ?? payload.error);
       }
+      const { error: retryErr } = await supabase.auth.updateUser(
+        {
+          email: trimmed,
+          ...(password && password.length >= 6 ? { password } : {}),
+        },
+        { emailRedirectTo },
+      );
+      if (retryErr) throw retryErr;
       await refreshUser();
       return "claimed";
     },
@@ -298,6 +321,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Web Apple OAuth is not offered for sign-in; keep linking consistent.
         throw new Error("Sign in with Apple is only available on iOS");
       }
+      markPendingLink(provider);
 
       if (isNativeApp()) {
         const { data, error } = await supabase.auth.linkIdentity({

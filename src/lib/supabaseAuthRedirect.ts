@@ -4,6 +4,7 @@ import {
   urlIndicatesPasswordRecovery,
 } from "./passwordRecoveryPending";
 import { takeSignInAttempt } from "./authLastUsed";
+import { captureLinkConflictFromUrl, clearPendingLink } from "./accountMerge";
 import { getSupabase, isSupabaseConfigured } from "./supabaseClient";
 import { finalizeSignIn } from "./signInRecord";
 
@@ -75,7 +76,10 @@ export async function completeOAuthFromUrl(url?: string): Promise<boolean> {
   } else {
     code = parseOAuthCodeFromLocation();
   }
-  if (!code) return false;
+  if (!code) {
+    captureLinkConflictFromUrl(url);
+    return false;
+  }
 
   try {
     const supabase = getSupabase();
@@ -87,6 +91,7 @@ export async function completeOAuthFromUrl(url?: string): Promise<boolean> {
       return false;
     }
 
+    clearPendingLink();
     const session = await sessionAfterAuth(data.session);
     if (session) {
       const method = takeSignInAttempt() ?? "google";

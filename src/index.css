@@ -287,6 +287,15 @@ html.native-app .native-screen:has(> .native-screen__header) {
   padding-top: 0;
 }
 
+/* Banners stacked above the vault top bar; on native the fixed header already pads the inset. */
+.vault-header-banner {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+html.native-app .vault-header-banner {
+  padding-top: 0;
+}
+
 html.native-app .native-screen__scroll {
   flex: 1 1 auto;
   min-height: 0;
@@ -869,7 +878,7 @@ html.native-app .native-onboard__body {
 html.native-app .native-onboard__title {
   font-size: var(--type-headline, 1.75rem);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: #121216;
 }
@@ -2346,7 +2355,17 @@ html.native-app .settings-native-chrome .settings-mobile-tablist-wrap {
   }
 
   .ui-icon-btn:hover:not(:disabled):not([aria-disabled="true"]) {
-    color: #5b5bd6;
+    color: #42424a;
+  }
+
+  /* Header trailing icons (user menu, language): match toolbar ink, not accent blue. */
+  .ui-icon-btn--header {
+    color: #42424a;
+  }
+
+  .ui-icon-btn--header:hover:not(:disabled):not([aria-disabled="true"]),
+  .ui-icon-btn--header:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+    color: #121216;
   }
 
   .ui-icon-btn:disabled,

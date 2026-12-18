@@ -25,6 +25,12 @@ import { nativeScreenRootClass } from "./lib/nativeLayout";
 import { isNativeApp } from "./lib/platform";
 import { KeyboardAccessoryBar } from "./components/KeyboardAccessoryBar";
 import { CloudSyncNotifier } from "./components/CloudSyncNotifier";
+import {
+  AccountMergeDoneNotice,
+  AccountMergeScreen,
+  LinkConflictDialog,
+  useAccountMergeState,
+} from "./components/AccountMergeFlow";
 
 function parseHashPath(): string {
   if (typeof window === "undefined") return "";
@@ -118,6 +124,7 @@ function AuthenticatedApp() {
   const { configured, loading, session, passwordRecoveryPending } = useAuth();
   const [bootLocale] = useState(() => detectBrowserLocale());
   const hashPath = useHashPath();
+  const merge = useAccountMergeState();
   const checkoutSuccessReturn = parseCheckoutReturn() === "success";
 
   if (isCheckoutPopupReturn()) {
@@ -151,6 +158,10 @@ function AuthenticatedApp() {
     return <AuthEntry skipLaunchGate={passwordRecoveryPending} />;
   }
 
+  if (merge.pending && merge.pending.sourceUserId !== session.user.id) {
+    return <AccountMergeScreen pending={merge.pending} />;
+  }
+
   const passkeyDisplayName =
     (typeof session.user.user_metadata?.full_name === "string"
       ? session.user.user_metadata.full_name
@@ -169,6 +180,10 @@ function AuthenticatedApp() {
       <HtmlLang />
       <CloudSyncNotifier accountUserId={session.user.id} />
       <AuthenticatedVaultRoutes hashPath={hashPath} />
+      {merge.conflict && !merge.pending ? (
+        <LinkConflictDialog provider={merge.conflict.provider} />
+      ) : null}
+      <AccountMergeDoneNotice />
     </VaultProvider>
   );
 }
