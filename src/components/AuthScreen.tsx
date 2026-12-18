@@ -789,7 +789,7 @@ function PasswordField({
         <input
           id={id}
           type={show ? "text" : "password"}
-          className={`input pr-12 ${show ? "[font-feature-settings:'zero'] tracking-wide" : ""}`}
+          className={`input pr-12 ${show ? "font-mono [font-feature-settings:'zero']" : ""}`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}

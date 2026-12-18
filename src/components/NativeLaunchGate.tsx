@@ -8,10 +8,12 @@ import {
   detectBrowserLocale,
   localeToHtmlLang,
   normalizeLocale,
+  persistStoredLocale,
   readStoredLocale,
   type Locale,
 } from "../lib/i18n/locale";
-import { subscribeLocaleChanged } from "../lib/appLocale";
+import { notifyLocaleChanged, subscribeLocaleChanged } from "../lib/appLocale";
+import { LanguageMenu } from "./LanguageMenu";
 import { nativeScreenRootClass } from "../lib/nativeLayout";
 import { isNativeApp } from "../lib/platform";
 import { BrandSplashSymbol } from "./BrandSplashSymbol";
@@ -121,10 +123,17 @@ function OnboardingDot({
 function NativeGettingStartedScreen({
   onContinue,
   t,
+  locale,
 }: {
   onContinue: () => void;
   t: (key: string) => string;
+  locale: Locale;
 }) {
+  const changeLocale = useCallback((next: Locale) => {
+    persistStoredLocale(next);
+    notifyLocaleChanged(next);
+  }, []);
+
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [activePage, setActivePage] = useState(0);
   const isLastPage = activePage === ONBOARDING_PAGE_COUNT - 1;
@@ -174,7 +183,15 @@ function NativeGettingStartedScreen({
         "native-launch native-launch--intro bg-white text-ink-900 font-sans",
       )}
     >
-      <div className="native-onboard flex flex-1 flex-col min-h-0">
+      <div className="native-onboard relative flex flex-1 flex-col min-h-0">
+        <div className="native-onboard__lang absolute right-4 z-10">
+          <LanguageMenu
+            value={locale}
+            onChange={changeLocale}
+            ariaLabel={t("settings.language")}
+            appearance="compact"
+          />
+        </div>
         <div
           ref={scrollerRef}
           className="native-onboard__scroller flex flex-1 min-h-0 min-w-0 overflow-x-auto overflow-y-hidden snap-x snap-mandatory"
@@ -321,6 +338,7 @@ export function NativeLaunchGate({
 
   return (
     <NativeGettingStartedScreen
+      locale={locale}
       onContinue={() => {
         markOnboardingSeen();
         setPhase("done");

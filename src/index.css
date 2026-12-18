@@ -875,9 +875,19 @@ html.native-app .mobile-swipe-row--revealed .mobile-swipe-row__content {
   border-bottom-left-radius: calc(var(--mobile-swipe-radius) - 1px);
 }
 
+html.native-app .native-onboard__lang {
+  top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+
+html.native-app .native-onboard__lang .input {
+  background-color: rgb(255 255 255 / 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 html.native-app .native-onboard__art-band {
   width: 100%;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.25rem);
   padding-bottom: 1.25rem;
 }
 

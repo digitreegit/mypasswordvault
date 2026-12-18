@@ -69,7 +69,7 @@ import {
 } from "./storage";
 import { generateTotpSecretBase32, verifyTotp } from "./totp";
 import { AppError, isAppError } from "./errors";
-import { notifyLocaleChanged } from "./appLocale";
+import { notifyLocaleChanged, subscribeLocaleChanged } from "./appLocale";
 import { translate } from "./i18n/bundles";
 import {
   detectBrowserLocale,
@@ -366,6 +366,11 @@ export function VaultProvider({
     isAdmin: false,
     loaded: !isSupabaseConfigured,
   });
+
+  useEffect(
+    () => subscribeLocaleChanged((next) => setLocaleState(normalizeLocale(next))),
+    []
+  );
 
   useEffect(() => {
     entitlementRef.current = { licensed, isAdmin, loaded: entitlementLoaded };
