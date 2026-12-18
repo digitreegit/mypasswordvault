@@ -6,6 +6,7 @@ import {
   ArrowLeftIcon,
   CheckIcon,
   ClipboardDocumentIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { ChevronDown } from "./Icons";
 import { ModalCloseButton } from "./ModalCloseButton";
@@ -110,6 +111,16 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
     string | null
   >(null);
   const [backupToast, setBackupToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!backupToast) return;
+    const timer = window.setTimeout(() => setBackupToast(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [backupToast]);
+
+  useEffect(() => {
+    setBackupToast(null);
+  }, [section]);
   const [licenseKeyCopied, setLicenseKeyCopied] = useState(false);
   const [pricingDrawerOpen, setPricingDrawerOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -881,6 +892,25 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
             }
           />
         )}
+        {backupToast ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="w-full bg-teal-600 text-white"
+          >
+            <div className={`${SETTINGS_PAGE} flex items-center justify-between gap-3 py-2.5`}>
+              <p className="text-sm font-medium leading-snug">{backupToast}</p>
+              <button
+                type="button"
+                onClick={() => setBackupToast(null)}
+                aria-label={t("common.close")}
+                className="-mr-1.5 inline-flex shrink-0 items-center justify-center rounded-md p-1.5 text-white/85 hover:bg-teal-700 hover:text-white"
+              >
+                <XMarkIcon className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div
@@ -950,12 +980,6 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                   {pageSubtitle}
                 </p>
               </div>
-
-              {backupToast && (
-                <p className="text-sm text-ink-600 bg-white border border-ink-200 rounded-md px-3 py-2 leading-snug">
-                  {backupToast}
-                </p>
-              )}
 
               {renderSectionContent()}
             </div>
