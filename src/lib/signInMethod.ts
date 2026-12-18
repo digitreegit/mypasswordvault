@@ -7,8 +7,73 @@ import {
 } from "./authLastUsed";
 
 export type UserSignInMethod = "google" | "apple" | "email" | "unknown";
+export type PrimaryIdentityProvider = "google" | "apple" | "email";
 
 type OAuthProvider = "google" | "apple";
+
+export function isApplePrivateRelayEmail(email: string | null | undefined): boolean {
+  return /@privaterelay\.appleid\.com$/i.test((email ?? "").trim());
+}
+
+function identityEmail(identity: UserIdentity | undefined): string {
+  const raw = identity?.identity_data?.email;
+  return typeof raw === "string" ? raw.trim() : "";
+}
+
+/**
+ * Resolve which linked sign-in method is currently marked Primary.
+ * - Single identity: automatically Primary.
+ * - Multiple identities: respects user_metadata.primary_identity_provider when present,
+ *   otherwise prefers a non-Apple-Private-Relay identity (matching user.email first).
+ */
+export function resolvePrimaryIdentityProvider(
+  user: User | null | undefined,
+): PrimaryIdentityProvider | null {
+  if (!user) return null;
+  const identities = (user.identities ?? []).filter(
+    (i): i is UserIdentity & { provider: PrimaryIdentityProvider } =>
+      i.provider === "google" || i.provider === "apple" || i.provider === "email",
+  );
+  if (identities.length === 0) return null;
+  if (identities.length === 1) return identities[0].provider;
+
+  const stored = user.user_metadata?.primary_identity_provider;
+  if (
+    (stored === "google" || stored === "apple" || stored === "email") &&
+    identities.some((i) => i.provider === stored)
+  ) {
+    return stored;
+  }
+
+  const authEmail = (user.email ?? "").trim().toLowerCase();
+  if (authEmail && !isApplePrivateRelayEmail(authEmail)) {
+    const exact = identities.find(
+      (i) => identityEmail(i).toLowerCase() === authEmail,
+    );
+    if (exact) return exact.provider;
+  }
+
+  const nonRelay = identities.find(
+    (i) => !isApplePrivateRelayEmail(identityEmail(i)),
+  );
+  if (nonRelay) return nonRelay.provider;
+
+  return identities[0].provider;
+}
+
+/** Primary display email resolved from the active Primary sign-in method. */
+export function getPrimaryAccountEmail(user: User | null | undefined): string {
+  if (!user) return "";
+  const primaryProvider = resolvePrimaryIdentityProvider(user);
+  if (primaryProvider) {
+    const match = (user.identities ?? []).find(
+      (i) => i.provider === primaryProvider,
+    );
+    const email = identityEmail(match);
+    if (email) return email;
+  }
+  return (user.email ?? "").trim();
+}
 
 /** Last-used method from local storage (same sources as the sign-in screen badge). */
 export function resolveStoredSignInMethod(user: User): AuthLastMethod | null {

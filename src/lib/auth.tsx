@@ -45,9 +45,21 @@ import { stripAuthParamsFromUrl } from "./supabaseAuthRedirect";
 import { markPendingLink } from "./accountMerge";
 import { finalizeSignIn } from "./signInRecord";
 import { recordSignupPlatform } from "./recordSignupPlatform";
-import { getUserSignInMethod, userSupportsEmailPassword } from "./signInMethod";
+import {
+  getPrimaryAccountEmail,
+  getUserSignInMethod,
+  resolvePrimaryIdentityProvider,
+  userSupportsEmailPassword,
+  type PrimaryIdentityProvider,
+} from "./signInMethod";
 
-export { getUserSignInMethod, userSupportsEmailPassword };
+export {
+  getPrimaryAccountEmail,
+  getUserSignInMethod,
+  resolvePrimaryIdentityProvider,
+  userSupportsEmailPassword,
+  type PrimaryIdentityProvider,
+};
 
 export type LinkableOAuthProvider = "google" | "apple";
 
@@ -64,7 +76,12 @@ interface AuthContextValue {
   updatePassword: (password: string) => Promise<void>;
   updateEmail: (email: string) => Promise<void>;
   /** Set the account's primary email (any provider). Absorbs an empty duplicate if needed. */
-  setPrimaryEmail: (email: string, password?: string) => Promise<"updated" | "claimed">;
+  setPrimaryEmail: (
+    email: string,
+    password?: string,
+    opts?: { preservePrimaryProvider?: PrimaryIdentityProvider },
+  ) => Promise<"updated" | "claimed">;
+  setPrimaryIdentityProvider: (provider: PrimaryIdentityProvider) => Promise<void>;
   linkOAuthIdentity: (provider: LinkableOAuthProvider) => Promise<void>;
   unlinkIdentity: (identity: UserIdentity) => Promise<void>;
   refreshUser: () => Promise<User | null>;
@@ -142,7 +159,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let lastResumeSyncAt = 0;
     const syncUserOnResume = async () => {
       const now = Date.now();
-      if (now - lastResumeSyncAt < 3000) return;
+      if (now - lastResumeSyncAt < 1000) return;
       lastResumeSyncAt = now;
       try {
         const { data: current } = await supabase.auth.getSession();
@@ -150,10 +167,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!cached) return;
         const { data: server, error } = await supabase.auth.getUser();
         if (error || !server.user || !mounted) return;
+        const sig = (u: User) =>
+          (u.identities ?? [])
+            .map((i) => `${i.id}:${i.provider}:${String(i.identity_data?.email ?? "")}`)
+            .sort()
+            .join("|");
         const changed =
           server.user.email !== cached.user.email ||
           server.user.new_email !== cached.user.new_email ||
-          (server.user.identities?.length ?? 0) !== (cached.user.identities?.length ?? 0);
+          server.user.user_metadata?.primary_identity_provider !==
+            cached.user.user_metadata?.primary_identity_provider ||
+          sig(server.user) !== sig(cached.user);
         if (changed) {
           const { data: refreshed } = await supabase.auth.refreshSession();
           if (!mounted) return;
@@ -308,18 +332,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return data.user ?? null;
   }, []);
 
+  const setPrimaryIdentityProvider = useCallback(
+    async (provider: PrimaryIdentityProvider) => {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error("Supabase not configured");
+      const { error } = await supabase.auth.updateUser({
+        data: { primary_identity_provider: provider },
+      });
+      if (error) throw error;
+      await refreshUser();
+    },
+    [refreshUser],
+  );
+
   const setPrimaryEmail = useCallback(
-    async (email: string, password?: string): Promise<"updated" | "claimed"> => {
+    async (
+      email: string,
+      password?: string,
+      opts?: { preservePrimaryProvider?: PrimaryIdentityProvider },
+    ): Promise<"updated" | "claimed"> => {
       const supabase = getSupabase();
       if (!supabase) throw new Error("Supabase not configured");
       const trimmed = email.trim().toLowerCase();
       if (!trimmed || !trimmed.includes("@")) throw new Error("Email required");
 
+      const dataPatch = opts?.preservePrimaryProvider
+        ? { data: { primary_identity_provider: opts.preservePrimaryProvider } }
+        : {};
       const emailRedirectTo = getOAuthRedirectUrl();
       const { error } = await supabase.auth.updateUser(
         {
           email: trimmed,
           ...(password && password.length >= 6 ? { password } : {}),
+          ...dataPatch,
         },
         { emailRedirectTo },
       );
@@ -334,6 +379,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         error.status === 422 ||
         error.status === 409;
       if (!conflict) throw error;
+
+      // Refresh first: if the user already confirmed this email in Mail/Safari
+      // before our local session refreshed, avoid invoking claim-auth-identity
+      // against our own user (which would return cannot_claim_self).
+      const freshUser = await refreshUser().catch(() => null);
+      if (freshUser?.email?.trim().toLowerCase() === trimmed) {
+        if (password && password.length >= 6) {
+          const { error: pwErr } = await supabase.auth.updateUser({
+            password,
+            ...dataPatch,
+          });
+          if (pwErr && !/different from the old password/i.test(pwErr.message ?? "")) {
+            throw pwErr;
+          }
+          await refreshUser();
+        } else if (opts?.preservePrimaryProvider) {
+          await supabase.auth.updateUser(dataPatch).catch(() => {});
+          await refreshUser();
+        }
+        return "updated";
+      }
 
       const { data, error: claimErr } = await supabase.functions.invoke(
         "claim-auth-identity",
@@ -354,6 +420,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             : null;
         if (!payload?.error) throw claimErr;
       }
+      if (payload?.error === "cannot_claim_self") {
+        await refreshUser();
+        return "updated";
+      }
       if (payload?.error === "other_account_has_data") {
         throw new Error("other_account_has_data");
       }
@@ -364,6 +434,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         {
           email: trimmed,
           ...(password && password.length >= 6 ? { password } : {}),
+          ...dataPatch,
         },
         { emailRedirectTo },
       );
@@ -485,6 +556,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       updateEmail,
       setPrimaryEmail,
+      setPrimaryIdentityProvider,
       linkOAuthIdentity,
       unlinkIdentity,
       refreshUser,
@@ -502,6 +574,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUpWithEmail,
       updateEmail,
       setPrimaryEmail,
+      setPrimaryIdentityProvider,
       linkOAuthIdentity,
       unlinkIdentity,
       refreshUser,

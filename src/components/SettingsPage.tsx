@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useVault } from "../lib/vault";
-import { useAuth } from "../lib/auth";
+import { getPrimaryAccountEmail, useAuth } from "../lib/auth";
 import {
   ArrowLeftIcon,
   ArrowPathIcon,
@@ -1072,7 +1072,7 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
                 <div className="px-5 py-4 space-y-3">
                   <p className="text-sm text-ink-700 leading-snug">
                     {t("settings.deleteAccountModalBody", {
-                      email: user.email ?? user.id,
+                      email: getPrimaryAccountEmail(user) || user.id,
                     })}
                   </p>
                   <p className="text-sm text-red-700 leading-snug">

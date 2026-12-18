@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useAuth } from "../lib/auth";
+import { getPrimaryAccountEmail, useAuth } from "../lib/auth";
 import { useVault } from "../lib/vault";
 import { User } from "./Icons";
 
@@ -39,7 +39,7 @@ export function UserMenuDropdown({
     };
   }, [open]);
 
-  const email = user?.email ?? "";
+  const email = getPrimaryAccountEmail(user);
 
   function go(hash: string) {
     setOpen(false);

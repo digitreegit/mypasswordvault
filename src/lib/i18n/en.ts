@@ -560,6 +560,11 @@ export const MESSAGES_EN: Record<string, string> = {
   "account.emailPasswordRequiredHint":
     "Required (at least 6 characters) so you can sign in with this email on the web or other devices.",
   "account.emailAndPasswordTitle": "Email & password",
+  "account.addEmailTitle": "Add email address",
+  "account.primaryBadge": "Primary",
+  "account.setPrimary": "Set as primary",
+  "account.primaryUpdated": "Primary email updated.",
+  "account.emailPendingConfirm": "Confirmation pending – check your inbox",
   "account.changePasswordCta": "Change password?",
   "account.changePasswordOptionalHint":
     "Leave blank to keep your current password.",
