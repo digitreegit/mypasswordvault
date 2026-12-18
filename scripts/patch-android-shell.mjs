@@ -162,6 +162,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AndroidPasskeyPlugin.class);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         View decor = getWindow().getDecorView();
@@ -364,7 +365,8 @@ function patchMainActivity() {
     current.includes("getDisplayMetrics().density") &&
     current.includes("__mpvAndroidKeyboardOverlap") &&
     current.includes("setAppearanceLightNavigationBars") &&
-    current.includes("preLoadWebView")
+    current.includes("preLoadWebView") &&
+    current.includes("AndroidPasskeyPlugin")
   ) {
     return;
   }

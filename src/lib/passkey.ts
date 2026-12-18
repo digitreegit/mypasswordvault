@@ -1,11 +1,45 @@
 import { client, server } from "@passwordless-id/webauthn";
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import type {
   AuthenticationJSON,
   ExtendedAuthenticatorTransport,
   NamedAlgo,
   RegistrationJSON,
 } from "@passwordless-id/webauthn";
+
+interface AndroidPasskeyPluginInterface {
+  create(opts: { requestJson: string }): Promise<{ responseJson: string }>;
+  get(opts: { requestJson: string }): Promise<{ responseJson: string }>;
+}
+
+const AndroidPasskey =
+  registerPlugin<AndroidPasskeyPluginInterface>("AndroidPasskey");
+
+function toBase64Url(bytes: Uint8Array): string {
+  return toBase64(bytes)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function rethrowAndroidPluginError(err: unknown): never {
+  const e = err as { code?: string; message?: string } | null;
+  const code = typeof e?.code === "string" ? e.code : "";
+  const msg = typeof e?.message === "string" ? e.message : String(err);
+  if (
+    code === "NotAllowedError" ||
+    code === "InvalidStateError" ||
+    code === "NotSupportedError" ||
+    code === "SecurityError" ||
+    code === "AbortError" ||
+    code === "TimeoutError" ||
+    code === "ConstraintError" ||
+    code === "DataError"
+  ) {
+    throw new DOMException(msg, code);
+  }
+  throw new Error(msg);
+}
 import { AppError } from "./errors";
 import { decodeBase64Flexible, fromBase64, randomBytes, toBase64 } from "./crypto";
 import { resolvePasskeyKind } from "./passkeyMethods";
@@ -334,12 +368,10 @@ function registerStrategies(
     ];
   }
   if (isNativeApp() && Capacitor.getPlatform() === "android") {
-    // PRF-first with eval-at-create: Google Password Manager returns the PRF
-    // output from create(), so we never run a second get() ceremony (which on
-    // Android shows the cross-device / QR "no passkey" sheets right after create).
+    // Native Android Credential Manager: try PRF eval-at-create first so we skip
+    // a second get() ceremony when Google Password Manager supports it.
     return [
       { enablePrf: true, attestation: false, prfEvalAtCreate: true },
-      { enablePrf: true, attestation: true, prfEvalAtCreate: true },
       { enablePrf: true, attestation: false },
       { enablePrf: false, attestation: false },
     ];
@@ -404,6 +436,67 @@ async function createRegistration(
   strategy: RegisterStrategy,
   challenge: string,
 ): Promise<RegistrationJSON> {
+  if (isAndroidNative()) {
+    const userIdBytes = new TextEncoder().encode(opts.userId);
+    const createJson: Record<string, unknown> = {
+      challenge,
+      rp: {
+        id: rpId(),
+        name: rpId(),
+      },
+      user: {
+        id: toBase64Url(userIdBytes),
+        name: opts.userName,
+        displayName: opts.userDisplayName,
+      },
+      pubKeyCredParams: [
+        { type: "public-key", alg: -7 },
+        { type: "public-key", alg: -257 },
+      ],
+      timeout: 60000,
+      excludeCredentials: opts.excludeCredentialIds.map((id) => ({
+        id: toBase64Url(decodeBase64Flexible(id)),
+        type: "public-key",
+      })),
+      authenticatorSelection: {
+        authenticatorAttachment: "platform",
+        residentKey: "required",
+        requireResidentKey: true,
+        userVerification: "required",
+      },
+      attestation: strategy.attestation ? "direct" : "none",
+    };
+    if (strategy.enablePrf) {
+      createJson.extensions = strategy.prfEvalAtCreate
+        ? {
+            prf: {
+              eval: { first: toBase64Url(fromBase64(opts.prfSaltB64)) },
+            },
+          }
+        : { prf: {} };
+    }
+    try {
+      const { responseJson } = await AndroidPasskey.create({
+        requestJson: JSON.stringify(createJson),
+      });
+      const parsed = JSON.parse(responseJson) as RegistrationJSON;
+      return {
+        ...parsed,
+        clientExtensionResults: parsed.clientExtensionResults ?? {},
+        response: {
+          ...parsed.response,
+          transports: parsed.response?.transports ?? [],
+        },
+        user: {
+          id: opts.userId,
+          name: opts.userName,
+          displayName: opts.userDisplayName,
+        },
+      };
+    } catch (err) {
+      rethrowAndroidPluginError(err);
+    }
+  }
   const customProperties: Record<string, unknown> = {
     excludeCredentials: opts.excludeCredentialIds.map((id) => ({
       id: decodeBase64Flexible(id),
@@ -482,7 +575,10 @@ export async function registerVaultPasskey(opts: {
       }
       if (
         err instanceof DOMException &&
-        (err.name === "SecurityError" || err.name === "NotSupportedError")
+        (err.name === "SecurityError" ||
+          err.name === "NotSupportedError" ||
+          err.name === "DataError" ||
+          err.name === "ConstraintError")
       ) {
         continue;
       }
@@ -598,18 +694,58 @@ export async function authenticateVaultPasskey(
   let authentication: AuthenticationJSON;
   const hints = authHintsForPasskeys(passkeys);
   try {
-    authentication = await client.authenticate({
-      challenge,
-      domain: rpId(),
-      allowCredentials: passkeys.map((p) => p.id),
-      userVerification: "required",
-      hints,
-      customProperties: {
-        extensions: prfEvalExtension(prfSaltB64),
-        allowCredentials: allowCredentialsDescriptors(passkeys),
-      },
-    });
+    if (isAndroidNative()) {
+      const getJson: Record<string, unknown> = {
+        challenge,
+        rpId: rpId(),
+        allowCredentials: passkeys.map((p) => ({
+          id: toBase64Url(decodeBase64Flexible(p.id)),
+          type: "public-key",
+          ...((p.transports?.length ?? 0) > 0
+            ? { transports: p.transports }
+            : {}),
+        })),
+        userVerification: "required",
+        timeout: 60000,
+        extensions: {
+          prf: {
+            eval: {
+              first: toBase64Url(fromBase64(prfSaltB64)),
+            },
+          },
+        },
+      };
+      try {
+        const { responseJson } = await AndroidPasskey.get({
+          requestJson: JSON.stringify(getJson),
+        });
+        const parsed = JSON.parse(responseJson) as AuthenticationJSON;
+        authentication = {
+          ...parsed,
+          clientExtensionResults: parsed.clientExtensionResults ?? {},
+        };
+      } catch (nativeErr) {
+        rethrowAndroidPluginError(nativeErr);
+      }
+    } else {
+      authentication = await client.authenticate({
+        challenge,
+        domain: rpId(),
+        allowCredentials: passkeys.map((p) => p.id),
+        userVerification: "required",
+        hints,
+        customProperties: {
+          extensions: prfEvalExtension(prfSaltB64),
+          allowCredentials: allowCredentialsDescriptors(passkeys),
+        },
+      });
+    }
   } catch (err) {
+    if (isNativeApp()) {
+      const name = err instanceof Error ? err.name : typeof err;
+      const message = err instanceof Error ? err.message : String(err);
+      console.warn("[MPVPasskey] authenticate failed", { name, message });
+    }
     throw mapPasskeyClientError(err, context);
   }
   const passkey = passkeys.find((p) => p.id === authentication.id);
@@ -644,11 +780,16 @@ export function readPrfFirst(
   ext: Record<string, unknown> | undefined,
 ): Uint8Array | null {
   const prf = ext?.prf as
-    | { results?: { first?: ArrayBuffer | Uint8Array } }
+    | { results?: { first?: ArrayBuffer | Uint8Array | string } }
     | undefined;
   const first = prf?.results?.first;
   if (!first) return null;
-  const bytes = first instanceof ArrayBuffer ? new Uint8Array(first) : first;
+  const bytes =
+    typeof first === "string"
+      ? decodeBase64Flexible(first)
+      : first instanceof ArrayBuffer
+        ? new Uint8Array(first)
+        : first;
   if (bytes.byteLength < 32) return null;
   return bytes.slice(0, 32);
 }
