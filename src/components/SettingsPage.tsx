@@ -34,6 +34,7 @@ import {
   vaultHomeHref,
 } from "../lib/nativeLayout";
 import { isNativeApp } from "../lib/platform";
+import { APP_VERSION } from "../lib/appVersion";
 
 export type SettingsSection = "general" | "plan" | "security" | "backup" | "account";
 
@@ -473,6 +474,13 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
             </span>
           </div>
         </div>
+
+        {/* Native apps: show this version footer starting with the next store release. */}
+        {!native ? (
+          <p className="pt-1 text-center text-[0.7rem] leading-none tracking-wide text-ink-400">
+            v{APP_VERSION}
+          </p>
+        ) : null}
       </div>
     );
   }
