@@ -647,6 +647,9 @@
         object-fit: contain;
         object-position: center;
       }
+      .story-card--pay {
+        container-type: inline-size;
+      }
       .story-card--pay .story-card-art {
         position: relative;
         align-items: center;
@@ -693,7 +696,8 @@
         object-position: center center;
       }
       .pay-steps {
-        gap: 0.6rem;
+        align-items: stretch;
+        gap: 0.7rem;
         padding: 0.5rem 0.75rem 1.75rem;
       }
       .pay-step {
@@ -702,11 +706,13 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.2rem;
+        justify-content: center;
+        gap: 0.28rem;
         min-width: 0;
         flex: 1 1 0;
-        max-width: 8.5rem;
-        padding: 0.8rem 0.5rem 0.7rem;
+        max-width: 9.4rem;
+        min-height: 7.4rem;
+        padding: 0.85rem 0.55rem 0.75rem;
         border: 1px solid rgba(255, 255, 255, 0.18);
         background: rgba(5, 8, 20, 0.7);
         border-radius: var(--radius);
@@ -725,10 +731,12 @@
         color: var(--accent2);
       }
       .pay-step-price {
-        font-size: 1.75rem;
+        font-size: 1.15rem;
         font-weight: 400;
-        line-height: 1.1;
+        line-height: 1.2;
         color: #fff;
+        text-align: center;
+        text-wrap: balance;
       }
       .pay-step-note {
         font-size: 0.72rem;
@@ -742,6 +750,23 @@
         flex-shrink: 0;
         font-size: 1.1rem;
         color: var(--muted);
+      }
+      @container (max-width: 15.5rem) {
+        .pay-steps {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.45rem;
+          padding: 0.35rem 0.7rem 1.15rem;
+        }
+        .pay-step {
+          width: 100%;
+          max-width: none;
+          min-height: 0;
+          padding: 0.55rem 0.65rem;
+        }
+        .pay-step-price {
+          font-size: 1.05rem;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .story-card {
