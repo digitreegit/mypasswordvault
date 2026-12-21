@@ -8,6 +8,10 @@ export const LOCALES = [
   "fr",
   "it",
   "id",
+  "nl",
+  "pt",
+  "ru",
+  "tw",
 ] as const;
 
 export type Locale = (typeof LOCALES)[number];
@@ -22,6 +26,10 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   fr: "Français",
   it: "Italiano",
   id: "Bahasa Indonesia",
+  nl: "Nederlands",
+  pt: "Português",
+  ru: "Русский",
+  tw: "繁體中文",
 };
 
 const ALIAS: Record<string, Locale> = {
@@ -38,6 +46,12 @@ const ALIAS: Record<string, Locale> = {
   "zh-cn": "cn",
   "zh-hans": "cn",
   "zh-sg": "cn",
+  "zh-tw": "tw",
+  "zh-hk": "tw",
+  "zh-mo": "tw",
+  "zh-hant": "tw",
+  "zh-hant-tw": "tw",
+  "zh-hant-hk": "tw",
   ja: "jp",
   jp: "jp",
   "ja-jp": "jp",
@@ -49,6 +63,15 @@ const ALIAS: Record<string, Locale> = {
   "it-it": "it",
   id: "id",
   "id-id": "id",
+  nl: "nl",
+  "nl-nl": "nl",
+  "nl-be": "nl",
+  pt: "pt",
+  "pt-br": "pt",
+  "pt-pt": "pt",
+  ru: "ru",
+  "ru-ru": "ru",
+  tw: "tw",
   th: "en",
   "th-th": "en",
   vi: "en",
@@ -110,6 +133,10 @@ export function localeToHtmlLang(locale: Locale): string {
     fr: "fr",
     it: "it",
     id: "id",
+    nl: "nl",
+    pt: "pt",
+    ru: "ru",
+    tw: "zh-TW",
   };
   return map[locale];
 }

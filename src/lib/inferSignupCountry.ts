@@ -9,6 +9,10 @@ const LOCALE_DEFAULT_COUNTRY: Partial<Record<Locale, string>> = {
   it: "IT",
   id: "ID",
   es: "ES",
+  nl: "NL",
+  pt: "BR",
+  ru: "RU",
+  tw: "TW",
 };
 
 function regionFromBcp47Tag(tag: string): string | null {

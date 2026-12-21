@@ -12,6 +12,12 @@ import {
   MESSAGES_ID,
   MESSAGES_JP,
 } from "./langs/world_asia";
+import {
+  MESSAGES_NL,
+  MESSAGES_PT,
+  MESSAGES_RU,
+  MESSAGES_TW,
+} from "./langs/world_more";
 
 export const BUNDLES: Record<Locale, Record<string, string>> = {
   en: MESSAGES_EN,
@@ -23,6 +29,10 @@ export const BUNDLES: Record<Locale, Record<string, string>> = {
   fr: MESSAGES_FR,
   it: MESSAGES_IT,
   id: MESSAGES_ID,
+  nl: MESSAGES_NL,
+  pt: MESSAGES_PT,
+  ru: MESSAGES_RU,
+  tw: MESSAGES_TW,
 };
 
 export function translate(

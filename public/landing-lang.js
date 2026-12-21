@@ -1,10 +1,10 @@
 /**
  * Landing page translations. Shares localStorage locale with SPA: mypasswordapp-locale.
- * Full copy for es/cn/jp/de/fr/it/id lives in landing-overlays.js → MPV_LANDING_OVERLAYS (KR remains here).
+ * Full copy for es/cn/jp/de/fr/it/id/nl/pt/ru/tw lives in landing-overlays.js → MPV_LANDING_OVERLAYS (KR remains here).
  */
 (function () {
   var STORAGE_KEY = "mypasswordapp-locale";
-  var LOCALES = ["en", "es", "kr", "cn", "jp", "de", "fr", "it", "id"];
+  var LOCALES = ["en", "es", "kr", "cn", "jp", "de", "fr", "it", "id", "nl", "pt", "ru", "tw"];
   var LABELS = {
     en: "English",
     es: "Español",
@@ -15,6 +15,10 @@
     fr: "Français",
     it: "Italiano",
     id: "Bahasa Indonesia",
+    nl: "Nederlands",
+    pt: "Português",
+    ru: "Русский",
+    tw: "繁體中文",
   };
   var HTML_LANG_MAP = {
     en: "en",
@@ -26,6 +30,10 @@
     fr: "fr",
     it: "it",
     id: "id",
+    nl: "nl",
+    pt: "pt",
+    ru: "ru",
+    tw: "zh-TW",
   };
 
   function normalizeLocale(raw) {
@@ -42,7 +50,23 @@
       zh: "cn",
       "zh-cn": "cn",
       "zh-hans": "cn",
+      "zh-sg": "cn",
+      "zh-tw": "tw",
+      "zh-hk": "tw",
+      "zh-mo": "tw",
+      "zh-hant": "tw",
+      "zh-hant-tw": "tw",
+      "zh-hant-hk": "tw",
       ja: "jp",
+      nl: "nl",
+      "nl-nl": "nl",
+      "nl-be": "nl",
+      pt: "pt",
+      "pt-br": "pt",
+      "pt-pt": "pt",
+      ru: "ru",
+      "ru-ru": "ru",
+      tw: "tw",
       "en-us": "en",
       "en-gb": "en",
       "es-mx": "es",
@@ -662,6 +686,10 @@
       var vis = panel.style.display === "block";
       panel.style.display = vis ? "none" : "block";
       btn.setAttribute("aria-expanded", vis ? "false" : "true");
+      if (!vis) {
+        var active = panel.querySelector('[aria-selected="true"]');
+        if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+      }
     });
 
     document.addEventListener("pointerdown", function (ev) {

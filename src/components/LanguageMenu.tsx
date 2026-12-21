@@ -69,6 +69,12 @@ export function LanguageMenu({
     };
   }, [open, align]);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    const selected = panelRef.current?.querySelector('[aria-selected="true"]');
+    if (selected instanceof HTMLElement) selected.scrollIntoView({ block: "nearest" });
+  }, [open, panelStyle, value]);
+
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
