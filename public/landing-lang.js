@@ -4,7 +4,7 @@
  */
 (function () {
   var STORAGE_KEY = "mypasswordapp-locale";
-  var LOCALES = ["en", "es", "kr", "cn", "jp", "de", "fr", "it", "id", "nl", "pt", "ru", "tw"];
+  var LOCALES = ["en", "es", "kr", "cn", "tw", "jp", "de", "fr", "it", "nl", "pt", "ru", "id"];
   var LABELS = {
     en: "English",
     es: "Español",
@@ -675,34 +675,47 @@
       opt.textContent = LABELS[locCode] || locCode;
       opt.addEventListener("click", function () {
         applyLocale(locCode);
-        panel.style.display = "none";
-        btn.setAttribute("aria-expanded", "false");
+        closeLangPanel();
       });
       panel.appendChild(opt);
     });
 
+    function closeLangPanel() {
+      panel.style.display = "none";
+      panel.style.transform = "";
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function placeLangPanel() {
+      panel.style.transform = "";
+      var rect = panel.getBoundingClientRect();
+      var pad = 8;
+      var dx = 0;
+      var dy = 0;
+      if (rect.right > window.innerWidth - pad) dx = window.innerWidth - pad - rect.right;
+      if (rect.left + dx < pad) dx += pad - (rect.left + dx);
+      if (rect.bottom > window.innerHeight - pad) dy = window.innerHeight - pad - rect.bottom;
+      if (rect.top + dy < pad) dy += pad - (rect.top + dy);
+      if (dx || dy) panel.style.transform = "translate(" + dx + "px, " + dy + "px)";
+    }
+
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var vis = panel.style.display === "block";
-      panel.style.display = vis ? "none" : "block";
-      btn.setAttribute("aria-expanded", vis ? "false" : "true");
-      if (!vis) {
-        var active = panel.querySelector('[aria-selected="true"]');
-        if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+      if (vis) {
+        closeLangPanel();
+        return;
       }
+      panel.style.display = "block";
+      btn.setAttribute("aria-expanded", "true");
+      placeLangPanel();
     });
 
     document.addEventListener("pointerdown", function (ev) {
-      if (!wrap.contains(ev.target)) {
-        panel.style.display = "none";
-        btn.setAttribute("aria-expanded", "false");
-      }
+      if (!wrap.contains(ev.target)) closeLangPanel();
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        panel.style.display = "none";
-        btn.setAttribute("aria-expanded", "false");
-      }
+      if (ev.key === "Escape") closeLangPanel();
     });
 
     panel.style.display = "none";

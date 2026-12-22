@@ -445,6 +445,11 @@
           padding-top: 0;
         }
 
+        .landing-nav-panel .landing-lang-panel {
+          left: 0;
+          right: auto;
+        }
+
         body.landing-nav-open {
           overflow: hidden;
         }
@@ -1197,8 +1202,8 @@
         top: calc(100% + 0.35rem);
         right: 0;
         min-width: 12rem;
-        max-height: min(24rem, 75vh);
-        overflow-y: auto;
+        max-height: none;
+        overflow: visible;
         background: rgba(22, 22, 30, 0.98);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: var(--radius);

@@ -42,13 +42,17 @@ export function LanguageMenu({
     const updatePosition = () => {
       const rect = buttonRef.current!.getBoundingClientRect();
       const gap = 4;
+      const panelHeight = panelRef.current?.offsetHeight ?? 0;
+      let top = rect.bottom + gap;
+      if (panelHeight && top + panelHeight > window.innerHeight - 8) {
+        top = Math.max(8, window.innerHeight - panelHeight - 8);
+      }
       const base: React.CSSProperties = {
         position: "fixed",
-        top: rect.bottom + gap,
+        top,
         zIndex: 9999,
         minWidth: "12rem",
         width: "max-content",
-        maxHeight: "min(24rem, 75vh)",
       };
       if (align === "right") {
         base.right = Math.max(8, window.innerWidth - rect.right);
@@ -68,12 +72,6 @@ export function LanguageMenu({
       window.removeEventListener("scroll", updatePosition, true);
     };
   }, [open, align]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const selected = panelRef.current?.querySelector('[aria-selected="true"]');
-    if (selected instanceof HTMLElement) selected.scrollIntoView({ block: "nearest" });
-  }, [open, panelStyle, value]);
 
   useEffect(() => {
     if (!open) return;
@@ -102,7 +100,7 @@ export function LanguageMenu({
         role="listbox"
         aria-label={ariaLabel}
         style={panelStyle}
-        className="overflow-y-auto rounded-lg border border-ink-200 bg-white py-1 pb-1.5 shadow-lg"
+        className="rounded-lg border border-ink-200 bg-white py-1 pb-1.5 shadow-lg"
       >
         {LOCALES.map((loc) => (
           <button

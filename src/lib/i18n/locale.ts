@@ -3,15 +3,15 @@ export const LOCALES = [
   "es",
   "kr",
   "cn",
+  "tw",
   "jp",
   "de",
   "fr",
   "it",
-  "id",
   "nl",
   "pt",
   "ru",
-  "tw",
+  "id",
 ] as const;
 
 export type Locale = (typeof LOCALES)[number];
