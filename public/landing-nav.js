@@ -50,7 +50,7 @@
     });
   });
 
-  panel.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
     var t = e.target;
     if (t && t.closest && t.closest(".landing-lang-opt")) setOpen(false);
   });
@@ -63,7 +63,9 @@
 
   document.addEventListener("click", function (e) {
     if (!band.classList.contains("is-nav-open")) return;
+    var langRoot = document.getElementById("landing-lang-root");
     if (panel.contains(e.target) || header.contains(e.target)) return;
+    if (langRoot && langRoot.contains(e.target)) return;
     setOpen(false);
   });
 

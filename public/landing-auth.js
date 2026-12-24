@@ -45,15 +45,10 @@
 
   function restoreLangSlot() {
     var langSlot = document.getElementById("landing-lang-root");
-    var navActions = document.querySelector(".nav-actions");
-    var authRoot = document.getElementById("landing-auth-root");
-    if (!langSlot || !navActions || !authRoot) return;
-    if (langSlot.parentNode !== navActions) {
-      if (authRoot.nextSibling) {
-        navActions.insertBefore(langSlot, authRoot.nextSibling);
-      } else {
-        navActions.appendChild(langSlot);
-      }
+    var inner = document.querySelector(".landing-header-band-inner");
+    if (!langSlot || !inner) return;
+    if (langSlot.parentNode !== inner || langSlot !== inner.lastElementChild) {
+      inner.appendChild(langSlot);
     }
   }
 

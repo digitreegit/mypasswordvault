@@ -1251,6 +1251,13 @@ html.native-app .pricing-drawer-header:has(.modal-close-btn) .min-w-0 {
   }
 }
 
+/* Mobile web auth: give the page title a little more room under the brand row. */
+@media (max-width: 767px) {
+  html:not(.native-app) .app-shell__panel .screen-page-title-block {
+    margin-top: 1.25rem;
+  }
+}
+
 /* ── Desktop web auth (lock / sign-in / setup card): fixed typography ── */
 @media (min-width: 768px) {
   html:not(.native-app) .web-auth-subtitle {
