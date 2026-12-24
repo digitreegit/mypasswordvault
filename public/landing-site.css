@@ -559,6 +559,7 @@
       }
       .hero-stage {
         position: relative;
+        container-type: inline-size;
         width: 90%;
         margin-inline: auto;
       }
@@ -608,67 +609,67 @@
         }
         .hero-tag {
           position: absolute;
-          padding: 0;
-          border: 0;
-          background: none;
-          font-size: clamp(0.69rem, 1.25vw, 0.84rem);
-          text-align: left;
-        }
-        .hero-tag--pill {
           padding: 0.35em 0.7em;
-          border: 1px solid rgba(41, 151, 255, 0.4);
-          background: #0d1a2e;
+          border-color: rgba(41, 151, 255, 0.4);
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-          text-align: center;
+          font-size: clamp(0.69rem, 1.25vw, 0.84rem);
+          white-space: nowrap;
         }
-        .hero-tag--pill::after {
+        .hero-tag::after {
           content: "";
           position: absolute;
-          left: 50%;
+          left: calc(50% - 4px);
           bottom: -5px;
           width: 8px;
           height: 8px;
           border: solid rgba(41, 151, 255, 0.4);
           border-width: 0 1px 1px 0;
           background: inherit;
-          transform: translateX(-50%) rotate(45deg);
+          transform: rotate(45deg);
         }
         .hero-tag--sync {
-          left: 10.9%;
+          right: 80.8%;
           bottom: 67%;
-          width: max-content;
-          max-width: 17%;
-          text-wrap: balance;
-          transform: translateX(-50%);
+        }
+        .hero-tag--sync::after {
+          left: auto;
+          right: calc(8.3cqw - 4px);
         }
         .hero-tag--edit {
           right: 39.8%;
           bottom: 55.8%;
-          white-space: nowrap;
         }
         .hero-tag--edit::after {
           left: auto;
           right: 3.5em;
         }
         .hero-tag--cipher {
-          left: 88.6%;
+          left: 89%;
           top: 8.2%;
-          width: 14%;
           transform: translateY(-50%);
+        }
+        .hero-tag--cipher::after {
+          left: -5px;
+          top: calc(50% - 4px);
+          bottom: auto;
+          border-width: 0 0 1px 1px;
         }
         .hero-tag--local {
           right: -1%;
           bottom: 77%;
-          white-space: nowrap;
         }
         .hero-tag--local::after {
           left: 22%;
         }
         .hero-tag--master {
-          left: 75.5%;
-          top: 89%;
-          width: 24%;
-          text-wrap: balance;
+          left: 85.5%;
+          top: 91.5%;
+          transform: translateX(-50%);
+        }
+        .hero-tag--master::after {
+          top: -5px;
+          bottom: auto;
+          border-width: 1px 0 0 1px;
         }
       }
       .story {

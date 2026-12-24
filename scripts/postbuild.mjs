@@ -39,3 +39,9 @@ const seo = spawnSync("node", ["scripts/generate-sitemap.mjs"], {
   stdio: "inherit",
 });
 if (seo.status !== 0) process.exit(seo.status ?? 1);
+
+const versionAssets = spawnSync("node", ["scripts/version-landing-assets.mjs"], {
+  cwd: new URL("../", import.meta.url).pathname,
+  stdio: "inherit",
+});
+if (versionAssets.status !== 0) process.exit(versionAssets.status ?? 1);
