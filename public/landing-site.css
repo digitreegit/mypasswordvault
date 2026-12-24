@@ -557,11 +557,119 @@
       .hero-visual {
         margin: 0.85rem 0 80px;
       }
-      .hero-visual img {
-        display: block;
+      .hero-stage {
+        position: relative;
         width: 90%;
-        height: auto;
         margin-inline: auto;
+      }
+      .hero-stage img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .hero-cell {
+        display: none;
+      }
+      /* Phones: the labels sit under the image as chips; from 768px they overlay it. */
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hero-tag {
+        padding: 0.3rem 0.6rem;
+        border: 1px solid rgba(41, 151, 255, 0.28);
+        border-radius: 6px;
+        background: #0d1a2e;
+        color: var(--ink);
+        font-size: 0.78rem;
+        line-height: 1.3;
+      }
+      @media (min-width: 768px) {
+        /* Positions are percentages of the 2267x1247 hero image. */
+        .hero-cell {
+          display: block;
+          position: absolute;
+          left: 46.4%;
+          top: 45.9%;
+          width: 13.1%;
+          height: 5.6%;
+          border: 1.5px solid var(--accent2);
+          border-radius: 3px;
+          background: rgba(41, 151, 255, 0.12);
+        }
+        .hero-tags {
+          display: block;
+          margin: 0;
+        }
+        .hero-tag {
+          position: absolute;
+          padding: 0;
+          border: 0;
+          background: none;
+          font-size: clamp(0.69rem, 1.25vw, 0.84rem);
+          text-align: left;
+        }
+        .hero-tag--pill {
+          padding: 0.35em 0.7em;
+          border: 1px solid rgba(41, 151, 255, 0.4);
+          background: #0d1a2e;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+          text-align: center;
+        }
+        .hero-tag--pill::after {
+          content: "";
+          position: absolute;
+          left: 50%;
+          bottom: -5px;
+          width: 8px;
+          height: 8px;
+          border: solid rgba(41, 151, 255, 0.4);
+          border-width: 0 1px 1px 0;
+          background: inherit;
+          transform: translateX(-50%) rotate(45deg);
+        }
+        .hero-tag--sync {
+          left: 10.9%;
+          bottom: 67%;
+          width: max-content;
+          max-width: 17%;
+          text-wrap: balance;
+          transform: translateX(-50%);
+        }
+        .hero-tag--edit {
+          right: 39.8%;
+          bottom: 55.8%;
+          white-space: nowrap;
+        }
+        .hero-tag--edit::after {
+          left: auto;
+          right: 3.5em;
+        }
+        .hero-tag--cipher {
+          left: 88.6%;
+          top: 8.2%;
+          width: 14%;
+          transform: translateY(-50%);
+        }
+        .hero-tag--local {
+          right: -1%;
+          bottom: 77%;
+          white-space: nowrap;
+        }
+        .hero-tag--local::after {
+          left: 22%;
+        }
+        .hero-tag--master {
+          left: 75.5%;
+          top: 89%;
+          width: 24%;
+          text-wrap: balance;
+        }
       }
       .story {
         margin-top: 0;
