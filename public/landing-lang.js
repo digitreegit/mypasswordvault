@@ -168,6 +168,8 @@
     heroH1Line2: "Encrypt on your device.",
     heroLead_html:
       "Sites, usernames, and passwords sit in a grid you can search, sort, and copy in one click.\n          Each secret is sealed with AES-256 on your device first. Optional sync uploads\n          <strong>ciphertext only</strong> – your master password never leaves your device.",
+    heroImageAlt:
+      "Laptop showing the My Password Vault spreadsheet grid beside an AES-256 local encryption shield",
     ctaGettingStarted: "Getting started",
     ctaPrivacyModel: "Are passwords on the server?",
     storyTitle: "What it is, at a glance",
@@ -372,6 +374,8 @@
     heroH1Line2: "기기에서 암호화합니다.",
     heroLead_html:
       "사이트·아이디·비밀번호를 표처럼 넣고, 검색·정렬·원클릭 복사로 씁니다.\n          비밀은 기기에서 AES-256으로 먼저 밀봉됩니다. 동기화를 켜도 올라가는 것은\n          <strong>암호문뿐</strong>이고, 마스터 비밀번호는 기기를 떠나지 않습니다.",
+    heroImageAlt:
+      "노트북의 My Password Vault 표 화면과 AES-256 로컬 암호화 방패",
     ctaGettingStarted: "시작하기",
     ctaPrivacyModel: "비밀번호가 서버에 저장되나요?",
     storyTitle: "한눈에 보는 My Password Vault",
@@ -621,6 +625,14 @@
       el.setAttribute("aria-label", val);
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (!key) return;
+      var val = typeof D[key] === "undefined" ? EN[key] : D[key];
+      if (typeof val !== "string") return;
+      el.setAttribute("alt", val);
+    });
+
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (!key) return;
@@ -739,6 +751,12 @@
       if (!key) return;
       var val = typeof D[key] === "undefined" ? EN[key] : D[key];
       if (typeof val === "string") el.setAttribute("aria-label", val);
+    });
+    root.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (!key) return;
+      var val = typeof D[key] === "undefined" ? EN[key] : D[key];
+      if (typeof val === "string") el.setAttribute("alt", val);
     });
     root.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");

@@ -1181,7 +1181,7 @@ globalThis.MPV_LANDING_OVERLAYS = {
     "payStepFreeNote": "Geen kaart nodig",
     "payStepProLabel": "Pakket",
     "payStepProPrice": "Geen abonnement",
-    "payStepProNote": "Nooit een maandelijkse vergoeding",
+    "payStepProNote": "Geen maandelijkse kosten",
     "storyPricingFree": "gratis",
     "storyPricingPro": "onbeperkt",
     "storyLabelSheet": "Spreadsheet-eenvoudig",

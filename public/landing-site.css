@@ -544,8 +544,16 @@
         gap: 0.75rem;
         justify-content: center;
       }
+      .hero-visual {
+        margin: 0 0 2.5rem;
+      }
+      .hero-visual img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
       .story {
-        margin-top: 2.5rem;
+        margin-top: 0;
       }
       .story .section-desc {
         margin-bottom: 1.5rem;
@@ -701,9 +709,12 @@
         object-position: center center;
       }
       .pay-steps {
-        align-items: stretch;
-        gap: 0.7rem;
-        padding: 0.5rem 0.75rem 1.75rem;
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        align-items: center;
+        column-gap: 0.15rem;
+        width: 100%;
+        padding: 0.5rem 0.8rem 1.6rem;
       }
       .pay-step {
         position: relative;
@@ -712,21 +723,17 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.28rem;
+        gap: 0.26rem;
         min-width: 0;
-        flex: 1 1 0;
-        max-width: 9.4rem;
-        min-height: 7.4rem;
-        padding: 0.85rem 0.55rem 0.75rem;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(5, 8, 20, 0.7);
-        border-radius: var(--radius);
+        padding: 0.2rem 0.35rem;
       }
       .pay-step--pro {
-        border-color: var(--accent2);
+        border-left: 1px solid rgba(148, 163, 184, 0.28);
+        padding-left: 0.45rem;
+        padding-right: 0.35rem;
       }
       .pay-step-label {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         font-weight: 400;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -736,41 +743,66 @@
         color: var(--accent2);
       }
       .pay-step-price {
-        font-size: 1.15rem;
+        margin: 0;
+        max-width: 100%;
+        font-size: 0.98rem;
         font-weight: 400;
         line-height: 1.2;
         color: #fff;
         text-align: center;
         text-wrap: balance;
       }
+      .pay-step--pro .pay-step-price {
+        font-size: 0.74rem;
+        letter-spacing: -0.02em;
+      }
       .pay-step-note {
-        font-size: 0.72rem;
-        line-height: 1.3;
+        margin: 0;
+        max-width: 100%;
+        padding: 0 0.2rem;
+        font-size: 0.64rem;
+        line-height: 1.35;
         color: var(--muted);
         text-align: center;
+        text-wrap: balance;
       }
-      .pay-step-arrow {
-        position: relative;
-        z-index: 1;
-        flex-shrink: 0;
-        font-size: 1.1rem;
-        color: var(--muted);
-      }
-      @container (max-width: 15.5rem) {
+      @container (min-width: 18rem) {
         .pay-steps {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0.45rem;
-          padding: 0.35rem 0.7rem 1.15rem;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          padding-left: 1.1rem;
+          padding-right: 1.1rem;
         }
-        .pay-step {
-          width: 100%;
-          max-width: none;
-          min-height: 0;
-          padding: 0.55rem 0.65rem;
+        .pay-step-price,
+        .pay-step--pro .pay-step-price {
+          font-size: 1.15rem;
+          letter-spacing: 0;
         }
-        .pay-step-price {
-          font-size: 1.05rem;
+        .pay-step-note {
+          font-size: 0.78rem;
+        }
+      }
+      @container (max-width: 13.5rem) {
+        .pay-steps {
+          grid-template-columns: 1fr;
+          gap: 0.7rem;
+          padding: 0.2rem 0.85rem 1.2rem;
+        }
+        .pay-step,
+        .pay-step--pro {
+          padding: 0;
+          border-left: 0;
+        }
+        .pay-step--pro {
+          padding-top: 0.7rem;
+          border-top: 1px solid rgba(148, 163, 184, 0.28);
+        }
+        .pay-step-price,
+        .pay-step--pro .pay-step-price {
+          font-size: 1.15rem;
+          letter-spacing: 0;
+        }
+        .pay-step-note {
+          font-size: 0.78rem;
         }
       }
       @media (prefers-reduced-motion: reduce) {
