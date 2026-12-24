@@ -15,32 +15,37 @@ export default {
         <p>Cette politique explique les catégories d'information, leur emplacement, nos partenaires et les limites de responsabilité, afin que vous sachiez ce que nous garantissons – et ce qui reste avec vous par conception ou par la loi.</p>
         <h2>1. Données que nous traitons (et finalité)</h2>
         <ul>
-          <li><strong>Compte et connexion :</strong> Lors de la création d'un compte (e-mail/mot de passe et/ou connexion Google), nous traitons identifiants, e-mail et métadonnées de connexion pour vous authentifier et gérer le compte.</li>
+          <li><strong>Compte et connexion :</strong> Lors de la création d'un compte (e-mail/mot de passe et/ou connexion Google ou Apple), nous traitons identifiants, e-mail et métadonnées de connexion pour vous authentifier et gérer le compte.</li>
           <li><strong>Charges chiffrées du coffre :</strong> Avec la sync cloud, nous stockons des blobs chiffrés et métadonnées grossières pour réconcilier les versions – pas de mots de passe en clair ni secrets TOTP.</li>
-          <li><strong>Licence et achats :</strong> Pour l'upgrade PRO permanent, nous stockons statut de licence, date, référence de session Stripe Checkout et montant liés à votre e-mail. <strong>Stripe</strong> traite les paiements par carte ; nous ne recevons ni ne stockons les numéros complets.</li>
+          <li><strong>Licence et achats :</strong> Pour l'upgrade PRO permanent, nous stockons le statut de licence, la date, la plateforme (web, iOS ou Android), une référence d'achat (session Stripe Checkout, transaction App Store ou commande Google Play) et, si disponible, le montant, liés à votre e-mail. <strong>Stripe</strong> traite les paiements par carte sur le web, <strong>Apple</strong> et <strong>Google</strong> traitent les achats dans les apps mobiles ; nous ne recevons ni ne stockons les numéros complets.</li>
+          <li><strong>Pays et plateforme :</strong> À la première connexion, nous stockons la plateforme utilisée (web, iOS ou Android) et un code pays estimé d'après la langue de votre appareil ou navigateur, et non par GPS. Pour les achats sur le web et Google Play, nous stockons aussi le code pays communiqué par le prestataire de paiement. Ces données servent à des statistiques globales.</li>
           <li><strong>E-mails transactionnels :</strong> Connexion par e-mail ou réinitialisation : notre fournisseur envoie des messages à l'adresse fournie.</li>
           <li><strong>Exploitation et support :</strong> E-mails à <a href="mailto:contact@skyface.com">contact@skyface.com</a> traités pour répondre et améliorer le Produit.</li>
-          <li><strong>Journaux techniques :</strong> Partenaires d'hébergement, base de données et paiement peuvent conserver télémétrie standard (IP, horodatages, journaux d'erreur).</li>
+          <li><strong>Journaux techniques :</strong> Notre propre serveur ainsi que nos prestataires d'hébergement, de diffusion de contenu et de paiement peuvent conserver des journaux standard (IP, horodatages, journaux d'erreur).</li>
         </ul>
         <h2>2. Ce qui reste sur votre appareil et ce que nous n'avons pas</h2>
         <p>Le Produit dérive les clés localement à partir de votre mot de passe maître. <strong>Nous ne collectons, stockons ni recevons votre mot de passe maître en clair.</strong> Nous ne recevons pas non plus de clés de déchiffrement pour lire les entrées sur l'appareil.</p>
         <p>Les champs protégés – mots de passe d'entrée et secrets TOTP – sont chiffrés sur votre matériel avec <strong>AES-GCM-256</strong> et dérivation PBKDF2-SHA-256 côté client. En sync, <strong>le serveur reflète le texte chiffré</strong> ; sans vos secrets, il ne peut pas déchiffrer le coffre.</p>
         <h2>3. Services tiers</h2>
         <ul>
-          <li><strong>Authentification et base de données (Supabase) :</strong> Connexion et stockage des enregistrements chiffrés et métadonnées de licence.</li>
-          <li><strong>Google :</strong> Connexion Google : les conditions de confidentialité de Google s'appliquent à ce flux.</li>
-          <li><strong>Paiements (Stripe) :</strong> Checkout et traitement de l'achat PRO unique ; la politique Stripe s'applique aux données de paiement.</li>
+          <li><strong>Connexion, synchronisation et base de données (notre serveur chez InMotion Hosting) :</strong> La connexion, les enregistrements chiffrés du coffre et les métadonnées de licence sont traités sur un serveur que nous exploitons nous-mêmes, loué auprès d'InMotion Hosting. Il exécute le logiciel open source Supabase, que nous hébergeons nous-mêmes au lieu d'utiliser le service cloud de Supabase.</li>
+          <li><strong>Google :</strong> Si vous choisissez la connexion Google ou achetez via Google Play, les conditions de confidentialité de Google s'appliquent. Avec la connexion Google, nous recevons votre adresse e-mail et des informations de profil de base, comme votre nom.</li>
+          <li><strong>Apple :</strong> Si vous utilisez Se connecter avec Apple dans l'app iOS ou achetez via l'App Store, les conditions de confidentialité d'Apple s'appliquent. Avec Se connecter avec Apple, nous recevons votre adresse e-mail, ou une adresse relais privée si vous choisissez Masquer mon e-mail, ainsi que votre nom si vous le partagez.</li>
+          <li><strong>Paiements sur le web (Stripe) :</strong> Checkout et traitement de l'achat PRO unique sur le web ; la politique Stripe s'applique aux données de paiement.</li>
           <li><strong>E-mail (Resend) :</strong> Livraison de messages transactionnels (connexion, réinitialisation).</li>
-          <li><strong>Infrastructure/hébergement/CDN :</strong> Le Produit peut être diffusé via Vercel ou des réseaux similaires.</li>
+          <li><strong>Diffusion du site et de l'app web (Cloudflare) :</strong> Cloudflare héberge et diffuse les fichiers de notre site et de notre app web, et fournit le DNS.</li>
+          <li><strong>Sauvegardes de la base de données (Cloudflare R2) :</strong> Nous sauvegardons la base de données chaque jour. Chaque sauvegarde est chiffrée sur notre serveur avant l'envoi, avec une clé que Cloudflare ne possède pas, puis supprimée automatiquement après environ 30 jours.</li>
         </ul>
         <p>Ces prestataires traitent des données limitées en tant que sous-traitants ; leurs conditions s'appliquent également.</p>
         <h2>4. Analyse, publicité, vente de données</h2>
         <p>Nous <strong>ne vendons pas d'informations personnelles</strong> et <strong>n'affichons pas</strong> de publicité tierce dans l'expérience coffre. Nous n'achetons ni ne vendons de listes d'identifiants – vos mots de passe vous appartiennent.</p>
+        <p>Nous utilisons <strong>Cloudflare Web Analytics</strong> sur notre site et notre app web pour connaître les pages vues, les sites référents, les pays et les performances de chargement. Cet outil n'utilise pas de cookies et ne reçoit pas le contenu de votre coffre.</p>
         <h2>5. Sauvegardes et exportations</h2>
         <p>Les sauvegardes locales optionnelles (export JSON hors ligne) sont sous votre contrôle. Si vous les joignez à des e-mails ou clouds, vous assumez ce risque ; nous ne pouvons pas sécuriser les copies que vous dupliquez ailleurs.</p>
         <h2>6. Conservation et suppression de compte</h2>
         <p>Nous conservons compte, texte chiffré et licence tant que le compte est actif, sauf conservation limitée exigée par la loi (p. ex. prévention de fraude). Les partenaires de paiement peuvent conserver des factures selon leurs politiques.</p>
         <p>Suppression permanente via <strong>Paramètres → Compte → Supprimer le compte</strong>. Cela supprime la sauvegarde cloud chiffrée, la licence et le compte de connexion. Les données locales sont effacées sur l'appareil où vous confirmez. Contact : <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
+        <p>Après la suppression, une copie des données de votre compte et de votre coffre chiffré peut subsister dans nos sauvegardes chiffrées de la base de données jusqu'à leur expiration, environ 30 jours plus tard.</p>
         <h2>7. Vos droits à la vie privée</h2>
         <p>Selon votre lieu de résidence, vous pouvez avoir des droits d'accès, rectification, suppression ou limitation. Comme nous ne pouvons pas déchiffrer votre coffre, nous aidons uniquement pour les données de compte que nous détenons. Demandes à <a href="mailto:contact@skyface.com">contact@skyface.com</a> ; vérification d'identité possible.</p>
         <h2>8. Confidentialité des enfants</h2>
@@ -62,7 +67,7 @@ export default {
         <p>Nous pouvons mettre à jour matériellement cette politique ; nous publions les changements ici avec une date « Dernière mise à jour » révisée. L'utilisation continue après changement vaut acceptation, là où la loi le permet.</p>
         <h2>13. Contact</h2>
         <p>Questions sur la confidentialité ou l'exercice des droits :<br />E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />Site <a href="https://skyface.com/">https://skyface.com/</a></p>`,
-  legalPrivacyUpdated: "<em>Dernière mise à jour : 1 juin 2026</em>",
+  legalPrivacyUpdated: "<em>Dernière mise à jour : 24 décembre 2026</em>",
   legalTermsEyebrow: "Mentions légales",
   legalTermsTitle: "Conditions d'utilisation",
   legalTermsIntro_html:
@@ -74,7 +79,7 @@ export default {
           <h2>3. Éligibilité et comptes</h2>
           <p>Vous devez avoir au moins <strong>13 ans</strong> (ou l'âge minimum local). Vous êtes responsable de l'activité sous votre compte, de la confidentialité de vos identifiants et d'un mot de passe maître fort. Signalez tout accès suspect à <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
           <h2>4. Offres, paiements et remboursements</h2>
-          <p>L'offre gratuite inclut un nombre limité d'entrées. Un upgrade <strong>unique</strong> débloque des entrées illimitées ; prix affiché dans le Produit (actuellement <strong>4,99 USD</strong> sauf changement sur la page tarifs). Paiements via <strong>Stripe</strong> ; nous ne stockons pas les numéros complets de carte. Achats généralement <strong>sans abonnement</strong> et définitifs sauf obligation légale ou remboursement approuvé à notre discrétion. Demandes à <a href="mailto:contact@skyface.com">contact@skyface.com</a>.</p>
+          <p>L'offre gratuite inclut un nombre limité d'entrées. Un upgrade <strong>unique</strong> débloque des entrées illimitées ; prix affiché dans le Produit (actuellement <strong>4,99 USD</strong> sauf changement sur la page tarifs). Les paiements sur le Web sont traités par <strong>Stripe</strong>. Les achats dans les applications mobiles sont traités par <strong>Apple</strong> (App Store) ou <strong>Google</strong> (Google Play) selon leurs propres conditions, et le prix affiché dans la boutique s'applique. Nous ne stockons pas les numéros complets de carte. Achats généralement <strong>sans abonnement</strong> et définitifs sauf obligation légale ou remboursement approuvé à notre discrétion. Les demandes de remboursement pour les achats sur le Web et Google Play peuvent être envoyées à <a href="mailto:contact@skyface.com">contact@skyface.com</a>. Les remboursements App Store sont gérés par Apple et doivent être demandés sur <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
           <h2>5. Utilisation acceptable</h2>
           <p>Utilisez le Produit uniquement pour une gestion légale de mots de passe personnelle ou interne. Pas d'usage abusif – accès non autorisé, perturbation d'autres utilisateurs, scraping, ingénierie inverse pour contourner la sécurité ou violation de la loi. Nous pouvons suspendre ou résilier l'accès si nécessaire.</p>
           <h2>6. Vos données et responsabilités de sécurité</h2>
@@ -93,5 +98,5 @@ export default {
           <p>Nous pouvons mettre à jour ces Conditions ; la date « Dernière mise à jour » changera. L'utilisation continue vaut acceptation, là où permis par la loi.</p>
           <h2>13. Contact</h2>
           <p>Questions sur ces Conditions :<br />E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />Site <a href="https://skyface.com/">https://skyface.com/</a></p>`,
-  legalTermsUpdated: "<em>Dernière mise à jour : 1 juin 2026</em>",
+  legalTermsUpdated: "<em>Dernière mise à jour : 24 décembre 2026</em>",
 };

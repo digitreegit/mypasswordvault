@@ -116,8 +116,7 @@
         <h2>1. Data we touch (and purpose)</h2>
         <ul>
           <li>
-            <strong>Account &amp; sign‑in:</strong> When you create an account (email and password and/or Google sign‑in through
-            our auth provider), we process identifiers such as your user ID, email address, and sign‑in method metadata needed to
+            <strong>Account &amp; sign‑in:</strong> When you create an account (email and password and/or Google or Apple sign‑in), we process identifiers such as your user ID, email address, and sign‑in method metadata needed to
             authenticate you and operate your account.
           </li>
           <li>
@@ -125,9 +124,10 @@
             needed to reconcile versions (for example timestamps and entry counts)–not plaintext passwords or TOTP secrets.
           </li>
           <li>
-            <strong>License &amp; purchase records:</strong> If you buy the permanent PRO upgrade, our systems store license status,
-            purchase date, Stripe Checkout session reference, and purchase amount tied to your account email. <strong>Stripe</strong>
-            processes card payments; we do not receive or store full payment card numbers.
+            <strong>License &amp; purchase records:</strong> If you buy the permanent PRO upgrade, our systems store license status, purchase date, platform (web, iOS, or Android), a purchase reference (Stripe Checkout session, App Store transaction, or Google Play order), and the purchase amount where available, tied to your account email. <strong>Stripe</strong> processes card payments on the web, and <strong>Apple</strong> and <strong>Google</strong> process purchases made in the mobile apps; we do not receive or store full payment card numbers.
+          </li>
+          <li>
+            <strong>Country &amp; platform:</strong> At first sign‑in we store the platform you used (web, iOS, or Android) and a country code estimated from your device or browser language settings, not from GPS. For web and Google Play purchases we also store the country code the payment provider reports. We use these for overall statistics.
           </li>
           <li>
             <strong>Transactional email:</strong> If you use email sign‑in or password reset, our email provider delivers messages
@@ -138,8 +138,7 @@
             <a href="mailto:contact@skyface.com">contact@skyface.com</a>, we process the contents of messages to reply and improve the Product.
           </li>
           <li>
-            <strong>Technical logs:</strong> Hosting, database, and payment partners may retain standard telemetry (IPs, timestamps,
-            error logs) typical of web applications.
+            <strong>Technical logs:</strong> Our own server, and our hosting, content delivery, and payment providers, may keep standard logs (IPs, timestamps, error logs) typical of web applications.
           </li>
         </ul>
 
@@ -157,22 +156,25 @@
         <h2>3. Third‑party services</h2>
         <ul>
           <li>
-            <strong>Authentication &amp; database (Supabase):</strong> Account sign‑in and storage of encrypted vault records and
-            license metadata.
+            <strong>Sign‑in, sync &amp; database (our server at InMotion Hosting):</strong> Account sign‑in, encrypted vault records, and license metadata are handled on a server we operate ourselves, rented from InMotion Hosting. It runs the open‑source Supabase software, which we host ourselves instead of using Supabase’s cloud service.
           </li>
           <li>
-            <strong>Google:</strong> If you choose Google sign‑in, Google’s privacy terms apply to that authentication flow.
+            <strong>Google:</strong> If you choose Google sign‑in or buy through Google Play, Google’s privacy terms apply. With Google sign‑in, we receive your email address and basic profile details such as your name.
           </li>
           <li>
-            <strong>Payments (Stripe):</strong> Checkout and payment processing for the one‑time PRO purchase; Stripe’s privacy
-            policy and terms apply to payment data they handle.
+            <strong>Apple:</strong> If you use Sign in with Apple in the iOS app or buy through the App Store, Apple’s privacy terms apply. With Sign in with Apple, we receive your email address, or a private relay address if you choose Hide My Email, and your name if you share it.
+          </li>
+          <li>
+            <strong>Payments on the web (Stripe):</strong> Checkout and payment processing for the one‑time PRO purchase on the web; Stripe’s privacy policy and terms apply to payment data they handle.
           </li>
           <li>
             <strong>Email (Resend):</strong> Delivery of transactional messages such as sign‑in and password‑reset email.
           </li>
           <li>
-            <strong>Infrastructure/hosting/CDN:</strong> The Product may be delivered through hosting and edge networks (for example
-            Vercel or similar providers).
+            <strong>Website &amp; web app delivery (Cloudflare):</strong> Cloudflare hosts and delivers our website and web app files and provides DNS.
+          </li>
+          <li>
+            <strong>Database backups (Cloudflare R2):</strong> We back up the database daily. Each backup is encrypted on our server before upload, with a key Cloudflare does not have, and is deleted automatically after about 30 days.
           </li>
         </ul>
         <p>These vendors process limited data as processors or sub‑processors to operate the Product; their terms also apply.</p>
@@ -181,6 +183,9 @@
         <p>
           We <strong>do not sell personal information</strong> and we do <strong>not</strong> run third‑party advertising inside the vault experience.
           We do not knowingly buy/sell credential lists–your passwords are yours.
+        </p>
+        <p>
+          We use <strong>Cloudflare Web Analytics</strong> on our website and web app to see page views, referring sites, countries, and loading performance. It does not use cookies, and it does not receive your vault contents.
         </p>
 
         <h2>5. Backups &amp; exports</h2>
@@ -199,6 +204,9 @@
           removes your encrypted cloud backup, license record on our systems, and your sign‑in account. Local vault data on your
           device is cleared as part of that flow on the device where you confirm deletion. If you cannot complete in‑app deletion,
           contact <a href="mailto:contact@skyface.com">contact@skyface.com</a> and we will assist where reasonably possible.
+        </p>
+        <p>
+          After deletion, a copy of your account data and encrypted vault can remain in our encrypted database backups until those backups expire, about 30 days later.
         </p>
 
         <h2>7. Your privacy rights</h2>
@@ -256,7 +264,7 @@
           Website <a href="https://skyface.com/">https://skyface.com/</a>
         </p>
       </article>
-      <p class="landing-legal-updated" data-i18n="legalPrivacyUpdated" data-i18n-html><em>Last updated: June 1, 2026</em></p>
+      <p class="landing-legal-updated" data-i18n="legalPrivacyUpdated" data-i18n-html><em>Last updated: December 24, 2026</em></p>
 
       </main>
 

@@ -24,8 +24,7 @@ export default {
         <h2>1. Gegevens die we aanraken (en het doel)</h2>
         <ul>
           <li>
-            <strong>Account &amp; aanmelding:</strong> Wanneer je een account aanmaakt (e-mail en wachtwoord en/of Google-aanmelding via
-            onze auth-provider), verwerken we identificatoren zoals je gebruikers-ID, e-mailadres en metadata over de aanmeldmethode die nodig zijn om
+            <strong>Account &amp; aanmelding:</strong> Wanneer je een account aanmaakt (e-mail en wachtwoord en/of aanmelding met Google of Apple), verwerken we identificatoren zoals je gebruikers-ID, e-mailadres en metadata over de aanmeldmethode die nodig zijn om
             je te authenticeren en je account te beheren.
           </li>
           <li>
@@ -33,9 +32,10 @@ export default {
             op die nodig zijn om versies af te stemmen (bijvoorbeeld tijdstempels en itemaantallen)–geen platte-tekstwachtwoorden of TOTP-geheimen.
           </li>
           <li>
-            <strong>Licentie- en aankoopgegevens:</strong> Als je de permanente PRO-upgrade koopt, slaan onze systemen licentiestatus,
-            aankoopdatum, Stripe Checkout-sessiereferentie en aankoopbedrag op, gekoppeld aan je account-e-mail. <strong>Stripe</strong>
-            verwerkt kaartbetalingen; wij ontvangen of bewaren geen volledige betaalkaartnummers.
+            <strong>Licentie- en aankoopgegevens:</strong> Als je de permanente PRO-upgrade koopt, slaan onze systemen licentiestatus, aankoopdatum, platform (web, iOS of Android), een aankoopreferentie (Stripe Checkout-sessie, App Store-transactie of Google Play-bestelling) en, indien beschikbaar, het aankoopbedrag op, gekoppeld aan je account-e-mail. <strong>Stripe</strong> verwerkt kaartbetalingen op het web, en <strong>Apple</strong> en <strong>Google</strong> verwerken aankopen in de mobiele apps; wij ontvangen of bewaren geen volledige betaalkaartnummers.
+          </li>
+          <li>
+            <strong>Land &amp; platform:</strong> Bij de eerste aanmelding slaan we het gebruikte platform op (web, iOS of Android) en een landcode die wordt geschat op basis van de taalinstellingen van je apparaat of browser, niet via gps. Bij aankopen op het web en via Google Play slaan we ook de landcode op die de betaalprovider doorgeeft. We gebruiken dit voor algemene statistieken.
           </li>
           <li>
             <strong>Transactionele e-mail:</strong> Als je e-mailaanmelding of wachtwoordreset gebruikt, levert onze e-mailprovider berichten
@@ -46,8 +46,7 @@ export default {
             <a href="mailto:contact@skyface.com">contact@skyface.com</a>, verwerken we de inhoud van berichten om te antwoorden en het Product te verbeteren.
           </li>
           <li>
-            <strong>Technische logs:</strong> Hosting-, database- en betalingspartners kunnen standaardtelemetrie bewaren (IP’s, tijdstempels,
-            foutlogs) die typisch is voor webapplicaties.
+            <strong>Technische logs:</strong> Onze eigen server en onze aanbieders van hosting, contentlevering en betalingen kunnen standaardlogs bewaren (IP’s, tijdstempels, foutlogs) die typisch zijn voor webapplicaties.
           </li>
         </ul>
 
@@ -65,22 +64,25 @@ export default {
         <h2>3. Diensten van derden</h2>
         <ul>
           <li>
-            <strong>Authenticatie &amp; database (Supabase):</strong> Accountaanmelding en opslag van versleutelde kluisrecords en
-            licentiemetadata.
+            <strong>Aanmelding, synchronisatie &amp; database (onze server bij InMotion Hosting):</strong> Accountaanmelding, versleutelde kluisrecords en licentiemetadata worden verwerkt op een server die we zelf beheren en huren bij InMotion Hosting. Daarop draait de opensourcesoftware Supabase, die we zelf hosten in plaats van de clouddienst van Supabase te gebruiken.
           </li>
           <li>
-            <strong>Google:</strong> Als je kiest voor Google-aanmelding, gelden de privacyvoorwaarden van Google voor die authenticatiestroom.
+            <strong>Google:</strong> Als je kiest voor Google-aanmelding of via Google Play koopt, gelden de privacyvoorwaarden van Google. Bij Google-aanmelding ontvangen we je e-mailadres en basisprofielgegevens zoals je naam.
           </li>
           <li>
-            <strong>Betalingen (Stripe):</strong> Checkout en betalingsverwerking voor de eenmalige PRO-aankoop; het privacy-
-            beleid en de voorwaarden van Stripe gelden voor de betalingsgegevens die zij verwerken.
+            <strong>Apple:</strong> Als je Inloggen met Apple gebruikt in de iOS-app of via de App Store koopt, gelden de privacyvoorwaarden van Apple. Bij Inloggen met Apple ontvangen we je e-mailadres, of een privérelayadres als je Verberg mijn e-mailadres kiest, en je naam als je die deelt.
+          </li>
+          <li>
+            <strong>Betalingen op het web (Stripe):</strong> Checkout en betalingsverwerking voor de eenmalige PRO-aankoop op het web; het privacybeleid en de voorwaarden van Stripe gelden voor de betalingsgegevens die zij verwerken.
           </li>
           <li>
             <strong>E-mail (Resend):</strong> Aflevering van transactionele berichten zoals aanmeld- en wachtwoordresetmail.
           </li>
           <li>
-            <strong>Infrastructuur/hosting/CDN:</strong> Het Product kan worden geleverd via hosting- en edgenetwerken (bijvoorbeeld
-            Vercel of vergelijkbare aanbieders).
+            <strong>Levering van website &amp; webapp (Cloudflare):</strong> Cloudflare host en levert de bestanden van onze website en webapp en verzorgt de DNS.
+          </li>
+          <li>
+            <strong>Databaseback-ups (Cloudflare R2):</strong> We maken dagelijks een back-up van de database. Elke back-up wordt vóór het uploaden op onze server versleuteld met een sleutel die Cloudflare niet heeft, en na ongeveer 30 dagen automatisch verwijderd.
           </li>
         </ul>
         <p>Deze leveranciers verwerken beperkte gegevens als verwerkers of subverwerkers om het Product te laten werken; hun voorwaarden gelden ook.</p>
@@ -89,6 +91,9 @@ export default {
         <p>
           We <strong>verkopen geen persoonsgegevens</strong> en we draaien <strong>geen</strong> advertenties van derden in de kluiservaring.
           We kopen of verkopen bewust geen lijsten met inloggegevens–je wachtwoorden zijn van jou.
+        </p>
+        <p>
+          We gebruiken <strong>Cloudflare Web Analytics</strong> op onze website en in de webapp om paginaweergaven, verwijzende sites, landen en laadprestaties te zien. Het gebruikt geen cookies en ontvangt de inhoud van je kluis niet.
         </p>
 
         <h2>5. Back-ups &amp; exports</h2>
@@ -107,6 +112,9 @@ export default {
           verwijdert je versleutelde cloudback-up, het licentierecord op onze systemen en je aanmeldaccount. Lokale kluisgegevens op je
           apparaat worden in die flow gewist op het apparaat waarop je de verwijdering bevestigt. Als je verwijdering in de app niet kunt afronden,
           neem contact op via <a href="mailto:contact@skyface.com">contact@skyface.com</a> en we helpen waar redelijkerwijs mogelijk.
+        </p>
+        <p>
+          Na verwijdering kan een kopie van je accountgegevens en versleutelde kluis in onze versleutelde databaseback-ups blijven staan tot die back-ups na ongeveer 30 dagen verlopen.
         </p>
 
         <h2>7. Je privacyrechten</h2>
@@ -163,7 +171,7 @@ export default {
           E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
           Website <a href="https://skyface.com/">https://skyface.com/</a>
         </p>`,
-  legalPrivacyUpdated: "<em>Laatst bijgewerkt: 1 juni 2026</em>",
+  legalPrivacyUpdated: "<em>Laatst bijgewerkt: 24 december 2026</em>",
   legalTermsEyebrow: "Juridisch",
   legalTermsTitle: "Gebruiksvoorwaarden",
   legalTermsIntro_html:
@@ -193,10 +201,9 @@ export default {
           <p>
             Het gratis pakket omvat een beperkt aantal wachtwoorditems. Een <strong>eenmalige</strong> betaalde upgrade ontgrendelt
             onbeperkte items op je account; de prijs staat in het Product (momenteel <strong>$4.99 USD</strong> tenzij we
-            die op de prijspagina wijzigen). Betalingen worden verwerkt door <strong>Stripe</strong>; we slaan geen volledige kaartnummers op.
+            die op de prijspagina wijzigen). Betalingen op het web worden verwerkt door <strong>Stripe</strong>. Aankopen in de mobiele apps worden verwerkt door <strong>Apple</strong> (App Store) of <strong>Google</strong> (Google Play) onder hun eigen voorwaarden, en de prijs in de store geldt. We slaan geen volledige kaartnummers op.
             Aankopen zijn in het algemeen <strong>geen abonnement</strong> en definitief, behalve waar de wet dat vereist of waar we naar eigen inzicht een
-            terugbetaling goedkeuren. Verzoeken om terugbetaling kun je sturen naar
-            <a href="mailto:contact@skyface.com">contact@skyface.com</a>.
+            terugbetaling goedkeuren. Verzoeken om terugbetaling van aankopen op het web en via Google Play kun je sturen naar <a href="mailto:contact@skyface.com">contact@skyface.com</a>. Terugbetalingen voor de App Store worden afgehandeld door Apple en moet je aanvragen via <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.
           </p>
           <h2>5. Toegestaan gebruik</h2>
           <p>
@@ -251,5 +258,5 @@ export default {
             E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
             Website <a href="https://skyface.com/">https://skyface.com/</a>
           </p>`,
-  legalTermsUpdated: "<em>Laatst bijgewerkt: 1 juni 2026</em>",
+  legalTermsUpdated: "<em>Laatst bijgewerkt: 24 december 2026</em>",
 };

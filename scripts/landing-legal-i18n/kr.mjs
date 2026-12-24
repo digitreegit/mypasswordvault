@@ -23,7 +23,7 @@ export default {
         <h2>1. 처리하는 정보 및 목적</h2>
         <ul>
           <li>
-            <strong>계정 및 로그인:</strong> 계정 생성(이메일·비밀번호 및/또는 인증 제공업체를 통한 Google 로그인) 시
+            <strong>계정 및 로그인:</strong> 계정 생성(이메일·비밀번호 및/또는 Google·Apple 로그인) 시
             이용자 ID, 이메일 주소, 로그인 방식 메타데이터 등 본인 확인 및 계정 운영에 필요한 식별 정보를 처리합니다.
           </li>
           <li>
@@ -31,9 +31,10 @@ export default {
             메타데이터(타임스탬프, 항목 수 등)를 저장하며, 평문 비밀번호나 TOTP 비밀은 저장하지 않습니다.
           </li>
           <li>
-            <strong>라이선스 및 구매 기록:</strong> 영구 PRO 업그레이드 구매 시 라이선스 상태, 구매일, Stripe Checkout
-            세션 참조, 구매 금액을 계정 이메일과 연결하여 저장합니다. 카드 결제는 <strong>Stripe</strong>가 처리하며,
-            당사는 전체 카드번호를 수령하거나 저장하지 않습니다.
+            <strong>라이선스 및 구매 기록:</strong> 영구 PRO 업그레이드 구매 시 라이선스 상태, 구매일, 플랫폼(웹·iOS·Android), 구매 참조 정보(Stripe Checkout 세션, App Store 거래 또는 Google Play 주문), 확인 가능한 경우 구매 금액을 계정 이메일과 연결하여 저장합니다. 웹의 카드 결제는 <strong>Stripe</strong>가, 모바일 앱 내 구매는 <strong>Apple</strong>과 <strong>Google</strong>이 처리하며, 당사는 전체 카드번호를 수령하거나 저장하지 않습니다.
+          </li>
+          <li>
+            <strong>국가 및 플랫폼:</strong> 처음 로그인할 때 이용한 플랫폼(웹·iOS·Android)과, GPS가 아닌 기기 또는 브라우저의 언어 설정에서 추정한 국가 코드를 저장합니다. 웹과 Google Play 구매의 경우 결제 업체가 알려 주는 국가 코드도 저장합니다. 이 정보는 전체 통계를 파악하는 데 사용합니다.
           </li>
           <li>
             <strong>거래성 이메일:</strong> 이메일 로그인 또는 비밀번호 재설정 이용 시, 이용자가 제공한 주소로
@@ -44,8 +45,7 @@ export default {
             회신 및 제품 개선을 위해 메일 내용을 처리합니다.
           </li>
           <li>
-            <strong>기술 로그:</strong> 호스팅·데이터베이스·결제 협력사가 IP, 타임스탬프, 오류 로그 등 웹 서비스에서
-            일반적인 텔레메트리를 보관할 수 있습니다.
+            <strong>기술 로그:</strong> 당사가 운영하는 서버와 호스팅·콘텐츠 전송·결제 업체가 IP, 타임스탬프, 오류 로그 등 웹 서비스에서 일반적인 로그를 보관할 수 있습니다.
           </li>
         </ul>
 
@@ -63,19 +63,25 @@ export default {
         <h2>3. 제3자 서비스</h2>
         <ul>
           <li>
-            <strong>인증 및 데이터베이스(Supabase):</strong> 계정 로그인, 암호화된 금고 기록 및 라이선스 메타데이터 저장.
+            <strong>로그인·동기화·데이터베이스(InMotion Hosting의 당사 서버):</strong> 계정 로그인, 암호화된 금고 기록, 라이선스 메타데이터는 InMotion Hosting에서 임대해 당사가 직접 운영하는 서버에서 처리합니다. 이 서버에서는 오픈소스 Supabase 소프트웨어를 직접 호스팅하며, Supabase의 클라우드 서비스는 사용하지 않습니다.
           </li>
           <li>
-            <strong>Google:</strong> Google 로그인 선택 시 해당 인증 흐름에 Google 개인정보 처리약관이 적용됩니다.
+            <strong>Google:</strong> Google 로그인을 선택하거나 Google Play에서 구매하면 Google 개인정보 처리약관이 적용됩니다. Google 로그인 시 이메일 주소와 이름 등 기본 프로필 정보를 받습니다.
           </li>
           <li>
-            <strong>결제(Stripe):</strong> 일회성 PRO 구매의 결제 처리. Stripe가 처리하는 결제 데이터에는 Stripe 정책이 적용됩니다.
+            <strong>Apple:</strong> iOS 앱에서 Apple로 로그인하거나 App Store에서 구매하면 Apple 개인정보 처리약관이 적용됩니다. Apple 로그인 시 이메일 주소(이메일 가리기를 선택하면 비공개 릴레이 주소)와, 공유한 경우 이름을 받습니다.
+          </li>
+          <li>
+            <strong>웹 결제(Stripe):</strong> 웹에서 이루어지는 일회성 PRO 구매의 결제 처리. Stripe가 처리하는 결제 데이터에는 Stripe 정책이 적용됩니다.
           </li>
           <li>
             <strong>이메일(Resend):</strong> 로그인·비밀번호 재설정 등 거래성 메일 발송.
           </li>
           <li>
-            <strong>인프라/호스팅/CDN:</strong> Vercel 등 호스팅 및 엣지 네트워크를 통해 제품이 제공될 수 있습니다.
+            <strong>웹사이트 및 웹 앱 제공(Cloudflare):</strong> Cloudflare가 웹사이트와 웹 앱 파일을 호스팅·전송하고 DNS를 제공합니다.
+          </li>
+          <li>
+            <strong>데이터베이스 백업(Cloudflare R2):</strong> 데이터베이스를 매일 백업합니다. 백업은 업로드 전에 당사 서버에서 Cloudflare가 갖고 있지 않은 키로 암호화되며, 약 30일 후 자동 삭제됩니다.
           </li>
         </ul>
         <p>해당 업체는 제품 운영을 위해 처리자 또는 재처리자로서 제한된 데이터를 처리하며, 각 업체의 약관도 적용됩니다.</p>
@@ -84,6 +90,9 @@ export default {
         <p>
           당사는 <strong>개인정보를 판매하지 않으며</strong>, 금고 경험 내 <strong>제3자 광고를 운영하지 않습니다</strong>.
           자격 증명 목록을 사고파는 행위도 하지 않습니다. 비밀번호는 이용자에게 귀속됩니다.
+        </p>
+        <p>
+          웹사이트와 웹 앱의 페이지 조회수, 유입 사이트, 국가, 로딩 성능을 파악하기 위해 <strong>Cloudflare Web Analytics</strong>를 사용합니다. 쿠키를 사용하지 않으며, 금고 내용은 전달되지 않습니다.
         </p>
 
         <h2>5. 백업 및 내보내기</h2>
@@ -102,6 +111,9 @@ export default {
           백업, 당사 시스템의 라이선스 기록, 로그인 계정이 제거됩니다. 삭제 확인을 한 기기에서는 해당 흐름의 일부로
           로컬 금고 데이터도 삭제됩니다. 앱 내 삭제가 불가능한 경우
           <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 연락해 주시면 합리적 범위에서 지원합니다.
+        </p>
+        <p>
+          삭제 후에도 계정 데이터와 암호화된 금고의 사본이 암호화된 데이터베이스 백업에 남아 있을 수 있으며, 해당 백업이 만료되는 약 30일 후 삭제됩니다.
         </p>
 
         <h2>7. 이용자의 개인정보 권리</h2>
@@ -161,7 +173,7 @@ export default {
           이메일 <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
           웹사이트 <a href="https://skyface.com/">https://skyface.com/</a>
         </p>`,
-  legalPrivacyUpdated: "<em>최종 수정일: 2026년 6월 1일</em>",
+  legalPrivacyUpdated: "<em>최종 수정일: 2026년 12월 24일</em>",
   legalTermsEyebrow: "법적 고지",
   legalTermsTitle: "이용약관",
   legalTermsIntro_html:
@@ -189,9 +201,9 @@ export default {
           <p>
             무료 요금제는 제한된 수의 비밀번호 항목을 포함합니다. <strong>일회성</strong> 유료 업그레이드로 해당 계정에서
             무제한 항목을 이용할 수 있습니다. 가격은 제품에 표시되며(현재 요금 페이지 변경 전까지 <strong>USD 4.99</strong>),
-            결제는 <strong>Stripe</strong>가 처리하며 당사는 전체 카드번호를 저장하지 않습니다. 구매는 일반적으로
+            웹 결제는 <strong>Stripe</strong>가 처리합니다. 모바일 앱 내 구매는 <strong>Apple</strong>(App Store) 또는 <strong>Google</strong>(Google Play)이 각 사의 약관에 따라 처리하며, 스토어에 표시된 가격이 적용됩니다. 당사는 전체 카드번호를 저장하지 않습니다. 구매는 일반적으로
             <strong>구독이 아닌 일회성</strong>이며, 법령상 의무 또는 당사 재량의 환불 승인을 제외하고 최종적입니다.
-            환불 요청은 <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 보낼 수 있습니다.
+            웹 및 Google Play 구매의 환불 요청은 <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 보낼 수 있습니다. App Store 구매의 환불은 Apple이 처리하므로 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>에서 신청해야 합니다.
           </p>
           <h2>5. 허용되는 이용</h2>
           <p>
@@ -242,5 +254,5 @@ export default {
             이메일 <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
             웹사이트 <a href="https://skyface.com/">https://skyface.com/</a>
           </p>`,
-  legalTermsUpdated: "<em>최종 수정일: 2026년 6월 1일</em>",
+  legalTermsUpdated: "<em>최종 수정일: 2026년 12월 24일</em>",
 };

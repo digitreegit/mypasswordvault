@@ -24,8 +24,7 @@ export default {
         <h2>1. Dados com os quais lidamos (e a finalidade)</h2>
         <ul>
           <li>
-            <strong>Conta e login:</strong> Quando você cria uma conta (e-mail e senha e/ou login com o Google por meio
-            do nosso provedor de autenticação), processamos identificadores como seu ID de usuário, endereço de e-mail e metadados do método de login necessários para
+            <strong>Conta e login:</strong> Quando você cria uma conta (e-mail e senha e/ou login com o Google ou a Apple), processamos identificadores como seu ID de usuário, endereço de e-mail e metadados do método de login necessários para
             autenticar você e operar sua conta.
           </li>
           <li>
@@ -33,9 +32,10 @@ export default {
             necessários para reconciliar versões (por exemplo, carimbos de data e hora e contagens de entradas) – não senhas em texto simples nem segredos TOTP.
           </li>
           <li>
-            <strong>Registros de licença e compra:</strong> Se você comprar o upgrade permanente PRO, nossos sistemas armazenam o status da licença,
-            a data da compra, a referência da sessão do Stripe Checkout e o valor da compra vinculados ao e-mail da sua conta. O <strong>Stripe</strong>
-            processa pagamentos com cartão; não recebemos nem armazenamos números completos de cartão de pagamento.
+            <strong>Registros de licença e compra:</strong> Se você comprar o upgrade permanente PRO, nossos sistemas armazenam o status da licença, a data da compra, a plataforma (web, iOS ou Android), uma referência da compra (sessão do Stripe Checkout, transação da App Store ou pedido do Google Play) e, quando disponível, o valor, vinculados ao e-mail da sua conta. O <strong>Stripe</strong> processa pagamentos com cartão na web, e a <strong>Apple</strong> e o <strong>Google</strong> processam as compras nos apps móveis; não recebemos nem armazenamos números completos de cartão de pagamento.
+          </li>
+          <li>
+            <strong>País e plataforma:</strong> No primeiro login, armazenamos a plataforma usada (web, iOS ou Android) e um código de país estimado pelas configurações de idioma do dispositivo ou navegador, não por GPS. Em compras na web e no Google Play, também armazenamos o código de país informado pelo provedor de pagamento. Usamos esses dados para estatísticas gerais.
           </li>
           <li>
             <strong>E-mail transacional:</strong> Se você usa login por e-mail ou redefinição de senha, nosso provedor de e-mail entrega as mensagens
@@ -46,8 +46,7 @@ export default {
             <a href="mailto:contact@skyface.com">contact@skyface.com</a>, processamos o conteúdo das mensagens para responder e melhorar o Produto.
           </li>
           <li>
-            <strong>Logs técnicos:</strong> Parceiros de hospedagem, banco de dados e pagamento podem reter telemetria padrão (IPs, carimbos de data e hora,
-            logs de erro) típica de aplicativos web.
+            <strong>Logs técnicos:</strong> Nosso próprio servidor e nossos provedores de hospedagem, entrega de conteúdo e pagamento podem reter logs padrão (IPs, carimbos de data e hora, logs de erro) típicos de aplicativos web.
           </li>
         </ul>
 
@@ -65,22 +64,25 @@ export default {
         <h2>3. Serviços de terceiros</h2>
         <ul>
           <li>
-            <strong>Autenticação e banco de dados (Supabase):</strong> Login da conta e armazenamento dos registros criptografados do cofre e
-            dos metadados da licença.
+            <strong>Login, sincronização e banco de dados (nosso servidor na InMotion Hosting):</strong> O login da conta, os registros criptografados do cofre e os metadados da licença são tratados em um servidor que nós mesmos operamos, alugado da InMotion Hosting. Ele executa o software de código aberto Supabase, que hospedamos por conta própria em vez de usar o serviço de nuvem do Supabase.
           </li>
           <li>
-            <strong>Google:</strong> Se você escolher o login com o Google, os termos de privacidade do Google se aplicam a esse fluxo de autenticação.
+            <strong>Google:</strong> Se você escolher o login com o Google ou comprar pelo Google Play, os termos de privacidade do Google se aplicam. No login com o Google, recebemos seu endereço de e-mail e dados básicos de perfil, como seu nome.
           </li>
           <li>
-            <strong>Pagamentos (Stripe):</strong> Checkout e processamento de pagamento da compra única do PRO; a política de privacidade
-            e os termos do Stripe se aplicam aos dados de pagamento que eles tratam.
+            <strong>Apple:</strong> Se você usar Iniciar sessão com a Apple no app iOS ou comprar pela App Store, os termos de privacidade da Apple se aplicam. No login com a Apple, recebemos seu endereço de e-mail, ou um endereço de retransmissão privado se você escolher Ocultar meu e-mail, e seu nome, se você o compartilhar.
+          </li>
+          <li>
+            <strong>Pagamentos na web (Stripe):</strong> Checkout e processamento de pagamento da compra única do PRO na web; a política de privacidade e os termos do Stripe se aplicam aos dados de pagamento que eles tratam.
           </li>
           <li>
             <strong>E-mail (Resend):</strong> Entrega de mensagens transacionais, como e-mail de login e de redefinição de senha.
           </li>
           <li>
-            <strong>Infraestrutura/hospedagem/CDN:</strong> O Produto pode ser entregue por redes de hospedagem e de borda (por exemplo,
-            Vercel ou provedores semelhantes).
+            <strong>Entrega do site e do app web (Cloudflare):</strong> A Cloudflare hospeda e entrega os arquivos do nosso site e app web e fornece o DNS.
+          </li>
+          <li>
+            <strong>Backups do banco de dados (Cloudflare R2):</strong> Fazemos backup do banco de dados todos os dias. Cada backup é criptografado no nosso servidor antes do envio, com uma chave que a Cloudflare não possui, e é excluído automaticamente após cerca de 30 dias.
           </li>
         </ul>
         <p>Esses fornecedores processam dados limitados como operadores ou subprocessadores para operar o Produto; os termos deles também se aplicam.</p>
@@ -89,6 +91,9 @@ export default {
         <p>
           <strong>Não vendemos informações pessoais</strong> e <strong>não</strong> veiculamos publicidade de terceiros dentro da experiência do cofre.
           Não compramos nem vendemos listas de credenciais de forma consciente – suas senhas são suas.
+        </p>
+        <p>
+          Usamos o <strong>Cloudflare Web Analytics</strong> no nosso site e app web para ver visualizações de página, sites de origem, países e desempenho de carregamento. Ele não usa cookies e não recebe o conteúdo do seu cofre.
         </p>
 
         <h2>5. Backups e exportações</h2>
@@ -107,6 +112,9 @@ export default {
           remove o backup criptografado na nuvem, o registro da licença nos nossos sistemas e sua conta de login. Os dados locais do cofre no seu
           dispositivo são apagados nesse fluxo no aparelho em que você confirma a exclusão. Se não conseguir concluir a exclusão no app,
           escreva para <a href="mailto:contact@skyface.com">contact@skyface.com</a> e ajudaremos na medida do razoavelmente possível.
+        </p>
+        <p>
+          Após a exclusão, uma cópia dos dados da sua conta e do cofre criptografado pode permanecer nos nossos backups criptografados do banco de dados até que eles expirem, cerca de 30 dias depois.
         </p>
 
         <h2>7. Seus direitos de privacidade</h2>
@@ -163,7 +171,7 @@ export default {
           E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
           Site <a href="https://skyface.com/">https://skyface.com/</a>
         </p>`,
-  legalPrivacyUpdated: "<em>Última atualização: 1º de junho de 2026</em>",
+  legalPrivacyUpdated: "<em>Última atualização: 24 de dezembro de 2026</em>",
   legalTermsEyebrow: "Jurídico",
   legalTermsTitle: "Termos de Uso",
   legalTermsIntro_html:
@@ -194,10 +202,9 @@ export default {
           <p>
             O plano gratuito inclui um número limitado de entradas de senha. Um upgrade pago <strong>único</strong> libera
             entradas ilimitadas na sua conta; o preço é mostrado no Produto (atualmente <strong>$4.99 USD</strong>, salvo se
-            alterarmos na página de preços). Os pagamentos são processados pelo <strong>Stripe</strong>; não armazenamos números completos de cartão.
+            alterarmos na página de preços). Os pagamentos na web são processados pelo <strong>Stripe</strong>. As compras nos aplicativos móveis são processadas pela <strong>Apple</strong> (App Store) ou pelo <strong>Google</strong> (Google Play) conforme os termos de cada empresa, e vale o preço exibido na loja. Não armazenamos números completos de cartão.
             As compras em geral <strong>não são assinatura</strong> e são finais, salvo quando a lei exigir ou quando aprovarmos um
-            reembolso a nosso critério. Pedidos de reembolso podem ser enviados para
-            <a href="mailto:contact@skyface.com">contact@skyface.com</a>.
+            reembolso a nosso critério. Pedidos de reembolso de compras na web e no Google Play podem ser enviados para <a href="mailto:contact@skyface.com">contact@skyface.com</a>. Os reembolsos da App Store são tratados pela Apple e devem ser solicitados em <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.
           </p>
           <h2>5. Uso aceitável</h2>
           <p>
@@ -252,5 +259,5 @@ export default {
             E-mail <a href="mailto:contact@skyface.com">contact@skyface.com</a><br />
             Site <a href="https://skyface.com/">https://skyface.com/</a>
           </p>`,
-  legalTermsUpdated: "<em>Última atualização: 1º de junho de 2026</em>",
+  legalTermsUpdated: "<em>Última atualização: 24 de dezembro de 2026</em>",
 };

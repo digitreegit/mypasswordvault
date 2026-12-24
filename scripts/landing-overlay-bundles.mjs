@@ -20,7 +20,7 @@ export default {
       "Skyface, LLC 的 My Password Vault 使用条款 – 账户、购买、可接受使用与责任。",
     seoOverviewTitle: "为清晰而非杂乱而生的密码管理器",
     seoOverviewBody:
-      "My Password Vault 是一款适用于 Web、iPhone 和 Android 的本地优先密码管理器。使用 AES-GCM-256 与 PBKDF2 将登录信息保存在加密保险库中，通过主密码加通行密钥或 TOTP 两步验证解锁，并在带分类、搜索与一键复制的表格化网格中编辑。云同步可选且仅上传密文 – 我们从不接收您的主密码或解密后的秘密。免费开始，一次性 PRO 许可证可解锁无限条目与加密备份导出。",
+      "My Password Vault 是一款适用于 Web、iPhone 和 Android 的本地优先密码管理器。使用 AES-GCM-256 与 PBKDF2 将登录信息保存在加密保险库中，通过主密码解锁，并可按需添加通行密钥或 TOTP 两步验证，并在带分类、搜索与一键复制的表格化网格中编辑。云同步可选且仅上传密文 – 我们从不接收您的主密码或解密后的秘密。免费开始，一次性 PRO 许可证可解锁无限条目与加密备份导出。",
     logoAria: "My Password Vault 首页",
     langAria: "语言",
     navFaq: "常见问题",
@@ -65,9 +65,9 @@ export default {
       "密码学在浏览器中通过 Web Crypto API 运行。存放在 IndexedDB 的数据已加密；从主密码派生的密钥仅在解锁会话期间存在于内存中。",
     secDerivTitle: "密钥派生与加密",
     secDerivLead_html:
-      '<span class="mono">PBKDF2-SHA256</span> 结合每个保险箱唯一的盐并经 <strong>310,000</strong> 次迭代拉伸主口令，生成 256 位密钥；条目口令与 TOTP 密钥均被 <span class="mono">AES-GCM-256</span> 封装，并使用每次加密独立生成的 12 字节 IV––标准 AEAD，不做自研怪密码。',
+      "<span class=\"mono\">PBKDF2-SHA256</span> 结合每个保险箱唯一的盐并经 <strong>600,000</strong> 次迭代拉伸主口令，生成 256 位密钥；条目口令与 TOTP 密钥均被 <span class=\"mono\">AES-GCM-256</span> 封装，并使用每次加密独立生成的 12 字节 IV––标准 AEAD，不做自研怪密码。",
     secDiagram:
-      "主密码 + 盐\n        │\n  PBKDF2-SHA256（31 万次）\n        ▼\n AES-GCM 密钥（仅内存）\n   ├── 校验值（校验主口令）\n   ├── TOTP 密钥\n   └── 每条目口令（各行独立 IV）",
+      "主密码 + 盐\n        │\n  PBKDF2-SHA256（60 万次）\n        ▼\n AES-GCM 密钥（仅内存）\n   ├── 校验值（校验主口令）\n   ├── TOTP 密钥\n   └── 每条目口令（各行独立 IV）",
     secNeverTitle: "我们不会保存的内容",
     nw1Strong: "主密码",
     nw1Span: "明文或可复用的哈希既不写入磁盘，也不发往服务器。",
@@ -78,7 +78,7 @@ export default {
       "Google 登录只做身份核验。可选上传的是与导出相同的<strong>加密 JSON</strong>，不包含主密码或可还原密钥的材料。",
     syncTitle: "可选同步––只有密文，不是盲目信任",
     syncDesc:
-      "登录后，保险箱可作为密文条目自动同步到你的数据库（例如启用了行级权限的 Supabase）。服务器只看到浏览器里本就存在的密文。每次在新设备解开仍需要你的主密码与六位 TOTP。",
+      "登录后，保险库会以加密数据的形式自动同步到我们的服务器。服务器只保存浏览器里本就存在的内容：密文。在任何设备上都可用主密码解锁；若已添加通行密钥，也可使用 Face ID、Touch ID 或设备 PIN。",
     syncC1Title: "冲突怎么处理",
     syncC1Body:
       "合并时使用保险箱元数据时间戳指向最新快照，让本地与远端的合成结果更可预期。",
@@ -91,16 +91,16 @@ export default {
     gsTitle: "快速上手",
     gsDesc:
       "首次向导会帮助你建立真正属于你自己的保险箱，而不会让你再多记一串厂商口令。",
-    gsStep1Strong: "使用 Google 登录",
+    gsStep1Strong: "使用 Google 或邮箱登录",
     gsStep1Span: "只是为了同步所用的身份，不能单独解锁保险箱。",
     gsStep2Strong: "设置强主密码",
     gsStep2Span: "至少 10 个字符；强度提示会鼓励更高熵值。",
-    gsStep3Strong: "扫描 TOTP 二维码",
-    gsStep3Span: "可用 Authenticator、1Password、Authy 等，随后用 6 位码完成确认。",
+    gsStep3Strong: "添加 Face ID 或 Touch ID（可选）",
+    gsStep3Span: "随时可在设置中为每台设备添加通行密钥，一键解锁。备用验证器与恢复代码是可选的附加功能。",
     gsStep4Strong: "像表格一样添加行",
     gsStep4Span: "填写网站、密码、分类；需要时再开启同步。",
     faqTitle: "常见问题",
-    faqDesc: "关于信任、日常使用、验证器、备份、价格与联系方式的简要说明。",
+    faqDesc: "关于信任、日常使用、通行密钥、备份、价格与联系方式的简要说明。",
     faqZk_sum: "我的密码会存在你们的服务器上吗？",
     faqZk_html:
       "不会。主密码绝不会离开您的设备。条目在可选同步前于设备上用 AES-256-GCM 加密，因此服务器只保存我们无法读取的密文。Google 或邮箱登录仅用于识别账户––不会解锁保险库。若您丢失主密码与恢复手段，我们无法恢复数据，因为我们从未持有密钥。",
@@ -109,13 +109,13 @@ export default {
       "您的条目在同步前已在设备上加密，因此服务器存储的是密文而非可读密码，并且您的主密码不会发送给我们。Google 或邮箱登录仅用于把加密保险库绑定到您的账户。没有任何软件能承诺绝对的安全，因此强主密码和良好的设备使用习惯在您这一侧同样重要。",
     faq2_sum: "我每天要怎么用？真的简单吗？",
     faq2_html:
-      "使用 Google 登录，选择强主密码，扫描一次二维码完成双因素设置，然后解锁即可添加或搜索条目。自动上锁在你暂离时关门；在其它浏览器或手机上登录即可拉取同步。",
-    faq3_sum: "什么是验证器应用？做什么用？该选哪个？",
+      "使用 Google 或邮箱登录并设置主密码，保险库即可使用。之后随时可在设置中添加 Face ID、Touch ID 或设备 PIN，日常无需输入即可解锁。",
+    faq3_sum: "什么是通行密钥？如何用它登录？",
     faq3_html:
-      "验证器是在手机或电脑上生成短时数字码（通常 6 位）的应用，用来完成第二步验证。配置后通过二维码与保险箱共享密钥；解锁需要主密码加最新动态码，因此单偷密码不够。任何信誉良好的 TOTP 应用即可，例如 Google Authenticator、Microsoft Authenticator、Authy、FreeOTP、1Password／Bitwarden 中的 OTP––选择你信任的出品方并保持更新。",
-    faq4_sum: "验证器损坏、丢了手机或验证码不对怎么办？",
+      "通行密钥使用设备的安全芯片来证明是您本人。服务器只保存公钥。解锁时通过生物识别或 PIN 确认，由设备对质询进行签名。通行密钥是可选的：可在 设置 → 安全 中为每台设备添加一个。",
+    faq4_sum: "备用验证器和恢复代码是什么？",
     faq4_html:
-      "加密保险箱仍留在账户内。换新设备时可先登录，在「设备与备份」下载最新保险箱，输入主口令后按照提示扫描二维码连接新的验证器；旧的时间型验证码随后失效是正常的，并不等于数据已删。若旧验证器仍可访问，往往不必重置即可继续使用。",
+      "两者都是可选的附加功能，可在 设置 → 安全 中开启。开启后，用主密码解锁时还会要求输入验证器应用（TOTP）的 6 位代码或一次性恢复代码。请将恢复代码保存在安全的地方。",
     faq5_sum: "收费还是免费？",
     faq5_html:
       "免费版最多可保存 25 条密码。一次性支付 4.99 美元即可在该账户上无限添加条目，无订阅。详见 <a href=\"./pricing.html\">方案与价格</a>。",
@@ -180,7 +180,7 @@ export default {
       "Skyface, LLC による My Password Vault 利用規約 – アカウント、購入、許容される利用、責任。",
     seoOverviewTitle: "混乱ではなく、明快さのためのパスワード管理",
     seoOverviewBody:
-      "My Password Vault は Web、iPhone、Android 向けのローカル優先パスワード管理です。AES-GCM-256 と PBKDF2 でログイン情報を暗号化金庫に保存し、マスターパスワードとパスキーまたは TOTP 二要素認証でロック解除。カテゴリ、検索、ワンタップコピー付きの表計算型グリッドで編集できます。クラウド同期は任意で暗号文のみをアップロード – マスターパスワードや復号済みシークレットは受け取りません。無料で始め、一度きりの PRO ライセンスで無制限エントリと暗号化バックアップエクスポートを利用できます。",
+      "My Password Vault は Web、iPhone、Android 向けのローカル優先パスワード管理です。AES-GCM-256 と PBKDF2 でログイン情報を暗号化金庫に保存し、マスターパスワードだけで始められ、必要に応じてパスキーや TOTP 二要素認証を追加できます。カテゴリ、検索、ワンタップコピー付きの表計算型グリッドで編集できます。クラウド同期は任意で暗号文のみをアップロード – マスターパスワードや復号済みシークレットは受け取りません。無料で始め、一度きりの PRO ライセンスで無制限エントリと暗号化バックアップエクスポートを利用できます。",
     logoAria: "My Password Vault ホーム",
     langAria: "言語を選択",
     navFaq: "よくある質問",
@@ -226,9 +226,9 @@ export default {
       "暗号はブラウザの Web Crypto API 上で動作します。IndexedDB に置くデータは暗号化され、マスターパスワードから導かれる鍵素材はアンロック中のメモリにだけ存在します。",
     secDerivTitle: "鍵導出と暗号化",
     secDerivLead_html:
-      'ボールトごとのソルトで <span class="mono">PBKDF2-SHA256</span> を <strong>310,000</strong> 回かけ、マスターパスワードから 256 ビット鍵へ引き伸ばします。各エントリのパスワードと TOTP 秘密情報は <span class="mono">AES-GCM-256</span> と、暗号ごとに新規の 12 バイト IV で保護されます––現代的な AEAD、独自暗号には頼りません。',
+      "ボールトごとのソルトで <span class=\"mono\">PBKDF2-SHA256</span> を <strong>600,000</strong> 回かけ、マスターパスワードから 256 ビット鍵へ引き伸ばします。各エントリのパスワードと TOTP 秘密情報は <span class=\"mono\">AES-GCM-256</span> と、暗号ごとに新規の 12 バイト IV で保護されます––現代的な AEAD、独自暗号には頼りません。",
     secDiagram:
-      "マスターパスワード + ソルト\n        │\n  PBKDF2-SHA256（31 万回）\n        ▼\n AES-GCM 鍵（メモリのみ）\n   ├── ベリファイア（マスター検証）\n   ├── TOTP 秘密\n   └── 各エントリのパスワード（それぞれ独自 IV）",
+      "マスターパスワード + ソルト\n        │\n  PBKDF2-SHA256（60 万回）\n        ▼\n AES-GCM 鍵（メモリのみ）\n   ├── ベリファイア（マスター検証）\n   ├── TOTP 秘密\n   └── 各エントリのパスワード（それぞれ独自 IV）",
     secNeverTitle: "保存しないもの",
     nw1Strong: "マスターパスワード",
     nw1Span: "平文も再利用できるハッシュもディスクに書かず、サーバーにも送りません。",
@@ -239,7 +239,7 @@ export default {
       "Google でのサインインは本人確認に限られます。同期で送るのはエクスポートと同じ暗号化 JSON で、マスターパスワードや鍵は含みません。",
     syncTitle: "任意の同期––信頼ではなく暗号化データ",
     syncDesc:
-      "サインインすると、金庫をデータベース（例: 行レベルセキュリティの Supabase）へ暗号データとして同期できます。サーバーが触れるのはブラウザがすでに持っていた暗号文だけ。各端末でアンロックするには引き続きマスターパスワードと 6 桁の TOTP が必要です。",
+      "サインインすると、金庫は暗号化されたデータとして当社のサーバーへ自動的に同期されます。サーバーが保存するのは、ブラウザがすでに持っていた暗号文だけです。どの端末でもマスターパスワードで解除でき、パスキーを追加していれば Face ID、Touch ID、端末の PIN でも解除できます。",
     syncC1Title: "競合の扱い",
     syncC1Body:
       "メタデータのタイムスタンプで新しいスナップショットを優先し、ローカルとリモートの統合結果を読みやすくします。",
@@ -252,18 +252,18 @@ export default {
     gsTitle: "はじめに",
     gsDesc:
       "初回起動で、「本当に自分だけの」金庫を案内します。別途ベンダー用パスワードは不要です。",
-    gsStep1Strong: "Google でサインイン",
+    gsStep1Strong: "Google またはメールでサインイン",
     gsStep1Span: "同期用の本人確認のみ。金庫の解除にはなりません。",
     gsStep2Strong: "強いマスターパスワードを作る",
     gsStep2Span: "10 文字以上を推奨し、強度メータがエントロピー向上を助けます。",
-    gsStep3Strong: "TOTP の QR をスキャン",
+    gsStep3Strong: "Face ID または Touch ID を追加（任意）",
     gsStep3Span:
-      "Authenticator、1Password、Authy などで読み込み、6 桁コードで確認します。",
+      "設定からいつでも端末ごとにパスキーを追加し、ワンタップで解除できます。予備の認証アプリと復旧コードは任意の追加機能です。",
     gsStep4Strong: "表のように行を追加",
     gsStep4Span: "サイト・パスワード・カテゴリを保存し、準備ができたら同期しましょう。",
     faqTitle: "よくある質問",
     faqDesc:
-      "信頼性、日常的な使い方、認証アプリ、バックアップ、料金、問い合わせ先への短い回答です。",
+      "信頼性、日常的な使い方、パスキー、バックアップ、料金、問い合わせ先への短い回答です。",
     faqZk_sum: "パスワードはサーバーに保存されますか？",
     faqZk_html:
       "いいえ。マスターパスワードは端末から出ません。エントリは任意の同期の前に端末で AES-256-GCM により暗号化されるため、サーバーには読めない暗号文だけが保存されます。Google またはメールのサインインはアカウント識別のみで、金庫は開きません。マスターパスワードと回復手段を失った場合、鍵を持っていないためデータを復元できません。",
@@ -272,13 +272,13 @@ export default {
       "項目は同期の前に端末で暗号化されるため、サーバーには読めるパスワードではなく暗号文が保存され、マスターパスワードが当社へ送信されることはありません。Google またはメールのサインインは、暗号化された金庫をアカウントに紐づけるためだけに使われます。完全な安全を約束できるソフトウェアはありません。強力なマスターパスワードと適切な端末管理は、利用者側でも重要です。",
     faq2_sum: "毎日の使い勝手は？本当に簡単？",
     faq2_html:
-      "Google でサインインし強いマスターパスを決めて、QR で二要素認証を設定すれば済みです。解除後はエントリの追加／検索。自動ロックは席を離したとき安心。別ブラウザやスマホでサインインすれば変更が追随します。",
-    faq3_sum: "認証アプリって何？何をすべきで、どれを使えばよい？",
+      "Google またはメールでサインインし、マスターパスワードを設定すれば、すぐに金庫を使えます。設定で Face ID、Touch ID、端末の PIN をいつでも追加でき、普段は入力なしで解除できます。",
+    faq3_sum: "パスキーとは？どうやってサインインしますか？",
     faq3_html:
-      "認証アプリは短寿命のコード（だいたい 6 桁）を出すための別アプリです。セットアップ後は QR で金庫と秘密を共有し、解除ごとにマスターパスと新しいコードが同時に必要になります（パスだけ盗まれても不十分）。Google Authenticator、Microsoft Authenticator、Authy、FreeOTP、1Password／Bitwarden の OTP など、標準的な TOTP なら問題ありません。信頼できる提供者を選び、常にアップデートしてください。",
-    faq4_sum: "認証アプリ故障・端末紛失・コード不一致のときは？",
+      "パスキーは端末のセキュリティチップを使って本人であることを証明します。サーバーに保存されるのは公開鍵だけです。生体認証または PIN で承認すると、端末がチャレンジに署名して解除されます。パスキーは任意で、設定 → セキュリティ から端末ごとに追加できます。",
+    faq4_sum: "予備の認証アプリと復旧コードとは？",
     faq4_html:
-      "暗号化された金庫はアカウント上にそのまま残ります。新端末ではサインイン → デバイスとバックアップから最新版をダウンロード → マスターを入力したうえで、案内どおり QR を再スキャンし代替のアプリへ接続してください。確認後、古いタイムコードが無効になるのは設計どおりであり、データが消されたわけではありません。",
+      "どちらも 設定 → セキュリティ で有効にできる任意の追加機能です。有効にすると、マスターパスワードで解除する際に、認証アプリ（TOTP）の 6 桁コードまたは使い捨ての復旧コードも求められます。復旧コードは安全な場所に保管してください。",
     faq5_sum: "無料？有料？",
     faq5_html:
       "パスワードは最大 25 件まで無料です。4.99 USD の一回払いでこのアカウントの件数が無制限になります（サブスクなし）。<a href=\"./pricing.html\">プランと料金</a>をご覧ください。",
@@ -346,7 +346,7 @@ export default {
       "Nutzungsbedingungen für My Password Vault von Skyface, LLC – Konten, Käufe, zulässige Nutzung und Haftung.",
     seoOverviewTitle: "Ein Passwort-Manager für Klarheit statt Chaos",
     seoOverviewBody:
-      "My Password Vault ist ein lokal-first Passwort-Manager für Web, iPhone und Android. Speichern Sie Logins in einem AES-GCM-256-Tresor mit PBKDF2, entsperren Sie mit Master-Passwort und Passkey oder TOTP-2FA und bearbeiten Sie alles in einem tabellenartigen Raster mit Kategorien, Suche und Ein-Tipp-Kopie. Cloud-Sync ist optional und lädt nur Ciphertext hoch – wir erhalten nie Ihr Master-Passwort oder entschlüsselte Geheimnisse. Starten Sie kostenlos und upgraden Sie mit einer Einmal-PRO-Lizenz für unbegrenzte Einträge und verschlüsselten Backup-Export.",
+      "My Password Vault ist ein lokal-first Passwort-Manager für Web, iPhone und Android. Speichern Sie Logins in einem AES-GCM-256-Tresor mit PBKDF2, entsperren Sie mit dem Master-Passwort, fügen Sie bei Bedarf Passkey oder TOTP-2FA hinzu und bearbeiten Sie alles in einem tabellenartigen Raster mit Kategorien, Suche und Ein-Tipp-Kopie. Cloud-Sync ist optional und lädt nur Ciphertext hoch – wir erhalten nie Ihr Master-Passwort oder entschlüsselte Geheimnisse. Starten Sie kostenlos und upgraden Sie mit einer Einmal-PRO-Lizenz für unbegrenzte Einträge und verschlüsselten Backup-Export.",
     logoAria: "My Password Vault Startseite",
     langAria: "Sprache",
     navFaq: "FAQ",
@@ -392,9 +392,9 @@ export default {
       "Kryptografie läuft im Browser über die Web Crypto API. Daten in IndexedDB sind verschlüsselt; aus dem Hauptpasswort abgeleitetes Schlüsselmaterial existiert nur im Speicher, solange der Tresor offen ist.",
     secDerivTitle: "Schlüsselableitung und Verschlüsselung",
     secDerivLead_html:
-      '<span class="mono">PBKDF2-SHA256</span> mit je Tresor eigenem Salt und <strong>310.000</strong> Iterationen streckt Ihr Hauptpasswort zu einem 256-Bit-Schlüssel. Eintrags-Passwörter und das TOTP-Geheimnis werden mit <span class="mono">AES-GCM-256</span> und jeweils zufälligem 12-Byte-IV pro Verschlüsselung geschützt – modernes AEAD.',
+      "<span class=\"mono\">PBKDF2-SHA256</span> mit je Tresor eigenem Salt und <strong>600.000</strong> Iterationen streckt Ihr Hauptpasswort zu einem 256-Bit-Schlüssel. Eintrags-Passwörter und das TOTP-Geheimnis werden mit <span class=\"mono\">AES-GCM-256</span> und jeweils zufälligem 12-Byte-IV pro Verschlüsselung geschützt – modernes AEAD.",
     secDiagram:
-      "Hauptpasswort + Salt\n        │\n  PBKDF2-SHA256 (310k)\n        ▼\n AES-GCM-Schlüssel (nur im RAM)\n   ├── Prüfwert (Hauptpasswort)\n   ├── TOTP-Geheimnis\n   └── Passwort je Eintrag (eigene IV)",
+      "Hauptpasswort + Salt\n        │\n  PBKDF2-SHA256 (600k)\n        ▼\n AES-GCM-Schlüssel (nur im RAM)\n   ├── Prüfwert (Hauptpasswort)\n   ├── TOTP-Geheimnis\n   └── Passwort je Eintrag (eigene IV)",
     secNeverTitle: "Was wir niemals speichern",
     nw1Strong: "Hauptpasswort",
     nw1Span: "Weder Klartext noch wiederverwendbare Hashes auf Datenträger oder an einen Server.",
@@ -405,7 +405,7 @@ export default {
       "Google-Anmeldung dient nur der Identität. Optionale Synchronisation lädt dasselbe verschlüsselte JSON wie beim Export – nie Hauptpasswort oder Schlüssel im Klartext.",
     syncTitle: "Optionale Sync – verschlüsselte Blobs, kein blindes Vertrauen",
     syncDesc:
-      "Nach Anmeldung kann Ihr Tresor als verschlüsselte Daten in Ihrer Datenbank synchronisieren (z. B. Supabase mit Zeilensicherheit). Der Server sieht nur Chiffretext. Auf jedem Gerät brauchen Sie weiterhin Hauptpasswort und sechsstelliges TOTP.",
+      "Nach der Anmeldung kann Ihr Tresor automatisch als verschlüsselte Daten mit unserem Server synchronisiert werden. Der Server speichert nur, was Ihr Browser bereits hatte: Chiffretext. Auf jedem Gerät entsperren Sie mit Ihrem Hauptpasswort – oder mit Face ID, Touch ID oder Geräte-PIN, wenn Sie einen Passkey hinzugefügt haben.",
     syncC1Title: "Konflikte",
     syncC1Body:
       "Zusammenführung nutzt Zeitstempel in den Tresor-Metadaten, damit der neueste Stand gewinnt.",
@@ -418,18 +418,18 @@ export default {
     gsTitle: "Erste Schritte",
     gsDesc:
       "Der Start führt zu einem Tresor, der Ihnen gehört – ohne zusätzliches Anbieterpasswort.",
-    gsStep1Strong: "Mit Google anmelden",
+    gsStep1Strong: "Mit Google oder E-Mail anmelden",
     gsStep1Span: "Nur Identität für die Sync – entsperrt den Tresor nicht.",
     gsStep2Strong: "Starkes Hauptpasswort wählen",
     gsStep2Span: "Mindestens 10 Zeichen; die Stärkeanzeige hilft bei besserer Entropie.",
-    gsStep3Strong: "TOTP-QR scannen",
+    gsStep3Strong: "Face ID oder Touch ID hinzufügen (optional)",
     gsStep3Span:
-      "Authenticator, 1Password, Authy usw., dann mit einem 6-stelligen Code bestätigen.",
+      "Fügen Sie jederzeit in den Einstellungen einen Passkey pro Gerät hinzu und entsperren Sie mit einem Tippen. Backup-Authenticator und Wiederherstellungscodes sind optionale Extras.",
     gsStep4Strong: "Zeilen wie in einer Tabelle",
     gsStep4Span: "Websites, Passwörter, Kategorien – speichern und bei Bedarf synchronisieren.",
     faqTitle: "Häufige Fragen",
     faqDesc:
-      "Kurze Antworten zu Vertrauen, Alltag, Authenticator-Apps, Backups, Preisen und Kontakt.",
+      "Kurze Antworten zu Vertrauen, Alltag, Passkeys, Backups, Preisen und Kontakt.",
     faqZk_sum: "Werden meine Passwörter auf Ihren Servern gespeichert?",
     faqZk_html:
       "Nein. Ihr Hauptpasswort verlässt das Gerät nicht. Einträge werden vor optionaler Sync mit AES-256-GCM auf dem Gerät verschlüsselt, sodass unsere Server nur Chiffretext speichern, den wir nicht lesen können. Google- oder E-Mail-Anmeldung identifiziert nur Ihr Konto – sie entsperrt den Tresor nicht. Wenn Sie Hauptpasswort und Wiederherstellungsoptionen verlieren, können wir Daten nicht wiederherstellen, weil wir den Schlüssel nie hatten.",
@@ -438,13 +438,13 @@ export default {
       "Ihre Einträge werden auf Ihrem Gerät verschlüsselt, bevor etwas synchronisiert wird. Daher speichern die Server Chiffretext statt lesbarer Passwörter, und Ihr Hauptpasswort wird nicht an uns gesendet. Die Anmeldung per Google oder E-Mail dient nur dazu, den verschlüsselten Tresor mit Ihrem Konto zu verknüpfen. Keine Software kann perfekte Sicherheit versprechen; ein starkes Hauptpasswort und ein sorgsamer Umgang mit dem Gerät bleiben auf Ihrer Seite wichtig.",
     faq2_sum: "Wie nutze ich es täglich?",
     faq2_html:
-      "Mit Google anmelden, starkes Hauptpasswort wählen, QR für Zwei-Faktor scannen, entsperren und Einträge anlegen oder suchen. Auto-Lock bei Abwesenheit; Sync auf anderen Geräten.",
-    faq3_sum: "Was ist eine Authenticator-App und welche nehmen?",
+      "Melden Sie sich mit Google oder E-Mail an und legen Sie ein Hauptpasswort fest – Ihr Tresor ist bereit. In den Einstellungen können Sie jederzeit Face ID, Touch ID oder Geräte-PIN hinzufügen, um im Alltag ohne Tippen zu entsperren.",
+    faq3_sum: "Was ist ein Passkey und wie melde ich mich an?",
     faq3_html:
-      "Authenticator-Apps erzeugen kurzlebige Codes (meist 6 Ziffern) für zweite Abfrage – nach QR-Setup teilen Sie ein Geheimnis mit dem Tresor; Entsperren braucht Hauptpasswort und frischen Code. Seriöse TOTP-Apps sind z. B. Google Authenticator, Microsoft Authenticator, Authy, FreeOTP sowie OTP-Felder in 1Password/Bitwarden; halten Sie die App aktuell.",
-    faq4_sum: "Authenticator defekt oder Handy weg?",
+      "Ein Passkey nutzt den Sicherheitschip Ihres Geräts, um zu bestätigen, dass Sie es sind. Auf dem Server liegt nur ein öffentlicher Schlüssel. Zum Entsperren bestätigen Sie per Biometrie oder PIN, und das Gerät signiert eine Challenge. Passkeys sind optional: Fügen Sie unter Einstellungen → Sicherheit für jedes Gerät einen hinzu.",
+    faq4_sum: "Was sind Backup-Authenticator und Wiederherstellungscodes?",
     faq4_html:
-      "Der verschlüsselte Tresor bleibt im Konto. Neues Gerät: anmelden, neuesten Stand laden, Hauptpasswort eingeben, neuen QR für Ersatz-Authenticator – alte Codes erlaufen erwartungsgemäß ohne Datenverlust.",
+      "Beides sind optionale Extras, die Sie unter Einstellungen → Sicherheit aktivieren können. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach einem 6-stelligen Code aus Ihrer Authenticator-App (TOTP) oder einem einmaligen Wiederherstellungscode. Bewahren Sie Wiederherstellungscodes sicher auf.",
     faq5_sum: "Kostenlos oder kostenpflichtig?",
     faq5_html:
       "Bis zu 25 Einträge sind kostenlos. Einmalig 4,99 USD schaltet unbegrenzte Einträge auf Ihrem Konto frei – kein Abo. Siehe <a href=\"./pricing.html\">Tarife</a>.",
@@ -471,7 +471,7 @@ export default {
     landingFreeDesc: "Für den persönlichen Gebrauch und zum Testen mit allen Sicherheitsfunktionen.",
     landingFreeF1: "Bis zu 25 Passwort-Einträge",
     landingFreeF2: "Lokal zuerst: AES-GCM-256-Verschlüsselung + TOTP-2FA",
-    landingFreeF3: "Verschlüsselte Sync zu Ihrem Konto (nur Geheimtext in Ihrer Datenbank)",
+    landingFreeF3: "Verschlüsselte Sync zu Ihrem Konto (nur Geheimtext auf unserem Server)",
     landingFreeF4: "Offline-JSON-Backup und Wiederherstellung",
     landingFreeF5: "Synchronisiert und funktioniert auf jedem Gerät, auf dem Sie sich anmelden",
     landingFreeFootnote:
@@ -512,7 +512,7 @@ export default {
       "Conditions d'utilisation My Password Vault par Skyface, LLC – comptes, achats, usage acceptable et responsabilité.",
     seoOverviewTitle: "Un gestionnaire de mots de passe conçu pour la clarté",
     seoOverviewBody:
-      "My Password Vault est un gestionnaire local-first pour web, iPhone et Android. Stockez vos identifiants dans un coffre chiffré AES-GCM-256 avec PBKDF2, déverrouillez avec mot de passe maître et passkey ou 2FA TOTP, et modifiez tout dans une grille type tableur avec catégories, recherche et copie en un geste. La sync cloud est optionnelle et n'envoie que du texte chiffré – nous ne recevons jamais votre mot de passe maître ni vos secrets déchiffrés. Commencez gratuitement, puis passez à PRO avec une licence unique pour entrées illimitées et export chiffré.",
+      "My Password Vault est un gestionnaire local-first pour web, iPhone et Android. Stockez vos identifiants dans un coffre chiffré AES-GCM-256 avec PBKDF2, déverrouillez avec votre mot de passe maître, ajoutez si vous le souhaitez une passkey ou la 2FA TOTP, et modifiez tout dans une grille type tableur avec catégories, recherche et copie en un geste. La sync cloud est optionnelle et n'envoie que du texte chiffré – nous ne recevons jamais votre mot de passe maître ni vos secrets déchiffrés. Commencez gratuitement, puis passez à PRO avec une licence unique pour entrées illimitées et export chiffré.",
     logoAria: "Accueil My Password Vault",
     langAria: "Langue",
     navFaq: "FAQ",
@@ -558,9 +558,9 @@ export default {
       "La cryptographie s’exécute dans le navigateur via Web Crypto API. Les données IndexedDB sont chiffrées ; la clé dérivée du mot de passe principal n’existe en mémoire que pendant le déverrouillage.",
     secDerivTitle: "Dérivation et chiffrement",
     secDerivLead_html:
-      '<span class="mono">PBKDF2-SHA256</span> avec un sel par coffre et <strong>310 000</strong> itérations étire votre mot de passe principal en clé 256 bits. Les entrées et le secret TOTP sont protégés par <span class="mono">AES-GCM-256</span> avec IV aléatoire de 12 octets par opération – AEAD moderne.',
+      "<span class=\"mono\">PBKDF2-SHA256</span> avec un sel par coffre et <strong>600 000</strong> itérations étire votre mot de passe principal en clé 256 bits. Les entrées et le secret TOTP sont protégés par <span class=\"mono\">AES-GCM-256</span> avec IV aléatoire de 12 octets par opération – AEAD moderne.",
     secDiagram:
-      "mot de passe principal + sel\n        │\n  PBKDF2-SHA256 (310k)\n        ▼\n clé AES-GCM (mémoire seule)\n   ├── vérificateur\n   ├── secret TOTP\n   └── mot de passe par entrée (IV dédiée)",
+      "mot de passe principal + sel\n        │\n  PBKDF2-SHA256 (600k)\n        ▼\n clé AES-GCM (mémoire seule)\n   ├── vérificateur\n   ├── secret TOTP\n   └── mot de passe par entrée (IV dédiée)",
     secNeverTitle: "Ce que nous ne stockons jamais",
     nw1Strong: "Mot de passe principal",
     nw1Span: "Ni clair ni hash réutilisable sur disque ou vers un serveur.",
@@ -571,7 +571,7 @@ export default {
       "Google ne sert qu’à prouver l’identité. La synchro envoie le même JSON chiffré qu’à l’export – jamais le mot principal ni vos clés en clair.",
     syncTitle: "Synchro optionnelle – données chiffrées",
     syncDesc:
-      "Connecté, votre coffre peut se synchroniser en données chiffrées (ex. Supabase avec RLS). Le serveur ne voit que le texte chiffré du navigateur. Chaque appareil exige mot de passe principal et TOTP à six chiffres.",
+      "Une fois connecté, votre coffre peut se synchroniser automatiquement sur notre serveur sous forme de données chiffrées. Le serveur ne stocke que ce que votre navigateur avait déjà : du texte chiffré. Sur chaque appareil, déverrouillez avec votre mot de passe principal – ou avec Face ID, Touch ID ou le code PIN de l’appareil si vous avez ajouté une passkey.",
     syncC1Title: "Conflits",
     syncC1Body:
       "Horodatage des métadonnées pour que l’instantané le plus récent l’emporte.",
@@ -584,20 +584,20 @@ export default {
     gsTitle: "Pour commencer",
     gsDesc:
       "Premier lancement pour un coffre vraiment à vous – sans mot de passe fournisseur en plus.",
-    gsStep1Strong: "Connexion avec Google",
+    gsStep1Strong: "Connexion avec Google ou e-mail",
     gsStep1Span: "Uniquement pour la synchro – ne déverrouille pas votre coffre.",
     gsStep2Strong: "Créez un mot de passe principal fort",
     gsStep2Span:
       "10 caractères minimum ; indicateur pour plus d’entropie.",
-    gsStep3Strong: "Scannez le QR TOTP",
+    gsStep3Strong: "Ajoutez Face ID ou Touch ID (facultatif)",
     gsStep3Span:
-      "Authenticator, 1Password, Authy, etc.; confirmez avec un code à six chiffres.",
+      "À tout moment dans les Paramètres, ajoutez une passkey sur chaque appareil pour déverrouiller d’un geste. L’authentificateur de secours et les codes de récupération sont des options facultatives.",
     gsStep4Strong: "Ajoutez des lignes comme une feuille",
     gsStep4Span:
       "Sites, mots de passe, catégories – puis synchronisez.",
     faqTitle: "Questions courantes",
     faqDesc:
-      "Confiance, usage quotidien, apps TOTP, sauvegardes, tarifs et contact.",
+      "Confiance, usage quotidien, passkeys, sauvegardes, tarifs et contact.",
     faqZk_sum: "Mes mots de passe sont-ils stockés sur vos serveurs ?",
     faqZk_html:
       "Non. Votre mot de passe principal ne quitte jamais l’appareil. Les entrées sont chiffrées sur l’appareil avec AES-256-GCM avant toute synchronisation optionnelle, donc nos serveurs ne stockent que du texte chiffré que nous ne pouvons pas lire. La connexion Google ou e-mail identifie seulement le compte – elle n’ouvre pas le coffre. Si vous perdez le mot de passe principal et les options de récupération, nous ne pouvons pas restaurer vos données, car nous n’avons jamais eu la clé.",
@@ -606,13 +606,13 @@ export default {
       "Vos entrées sont chiffrées sur votre appareil avant toute synchronisation : les serveurs stockent donc du texte chiffré plutôt que des mots de passe lisibles, et votre mot de passe maître ne nous est pas transmis. La connexion via Google ou e-mail sert uniquement à associer le coffre chiffré à votre compte. Aucun logiciel ne peut promettre une sécurité parfaite ; un mot de passe maître robuste et de bonnes habitudes sur votre appareil restent importants de votre côté.",
     faq2_sum: "Utilisation quotidienne ? Simple ?",
     faq2_html:
-      "Google, bon mot principal, QR 2FA, déverrouiller et gérer les entrées. Verrouillage auto ; synchro sur d’autres appareils.",
-    faq3_sum: "Qu’est-ce qu’une app d’authentification ?",
+      "Connectez-vous avec Google ou par e-mail et définissez un mot de passe principal : votre coffre est prêt. Quand vous le souhaitez, ajoutez Face ID, Touch ID ou le code PIN de l’appareil dans les Paramètres pour déverrouiller au quotidien sans rien saisir.",
+    faq3_sum: "Qu’est-ce qu’une passkey et comment me connecter ?",
     faq3_html:
-      "Elle génère des codes courts (souvent 6 chiffres) pour une seconde preuve. Choisissez une app TOTP reconnue (Google ou Microsoft Authenticator, Authy, FreeOTP, 1Password ou Bitwarden) et gardez-la à jour.",
-    faq4_sum: "Authenticateur hors service ou téléphone perdu ?",
+      "Une passkey utilise la puce sécurisée de votre appareil pour prouver que c’est bien vous. Seule une clé publique est stockée sur le serveur. Pour déverrouiller, validez par biométrie ou code PIN, et l’appareil signe un défi. Les passkeys sont facultatives : ajoutez-en une par appareil dans Paramètres → Sécurité.",
+    faq4_sum: "Que sont l’authentificateur de secours et les codes de récupération ?",
     faq4_html:
-      "Le coffre chiffré reste dans le compte. Nouveau matériel : connexion, sauvegarde, mot principal puis nouveau QR – anciens codes invalides comme prévu, données intactes.",
+      "Ce sont deux options facultatives à activer dans Paramètres → Sécurité. Une fois activées, le déverrouillage par mot de passe principal demande aussi un code à 6 chiffres de votre app d’authentification (TOTP) ou un code de récupération à usage unique. Conservez les codes de récupération en lieu sûr.",
     faq5_sum: "Gratuit ou payant ?",
     faq5_html:
       "Jusqu’à 25 entrées sont gratuites. Un paiement unique de 4,99 USD débloque des entrées illimitées sur votre compte, sans abonnement. Voir <a href=\"./pricing.html\">Offres et tarifs</a>.",
@@ -639,7 +639,7 @@ export default {
     landingFreeDesc: "Pour un usage personnel et tester le produit avec toutes les fonctions de sécurité.",
     landingFreeF1: "Jusqu’à 25 entrées de mots de passe",
     landingFreeF2: "Chiffrement AES-GCM-256 local + 2FA TOTP",
-    landingFreeF3: "Synchronisation chiffrée vers votre compte (texte chiffré uniquement dans votre base)",
+    landingFreeF3: "Synchronisation chiffrée vers votre compte (texte chiffré uniquement sur notre serveur)",
     landingFreeF4: "Sauvegarde et restauration JSON hors ligne",
     landingFreeF5: "Se synchronise et fonctionne sur chaque appareil où vous vous connectez",
     landingFreeFootnote:
@@ -680,7 +680,7 @@ export default {
       "Termini di utilizzo My Password Vault di Skyface, LLC – account, acquisti, uso accettabile e responsabilità.",
     seoOverviewTitle: "Un gestore password pensato per la chiarezza, non il caos",
     seoOverviewBody:
-      "My Password Vault è un gestore password local-first per web, iPhone e Android. Conserva gli accessi in una cassaforte AES-GCM-256 con PBKDF2, sblocca con master password e passkey o 2FA TOTP e modifica tutto in una griglia stile foglio con categorie, ricerca e copia con un tocco. La sync cloud è opzionale e carica solo ciphertext – non riceviamo mai la master password né segreti decifrati. Inizia gratis, poi passa a PRO con licenza una tantum per voci illimitate ed export cifrato.",
+      "My Password Vault è un gestore password local-first per web, iPhone e Android. Conserva gli accessi in una cassaforte AES-GCM-256 con PBKDF2, sblocca con la master password, aggiungi se vuoi una passkey o la 2FA TOTP e modifica tutto in una griglia stile foglio con categorie, ricerca e copia con un tocco. La sync cloud è opzionale e carica solo ciphertext – non riceviamo mai la master password né segreti decifrati. Inizia gratis, poi passa a PRO con licenza una tantum per voci illimitate ed export cifrato.",
     logoAria: "Home My Password Vault",
     langAria: "Lingua",
     navFaq: "FAQ",
@@ -726,9 +726,9 @@ export default {
       "La crittografia gira nel browser con le Web Crypto API. Ciò che riposa in IndexedDB è cifrato; il materiale di chiave ricavato dalla master password esiste in memoria solo finché il vault resta sbloccato.",
     secDerivTitle: "Derivazione della chiave e cifratura",
     secDerivLead_html:
-      '<span class="mono">PBKDF2-SHA256</span> con sale distinto per ogni vault e <strong>310.000</strong> iterazioni allunga la master password verso una chiave a 256 bit. Le password delle voci e il segreto TOTP sono protetti con <span class="mono">AES-GCM-256</span> e un IV casuale da 12 byte per ogni operazione: AEAD moderno, niente crittografia artigianale.',
+      "<span class=\"mono\">PBKDF2-SHA256</span> con sale distinto per ogni vault e <strong>600.000</strong> iterazioni allunga la master password verso una chiave a 256 bit. Le password delle voci e il segreto TOTP sono protetti con <span class=\"mono\">AES-GCM-256</span> e un IV casuale da 12 byte per ogni operazione: AEAD moderno, niente crittografia artigianale.",
     secDiagram:
-      "master password + sale\n        │\n  PBKDF2-SHA256 (310k)\n        ▼\n chiave AES-GCM (solo memoria)\n   ├── verifica (prova la master)\n   ├── segreto TOTP\n   └── password per voce (IV dedicata)",
+      "master password + sale\n        │\n  PBKDF2-SHA256 (600k)\n        ▼\n chiave AES-GCM (solo memoria)\n   ├── verifica (prova la master)\n   ├── segreto TOTP\n   └── password per voce (IV dedicata)",
     secNeverTitle: "Cosa non memorizziamo mai",
     nw1Strong: "Master password",
     nw1Span: "Non memorizziamo il testo in chiaro né un hash riusabile su disco o inviato a un server.",
@@ -739,7 +739,7 @@ export default {
       "L’accesso con Google attesta solo l’identità. La sincronizzazione carica lo stesso JSON cifrato che potresti esportare manualmente – non la master né chiavi in chiaro.",
     syncTitle: "Sync opzionale – dati cifrati, non cieca fiducia",
     syncDesc:
-      "Con una sessione attiva il vault può sincronizzarsi come dati cifrati nel tuo database (ad esempio Supabase con regole row-level security). Il server tiene solo ciphertext. Su ogni dispositivo ti servono ancora master password e TOTP a sei cifre.",
+      "Dopo l’accesso, il vault può sincronizzarsi automaticamente sul nostro server come dati cifrati. Il server conserva solo ciò che il browser aveva già: testo cifrato. Su qualsiasi dispositivo sblocchi con la master password – oppure con Face ID, Touch ID o il PIN del dispositivo se hai aggiunto una passkey.",
     syncC1Title: "Gestione conflitti",
     syncC1Body:
       "La riconciliazione usa il timestamp nei metadati del vault perché allo snapshot più recente prevalga quando unisci copia locale e remota.",
@@ -752,21 +752,21 @@ export default {
     gsTitle: "Per iniziare",
     gsDesc:
       "Al primo accesso ti guidiamo fino a un vault che è davvero tuo – senza ricordarti un altro «password del vendor» sopra alla tua.",
-    gsStep1Strong: "Accedi con Google",
+    gsStep1Strong: "Accedi con Google o e-mail",
     gsStep1Span:
       "Usato solo come identità per la sincronizzazione; non consente da solo di aprire il vault.",
     gsStep2Strong: "Scegli una master password robusta",
     gsStep2Span:
       "Almeno dieci caratteri; l’indicatore ti sprona verso migliore entropia.",
-    gsStep3Strong: "Scannerizza il QR TOTP",
+    gsStep3Strong: "Aggiungi Face ID o Touch ID (facoltativo)",
     gsStep3Span:
-      "Usa Authenticator, 1Password, Authy ecc., poi conferma con un codice a sei cifre.",
+      "In qualsiasi momento, dalle Impostazioni, aggiungi una passkey su ogni dispositivo per sbloccare con un tocco. L’autenticatore di riserva e i codici di recupero sono extra facoltativi.",
     gsStep4Strong: "Aggiungi righe come in un foglio",
     gsStep4Span:
       "Annota siti, password e categorie – salva e attiva il sync quando ti serve.",
     faqTitle: "Domande frequenti",
     faqDesc:
-      "Breve sintesi di fiducia, uso quotidiano, authenticator app, backup, pricing e dove scriverci.",
+      "Risposte brevi su fiducia, uso quotidiano, passkey, backup, prezzi e contatti.",
     faqZk_sum: "Le mie password sono salvate sui vostri server?",
     faqZk_html:
       "No. La master password non lascia mai il dispositivo. Le voci vengono cifrate sul dispositivo con AES-256-GCM prima della sync opzionale, quindi i server memorizzano solo testo cifrato che non possiamo leggere. L’accesso con Google o e-mail identifica solo l’account – non apre il vault. Se perdi master password e opzioni di recupero, non possiamo ripristinare i dati perché non abbiamo mai avuto la chiave.",
@@ -775,13 +775,13 @@ export default {
       "Le tue voci vengono cifrate sul dispositivo prima di qualsiasi sincronizzazione, quindi i server memorizzano testo cifrato anziché password leggibili e la tua master password non viene inviata a noi. L'accesso con Google o e-mail serve solo a collegare il vault cifrato al tuo account. Nessun software può promettere una sicurezza perfetta: una master password robusta e una buona cura del dispositivo restano importanti dalla tua parte.",
     faq2_sum: "Come lo uso giorno dopo giorno? Resta chiaro?",
     faq2_html:
-      "Entra con Google, imposta una master password forte, scannerizza una volta il QR della 2FA, sblocca e aggiungi o cerca voce dopo voce. L’auto-blocco chiude il vault mentre ti assenti brevemente; accedendo da un altro browser o telefono la sync riallinea gli aggiornamenti.",
-    faq3_sum: "Che cos’è un authenticator, a cosa serve e quale app uso?",
+      "Accedi con Google o e-mail e imposta una master password: il vault è pronto. Quando vuoi, aggiungi Face ID, Touch ID o il PIN del dispositivo nelle Impostazioni per sbloccare ogni giorno senza digitare.",
+    faq3_sum: "Che cos’è una passkey e come accedo?",
     faq3_html:
-      "È un’app che sul telefono o sul computer crea codici numerici molto temporanei (di solito sei cifre) per confermare una seconda prova forte. Configurando il QR condivide un segreto con il vault; allo sblocco servono sempre master password più un codice nuovo così bastarebbe rubare solo la password d’ingresso. Qualsiasi app TOTP seria compatibile con i flussi tipo Google Authenticator va bene – Google Authenticator, Microsoft Authenticator, Authy, FreeOTP oppure OTP in 1Password o Bitwarden: scegli un editore affidabile e mantieni gli aggiornamenti.",
-    faq4_sum: "E se l’authenticator smette di funzionare o perdo il telefono?",
+      "Una passkey usa il chip sicuro del dispositivo per dimostrare che sei tu. Sul server viene salvata solo una chiave pubblica. Per sbloccare confermi con biometria o PIN e il dispositivo firma una challenge. Le passkey sono facoltative: aggiungine una per ogni dispositivo in Impostazioni → Sicurezza.",
+    faq4_sum: "Cosa sono l’autenticatore di riserva e i codici di recupero?",
     faq4_html:
-      "Il vault cifrato resta nell’account. Su un terminale fresco accedi di nuovo, scarica dal pannello dispositivi/backup l’istanza più recente, reinserisci la master password e prosegui alla scansione del nuovo QR per collegare un authenticator di ricambio – i codici orari più vecchi smettono di valere è normale, non significa che i contenuti sono stati cancellati.",
+      "Sono entrambi extra facoltativi che puoi attivare in Impostazioni → Sicurezza. Una volta attivi, lo sblocco con la master password richiede anche un codice a 6 cifre dell’app di autenticazione (TOTP) o un codice di recupero monouso. Conserva i codici di recupero in un luogo sicuro.",
     faq5_sum: "È gratis o si paga?",
     faq5_html:
       "Fino a 25 voci sono gratuite. Un pagamento unico di 4,99 USD sblocca voci illimitate sul tuo account, senza abbonamento. Vedi <a href=\"./pricing.html\">Piani e prezzi</a>.",
@@ -849,7 +849,7 @@ export default {
       "Ketentuan Penggunaan My Password Vault oleh Skyface, LLC – akun, pembelian, penggunaan yang dapat diterima, dan tanggung jawab.",
     seoOverviewTitle: "Pengelola kata sandi untuk kejelasan, bukan kekacauan",
     seoOverviewBody:
-      "My Password Vault adalah pengelola kata sandi lokal-first untuk web, iPhone, dan Android. Simpan login di brankas terenkripsi AES-GCM-256 dengan PBKDF2, buka kunci dengan kata sandi utama dan passkey atau TOTP 2FA, lalu edit semuanya di grid seperti spreadsheet dengan kategori, pencarian, dan salin sekali sentuh. Sinkron cloud opsional dan hanya mengunggah ciphertext – kami tidak pernah menerima kata sandi utama atau rahasia yang sudah didekripsi. Mulai gratis, lalu upgrade ke PRO dengan lisensi sekali bayar untuk entri tak terbatas dan ekspor cadangan terenkripsi.",
+      "My Password Vault adalah pengelola kata sandi lokal-first untuk web, iPhone, dan Android. Simpan login di brankas terenkripsi AES-GCM-256 dengan PBKDF2, buka kunci dengan kata sandi utama, tambahkan passkey atau TOTP 2FA bila diinginkan, lalu edit semuanya di grid seperti spreadsheet dengan kategori, pencarian, dan salin sekali sentuh. Sinkron cloud opsional dan hanya mengunggah ciphertext – kami tidak pernah menerima kata sandi utama atau rahasia yang sudah didekripsi. Mulai gratis, lalu upgrade ke PRO dengan lisensi sekali bayar untuk entri tak terbatas dan ekspor cadangan terenkripsi.",
     logoAria: "Beranda My Password Vault",
     langAria: "Bahasa",
     navFaq: "FAQ",
@@ -895,9 +895,9 @@ export default {
       "Kriptografi lewat Web Crypto API di browser. Data IndexedDB terenkripsi; bahan kunci dari kata sandi utama hanya di memori saat tidak terkunci.",
     secDerivTitle: "Derivasi kunci & enkripsi",
     secDerivLead_html:
-      '<span class="mono">PBKDF2‑SHA256</span> dengan garam per‑brankas dan <strong>310.000</strong> pengulangan menuai kunci 256‑bit dari kata sandi utama. Entri dan rahasia TOTP disegel <span class="mono">AES‑GCM‑256</span> serta IV acak 12 byte per penyegelan – AEAD modern.',
+      "<span class=\"mono\">PBKDF2‑SHA256</span> dengan garam per‑brankas dan <strong>600.000</strong> pengulangan menuai kunci 256‑bit dari kata sandi utama. Entri dan rahasia TOTP disegel <span class=\"mono\">AES‑GCM‑256</span> serta IV acak 12 byte per penyegelan – AEAD modern.",
     secDiagram:
-      "kata sandi utama + garam\n        │\n  PBKDF2‑SHA256 (310k)\n        ▼\n kunci AES‑GCM (hanya RAM)\n   ├── verifikator\n   ├── rahasia TOTP\n   └── kata sandi tiap entri (IV sendiri)",
+      "kata sandi utama + garam\n        │\n  PBKDF2‑SHA256 (600k)\n        ▼\n kunci AES‑GCM (hanya RAM)\n   ├── verifikator\n   ├── rahasia TOTP\n   └── kata sandi tiap entri (IV sendiri)",
     secNeverTitle: "Yang tidak pernah disimpan",
     nw1Strong: "Kata sandi utama",
     nw1Span: "Teks jelas atau hash yang bisa dipakai ulang tidak ke disk atau ke server.",
@@ -908,7 +908,7 @@ export default {
       "Masuk Google hanya untuk identitas; opsi sinkron mengunggah JSON terenkripsi yang sama seperti ekspor – bukan kata sandi utama atau kunci.",
     syncTitle: "Sinkron opsional – data terenkripsi, bukan sekadar percaya",
     syncDesc:
-      "Setelah masuk, brankas dapat menyinkronkan ciphertext ke basis data Anda (mis. Supabase dengan kebijakan tingkat baris). Server menyimpan apa yang sudah ada di browser. Setiap perangkat masih membutuhkan kata sandi utama dan TOTP enam digit.",
+      "Setelah masuk, brankas dapat disinkronkan otomatis ke server kami sebagai data terenkripsi. Server hanya menyimpan apa yang sudah ada di browser Anda: ciphertext. Di perangkat mana pun, buka kunci dengan kata sandi utama – atau dengan Face ID, Touch ID, atau PIN perangkat jika Anda sudah menambahkan passkey.",
     syncC1Title: "Konflik",
     syncC1Body:
       "Rekonsiliasi memakai stempel waktu meta sehingga snapshot terbaru menang ketika gabung.",
@@ -921,21 +921,21 @@ export default {
     gsTitle: "Memulai",
     gsDesc:
       "Peluncuran pertama mendampingi Anda mendapatkan brankas yang benar‑benar milik Anda – tanpa kata sandi vendor lain untuk diingat.",
-    gsStep1Strong: "Masuk dengan Google",
+    gsStep1Strong: "Masuk dengan Google atau email",
     gsStep1Span:
       "Hanya identitas sinkron – tidak membuka brankas.",
     gsStep2Strong: "Buat kata sandi utama kuat",
     gsStep2Span:
       "Minimal 10 karakter; pengukur kekuatan membantu entropi.",
-    gsStep3Strong: "Pindai QR TOTP",
+    gsStep3Strong: "Tambahkan Face ID atau Touch ID (opsional)",
     gsStep3Span:
-      "Authenticator, 1Password, Authy, dll.; konfirmasi dengan kode enam digit.",
+      "Kapan saja di Pengaturan, tambahkan passkey di setiap perangkat untuk membuka kunci dengan sekali ketuk. Autentikator cadangan dan kode pemulihan adalah tambahan opsional.",
     gsStep4Strong: "Tambah baris seperti lembar",
     gsStep4Span:
       "Situs, kata sandi, kategori – simpan dan sinkronkan saat siap.",
     faqTitle: "Pertanyaan umum",
     faqDesc:
-      "Kepercayaan, pemakaian harian, aplikasi autentikator, cadangan, harga, kontak.",
+      "Jawaban singkat tentang kepercayaan, pemakaian harian, passkey, cadangan, harga, dan kontak.",
     faqZk_sum: "Apakah kata sandi saya disimpan di server Anda?",
     faqZk_html:
       "Tidak. Kata sandi utama tidak pernah meninggalkan perangkat. Entri dienkripsi di perangkat dengan AES-256-GCM sebelum sinkron opsional, sehingga server kami hanya menyimpan ciphertext yang tidak dapat kami baca. Masuk Google atau email hanya mengidentifikasi akun – tidak membuka brankas. Jika Anda kehilangan kata sandi utama dan opsi pemulihan, kami tidak dapat memulihkan data karena kami tidak pernah memegang kuncinya.",
@@ -944,13 +944,13 @@ export default {
       "Entri Anda dienkripsi di perangkat sebelum disinkronkan, sehingga server menyimpan teks terenkripsi alih-alih kata sandi yang terbaca, dan kata sandi utama Anda tidak dikirim ke kami. Masuk dengan Google atau email hanya untuk mengaitkan brankas terenkripsi ke akun Anda. Tidak ada perangkat lunak yang dapat menjamin keamanan sempurna, jadi kata sandi utama yang kuat dan kebiasaan perangkat yang baik tetap penting di sisi Anda.",
     faq2_sum: "Apakah mudah dipakai tiap hari?",
     faq2_html:
-      "Masuk Google, kata sandi utama kuat, QR 2FA, buka brankas, tambah/cari entri. Kunci otomatis; sinkron di perangkat lain.",
-    faq3_sum: "Apa itu aplikasi autentikator?",
+      "Masuk dengan Google atau email dan buat kata sandi utama – brankas Anda siap dipakai. Kapan saja, tambahkan Face ID, Touch ID, atau PIN perangkat di Pengaturan agar sehari-hari Anda bisa membuka kunci tanpa mengetik.",
+    faq3_sum: "Apa itu passkey dan bagaimana cara masuk?",
     faq3_html:
-      "Menghasilkan kode pendek (biasanya 6 digit) untuk verifikasi kedua. Setelah QR, butuh kata sandi utama + kode segar. Gunakan TOTP tepercaya (Google/Microsoft Authenticator, Authy, FreeOTP, 1Password atau Bitwarden) dan pertahankan pembaruan.",
-    faq4_sum: "Aplikasi autentikator rusak atau ponsel hilang?",
+      "Passkey memakai chip aman di perangkat untuk membuktikan bahwa itu Anda. Hanya kunci publik yang disimpan di server. Untuk membuka kunci, setujui dengan biometrik atau PIN, lalu perangkat menandatangani challenge. Passkey bersifat opsional: tambahkan satu untuk setiap perangkat di Pengaturan → Keamanan.",
+    faq4_sum: "Apa itu autentikator cadangan dan kode pemulihan?",
     faq4_html:
-      "Brankas tersemat tetap di akun. Perangkat baru: masuk, unduh cadangan, masukkan kata sandi utama, ikuti langkah QR baru untuk pengganti.",
+      "Keduanya adalah tambahan opsional yang dapat diaktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator (TOTP) atau kode pemulihan sekali pakai. Simpan kode pemulihan di tempat yang aman.",
     faq5_sum: "Gratis?",
     faq5_html:
       "Hingga 25 entri gratis. Pembayaran sekali 4,99 USD membuka entri tak terbatas di akun Anda, tanpa langganan. Lihat <a href=\"./pricing.html\">Paket & harga</a>.",

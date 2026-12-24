@@ -28,7 +28,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How does My Password Vault protect my data?",
     answer:
-      "Your entries are encrypted on your device before anything is synced, so the servers store ciphertext rather than readable passwords, and your master password is not sent to us. Google sign-in is used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong master password and good device hygiene remain important on your side.",
+      "Your entries are encrypted on your device before anything is synced, so the servers store ciphertext rather than readable passwords, and your master password is not sent to us. Google or email sign-in is used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong master password and good device hygiene remain important on your side.",
   },
   {
     question: "How do I use it? Will it feel simple day to day?",

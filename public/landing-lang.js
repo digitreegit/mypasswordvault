@@ -248,7 +248,7 @@
       "Google or email sign-in only proves identity. Optional sync uploads the same ciphertext JSON you\n                    could export – never your master password or keys.",
     syncTitle: "Optional sync – encrypted blobs, not trust",
     syncDesc:
-      "When signed in, your vault can sync automatically as encrypted data in your database. The server stores what your browser already had: ciphertext. On any device, unlock with your master password – or with Face ID, Touch ID, or device PIN if you’ve added a passkey.",
+      "When signed in, your vault can sync automatically as encrypted data on our server. The server stores what your browser already had: ciphertext. On any device, unlock with your master password – or with Face ID, Touch ID, or device PIN if you’ve added a passkey.",
     syncC1Title: "Conflict handling",
     syncC1Body:
       "Reconciliation uses vault metadata timestamps so the newest snapshot wins when merging local and\n              remote – predictable behavior for a personal vault.",
@@ -278,7 +278,7 @@
     landingFreeDesc: "For personal use and trying the product with full security features.",
     landingFreeF1: "Up to 25 password entries",
     landingFreeF2: "AES-GCM-256 encryption + optional passkey and TOTP",
-    landingFreeF3: "Encrypted sync to your account (ciphertext only in your database)",
+    landingFreeF3: "Encrypted sync to your account (ciphertext only on our server)",
     landingFreeF4: "Offline JSON backup & restore",
     landingFreeF5: "Syncs and works on every device you sign into",
     landingFreeFootnote:
@@ -452,7 +452,7 @@
       "Google 또는 이메일 로그인은 본인 확인용입니다. 동기화는 내보내기와 같은 암호문 JSON만 올리며 마스터 비밀번호나 키는 포함하지 않습니다.",
     syncTitle: "선택 동기화 – 신뢰가 아니라 암호화 덩어리",
     syncDesc:
-      "로그인하면 금고가 암호화된 상태로 데이터베이스에 자동 동기화됩니다. 서버는 브라우저가 이미 가진 암호문만 보관합니다. 어느 기기에서든 마스터 비밀번호로 열고, 패스키를 추가했다면 Face ID·Touch ID·기기 PIN으로도 열 수 있습니다.",
+      "로그인하면 금고가 암호화된 상태로 당사 서버에 자동 동기화됩니다. 서버는 브라우저가 이미 가진 암호문만 보관합니다. 어느 기기에서든 마스터 비밀번호로 열고, 패스키를 추가했다면 Face ID·Touch ID·기기 PIN으로도 열 수 있습니다.",
     syncC1Title: "충돌 처리",
     syncC1Body:
       "볼트 메타 타임스탬프를 사용해 새 스냅샷을 우선하므로 로컬·원격 합치기가 예측 가능합니다.",
