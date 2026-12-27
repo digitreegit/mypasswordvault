@@ -58,6 +58,10 @@ const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
         <item name="android:background">@drawable/splash</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
+
+    <style name="AutofillPicker" parent="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar.MinWidth">
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
 </resources>
 `;
 

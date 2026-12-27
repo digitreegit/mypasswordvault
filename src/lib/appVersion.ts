@@ -1,2 +1,2 @@
 /** Keep in sync with iOS `MARKETING_VERSION` and Android `versionName`. */
-export const APP_VERSION = "1.0.13";
+export const APP_VERSION = "1.1.0";
