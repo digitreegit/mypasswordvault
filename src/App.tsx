@@ -26,6 +26,9 @@ import { nativeScreenRootClass } from "./lib/nativeLayout";
 import { getNativePlatform, isNativeApp } from "./lib/platform";
 import { KeyboardAccessoryBar } from "./components/KeyboardAccessoryBar";
 import { CloudSyncNotifier } from "./components/CloudSyncNotifier";
+import { ExtensionBridge } from "./components/ExtensionBridge";
+import { NativeAutofillSync } from "./components/NativeAutofillSync";
+import { purgeNativeExports } from "./lib/vaultBackup";
 import {
   AccountMergeDoneNotice,
   AccountMergeScreen,
@@ -180,6 +183,8 @@ function AuthenticatedApp() {
     >
       <HtmlLang />
       <CloudSyncNotifier accountUserId={session.user.id} />
+      <ExtensionBridge />
+      <NativeAutofillSync />
       <AuthenticatedVaultRoutes hashPath={hashPath} />
       {merge.conflict && !merge.pending ? (
         <LinkConflictDialog provider={merge.conflict.provider} />
@@ -220,6 +225,7 @@ function useAndroidBackButton(): void {
 
 export default function App() {
   useAndroidBackButton();
+  useEffect(() => void purgeNativeExports(), []);
   const tree = (
     <AuthProvider>
       <AuthenticatedApp />

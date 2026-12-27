@@ -1,33 +1,42 @@
-# Autofill (Phase C)
+# Autofill
 
-Goal: stop copy-paste. System password bars / Autofill should offer My Password Vault entries.
+| Where | How it fills | Code |
+|---|---|---|
+| Desktop browsers | Key icon inside login fields, saved logins in a menu | `extension/` |
+| Android 9+ | System autofill service | `android/.../PasswordAutofillService.java` |
+| iOS 15+ | AutoFill credential provider extension | `ios/AutofillExtension/` |
 
-## Status
+All three use one rule for which logins belong to a site: same registrable domain, and an `https`
+login is never filled on an `http` page. It lives in `src/lib/siteMatch.ts`; the native copies are
+`LoginForm.matches` (Android) and `AutofillLogin.matches` (iOS).
 
-| Platform | Scaffold | Production fill |
-|----------|----------|-----------------|
-| iOS Credential Provider Extension | Sources under `ios/AutofillExtension/` | Needs App Group + unlock bridge + Xcode target |
-| Android Autofill Service | `PasswordAutofillService` + manifest | Needs vault decrypt bridge from WebView/Capacitor |
-| Browser extension | Not started | Separate Chromium/WebExt package later |
+## Browser extension
 
-## iOS
+- `npm run extension:build` writes `dist-extension/{chromium,firefox,safari}` and the zip files for the stores.
+- `npm run extension:build -- --dev` also trusts `http://localhost:5173`. Never publish that build.
+- `npm run extension:build -- --safari-app` also creates the Mac app project that Safari needs.
+- Chrome, Edge, Brave, Opera and Vivaldi use the `chromium` build.
+- After a store approves the extension, put its address in `src/lib/extensionStores.ts`. Until then
+  onboarding and Settings say it is not available yet.
 
-1. Apple Developer → App ID → enable **AutoFill Credential Provider**.
-2. Xcode → File → New → Target → **Credential Provider Extension** (bundle id e.g. `com.skyface.mypasswordvault.autofill`).
-3. Replace generated sources with files in `ios/AutofillExtension/` (or add those files to the target).
-4. App Group `group.com.skyface.mypasswordvault` on app + extension (encrypted credential cache written after unlock).
-5. Settings → Passwords → Autofill → enable **My Password Vault**.
-
-Until the shared vault bridge ships, the extension shows a placeholder and opens the main app.
+The extension has no key of its own. The unlocked web vault sends it the logins, which stay in
+`storage.session` (memory only) until the vault locks, the auto-lock time passes, or the computer locks.
+Pages get usernames for their own site, and a password only after a click on the menu.
 
 ## Android
 
-1. `PasswordAutofillService` is declared in `AndroidManifest.xml`.
-2. User: Settings → Passwords & accounts → Autofill service → My Password Vault.
-3. Real fills require a native module that can read unlocked (or biometric-gated) ciphertext from the same store as the Capacitor app.
+The app encrypts the logins with a key in the Android Keystore. Reading them needs a fingerprint, face or
+device PIN each time. The file is deleted on sign-out and when the switch is turned off.
 
-## Security notes
+- The address of a page is trusted only from the browsers listed in `LoginForm.java`. In any other app the
+  user picks a login and confirms the app's name.
+- Chrome uses Google's autofill until "Autofill using another service" is chosen in its settings. The app
+  has a button that opens that page.
 
-- Never store master password in the extension process longer than a fill.
-- Prefer biometric gate + short-lived unwrapped data key in the App Group / Android Keystore.
-- Server never sees plaintext; Autofill must use on-device crypto only.
+## iOS
+
+The logins are one Keychain item, limited to this device and released after Face ID, Touch ID or the
+passcode. The app and the extension share it through a keychain access group.
+
+Before the first signed build, turn on **AutoFill Credential Provider** for both App IDs in the Apple
+Developer account: `com.skyface.mypasswordvault` and `com.skyface.mypasswordvault.autofill`.

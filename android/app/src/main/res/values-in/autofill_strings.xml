@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Buka kunci untuk mengisi login tersimpan</string>
+    <string name="autofill_confirm">Isi login ini di %1$s? Login ini tidak disimpan untuk situs atau aplikasi ini.</string>
+    <string name="autofill_fill">Isi</string>
+    <string name="autofill_cancel">Batal</string>
+    <string name="autofill_empty">Buka My Password Vault dan buka kuncinya sekali untuk memuat login Anda.</string>
+    <string name="autofill_search">Cari login</string>
+    <string name="autofill_forThisSite">Untuk situs ini</string>
+    <string name="autofill_otherLogins">Login lain</string>
+    <string name="autofill_nothingFound">Login tidak ditemukan.</string>
+    <string name="autofill_noUsername">Tanpa nama pengguna</string>
+</resources>

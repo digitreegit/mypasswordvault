@@ -248,7 +248,7 @@ ${storeBadges}      <footer>
         </p>
       </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./vendor/supabase-2.105.4.js"></script>
     <script src="./landing-config.js"></script>
     <script src="./landing-analytics.js"></script>
     <script src="./landing-store-badges.js"></script>

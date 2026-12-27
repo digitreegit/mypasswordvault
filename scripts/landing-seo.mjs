@@ -41,9 +41,9 @@ export const FAQ_SCHEMA_ENTRIES = [
       "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
   },
   {
-    question: "What are the backup authenticator and recovery codes?",
+    question: "What are the backup authenticator and backup codes?",
     answer:
-      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.",
+      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe.",
   },
   {
     question: "How do I sync the iOS app with my web vault?",
@@ -58,7 +58,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "What if I forget my master password?",
     answer:
-      "Nobody (including us) can recover your passwords without your master password. If you lose it you must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup files always require the same master password used when those backups were made.",
+      "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.",
   },
   {
     question: "Can I keep an offline backup?",

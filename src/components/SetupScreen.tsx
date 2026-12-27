@@ -1,10 +1,14 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useVault } from "../lib/vault";
-import { passwordStrengthScore } from "../lib/passwordGenerator";
-import { Eye, EyeOff } from "./Icons";
 import { ScreenHeader } from "./ScreenHeader";
 import { AppShell } from "./AppShell";
 import { NativePinnedAppShell } from "./NativePinnedAppShell";
+import { Check } from "./Icons";
+import { ExtensionInstall, NativeAutofill } from "./AutofillCard";
+import { PasswordField } from "./NewPasswordField";
+import { RecoveryCodeBox } from "./RecoveryCodeBox";
+import { subscribeExtensionState, type ExtensionState } from "../lib/extensionBridge";
+import { isMobileBrowser } from "../lib/extensionStores";
 import { isAppError } from "../lib/errors";
 import { getNativePlatform, isNativeApp } from "../lib/platform";
 
@@ -12,50 +16,91 @@ import { getNativePlatform, isNativeApp } from "../lib/platform";
 const DEFAULT_AUTO_LOCK_MINUTES = 5;
 
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
+type Step = "password" | "autofill" | "recovery";
 
 function formatSetupError(e: unknown, t: TFn): string {
   if (isAppError(e)) {
     const msg = t(e.code);
-    if (import.meta.env.DEV && e.detail) {
-      return `${msg} (${e.detail})`;
-    }
-    return msg;
+    return import.meta.env.DEV && e.detail ? `${msg} (${e.detail})` : msg;
   }
   return (e as Error)?.message ?? t("setup.errGeneric");
 }
 
+function Stepper({ steps, current, t }: { steps: { id: Step; label: string }[]; current: Step; t: TFn }) {
+  const at = steps.findIndex((s) => s.id === current);
+  return (
+    <nav aria-label={t("setup.stepperAria")} className="mt-5 mb-6">
+      <ol className="flex items-start">
+        {steps.map((step, i) => {
+          const done = i < at;
+          const active = i === at;
+          return (
+            <li
+              key={step.id}
+              className="relative flex flex-1 flex-col items-center min-w-0"
+              aria-current={active ? "step" : undefined}
+            >
+              {i > 0 ? (
+                <span
+                  aria-hidden
+                  className={`absolute top-3 right-1/2 h-px -translate-y-1/2 ${i <= at ? "bg-ink-300" : "bg-ink-200"}`}
+                  style={{ width: "calc(100% - 1.5rem)", marginRight: "0.75rem" }}
+                />
+              ) : null}
+              <span
+                className={`relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                  active ? "bg-accent-600 text-white" : "bg-ink-100 text-ink-500"
+                }`}
+              >
+                {done ? <Check className="ui-icon-xs" aria-hidden /> : i + 1}
+              </span>
+              <span
+                className={`mt-1.5 px-0.5 text-center text-xs leading-tight ${
+                  active ? "font-semibold text-ink-900" : "text-ink-500"
+                }`}
+              >
+                {step.label}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
 export function SetupScreen() {
-  const {
-    setup,
-    finalizeEnrollment,
-    locale,
-    setLocale,
-    t,
-  } = useVault();
+  const { setup, finalizeEnrollment, prepareSetupRecoveryCode, locale, setLocale, t } = useVault();
+  const native = isNativeApp();
+  // A phone's browser has neither extensions nor our autofill service.
+  const hasAutofillStep = native || !isMobileBrowser();
+
+  const [step, setStep] = useState<Step>("password");
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
-  const [showMasterPw, setShowMasterPw] = useState(false);
-  const [showConfirmPw, setShowConfirmPw] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [extension, setExtension] = useState<ExtensionState>(null);
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
-  const brandHomeHref = isNativeApp() ? undefined : "/";
-  const strengthScore = useMemo(() => passwordStrengthScore(pw), [pw]);
+  useEffect(() => {
+    if (step === "autofill" && !native) return subscribeExtensionState(setExtension);
+  }, [step, native]);
 
-  async function handleCreateVault() {
+  const steps = [
+    { id: "password" as const, label: t("setup.stepPassword") },
+    ...(hasAutofillStep
+      ? [{ id: "autofill" as const, label: t(native ? "setup.stepAutofill" : "setup.stepExtension") }]
+      : []),
+    { id: "recovery" as const, label: t("recovery.title") },
+  ];
+
+  async function run(task: () => Promise<void>) {
     setError(null);
-    if (pw.length < 10) {
-      setError(t("setup.errMin"));
-      return;
-    }
-    if (pw !== pw2) {
-      setError(t("setup.errMismatch"));
-      return;
-    }
     setBusy(true);
     try {
-      await setup(pw, DEFAULT_AUTO_LOCK_MINUTES);
-      await finalizeEnrollment();
+      await task();
     } catch (e: unknown) {
       setError(formatSetupError(e, t));
     } finally {
@@ -63,7 +108,41 @@ export function SetupScreen() {
     }
   }
 
-  const setupHeader = (
+  const openRecovery = async () => {
+    setRecoveryCode(await prepareSetupRecoveryCode());
+    setStep("recovery");
+  };
+
+  function submitPassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (pw !== pw2) {
+      setError(t("setup.errMismatch"));
+      return;
+    }
+    void run(async () => {
+      await setup(pw, DEFAULT_AUTO_LOCK_MINUTES);
+      setPw("");
+      setPw2("");
+      if (hasAutofillStep) setStep("autofill");
+      else await openRecovery();
+    });
+  }
+
+  const title =
+    step === "password"
+      ? t("setup.pageTitle")
+      : step === "autofill"
+        ? t(native ? "setup.autofillTitle" : "setup.extTitle")
+        : t("recovery.title");
+  const subtitle =
+    step === "password"
+      ? t("setup.subtitle")
+      : step === "autofill"
+        ? t(native ? "setup.autofillBody" : "setup.extBody")
+        : t("recovery.setupBody");
+
+  const brandHomeHref = native ? undefined : "/";
+  const header = (
     <ScreenHeader
       brandName={t("app.brandName")}
       pageTitle={t("setup.pageTitle")}
@@ -76,113 +155,96 @@ export function SetupScreen() {
       className="mb-0"
     />
   );
+  const errorLine = error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null;
 
-  const setupBody = (
+  const body = (
     <>
-      <div className="setup-shell-intro mt-4 mb-5 space-y-1">
-        <h1 className="font-sans text-xl font-semibold text-ink-900 tracking-tight">
-          {t("setup.pageTitle")}
-        </h1>
-        <p className="text-sm text-ink-500 leading-snug">{t("setup.subtitle")}</p>
+      <Stepper steps={steps} current={step} t={t} />
+      <div className="setup-shell-intro mb-5 space-y-1">
+        <h1 className="font-sans text-xl font-semibold text-ink-900 tracking-tight">{title}</h1>
+        <p className="text-sm text-ink-500 leading-snug">{subtitle}</p>
       </div>
-      <div className="space-y-4">
-        <div>
-          <label className="label">{t("setup.masterPw")}</label>
-          <div className="relative">
-            <input
-              type={showMasterPw ? "text" : "password"}
-              className={`input pr-12 ${showMasterPw ? "font-mono [font-feature-settings:'zero']" : ""}`}
-              value={pw}
-              onChange={(e) => setPw(e.target.value)}
-              placeholder={t("setup.placeholderMin")}
-              autoFocus
-              spellCheck={false}
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="new-password"
-            />
-            <button
-              type="button"
-              className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md text-ink-400 hover:text-accent-600"
-              onClick={() => setShowMasterPw((v) => !v)}
-              aria-label={showMasterPw ? t("vault.hide") : t("vault.show")}
-            >
-              {showMasterPw ? <EyeOff /> : <Eye />}
-            </button>
-          </div>
-          <div className="mt-1 flex items-center gap-2 text-xs">
-            <div className="flex-1 h-1.5 rounded bg-ink-100 overflow-hidden">
-              <div
-                className={[
-                  "h-full transition-all",
-                  strengthScore <= 1
-                    ? "bg-red-400"
-                    : strengthScore === 2
-                      ? "bg-yellow-400"
-                      : strengthScore === 3
-                        ? "bg-green-400"
-                        : "bg-emerald-500",
-                ].join(" ")}
-                style={{ width: `${(strengthScore / 4) * 100}%` }}
-              />
-            </div>
-            <span className="text-ink-500 w-20 text-right shrink-0">
-              {t(`strength.${strengthScore}`)}
-            </span>
-          </div>
+
+      {step === "password" ? (
+        <form className="space-y-4" onSubmit={submitPassword}>
+          <PasswordField
+            label={t("setup.masterPw")}
+            value={pw}
+            onChange={setPw}
+            autoComplete="new-password"
+            autoFocus
+            strength
+          />
+          <PasswordField
+            label={t("setup.masterPwConfirm")}
+            value={pw2}
+            onChange={setPw2}
+            autoComplete="new-password"
+          />
+          {errorLine}
+          <button type="submit" className="btn-primary btn-l w-full" disabled={busy}>
+            {busy ? t("setup.creating") : t("setup.next")}
+          </button>
+          <p className="text-xs text-ink-500 leading-snug">
+            {getNativePlatform() === "android"
+              ? t("setup.laterSecurityHintAndroid")
+              : t("setup.laterSecurityHint")}
+          </p>
+        </form>
+      ) : null}
+
+      {step === "autofill" ? (
+        <div className="space-y-4">
+          {native ? <NativeAutofill entriesReady={false} /> : <ExtensionInstall state={extension} />}
+          {errorLine}
+          <button
+            type="button"
+            className="btn-primary btn-l w-full"
+            disabled={busy}
+            onClick={() => void run(openRecovery)}
+          >
+            {native || extension?.present ? t("setup.next") : t("setup.skip")}
+          </button>
         </div>
-        <div>
-          <label className="label">{t("setup.masterPwConfirm")}</label>
-          <div className="relative">
+      ) : null}
+
+      {step === "recovery" && recoveryCode ? (
+        <div className="space-y-4">
+          <RecoveryCodeBox code={recoveryCode} primaryDownload onSaved={() => setError(null)} />
+          <label className="flex items-start gap-2.5 text-sm text-ink-700 cursor-pointer">
             <input
-              type={showConfirmPw ? "text" : "password"}
-              className={`input pr-12 ${showConfirmPw ? "font-mono [font-feature-settings:'zero']" : ""}`}
-              value={pw2}
-              onChange={(e) => setPw2(e.target.value)}
-              spellCheck={false}
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="new-password"
+              type="checkbox"
+              className="mt-0.5"
+              checked={saved}
+              onChange={(e) => setSaved(e.target.checked)}
             />
-            <button
-              type="button"
-              className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md text-ink-400 hover:text-accent-600"
-              onClick={() => setShowConfirmPw((v) => !v)}
-              aria-label={showConfirmPw ? t("vault.hide") : t("vault.show")}
-            >
-              {showConfirmPw ? <EyeOff /> : <Eye />}
-            </button>
-          </div>
+            <span>{t("recovery.ack")}</span>
+          </label>
+          {errorLine}
+          <button
+            type="button"
+            className="btn-primary btn-l w-full"
+            disabled={busy || !saved}
+            onClick={() => void run(finalizeEnrollment)}
+          >
+            {t("recovery.finish")}
+          </button>
         </div>
-        {error && <div className="text-sm text-red-600">{error}</div>}
-        <button
-          className="btn-primary btn-l w-full"
-          onClick={() => void handleCreateVault()}
-          disabled={busy}
-        >
-          {busy ? t("setup.creating") : t("setup.createVault")}
-        </button>
-        <p className="text-xs text-ink-500 leading-snug">
-          {getNativePlatform() === "android"
-            ? t("setup.laterSecurityHintAndroid")
-            : t("setup.laterSecurityHint")}
-        </p>
-      </div>
+      ) : null}
     </>
   );
 
-  if (isNativeApp()) {
+  if (native) {
     return (
-      <NativePinnedAppShell header={setupHeader}>
-        {setupBody}
+      <NativePinnedAppShell header={header} remeasureKey={step}>
+        {body}
       </NativePinnedAppShell>
     );
   }
-
   return (
     <AppShell wide variant="landing">
-      {setupHeader}
-      {setupBody}
+      {header}
+      {body}
     </AppShell>
   );
 }

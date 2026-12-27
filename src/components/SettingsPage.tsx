@@ -35,6 +35,8 @@ import {
 } from "../lib/nativeLayout";
 import { isNativeApp } from "../lib/platform";
 import { APP_VERSION } from "../lib/appVersion";
+import { AutofillCard } from "./AutofillCard";
+import { RecoveryCodeCard } from "./RecoveryCodeCard";
 
 export type SettingsSection = "general" | "plan" | "security" | "backup" | "account";
 
@@ -475,6 +477,8 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
           </div>
         </div>
 
+        <AutofillCard />
+
         {/* Native apps: show this version footer starting with the next store release. */}
         {!native ? (
           <p className="pt-1 text-center text-[0.7rem] leading-none tracking-wide text-ink-400">
@@ -620,6 +624,8 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
             </div>
           ) : null}
         </div>
+
+        <RecoveryCodeCard />
 
         <h3 className="px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-ink-500">
           {t("settings.exportImportTitle")}

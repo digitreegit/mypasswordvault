@@ -36,7 +36,7 @@ export const MESSAGES_ES: Record<string, string> = {
   "lock.checkoutUnlockHint": "Desbloquee abajo para abrir su bóveda.",
   "lock.unlockPasskey": "Desbloquear con passkey",
   "lock.passkeyWrongSite":
-    "Su passkey se creó en {{site}}, no en este sitio. Use el inicio de sesión de respaldo abajo (contraseña maestra + autenticador o código de recuperación). Puede registrar un passkey nuevo aquí tras desbloquear.",
+    "Su passkey se creó en {{site}}, no en este sitio. Use el inicio de sesión de respaldo abajo (contraseña maestra + autenticador o código de respaldo). Puede registrar un passkey nuevo aquí tras desbloquear.",
   "lock.useBackup": "Usar inicio de sesión de respaldo",
   "lock.hideBackup": "Ocultar inicio de sesión de respaldo",
   "lock.backupHint":
@@ -45,7 +45,7 @@ export const MESSAGES_ES: Record<string, string> = {
   "lock.backupFactorAria": "Elige un método de verificación de respaldo",
   "lock.backupTotpTab": "Autenticador",
   "lock.backupRecoveryTab": "Código de recuperación",
-  "lock.useRecovery": "Usar un código de recuperación",
+  "lock.useRecovery": "Usar un código de respaldo",
   "lock.hideRecovery": "Ocultar código de recuperación",
   "lock.recoveryHint":
     "Último recurso: introduce la contraseña maestra arriba y luego un código de recuperación de un solo uso.",
@@ -175,7 +175,7 @@ export const MESSAGES_DE: Record<string, string> = {
   "lock.checkoutUnlockHint": "Entsperren Sie unten, um Ihren Tresor zu öffnen.",
   "lock.unlockPasskey": "Mit Passkey entsperren",
   "lock.passkeyWrongSite":
-    "Ihr Passkey wurde auf {{site}} erstellt, nicht auf dieser Website. Nutzen Sie unten die Backup-Anmeldung (Masterpasswort + Authenticator oder Wiederherstellungscode). Nach dem Entsperren können Sie hier einen neuen Passkey registrieren.",
+    "Ihr Passkey wurde auf {{site}} erstellt, nicht auf dieser Website. Nutzen Sie unten die Backup-Anmeldung (Masterpasswort + Authenticator oder Backup-Code). Nach dem Entsperren können Sie hier einen neuen Passkey registrieren.",
   "lock.useBackup": "Backup-Anmeldung verwenden",
   "lock.hideBackup": "Backup-Anmeldung ausblenden",
   "lock.backupHint":
@@ -184,7 +184,7 @@ export const MESSAGES_DE: Record<string, string> = {
   "lock.backupFactorAria": "Backup-Verifizierungsmethode auswählen",
   "lock.backupTotpTab": "Authenticator",
   "lock.backupRecoveryTab": "Wiederherstellungscode",
-  "lock.useRecovery": "Wiederherstellungscode verwenden",
+  "lock.useRecovery": "Backup-Code verwenden",
   "lock.hideRecovery": "Wiederherstellungscode ausblenden",
   "lock.recoveryHint":
     "Letzter Ausweg: Masterpasswort oben eingeben, dann einen einmaligen Wiederherstellungscode.",
@@ -315,7 +315,7 @@ export const MESSAGES_FR: Record<string, string> = {
   "lock.checkoutUnlockHint": "Déverrouillez ci-dessous pour ouvrir votre coffre.",
   "lock.unlockPasskey": "Déverrouiller avec passkey",
   "lock.passkeyWrongSite":
-    "Votre passkey a été créé sur {{site}}, pas sur ce site. Utilisez la connexion de secours ci-dessous (mot de passe maître + authentificateur ou code de récupération). Vous pourrez enregistrer un nouveau passkey ici après déverrouillage.",
+    "Votre passkey a été créé sur {{site}}, pas sur ce site. Utilisez la connexion de secours ci-dessous (mot de passe maître + authentificateur ou code de secours). Vous pourrez enregistrer un nouveau passkey ici après déverrouillage.",
   "lock.useBackup": "Utiliser la connexion de secours",
   "lock.hideBackup": "Masquer la connexion de secours",
   "lock.backupHint":
@@ -325,7 +325,7 @@ export const MESSAGES_FR: Record<string, string> = {
   "lock.backupFactorAria": "Choisir une méthode de vérification de secours",
   "lock.backupTotpTab": "Authentificateur",
   "lock.backupRecoveryTab": "Code de récupération",
-  "lock.useRecovery": "Utiliser un code de récupération",
+  "lock.useRecovery": "Utiliser un code de secours",
   "lock.hideRecovery": "Masquer le code de récupération",
   "lock.recoveryHint":
     "Dernier recours : saisissez le mot de passe maître ci-dessus, puis un code de récupération à usage unique.",
@@ -456,7 +456,7 @@ export const MESSAGES_IT: Record<string, string> = {
   "lock.checkoutUnlockHint": "Sblocca qui sotto per aprire la cassaforte.",
   "lock.unlockPasskey": "Sblocca con passkey",
   "lock.passkeyWrongSite":
-    "La passkey è stata creata su {{site}}, non su questo sito. Usa l’accesso di backup qui sotto (password principale + autenticatore o codice di recupero). Puoi registrare una nuova passkey qui dopo lo sblocco.",
+    "La passkey è stata creata su {{site}}, non su questo sito. Usa l’accesso di backup qui sotto (password principale + autenticatore o codice di backup). Puoi registrare una nuova passkey qui dopo lo sblocco.",
   "lock.useBackup": "Usa accesso di backup",
   "lock.hideBackup": "Nascondi accesso di backup",
   "lock.backupHint":
@@ -465,7 +465,7 @@ export const MESSAGES_IT: Record<string, string> = {
   "lock.backupFactorAria": "Scegli un metodo di verifica di backup",
   "lock.backupTotpTab": "Autenticatore",
   "lock.backupRecoveryTab": "Codice di recupero",
-  "lock.useRecovery": "Usa un codice di recupero",
+  "lock.useRecovery": "Usa un codice di backup",
   "lock.hideRecovery": "Nascondi codice di recupero",
   "lock.recoveryHint":
     "Ultima risorsa: inserisci la password principale sopra, poi un codice di recupero monouso.",

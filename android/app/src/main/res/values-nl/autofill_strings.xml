@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Ontgrendel om een opgeslagen login in te vullen</string>
+    <string name="autofill_confirm">Deze login invullen in %1$s? Hij is niet opgeslagen voor deze site of app.</string>
+    <string name="autofill_fill">Invullen</string>
+    <string name="autofill_cancel">Annuleren</string>
+    <string name="autofill_empty">Open My Password Vault en ontgrendel het één keer om je logins te laden.</string>
+    <string name="autofill_search">Logins zoeken</string>
+    <string name="autofill_forThisSite">Voor deze site</string>
+    <string name="autofill_otherLogins">Andere logins</string>
+    <string name="autofill_nothingFound">Geen login gevonden.</string>
+    <string name="autofill_noUsername">Geen gebruikersnaam</string>
+</resources>

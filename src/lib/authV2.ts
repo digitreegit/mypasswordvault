@@ -3,6 +3,7 @@ import {
   decryptString,
   DEFAULT_PBKDF2_ITERATIONS,
   deriveKey,
+  deriveKeyBytes,
   encryptBytes,
   encryptString,
   fromBase64,
@@ -10,6 +11,7 @@ import {
   LEGACY_PBKDF2_ITERATIONS,
   newSalt,
   randomBytes,
+  toBase64,
   VERIFIER_PLAINTEXT,
 } from "./crypto";
 import { AppError } from "./errors";
@@ -37,23 +39,39 @@ export async function createAuthV2Material(masterPassword: string) {
   return { salt, passwordKey, dataKey, dataKeyBytes, passwordWrap, iterations };
 }
 
+/**
+ * Wrap an existing data key with a new master password. The data key and its verifier do
+ * not change, so entries stay readable and other devices keep syncing the same vault.
+ */
+export async function rewrapWithMasterPassword(
+  masterPassword: string,
+  dataKeyBytes: Uint8Array,
+): Promise<Required<Pick<VaultMeta, "authVersion" | "salt" | "pbkdf2Iterations" | "passwordWrap" | "masterChangedAt">>> {
+  const salt = newSalt();
+  const passwordKey = await deriveKey(masterPassword, salt, DEFAULT_PBKDF2_ITERATIONS);
+  return {
+    authVersion: 2,
+    salt: toBase64(salt),
+    pbkdf2Iterations: DEFAULT_PBKDF2_ITERATIONS,
+    passwordWrap: await encryptBytes(passwordKey, dataKeyBytes),
+    masterChangedAt: Date.now(),
+  };
+}
+
 export async function dataKeyFromMasterPassword(
   meta: VaultMeta,
   masterPassword: string
 ): Promise<{ dataKey: CryptoKey; dataKeyBytes: Uint8Array | null }> {
   const salt = fromBase64(meta.salt);
-  const passwordKey = await deriveKey(
-    masterPassword,
-    salt,
-    metaPbkdf2Iterations(meta)
-  );
   if (isAuthV2(meta)) {
+    const passwordKey = await deriveKey(masterPassword, salt, metaPbkdf2Iterations(meta));
     const dataKeyBytes = await decryptBytes(passwordKey, meta.passwordWrap!);
     const dataKey = await importAesGcmKey(dataKeyBytes);
     return { dataKey, dataKeyBytes };
   }
-  // Legacy vaults: password-derived key is the data key (non-extractable).
-  return { dataKey: passwordKey, dataKeyBytes: null };
+  // Legacy vaults: the password-derived key is the data key itself.
+  const dataKeyBytes = await deriveKeyBytes(masterPassword, salt, metaPbkdf2Iterations(meta));
+  return { dataKey: await importAesGcmKey(dataKeyBytes), dataKeyBytes };
 }
 
 /**

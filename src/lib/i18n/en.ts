@@ -214,9 +214,9 @@ export const MESSAGES_EN: Record<string, string> = {
     "Copy or download the codes below, then check the box to confirm you’ve saved them.",
   "setup.recoveryAck":
     "I have saved these recovery codes in a safe place.",
-  "setup.copyRecoveryCodes": "Copy all recovery codes",
+  "setup.copyRecoveryCodes": "Copy all backup codes",
   "setup.copyRecoveryCodesDone": "Copied",
-  "setup.downloadRecoveryCodes": "Download recovery codes as text file",
+  "setup.downloadRecoveryCodes": "Download backup codes as text file",
   "setup.downloadRecoveryCodesDone": "Downloaded",
   "setup.skipBackupTotp": "Skip – continue without authenticator app",
   "setup.backupTotpSkipWarn":
@@ -264,7 +264,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "lock.backupFactorAria": "Choose a verification method",
   "lock.backupTotpTab": "Authenticator",
   "lock.backupRecoveryTab": "Recovery code",
-  "lock.useRecovery": "Use a recovery code",
+  "lock.useRecovery": "Use a backup code",
   "lock.hideRecovery": "Hide recovery code",
   "lock.recoveryHint":
     "Last resort: enter your master password, then a one-time recovery code.",
@@ -392,7 +392,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.navBackup": "Backup",
   "settings.generalSubtitle": "Auto-lock and other vault preferences on this device.",
   "settings.securitySubtitle":
-    "Passkeys, authenticator app, and recovery codes for unlocking your vault.",
+    "Passkeys, authenticator app, and backup codes for unlocking your vault.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Optional passwordless unlock with biometrics, device PIN, or a security key. You can add one anytime.",
@@ -401,9 +401,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Remove",
   "settings.passkeysRemoveLastHint":
     "At least one passkey must remain. Add another passkey first.",
-  "settings.securityTotpTitle": "Authenticator app & recovery codes",
+  "settings.securityTotpTitle": "Authenticator app & backup codes",
   "settings.securityTotpHint":
-    "Protect master-password sign-in with a 6-digit authenticator code. One-time recovery codes replace it if the app is unavailable.",
+    "Protect master-password sign-in with a 6-digit authenticator code. One-time backup codes replace it if the app is unavailable.",
   "settings.securityTotpConfigured": "Authenticator app configured",
   "settings.securityTotpNotConfigured":
     "No authenticator configured yet.",
@@ -433,6 +433,7 @@ export const MESSAGES_EN: Record<string, string> = {
     "Locks automatically when there is no mouse or keyboard activity.",
   "settings.language": "Language",
   "settings.languageHint": "Applies to the app interface on this device.",
+  "settings.extensionChecking": "Looking for the browser extension…",
   "settings.passkeysTitle": "Passkeys & unlock methods",
   "settings.passkeysHint":
     "Add security keys, another device, or biometrics so you can unlock without your master password.",

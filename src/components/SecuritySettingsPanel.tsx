@@ -23,8 +23,9 @@ import {
   otpauthQrDataUrl,
   TOTP_BACKUP_ACCOUNT,
 } from "../lib/totp";
-import { downloadTextFile } from "../lib/downloadTextFile";
+import { downloadTextFile } from "../lib/vaultBackup";
 import { useVault } from "../lib/vault";
+import { MasterPasswordCard } from "./MasterPasswordCard";
 import { Check, Copy, Download } from "./Icons";
 
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
@@ -451,6 +452,7 @@ export function SecuritySettingsPanel() {
 
   return (
     <div className="space-y-4">
+      <MasterPasswordCard />
       {showPasskeys ? (
         <SecuritySection
           title={t("settings.securityPasskeysTitle")}
@@ -803,10 +805,11 @@ export function SecuritySettingsPanel() {
                   className="p-2 rounded-md text-ink-400 hover:text-accent-600 hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30"
                   aria-label={t("setup.downloadRecoveryCodes")}
                   onClick={() => {
-                    downloadTextFile(
-                      "recovery-codes.txt",
-                      recoveryCodes.join("\n"),
-                    );
+                    void downloadTextFile(
+                      "my-password-vault-backup-codes.txt",
+                      `${recoveryCodes.join("\n")}\n`,
+                      { extension: ".txt", mimeType: "text/plain;charset=utf-8" },
+                    ).catch((e: unknown) => setRecoveryError(formatError(e, t)));
                   }}
                 >
                   <Download className="w-4 h-4" />

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Разблокируйте, чтобы заполнить сохранённый логин</string>
+    <string name="autofill_confirm">Заполнить этот логин в %1$s? Он не был сохранён для этого сайта или приложения.</string>
+    <string name="autofill_fill">Заполнить</string>
+    <string name="autofill_cancel">Отмена</string>
+    <string name="autofill_empty">Откройте My Password Vault и разблокируйте его один раз, чтобы загрузить логины.</string>
+    <string name="autofill_search">Поиск логинов</string>
+    <string name="autofill_forThisSite">Для этого сайта</string>
+    <string name="autofill_otherLogins">Другие логины</string>
+    <string name="autofill_nothingFound">Логины не найдены.</string>
+    <string name="autofill_noUsername">Без имени пользователя</string>
+</resources>

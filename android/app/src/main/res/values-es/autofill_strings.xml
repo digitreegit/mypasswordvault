@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Desbloquea para rellenar un acceso guardado</string>
+    <string name="autofill_confirm">¿Rellenar este acceso en %1$s? No se guardó para este sitio o app.</string>
+    <string name="autofill_fill">Rellenar</string>
+    <string name="autofill_cancel">Cancelar</string>
+    <string name="autofill_empty">Abre My Password Vault y desbloquéalo una vez para cargar tus accesos.</string>
+    <string name="autofill_search">Buscar accesos</string>
+    <string name="autofill_forThisSite">Para este sitio</string>
+    <string name="autofill_otherLogins">Otros accesos</string>
+    <string name="autofill_nothingFound">No se encontró ningún acceso.</string>
+    <string name="autofill_noUsername">Sin usuario</string>
+</resources>

@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-capacitor
+dist-extension
 ios/App/Pods
 ios/App/build
 ios/DerivedData

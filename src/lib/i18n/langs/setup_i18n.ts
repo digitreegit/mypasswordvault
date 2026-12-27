@@ -71,9 +71,9 @@ export const SETUP_ES: Record<string, string> = {
   "setup.recoveryIntro":
     "Copia o descarga los códigos siguientes y marca la casilla para confirmar que los has guardado.",
   "setup.recoveryAck": "He guardado estos códigos de recuperación en un lugar seguro.",
-  "setup.copyRecoveryCodes": "Copiar todos los códigos de recuperación",
+  "setup.copyRecoveryCodes": "Copiar todos los códigos de respaldo",
   "setup.copyRecoveryCodesDone": "Copiado",
-  "setup.downloadRecoveryCodes": "Descargar códigos de recuperación como archivo de texto",
+  "setup.downloadRecoveryCodes": "Descargar códigos de respaldo como archivo de texto",
   "setup.downloadRecoveryCodesDone": "Descargado",
   "setup.skipBackupTotp": "Omitir – continuar sin app autenticadora",
   "setup.forgetWarn":
@@ -160,9 +160,9 @@ export const SETUP_DE: Record<string, string> = {
   "setup.recoveryIntro":
     "Codes unten kopieren oder herunterladen und das Kontrollkästchen aktivieren, um zu bestätigen, dass du sie gespeichert hast.",
   "setup.recoveryAck": "Ich habe diese Wiederherstellungscodes an einem sicheren Ort gespeichert.",
-  "setup.copyRecoveryCodes": "Alle Wiederherstellungscodes kopieren",
+  "setup.copyRecoveryCodes": "Alle Backup-Codes kopieren",
   "setup.copyRecoveryCodesDone": "Kopiert",
-  "setup.downloadRecoveryCodes": "Wiederherstellungscodes als Textdatei herunterladen",
+  "setup.downloadRecoveryCodes": "Backup-Codes als Textdatei herunterladen",
   "setup.downloadRecoveryCodesDone": "Heruntergeladen",
   "setup.skipBackupTotp": "Überspringen – ohne Authentifikator-App fortfahren",
   "setup.forgetWarn":
@@ -249,9 +249,9 @@ export const SETUP_FR: Record<string, string> = {
   "setup.recoveryIntro":
     "Copiez ou téléchargez les codes ci-dessous, puis cochez la case pour confirmer que vous les avez enregistrés.",
   "setup.recoveryAck": "J’ai enregistré ces codes de récupération en lieu sûr.",
-  "setup.copyRecoveryCodes": "Copier tous les codes de récupération",
+  "setup.copyRecoveryCodes": "Copier tous les codes de secours",
   "setup.copyRecoveryCodesDone": "Copié",
-  "setup.downloadRecoveryCodes": "Télécharger les codes de récupération en fichier texte",
+  "setup.downloadRecoveryCodes": "Télécharger les codes de secours en fichier texte",
   "setup.downloadRecoveryCodesDone": "Téléchargé",
   "setup.skipBackupTotp": "Ignorer – continuer sans app d’authentification",
   "setup.forgetWarn":
@@ -338,9 +338,9 @@ export const SETUP_IT: Record<string, string> = {
   "setup.recoveryIntro":
     "Copia o scarica i codici sotto, poi spunta la casella per confermare di averli salvati.",
   "setup.recoveryAck": "Ho salvato questi codici di recupero in un luogo sicuro.",
-  "setup.copyRecoveryCodes": "Copia tutti i codici di recupero",
+  "setup.copyRecoveryCodes": "Copia tutti i codici di backup",
   "setup.copyRecoveryCodesDone": "Copiato",
-  "setup.downloadRecoveryCodes": "Scarica codici di recupero come file di testo",
+  "setup.downloadRecoveryCodes": "Scarica codici di backup come file di testo",
   "setup.downloadRecoveryCodesDone": "Scaricato",
   "setup.skipBackupTotp": "Salta – continua senza app autenticatore",
   "setup.forgetWarn":
@@ -418,9 +418,9 @@ export const SETUP_CN: Record<string, string> = {
     "使用 Google 身份验证器、1Password、Authy 等扫描二维码，然后输入 6 位验证码确认。",
   "setup.recoveryIntro": "复制或下载下方代码，然后勾选确认已保存。",
   "setup.recoveryAck": "我已将这些恢复代码保存在安全的地方。",
-  "setup.copyRecoveryCodes": "复制全部恢复代码",
+  "setup.copyRecoveryCodes": "复制全部备用代码",
   "setup.copyRecoveryCodesDone": "已复制",
-  "setup.downloadRecoveryCodes": "将恢复代码下载为文本文件",
+  "setup.downloadRecoveryCodes": "将备用代码下载为文本文件",
   "setup.downloadRecoveryCodesDone": "已下载",
   "setup.skipBackupTotp": "跳过 – 不使用验证器应用继续",
   "setup.forgetWarn": "若忘记主密码并丢失通行密钥和备份，保险库将无法恢复。",
@@ -505,9 +505,9 @@ export const SETUP_JP: Record<string, string> = {
   "setup.recoveryIntro":
     "下のコードをコピーまたはダウンロードし、保存したことを確認するチェックを入れてください。",
   "setup.recoveryAck": "リカバリーコードを安全な場所に保存しました。",
-  "setup.copyRecoveryCodes": "リカバリーコードをすべてコピー",
+  "setup.copyRecoveryCodes": "バックアップコードをすべてコピー",
   "setup.copyRecoveryCodesDone": "コピーしました",
-  "setup.downloadRecoveryCodes": "リカバリーコードをテキストファイルでダウンロード",
+  "setup.downloadRecoveryCodes": "バックアップコードをテキストファイルでダウンロード",
   "setup.downloadRecoveryCodesDone": "ダウンロードしました",
   "setup.skipBackupTotp": "スキップ – 認証アプリなしで続行",
   "setup.forgetWarn":
@@ -594,9 +594,9 @@ export const SETUP_ID: Record<string, string> = {
   "setup.recoveryIntro":
     "Salin atau unduh kode di bawah, lalu centang untuk mengonfirmasi bahwa Anda telah menyimpannya.",
   "setup.recoveryAck": "Saya telah menyimpan kode pemulihan ini di tempat yang aman.",
-  "setup.copyRecoveryCodes": "Salin semua kode pemulihan",
+  "setup.copyRecoveryCodes": "Salin semua kode cadangan",
   "setup.copyRecoveryCodesDone": "Disalin",
-  "setup.downloadRecoveryCodes": "Unduh kode pemulihan sebagai file teks",
+  "setup.downloadRecoveryCodes": "Unduh kode cadangan sebagai file teks",
   "setup.downloadRecoveryCodesDone": "Diunduh",
   "setup.skipBackupTotp": "Lewati – lanjutkan tanpa aplikasi autentikator",
   "setup.forgetWarn":

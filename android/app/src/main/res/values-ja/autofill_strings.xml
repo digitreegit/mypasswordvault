@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">保存したログインを入力するにはロックを解除してください</string>
+    <string name="autofill_confirm">%1$s にこのログインを入力しますか？このサイトやアプリ用に保存されたものではありません。</string>
+    <string name="autofill_fill">入力</string>
+    <string name="autofill_cancel">キャンセル</string>
+    <string name="autofill_empty">My Password Vault を開いて一度ロックを解除すると、ログインが読み込まれます。</string>
+    <string name="autofill_search">ログインを検索</string>
+    <string name="autofill_forThisSite">このサイト</string>
+    <string name="autofill_otherLogins">ほかのログイン</string>
+    <string name="autofill_nothingFound">ログインが見つかりません。</string>
+    <string name="autofill_noUsername">ユーザー名なし</string>
+</resources>

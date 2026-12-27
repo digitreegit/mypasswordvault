@@ -234,7 +234,7 @@
     zkStep4Span:
       "Another phone or browser downloads the blob, then you unlock locally with your master password or passkey.",
     zkNote_html:
-      "<strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.",
+      "<strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Your recovery code opens it instead, so download it during setup and keep it somewhere safe.",
     secTitle: 'Security that earns the name "vault"',
     secDesc:
       "Cryptography runs in your browser via the Web Crypto API. Data at rest in IndexedDB is encrypted;\n          the key material derived from your master password exists in memory only while unlocked.",
@@ -272,7 +272,7 @@
     gsStep2Span: "10+ characters. That’s all you need – your vault is ready right away.",
     gsStep3Strong: "Add Face ID or Touch ID (optional)",
     gsStep3Span:
-      "Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and recovery codes are optional extras.",
+      "Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and backup codes are optional extras.",
     gsStep4Strong: "Add rows like a sheet",
     gsStep4Span: "Sites, passwords, categories – save and sync when you’re ready.",
     landingPriceTitle: "Simple limits, one upgrade",
@@ -313,15 +313,15 @@
     faq3_sum: "What is a passkey and how do I sign in?",
     faq3_html:
       "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
-    faq4_sum: "What are the backup authenticator and recovery codes?",
+    faq4_sum: "What are the backup authenticator and backup codes?",
     faq4_html:
-      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.",
+      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe.",
     faq5_sum: "Is this free or paid?",
     faq5_html:
       "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account – no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
     faq6_sum: "What if I forget my master password?",
     faq6_html:
-      "Nobody (including us) can recover your passwords without your master password. If you lose it you\n              must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup\n              files always require the same master password used when those backups were made.",
+      "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.",
     faq7_sum: "Can I keep an offline backup?",
     faq7_html:
       "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted\n              export. Store it somewhere safe; you will still need the master password from the time of export\n              to open it.",
@@ -445,7 +445,7 @@
     zkStep4Span:
       "다른 폰·브라우저가 암호문을 내려받은 뒤, 마스터 비밀번호나 패스키로 그 기기에서 엽니다.",
     zkNote_html:
-      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊으면 저희가 금고를 대신 열어 드릴 수 없습니다 – 키를 갖고 있지 않기 때문입니다. 설정에서 패스키(Face ID·Touch ID·기기 PIN)를 추가해 두면 잠금을 해제할 두 번째 방법이 생깁니다.",
+      "<strong>트레이드오프:</strong> 마스터 비밀번호를 잊으면 저희가 금고를 대신 열어 드릴 수 없습니다 – 키를 갖고 있지 않기 때문입니다. 대신 복구 코드로 열 수 있으니, 설정할 때 다운로드해 안전한 곳에 보관하세요.",
     secTitle: "‘금고’라는 이름에 걸맞은 보안",
     secDesc:
       "암호화는 브라우저 Web Crypto API에서 동작합니다. IndexedDB 저장 데이터는 암호화되고, 마스터 비밀번호에서 파생한 키 자료는 잠금 해제 중에만 메모리에 존재합니다.",
@@ -482,7 +482,7 @@
     gsStep2Span: "10자 이상. 이것만 정하면 바로 금고를 쓸 수 있습니다.",
     gsStep3Strong: "Face ID·Touch ID 추가 (선택)",
     gsStep3Span:
-      "언제든 설정에서 기기마다 패스키를 추가해 한 번에 잠금 해제하세요. 백업 인증 앱과 복구 코드는 원할 때 켜는 선택 기능입니다.",
+      "언제든 설정에서 기기마다 패스키를 추가해 한 번에 잠금 해제하세요. 백업 인증 앱과 백업 코드는 원할 때 켜는 선택 기능입니다.",
     gsStep4Strong: "시트처럼 행 추가",
     gsStep4Span: "사이트·비밀번호·카테고리를 저장하고 준비되면 동기화합니다.",
     landingPriceTitle: "명확한 한도, 한 번의 업그레이드",
@@ -523,15 +523,15 @@
     faq3_sum: "패스키란 무엇이고, 어떻게 로그인하나요?",
     faq3_html:
       "패스키는 기기 보안 칩에 저장된 키로 본인을 확인합니다. 서버에는 공개키만 저장됩니다. 생체 인증이나 PIN으로 챌린지에 서명합니다. 패스키는 선택 사항이며, 설정 → 보안에서 기기마다 추가할 수 있습니다.",
-    faq4_sum: "백업 인증 앱과 복구 코드는 무엇인가요?",
+    faq4_sum: "백업 인증 앱과 백업 코드는 무엇인가요?",
     faq4_html:
-      "둘 다 설정 → 보안에서 원할 때 켜는 선택 기능입니다. 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱(TOTP)의 6자리 코드나 일회용 복구 코드를 함께 묻습니다. 복구 코드는 안전한 곳에 보관하세요.",
+      "둘 다 설정 → 보안에서 원할 때 켜는 선택 기능입니다. 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱(TOTP)의 6자리 코드나 일회용 백업 코드를 함께 묻습니다. 백업 코드는 안전한 곳에 보관하세요.",
     faq5_sum: "유료인가요, 무료인가요?",
     faq5_html:
       "비밀번호 항목은 최대 25개까지 무료입니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이\n              계속 사용할 수 있습니다(구독 없음). <a href=\"./pricing.html\">요금제·결제</a>에서 결제할 수 있습니다.",
     faq6_sum: "마스터 비밀번호를 잊으면 어떻게 되나요?",
     faq6_html:
-      "마스터 비밀번호 없이는 우리 포함 누구도 복구할 수 없습니다. 잊으면 해당 기기의 금고를 초기화해야 합니다. 클라우드 복구·암호화 백업 파일도 만들 당시의 마스터 비밀번호가 있어야 열 수 있습니다.",
+      "복구 코드를 사용하세요. 금고를 처음 만들 때 다운로드하고, 이후에는 설정 → 백업에서 다시 받거나 새로 만들 수 있습니다. 잠금 화면에서 복구 코드를 입력하면 금고가 열리고 새 마스터 비밀번호를 정할 수 있습니다. 마스터 비밀번호, 복구 코드, 패스키가 모두 없으면 저희를 포함해 누구도 금고를 열 수 없습니다. 오프라인 백업 파일은 만들 당시의 마스터 비밀번호나 복구 코드로 열립니다.",
     faq7_sum: "오프라인 백업을 따로 가질 수 있나요?",
     faq7_html:
       "네. 잠금 해제 후 설정에서 「오프라인 JSON 파일(고급)」으로 암호화된 내보내기를 받습니다. 안전한 곳에 보관하고, 내보낸 시점의 마스터 비밀번호와 함께 관리하세요.",

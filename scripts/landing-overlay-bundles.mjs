@@ -59,7 +59,7 @@ export default {
     zkStep4Span:
       "另一台手机或浏览器下载密文块后，用主密码或通行密钥在本地解锁。",
     zkNote_html:
-      "<strong>代价：</strong>若您忘记主密码并失去恢复手段，我们无法为您重置保险库––因为我们从未持有密钥。请将恢复码妥善保存。",
+      "<strong>代价：</strong>若您忘记主密码，我们无法为您重置保险库 – 因为我们从未持有密钥。您可以改用恢复代码打开，请在设置时下载并妥善保存。",
     secTitle: "名副其实的「保险箱」级别安全",
     secDesc:
       "密码学在浏览器中通过 Web Crypto API 运行。存放在 IndexedDB 的数据已加密；从主密码派生的密钥仅在解锁会话期间存在于内存中。",
@@ -96,7 +96,7 @@ export default {
     gsStep2Strong: "设置强主密码",
     gsStep2Span: "至少 10 个字符；强度提示会鼓励更高熵值。",
     gsStep3Strong: "添加 Face ID 或 Touch ID（可选）",
-    gsStep3Span: "随时可在设置中为每台设备添加通行密钥，一键解锁。备用验证器与恢复代码是可选的附加功能。",
+    gsStep3Span: "随时可在设置中为每台设备添加通行密钥，一键解锁。备用验证器与备用代码是可选的附加功能。",
     gsStep4Strong: "像表格一样添加行",
     gsStep4Span: "填写网站、密码、分类；需要时再开启同步。",
     faqTitle: "常见问题",
@@ -113,15 +113,15 @@ export default {
     faq3_sum: "什么是通行密钥？如何用它登录？",
     faq3_html:
       "通行密钥使用设备的安全芯片来证明是您本人。服务器只保存公钥。解锁时通过生物识别或 PIN 确认，由设备对质询进行签名。通行密钥是可选的：可在 设置 → 安全 中为每台设备添加一个。",
-    faq4_sum: "备用验证器和恢复代码是什么？",
+    faq4_sum: "备用验证器和备用代码是什么？",
     faq4_html:
-      "两者都是可选的附加功能，可在 设置 → 安全 中开启。开启后，用主密码解锁时还会要求输入验证器应用（TOTP）的 6 位代码或一次性恢复代码。请将恢复代码保存在安全的地方。",
+      "两者都是可选的附加功能，可在 设置 → 安全 中开启。开启后，用主密码解锁时还会要求输入验证器应用（TOTP）的 6 位代码或一次性备用代码。请将备用代码保存在安全的地方。",
     faq5_sum: "收费还是免费？",
     faq5_html:
       "免费版最多可保存 25 条密码。一次性支付 4.99 美元即可在该账户上无限添加条目，无订阅。详见 <a href=\"./pricing.html\">方案与价格</a>。",
     faq6_sum: "如果我忘了主密码？",
     faq6_html:
-      "包括我们在内无人能绕过主口令恢复条目；你只能在该设备重置保险箱并清空已有内容。云端恢复与加密备份文件也需要创建备份时使用的那一版主密码。",
+      "请使用恢复代码。您在创建保险库时下载它，之后也可以在 设置 → 备份 中重新下载或更换。在锁定屏幕输入后即可打开保险库并设置新的主密码。如果没有主密码、恢复代码或通行密钥，包括我们在内的任何人都无法打开保险库。离线备份文件可用创建时有效的主密码或恢复代码打开。",
     faq7_sum: "能准备离线备份吗？",
     faq7_html:
       "可以。解锁后前往「设置 → 离线 JSON 文件（高级）」下载加密导出；妥善保管，并记得仍需要导出当时的主口令才能解密。",
@@ -220,7 +220,7 @@ export default {
     zkStep4Span:
       "別のスマホやブラウザが塊をダウンロードしたあと、マスターパスワードまたはパスキーで端末側で開きます。",
     zkNote_html:
-      "<strong>トレードオフ：</strong>マスターパスワードを忘れ、回復手段も失った場合、金庫を代わりに開けません – 鍵を持っていないからです。回復コードは安全な場所に保管してください。",
+      "<strong>トレードオフ：</strong>マスターパスワードを忘れた場合、当社が保管庫を開けることはできません – 鍵を持っていないからです。代わりにリカバリーコードで開けられるので、設定時にダウンロードして安全な場所に保管してください。",
     secTitle: "「金庫」の名に恥じないセキュリティ",
     secDesc:
       "暗号はブラウザの Web Crypto API 上で動作します。IndexedDB に置くデータは暗号化され、マスターパスワードから導かれる鍵素材はアンロック中のメモリにだけ存在します。",
@@ -258,7 +258,7 @@ export default {
     gsStep2Span: "10 文字以上を推奨し、強度メータがエントロピー向上を助けます。",
     gsStep3Strong: "Face ID または Touch ID を追加（任意）",
     gsStep3Span:
-      "設定からいつでも端末ごとにパスキーを追加し、ワンタップで解除できます。予備の認証アプリと復旧コードは任意の追加機能です。",
+      "設定からいつでも端末ごとにパスキーを追加し、ワンタップで解除できます。予備の認証アプリとバックアップコードは任意の追加機能です。",
     gsStep4Strong: "表のように行を追加",
     gsStep4Span: "サイト・パスワード・カテゴリを保存し、準備ができたら同期しましょう。",
     faqTitle: "よくある質問",
@@ -276,15 +276,15 @@ export default {
     faq3_sum: "パスキーとは？どうやってサインインしますか？",
     faq3_html:
       "パスキーは端末のセキュリティチップを使って本人であることを証明します。サーバーに保存されるのは公開鍵だけです。生体認証または PIN で承認すると、端末がチャレンジに署名して解除されます。パスキーは任意で、設定 → セキュリティ から端末ごとに追加できます。",
-    faq4_sum: "予備の認証アプリと復旧コードとは？",
+    faq4_sum: "予備の認証アプリとバックアップコードとは？",
     faq4_html:
-      "どちらも 設定 → セキュリティ で有効にできる任意の追加機能です。有効にすると、マスターパスワードで解除する際に、認証アプリ（TOTP）の 6 桁コードまたは使い捨ての復旧コードも求められます。復旧コードは安全な場所に保管してください。",
+      "どちらも 設定 → セキュリティ で有効にできる任意の追加機能です。有効にすると、マスターパスワードで解除する際に、認証アプリ（TOTP）の 6 桁コードまたは使い捨てのバックアップコードも求められます。バックアップコードは安全な場所に保管してください。",
     faq5_sum: "無料？有料？",
     faq5_html:
       "パスワードは最大 25 件まで無料です。4.99 USD の一回払いでこのアカウントの件数が無制限になります（サブスクなし）。<a href=\"./pricing.html\">プランと料金</a>をご覧ください。",
     faq6_sum: "マスターパスワードを忘れたら？",
     faq6_html:
-      "私たちも含め、マスターを知らずに復号はできません。忘れた端末側ではリセットになり既存項目は失われます。クラウド復元や暗号バックアップにも、作成時と同じマスターが必要です。",
+      "リカバリーコードを使ってください。保管庫の作成時にダウンロードし、その後も 設定 → バックアップ で再ダウンロードや再発行ができます。ロック画面で入力すると保管庫が開き、新しいマスターパスワードを設定できます。マスターパスワード、リカバリーコード、パスキーのいずれもない場合、当社を含め誰も開けません。オフラインのバックアップは、作成時に有効だったマスターパスワードまたはリカバリーコードで開けます。",
     faq7_sum: "オフラインのバックアップはできる？",
     faq7_html:
       "はい。解除後、設定から「オフライン JSON ファイル（詳細設定）」で暗号エクスポートを取得してください。書き出し時点と同じマスターでのみ開けます。",
@@ -386,7 +386,7 @@ export default {
     zkStep4Span:
       "Ein anderes Telefon oder ein anderer Browser lädt den Blob herunter; Sie entsperren lokal mit Hauptpasswort oder Passkey.",
     zkNote_html:
-      "<strong>Kompromiss:</strong> Wenn Sie das Hauptpasswort vergessen und die Wiederherstellungsoptionen verlieren, können wir den Tresor nicht zurücksetzen – weil wir den Schlüssel nie hatten. Bewahren Sie Ihre Wiederherstellungscodes sicher auf.",
+      "<strong>Kompromiss:</strong> Wenn Sie das Hauptpasswort vergessen, können wir den Tresor nicht für Sie zurücksetzen – weil wir den Schlüssel nie hatten. Stattdessen öffnet ihn Ihr Wiederherstellungscode: Laden Sie ihn beim Einrichten herunter und bewahren Sie ihn sicher auf.",
     secTitle: "Sicherheit, die den Namen Tresor verdient",
     secDesc:
       "Kryptografie läuft im Browser über die Web Crypto API. Daten in IndexedDB sind verschlüsselt; aus dem Hauptpasswort abgeleitetes Schlüsselmaterial existiert nur im Speicher, solange der Tresor offen ist.",
@@ -424,7 +424,7 @@ export default {
     gsStep2Span: "Mindestens 10 Zeichen; die Stärkeanzeige hilft bei besserer Entropie.",
     gsStep3Strong: "Face ID oder Touch ID hinzufügen (optional)",
     gsStep3Span:
-      "Fügen Sie jederzeit in den Einstellungen einen Passkey pro Gerät hinzu und entsperren Sie mit einem Tippen. Backup-Authenticator und Wiederherstellungscodes sind optionale Extras.",
+      "Fügen Sie jederzeit in den Einstellungen einen Passkey pro Gerät hinzu und entsperren Sie mit einem Tippen. Backup-Authenticator und Backup-Codes sind optionale Extras.",
     gsStep4Strong: "Zeilen wie in einer Tabelle",
     gsStep4Span: "Websites, Passwörter, Kategorien – speichern und bei Bedarf synchronisieren.",
     faqTitle: "Häufige Fragen",
@@ -442,15 +442,15 @@ export default {
     faq3_sum: "Was ist ein Passkey und wie melde ich mich an?",
     faq3_html:
       "Ein Passkey nutzt den Sicherheitschip Ihres Geräts, um zu bestätigen, dass Sie es sind. Auf dem Server liegt nur ein öffentlicher Schlüssel. Zum Entsperren bestätigen Sie per Biometrie oder PIN, und das Gerät signiert eine Challenge. Passkeys sind optional: Fügen Sie unter Einstellungen → Sicherheit für jedes Gerät einen hinzu.",
-    faq4_sum: "Was sind Backup-Authenticator und Wiederherstellungscodes?",
+    faq4_sum: "Was sind Backup-Authenticator und Backup-Codes?",
     faq4_html:
-      "Beides sind optionale Extras, die Sie unter Einstellungen → Sicherheit aktivieren können. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach einem 6-stelligen Code aus Ihrer Authenticator-App (TOTP) oder einem einmaligen Wiederherstellungscode. Bewahren Sie Wiederherstellungscodes sicher auf.",
+      "Beides sind optionale Extras, die Sie unter Einstellungen → Sicherheit aktivieren können. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach einem 6-stelligen Code aus Ihrer Authenticator-App (TOTP) oder einem einmaligen Backup-Code. Bewahren Sie Backup-Codes sicher auf.",
     faq5_sum: "Kostenlos oder kostenpflichtig?",
     faq5_html:
       "Bis zu 25 Einträge sind kostenlos. Einmalig 4,99 USD schaltet unbegrenzte Einträge auf Ihrem Konto frei – kein Abo. Siehe <a href=\"./pricing.html\">Tarife</a>.",
     faq6_sum: "Hauptpasswort vergessen?",
     faq6_html:
-      "Niemand kann ohne es wiederherstellen – Tresor auf dem Gerät zurücksetzen. Cloud- und Exportdateien brauchen dasselbe Hauptpasswort wie bei der Erstellung.",
+      "Nutzen Sie Ihren Wiederherstellungscode. Sie laden ihn beim Einrichten des Tresors herunter und können ihn später unter Einstellungen → Sicherung erneut laden oder ersetzen. Auf dem Sperrbildschirm öffnet er den Tresor, und Sie legen ein neues Hauptpasswort fest. Ohne Hauptpasswort, Wiederherstellungscode oder Passkey kann niemand den Tresor öffnen, auch wir nicht. Eine Offline-Sicherung öffnet sich mit dem Hauptpasswort oder Wiederherstellungscode, der beim Erstellen galt.",
     faq7_sum: "Offline-Backup?",
     faq7_html:
       "Ja: Einstellungen → Offline-JSON (erweitert) für verschlüsselten Export; sicher aufbewahren.",
@@ -552,7 +552,7 @@ export default {
     zkStep4Span:
       "Un autre téléphone ou navigateur télécharge le blob, puis vous déverrouillez localement avec le mot de passe principal ou une passkey.",
     zkNote_html:
-      "<strong>Contrepartie :</strong> Si vous oubliez le mot de passe principal et perdez vos options de récupération, nous ne pouvons pas réinitialiser le coffre – car nous n’avons jamais eu la clé. Conservez vos codes de récupération en lieu sûr.",
+      "<strong>Contrepartie :</strong> Si vous oubliez le mot de passe principal, nous ne pouvons pas réinitialiser le coffre pour vous – car nous n’avons jamais eu la clé. Votre code de récupération l’ouvre à la place : téléchargez-le lors de la configuration et gardez-le en lieu sûr.",
     secTitle: "Une sécurité qui mérite le nom de coffre",
     secDesc:
       "La cryptographie s’exécute dans le navigateur via Web Crypto API. Les données IndexedDB sont chiffrées ; la clé dérivée du mot de passe principal n’existe en mémoire que pendant le déverrouillage.",
@@ -591,7 +591,7 @@ export default {
       "10 caractères minimum ; indicateur pour plus d’entropie.",
     gsStep3Strong: "Ajoutez Face ID ou Touch ID (facultatif)",
     gsStep3Span:
-      "À tout moment dans les Paramètres, ajoutez une passkey sur chaque appareil pour déverrouiller d’un geste. L’authentificateur de secours et les codes de récupération sont des options facultatives.",
+      "À tout moment dans les Paramètres, ajoutez une passkey sur chaque appareil pour déverrouiller d’un geste. L’authentificateur de secours et les codes de secours sont des options facultatives.",
     gsStep4Strong: "Ajoutez des lignes comme une feuille",
     gsStep4Span:
       "Sites, mots de passe, catégories – puis synchronisez.",
@@ -610,15 +610,15 @@ export default {
     faq3_sum: "Qu’est-ce qu’une passkey et comment me connecter ?",
     faq3_html:
       "Une passkey utilise la puce sécurisée de votre appareil pour prouver que c’est bien vous. Seule une clé publique est stockée sur le serveur. Pour déverrouiller, validez par biométrie ou code PIN, et l’appareil signe un défi. Les passkeys sont facultatives : ajoutez-en une par appareil dans Paramètres → Sécurité.",
-    faq4_sum: "Que sont l’authentificateur de secours et les codes de récupération ?",
+    faq4_sum: "Que sont l’authentificateur de secours et les codes de secours ?",
     faq4_html:
-      "Ce sont deux options facultatives à activer dans Paramètres → Sécurité. Une fois activées, le déverrouillage par mot de passe principal demande aussi un code à 6 chiffres de votre app d’authentification (TOTP) ou un code de récupération à usage unique. Conservez les codes de récupération en lieu sûr.",
+      "Ce sont deux options facultatives à activer dans Paramètres → Sécurité. Une fois activées, le déverrouillage par mot de passe principal demande aussi un code à 6 chiffres de votre app d’authentification (TOTP) ou un code de secours à usage unique. Conservez les codes de secours en lieu sûr.",
     faq5_sum: "Gratuit ou payant ?",
     faq5_html:
       "Jusqu’à 25 entrées sont gratuites. Un paiement unique de 4,99 USD débloque des entrées illimitées sur votre compte, sans abonnement. Voir <a href=\"./pricing.html\">Offres et tarifs</a>.",
     faq6_sum: "Mot de passe principal oublié ?",
     faq6_html:
-      "Aucune récupération sans ce secret ; réinitialiser le coffre sur l’appareil concerné. Restauration cloud et fichiers exportés exigent le même mot de passe qu’à la création.",
+      "Utilisez votre code de récupération. Vous le téléchargez à la création du coffre, puis pouvez le télécharger à nouveau ou le remplacer dans Paramètres → Sauvegarde. Sur l’écran de verrouillage, il ouvre le coffre et vous permet de choisir un nouveau mot de passe principal. Sans mot de passe principal, code de récupération ni passkey, personne (nous compris) ne peut ouvrir le coffre. Une sauvegarde hors ligne s’ouvre avec le mot de passe principal ou le code de récupération valable à sa création.",
     faq7_sum: "Copie hors ligne ?",
     faq7_html:
       "Oui : Réglages → fichier JSON hors ligne (avancé). Conservez le mot passe valide au moment de l’export.",
@@ -720,7 +720,7 @@ export default {
     zkStep4Span:
       "Un altro telefono o browser scarica il blob, poi sblocchi in locale con master password o passkey.",
     zkNote_html:
-      "<strong>Contropartita:</strong> Se dimentichi la master password e perdi le opzioni di recupero, non possiamo resettare il vault – perché non abbiamo mai avuto la chiave. Conserva i codici di recupero in un posto sicuro.",
+      "<strong>Contropartita:</strong> Se dimentichi la master password, non possiamo resettare il vault per te – perché non abbiamo mai avuto la chiave. Lo apre invece il tuo codice di recupero: scaricalo durante la configurazione e conservalo in un posto sicuro.",
     secTitle: "Sicurezza che meriti il nome di vault",
     secDesc:
       "La crittografia gira nel browser con le Web Crypto API. Ciò che riposa in IndexedDB è cifrato; il materiale di chiave ricavato dalla master password esiste in memoria solo finché il vault resta sbloccato.",
@@ -760,7 +760,7 @@ export default {
       "Almeno dieci caratteri; l’indicatore ti sprona verso migliore entropia.",
     gsStep3Strong: "Aggiungi Face ID o Touch ID (facoltativo)",
     gsStep3Span:
-      "In qualsiasi momento, dalle Impostazioni, aggiungi una passkey su ogni dispositivo per sbloccare con un tocco. L’autenticatore di riserva e i codici di recupero sono extra facoltativi.",
+      "In qualsiasi momento, dalle Impostazioni, aggiungi una passkey su ogni dispositivo per sbloccare con un tocco. L’autenticatore di riserva e i codici di backup sono extra facoltativi.",
     gsStep4Strong: "Aggiungi righe come in un foglio",
     gsStep4Span:
       "Annota siti, password e categorie – salva e attiva il sync quando ti serve.",
@@ -779,15 +779,15 @@ export default {
     faq3_sum: "Che cos’è una passkey e come accedo?",
     faq3_html:
       "Una passkey usa il chip sicuro del dispositivo per dimostrare che sei tu. Sul server viene salvata solo una chiave pubblica. Per sbloccare confermi con biometria o PIN e il dispositivo firma una challenge. Le passkey sono facoltative: aggiungine una per ogni dispositivo in Impostazioni → Sicurezza.",
-    faq4_sum: "Cosa sono l’autenticatore di riserva e i codici di recupero?",
+    faq4_sum: "Cosa sono l’autenticatore di riserva e i codici di backup?",
     faq4_html:
-      "Sono entrambi extra facoltativi che puoi attivare in Impostazioni → Sicurezza. Una volta attivi, lo sblocco con la master password richiede anche un codice a 6 cifre dell’app di autenticazione (TOTP) o un codice di recupero monouso. Conserva i codici di recupero in un luogo sicuro.",
+      "Sono entrambi extra facoltativi che puoi attivare in Impostazioni → Sicurezza. Una volta attivi, lo sblocco con la master password richiede anche un codice a 6 cifre dell’app di autenticazione (TOTP) o un codice di backup monouso. Conserva i codici di backup in un luogo sicuro.",
     faq5_sum: "È gratis o si paga?",
     faq5_html:
       "Fino a 25 voci sono gratuite. Un pagamento unico di 4,99 USD sblocca voci illimitate sul tuo account, senza abbonamento. Vedi <a href=\"./pricing.html\">Piani e prezzi</a>.",
     faq6_sum: "Cosa succede se dimentico la master password?",
     faq6_html:
-      "Nessuno – neppure il supporto – può recuperarla: dovrai ripristinare il vault sul dispositivo e perdere gli elementi lì contenuti. Il ripristino cloud e i backup cifrati chiedono la stessa master password usata al momento dell’export.",
+      "Usa il codice di recupero. Lo scarichi quando crei il vault e in seguito puoi scaricarlo di nuovo o sostituirlo in Impostazioni → Backup. Nella schermata di blocco apre il vault e ti permette di scegliere una nuova master password. Senza master password, codice di recupero o passkey nessuno, noi compresi, può aprire il vault. Un backup offline si apre con la master password o il codice di recupero validi quando l’hai creato.",
     faq7_sum: "Posso tenere un backup offline?",
     faq7_html:
       "Sì. Una volta dentro: Impostazioni → file JSON offline (avanzato) per ottenere un export cifrato; conservalo in luogo affidabile sapendo che serve ancora la master valida allo stesso giorno dell’export.",
@@ -889,7 +889,7 @@ export default {
     zkStep4Span:
       "Ponsel atau browser lain mengunduh blob, lalu Anda membuka secara lokal dengan kata sandi utama atau passkey.",
     zkNote_html:
-      "<strong>Kompromi:</strong> Jika Anda lupa kata sandi utama dan kehilangan opsi pemulihan, kami tidak dapat mereset brankas – karena kami tidak pernah memegang kuncinya. Simpan kode pemulihan di tempat aman.",
+      "<strong>Kompromi:</strong> Jika Anda lupa kata sandi utama, kami tidak dapat mereset brankas untuk Anda – karena kami tidak pernah memegang kuncinya. Kode pemulihan dapat membukanya, jadi unduh saat penyiapan dan simpan di tempat aman.",
     secTitle: "Keamanan yang layak bernama «brankas»",
     secDesc:
       "Kriptografi lewat Web Crypto API di browser. Data IndexedDB terenkripsi; bahan kunci dari kata sandi utama hanya di memori saat tidak terkunci.",
@@ -929,7 +929,7 @@ export default {
       "Minimal 10 karakter; pengukur kekuatan membantu entropi.",
     gsStep3Strong: "Tambahkan Face ID atau Touch ID (opsional)",
     gsStep3Span:
-      "Kapan saja di Pengaturan, tambahkan passkey di setiap perangkat untuk membuka kunci dengan sekali ketuk. Autentikator cadangan dan kode pemulihan adalah tambahan opsional.",
+      "Kapan saja di Pengaturan, tambahkan passkey di setiap perangkat untuk membuka kunci dengan sekali ketuk. Autentikator cadangan dan kode cadangan adalah tambahan opsional.",
     gsStep4Strong: "Tambah baris seperti lembar",
     gsStep4Span:
       "Situs, kata sandi, kategori – simpan dan sinkronkan saat siap.",
@@ -948,15 +948,15 @@ export default {
     faq3_sum: "Apa itu passkey dan bagaimana cara masuk?",
     faq3_html:
       "Passkey memakai chip aman di perangkat untuk membuktikan bahwa itu Anda. Hanya kunci publik yang disimpan di server. Untuk membuka kunci, setujui dengan biometrik atau PIN, lalu perangkat menandatangani challenge. Passkey bersifat opsional: tambahkan satu untuk setiap perangkat di Pengaturan → Keamanan.",
-    faq4_sum: "Apa itu autentikator cadangan dan kode pemulihan?",
+    faq4_sum: "Apa itu autentikator cadangan dan kode cadangan?",
     faq4_html:
-      "Keduanya adalah tambahan opsional yang dapat diaktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator (TOTP) atau kode pemulihan sekali pakai. Simpan kode pemulihan di tempat yang aman.",
+      "Keduanya adalah tambahan opsional yang dapat diaktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator (TOTP) atau kode cadangan sekali pakai. Simpan kode cadangan di tempat yang aman.",
     faq5_sum: "Gratis?",
     faq5_html:
       "Hingga 25 entri gratis. Pembayaran sekali 4,99 USD membuka entri tak terbatas di akun Anda, tanpa langganan. Lihat <a href=\"./pricing.html\">Paket & harga</a>.",
     faq6_sum: "Lupa kata sandi utama?",
     faq6_html:
-      "Tidak ada pemulihan; reset brankas di perangkat itu dan kehilangan entri di sana. Ekspor dan pemulihan awan tetap membutuhkan kata sandi yang sama saat dibuat.",
+      "Gunakan kode pemulihan. Anda mengunduhnya saat membuat brankas, lalu dapat mengunduh atau menggantinya di Pengaturan → Cadangan. Di layar kunci, kode ini membuka brankas dan memungkinkan Anda membuat kata sandi utama baru. Tanpa kata sandi utama, kode pemulihan, atau passkey, tidak seorang pun (termasuk kami) dapat membuka brankas. Cadangan luring dibuka dengan kata sandi utama atau kode pemulihan yang berlaku saat dibuat.",
     faq7_sum: "Cadangan luring?",
     faq7_html:
       "Ya: Pengaturan → berkas JSON luring (lanjutan) setelah buka.",

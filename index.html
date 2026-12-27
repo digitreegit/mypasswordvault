@@ -366,7 +366,7 @@
             >
           </li>
         </ol>
-        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html><strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Adding a passkey (Face ID, Touch ID, or device PIN) in Settings gives you a second way to unlock.</p>
+        <p class="zk-note" data-i18n="zkNote_html" data-i18n-html><strong>Trade-off:</strong> If you forget your master password, we cannot reset the vault for you – because we never held the key. Your recovery code opens it instead, so download it during setup and keep it somewhere safe.</p>
       </section>
 
       <section id="security">
@@ -476,7 +476,7 @@
           <li>
             <strong data-i18n="gsStep3Strong">Add Face ID or Touch ID (optional)</strong>
             <span data-i18n="gsStep3Span"
-              >Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and recovery codes are optional extras.</span
+              >Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and backup codes are optional extras.</span
             >
           </li>
           <li>
@@ -560,7 +560,7 @@
       </footer>
     </div>
     <!-- Root-only asset: keep path root-relative so Vite base (/app/) does not rewrite it to /app/… (404). -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./vendor/supabase-2.105.4.js"></script>
     <script src="./landing-config.js"></script>
     <script src="./landing-analytics.js"></script>
     <script src="./landing-store-badges.js"></script>

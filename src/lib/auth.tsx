@@ -1,3 +1,4 @@
+import { clearNativeAutofill } from "./nativeAutofill";
 import React, {
   createContext,
   useCallback,
@@ -87,7 +88,7 @@ interface AuthContextValue {
         provider: PrimaryIdentityProvider;
       };
     },
-  ) => Promise<"updated" | "claimed">;
+  ) => Promise<"updated">;
   setPrimaryIdentity: (identity: {
     id: string;
     provider: PrimaryIdentityProvider;
@@ -156,6 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Keep the last good session on transient nulls (e.g. iOS passkey / Face ID
       // UI can briefly interrupt storage reads). Only clear on explicit sign-out.
       if (event === "SIGNED_OUT") {
+        void clearNativeAutofill();
         setSession(null);
         return;
       }
@@ -384,7 +386,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           provider: PrimaryIdentityProvider;
         };
       },
-    ): Promise<"updated" | "claimed"> => {
+    ): Promise<"updated"> => {
       const supabase = getSupabase();
       if (!supabase) throw new Error("Supabase not configured");
       const trimmed = email.trim().toLowerCase();
@@ -420,8 +422,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!conflict) throw error;
 
       // Refresh first: if the user already confirmed this email in Mail/Safari
-      // before our local session refreshed, avoid invoking claim-auth-identity
-      // against our own user (which would return cannot_claim_self).
+      // before our local session refreshed, the address is already ours.
       const freshUser = await refreshUser().catch(() => null);
       if (freshUser?.email?.trim().toLowerCase() === trimmed) {
         if (password && password.length >= 6) {
@@ -440,46 +441,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return "updated";
       }
 
-      const { data, error: claimErr } = await supabase.functions.invoke(
-        "claim-auth-identity",
-        {
-          body: {
-            provider: "email",
-            email: trimmed,
-            ...(password && password.length >= 6 ? { password } : {}),
-          },
-        },
-      );
-      let payload = data as { error?: string; message?: string } | null;
-      if (claimErr) {
-        const ctx = (claimErr as { context?: Response }).context;
-        payload =
-          ctx && typeof ctx.json === "function"
-            ? ((await ctx.json().catch(() => null)) as typeof payload)
-            : null;
-        if (!payload?.error) throw claimErr;
-      }
-      if (payload?.error === "cannot_claim_self") {
-        await refreshUser();
-        return "updated";
-      }
-      if (payload?.error === "other_account_has_data") {
-        throw new Error("other_account_has_data");
-      }
-      if (payload?.error && payload.error !== "ok") {
-        throw new Error(payload.message ?? payload.error);
-      }
-      const { error: retryErr } = await supabase.auth.updateUser(
-        {
-          email: trimmed,
-          ...(password && password.length >= 6 ? { password } : {}),
-          ...dataPatch,
-        },
-        { emailRedirectTo },
-      );
-      if (retryErr) throw retryErr;
-      await refreshUser();
-      return "claimed";
+      // The address belongs to another account. Only its owner can release it, by signing in
+      // there and deleting or merging that account.
+      throw new Error("other_account_has_data");
     },
     [refreshUser],
   );

@@ -210,9 +210,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.recoveryIntro":
     "아래 코드를 복사하거나 다운로드한 뒤, 저장했음을 확인해 주세요.",
   "setup.recoveryAck": "복구 코드를 안전한 곳에 저장했습니다.",
-  "setup.copyRecoveryCodes": "복구 코드 전체 복사",
+  "setup.copyRecoveryCodes": "백업 코드 전체 복사",
   "setup.copyRecoveryCodesDone": "복사됨",
-  "setup.downloadRecoveryCodes": "복구 코드 텍스트 파일로 다운로드",
+  "setup.downloadRecoveryCodes": "백업 코드 텍스트 파일로 다운로드",
   "setup.downloadRecoveryCodesDone": "다운로드됨",
   "setup.skipBackupTotp": "건너뛰기 – 인증 앱 없이 계속",
   "setup.backupTotpSkipWarn":
@@ -259,7 +259,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "lock.backupFactorAria": "인증 방법 선택",
   "lock.backupTotpTab": "인증 앱",
   "lock.backupRecoveryTab": "복구 코드",
-  "lock.useRecovery": "복구 코드 사용",
+  "lock.useRecovery": "백업 코드 사용",
   "lock.hideRecovery": "복구 코드 숨기기",
   "lock.recoveryHint":
     "최후 수단: 마스터 비밀번호를 입력한 뒤, 일회용 복구 코드를 입력하세요.",
@@ -385,7 +385,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.navBackup": "백업",
   "settings.generalSubtitle": "이 기기의 자동 잠금 등 금고 환경설정입니다.",
   "settings.securitySubtitle":
-    "금고 잠금 해제를 위한 패스키, 인증 앱, 복구 코드입니다.",
+    "금고 잠금 해제를 위한 패스키, 인증 앱, 백업 코드입니다.",
   "settings.securityPasskeysTitle": "패스키",
   "settings.securityPasskeysHint":
     "생체 인증, 기기 PIN 또는 보안 키로 비밀번호 없이 잠금 해제합니다. 언제든 추가할 수 있습니다.",
@@ -394,9 +394,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.passkeysRemoveLabel": "제거",
   "settings.passkeysRemoveLastHint":
     "패스키는 최소 하나가 있어야 합니다. 먼저 다른 패스키를 추가하세요.",
-  "settings.securityTotpTitle": "인증 앱 및 복구 코드",
+  "settings.securityTotpTitle": "인증 앱 및 백업 코드",
   "settings.securityTotpHint":
-    "마스터 비밀번호 로그인에 6자리 인증 코드를 추가합니다. 앱을 사용할 수 없으면 일회용 복구 코드가 이를 대신합니다.",
+    "마스터 비밀번호 로그인에 6자리 인증 코드를 추가합니다. 앱을 사용할 수 없으면 일회용 백업 코드가 이를 대신합니다.",
   "settings.securityTotpConfigured": "인증 앱 설정됨",
   "settings.securityTotpNotConfigured": "아직 인증 앱이 설정되지 않았습니다.",
   "settings.securityTotpSetup": "인증 앱 설정",
@@ -424,6 +424,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.autoLockHint": "마우스/키보드 입력이 없으면 자동으로 잠깁니다.",
   "settings.language": "언어",
   "settings.languageHint": "이 기기에서 앱 화면에 표시되는 언어입니다.",
+  "settings.extensionChecking": "브라우저 확장을 찾는 중…",
   "settings.passkeysTitle": "패스키 및 잠금 해제",
   "settings.passkeysHint":
     "보안 키, 다른 기기, 지문·얼굴 등 생체 인증을 추가하면 마스터 비밀번호 없이 잠금을 해제할 수 있습니다.",

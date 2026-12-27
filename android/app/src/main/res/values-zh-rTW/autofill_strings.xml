@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">解鎖以填入已儲存的登入資訊</string>
+    <string name="autofill_confirm">要在 %1$s 中填入此登入資訊嗎？它不是為此網站或應用程式儲存的。</string>
+    <string name="autofill_fill">填入</string>
+    <string name="autofill_cancel">取消</string>
+    <string name="autofill_empty">請開啟 My Password Vault 並解鎖一次以載入登入資訊。</string>
+    <string name="autofill_search">搜尋登入資訊</string>
+    <string name="autofill_forThisSite">此網站</string>
+    <string name="autofill_otherLogins">其他登入資訊</string>
+    <string name="autofill_nothingFound">找不到登入資訊。</string>
+    <string name="autofill_noUsername">無使用者名稱</string>
+</resources>

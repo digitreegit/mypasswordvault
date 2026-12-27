@@ -7,6 +7,7 @@ import {
 } from "../lib/checkoutReturn";
 import { useVault } from "../lib/vault";
 import { LockOpen, Eye, EyeOff } from "./Icons";
+import { PasswordField } from "./NewPasswordField";
 import { ScreenHeader } from "./ScreenHeader";
 import { AppShell } from "./AppShell";
 import { NativePinnedAppShell } from "./NativePinnedAppShell";
@@ -38,6 +39,8 @@ export function LockScreen() {
     t,
     recoveryCodesRemaining,
     resetVault,
+    recoveryCodeAvailable,
+    recoverWithCode,
   } = useVault();
 
   const onCheckoutReturn = useCallback(
@@ -65,6 +68,10 @@ export function LockScreen() {
   const [busy, setBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [resetConfirm, setResetConfirm] = useState("");
+  const [recovering, setRecovering] = useState(false);
+  const [recoveryKey, setRecoveryKey] = useState("");
+  const [newPw, setNewPw] = useState("");
+  const [newPw2, setNewPw2] = useState("");
   const resetWord = t("lock.resetConfirmWord");
 
   const needSecondFactor = meta?.requireSecondFactorAtUnlock === true;
@@ -82,7 +89,9 @@ export function LockScreen() {
   const showPwForm = passwordPrimary || showPasswordForm;
   const canUseRecovery = needSecondFactor && recoveryCodesRemaining > 0;
   const passkeyLabel = useMemo(() => passkeyUnlockLabel(t), [t]);
-  const lockSubtitle = canPasskey
+  const lockSubtitle = recovering
+    ? undefined
+    : canPasskey
     ? t("lock.subtitleSimplePasskey")
     : needSecondFactor
       ? t("lock.subtitleSimpleTotp")
@@ -138,6 +147,78 @@ export function LockScreen() {
     }
   }
 
+  function closeRecovery() {
+    setRecovering(false);
+    setRecoveryKey("");
+    setNewPw("");
+    setNewPw2("");
+    setError(null);
+  }
+
+  async function handleRecover(e: React.FormEvent) {
+    e.preventDefault();
+    if (newPw !== newPw2) {
+      setError(t("setup.errMismatch"));
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      await recoverWithCode(recoveryKey, newPw);
+      markPasswordUnlock();
+    } catch (err: unknown) {
+      setError(isAppError(err) ? t(err.code) : t("lock.errFailed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const recoverForm = (
+    <form onSubmit={(e) => void handleRecover(e)} className="space-y-4">
+      <p className="text-sm text-ink-600 leading-snug">{t("lock.recoverBody")}</p>
+      <div>
+        <label className="label" htmlFor="lock-recovery-key">{t("recovery.title")}</label>
+        <input
+          id="lock-recovery-key"
+          className="input font-mono"
+          value={recoveryKey}
+          onChange={(e) => setRecoveryKey(e.target.value.toUpperCase())}
+          placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
+          maxLength={60}
+          autoFocus
+          autoCapitalize="characters"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+        />
+      </div>
+      <PasswordField
+        label={t("master.newPw")}
+        value={newPw}
+        onChange={setNewPw}
+        autoComplete="new-password"
+        strength
+      />
+      <PasswordField
+        label={t("setup.masterPwConfirm")}
+        value={newPw2}
+        onChange={setNewPw2}
+        autoComplete="new-password"
+      />
+      {error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null}
+      <button
+        type="submit"
+        className="btn-primary btn-l w-full"
+        disabled={busy || !recoveryKey.trim() || !newPw || !newPw2}
+      >
+        {t("lock.recoverSubmit")}
+      </button>
+      <button type="button" className="btn-secondary w-full" disabled={busy} onClick={closeRecovery}>
+        {t("common.cancel")}
+      </button>
+    </form>
+  );
+
   const lockHeader = (
     <ScreenHeader
       brandName={t("app.brandName")}
@@ -158,7 +239,7 @@ export function LockScreen() {
           <h1 className="font-sans text-xl font-semibold text-ink-900 tracking-tight">
             {t("lock.title")}
           </h1>
-          <p className="web-auth-subtitle">{lockSubtitle}</p>
+          {lockSubtitle ? <p className="web-auth-subtitle">{lockSubtitle}</p> : null}
         </div>
       ) : null}
 
@@ -199,7 +280,9 @@ export function LockScreen() {
         </p>
       ) : null}
 
-      {canPasskey ? (
+      {recovering ? recoverForm : null}
+
+      {canPasskey && !recovering ? (
         <>
           <button
             type="button"
@@ -228,7 +311,7 @@ export function LockScreen() {
         </>
       ) : null}
 
-      {showPwForm ? (
+      {showPwForm && !recovering ? (
         <div className={`space-y-4 ${canPasskey ? "pt-2" : ""}`}>
           {canPasskey ? (
             <div
@@ -356,6 +439,21 @@ export function LockScreen() {
             </button>
           </form>
 
+          {recoveryCodeAvailable && !resetOpen ? (
+            <p className="text-center">
+              <button
+                type="button"
+                className="text-sm font-medium text-accent-700 hover:text-accent-800"
+                onClick={() => {
+                  setError(null);
+                  setPw("");
+                  setRecovering(true);
+                }}
+              >
+                {t("lock.forgotUseRecovery")}
+              </button>
+            </p>
+          ) : null}
           {!resetOpen ? (
             <p className="pt-2 text-center">
               <button
@@ -406,7 +504,7 @@ export function LockScreen() {
         </div>
       ) : null}
 
-      {error && canPasskey && !showPwForm ? (
+      {error && canPasskey && !showPwForm && !recovering ? (
         <p className="text-sm text-red-600 leading-snug">{error}</p>
       ) : null}
     </>
@@ -416,7 +514,7 @@ export function LockScreen() {
     return (
       <NativePinnedAppShell
         header={lockHeader}
-        remeasureKey={`${showPwForm}-${factor}-${needSecondFactor}`}
+        remeasureKey={`${recovering}-${showPwForm}-${factor}-${needSecondFactor}`}
       >
         <div className="space-y-4">{lockBody}</div>
       </NativePinnedAppShell>

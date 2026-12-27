@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Desbloqueie para preencher um login salvo</string>
+    <string name="autofill_confirm">Preencher este login em %1$s? Ele não foi salvo para este site ou app.</string>
+    <string name="autofill_fill">Preencher</string>
+    <string name="autofill_cancel">Cancelar</string>
+    <string name="autofill_empty">Abra o My Password Vault e desbloqueie uma vez para carregar seus logins.</string>
+    <string name="autofill_search">Buscar logins</string>
+    <string name="autofill_forThisSite">Para este site</string>
+    <string name="autofill_otherLogins">Outros logins</string>
+    <string name="autofill_nothingFound">Nenhum login encontrado.</string>
+    <string name="autofill_noUsername">Sem usuário</string>
+</resources>

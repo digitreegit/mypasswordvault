@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Déverrouillez pour remplir un identifiant enregistré</string>
+    <string name="autofill_confirm">Remplir cet identifiant dans %1$s ? Il n’a pas été enregistré pour ce site ou cette app.</string>
+    <string name="autofill_fill">Remplir</string>
+    <string name="autofill_cancel">Annuler</string>
+    <string name="autofill_empty">Ouvrez My Password Vault et déverrouillez-le une fois pour charger vos identifiants.</string>
+    <string name="autofill_search">Rechercher</string>
+    <string name="autofill_forThisSite">Pour ce site</string>
+    <string name="autofill_otherLogins">Autres identifiants</string>
+    <string name="autofill_nothingFound">Aucun identifiant trouvé.</string>
+    <string name="autofill_noUsername">Aucun nom d’utilisateur</string>
+</resources>

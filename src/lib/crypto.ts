@@ -77,6 +77,36 @@ export async function deriveKey(
   );
 }
 
+/** The same key as `deriveKey`, as raw bytes, so a password-derived key can be re-wrapped. */
+export async function deriveKeyBytes(
+  masterPassword: string,
+  salt: Uint8Array,
+  iterations: number,
+): Promise<Uint8Array> {
+  if (!Number.isSafeInteger(iterations) || iterations > 10_000_000) {
+    throw new Error("Invalid PBKDF2 iteration count");
+  }
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(masterPassword),
+    { name: "PBKDF2" },
+    false,
+    ["deriveBits"],
+  );
+  return new Uint8Array(
+    await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: salt as BufferSource,
+        iterations: Math.max(iterations, LEGACY_PBKDF2_ITERATIONS),
+        hash: "SHA-256",
+      },
+      baseKey,
+      KEY_LENGTH_BITS,
+    ),
+  );
+}
+
 export async function encryptString(
   key: CryptoKey,
   plaintext: string

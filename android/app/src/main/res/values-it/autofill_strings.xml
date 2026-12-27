@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Sblocca per compilare un accesso salvato</string>
+    <string name="autofill_confirm">Compilare questo accesso in %1$s? Non è stato salvato per questo sito o app.</string>
+    <string name="autofill_fill">Compila</string>
+    <string name="autofill_cancel">Annulla</string>
+    <string name="autofill_empty">Apri My Password Vault e sbloccalo una volta per caricare i tuoi accessi.</string>
+    <string name="autofill_search">Cerca accessi</string>
+    <string name="autofill_forThisSite">Per questo sito</string>
+    <string name="autofill_otherLogins">Altri accessi</string>
+    <string name="autofill_nothingFound">Nessun accesso trovato.</string>
+    <string name="autofill_noUsername">Nessun nome utente</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Entsperren, um einen gespeicherten Login auszufüllen</string>
+    <string name="autofill_confirm">Diesen Login in %1$s ausfüllen? Er wurde nicht für diese Website oder App gespeichert.</string>
+    <string name="autofill_fill">Ausfüllen</string>
+    <string name="autofill_cancel">Abbrechen</string>
+    <string name="autofill_empty">Öffne My Password Vault und entsperre es einmal, um deine Logins zu laden.</string>
+    <string name="autofill_search">Logins suchen</string>
+    <string name="autofill_forThisSite">Für diese Website</string>
+    <string name="autofill_otherLogins">Andere Logins</string>
+    <string name="autofill_nothingFound">Kein Login gefunden.</string>
+    <string name="autofill_noUsername">Kein Benutzername</string>
+</resources>

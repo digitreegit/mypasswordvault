@@ -19,8 +19,17 @@ import {
   createAuthV2Material,
   dataKeyFromPrfWrap,
   isAuthV2,
+  rewrapWithMasterPassword,
   wrapDataKeyWithPrf,
 } from "./authV2";
+import { masterPasswordIssue } from "./masterPassword";
+import {
+  createRecoveryKey,
+  dataKeyFromRecoveryCode,
+  hasRecoveryKey,
+  readRecoveryKeyCode,
+  type RecoveryFields,
+} from "./recoveryKey";
 import {
   authenticateVaultPasskey,
   currentPasskeyRpId,
@@ -172,6 +181,17 @@ interface VaultContextValue {
   /** Skip authenticator enrollment; recovery codes are not needed without it. */
   skipBackupTotpEnrollment: () => Promise<void>;
   finalizeEnrollment: () => Promise<void>;
+  /** Recovery code for the vault being set up; the same code until setup ends. */
+  prepareSetupRecoveryCode: () => Promise<string>;
+  /** A recovery code can open this vault when the master password is forgotten. */
+  recoveryCodeAvailable: boolean;
+  /** Read the current recovery code (vault must be unlocked). */
+  revealRecoveryCode: () => Promise<string | null>;
+  /** Create a recovery code; any earlier one stops working. */
+  regenerateRecoveryCode: () => Promise<string>;
+  /** Open the vault with the recovery code and set a new master password. */
+  recoverWithCode: (code: string, newMasterPassword: string) => Promise<void>;
+  changeMasterPassword: (current: string, next: string) => Promise<void>;
   abortSetup: () => Promise<void>;
   /** True while master-password setup is in progress (before finalize). */
   hasPendingSetup: boolean;
@@ -340,6 +360,7 @@ export function VaultProvider({
     prfSalt: string;
     passkeyDataKeyWrap?: string;
     recoveryCodeHashes: string[];
+    recovery?: { code: string; fields: Required<RecoveryFields> };
   } | null>(null);
   const lastActivityRef = useRef<number>(Date.now());
   const autoLockMinutesRef = useRef(5);
@@ -1052,9 +1073,8 @@ export function VaultProvider({
 
   const setup = useCallback(
     async (masterPassword: string, autoLockMinutes: number) => {
-      if (masterPassword.length < 10) {
-        throw new AppError("errors.masterTooShort");
-      }
+      const issue = masterPasswordIssue(masterPassword);
+      if (issue) throw new AppError(issue);
       const {
         salt,
         passwordKey,
@@ -1477,6 +1497,58 @@ export function VaultProvider({
     return { recoveryCodes };
   }, [status, meta, flushCloudPush]);
 
+  const revealRecoveryCode = useCallback(async () => {
+    const session = sessionRef.current;
+    if (!session) throw new AppError("errors.locked");
+    const m = await readMeta();
+    return m ? readRecoveryKeyCode(m, session.key) : null;
+  }, [readMeta]);
+
+  const regenerateRecoveryCode = useCallback(async () => {
+    const session = sessionRef.current;
+    if (!session?.dataKeyBytes?.length) throw new AppError("errors.locked");
+    const { code, fields } = await createRecoveryKey(session.key, session.dataKeyBytes);
+    await runMetaWrite(async () => {
+      const m = await readMeta();
+      if (!m) throw new AppError("errors.notInitialized");
+      const updated: VaultMeta = { ...m, ...fields, updatedAt: Date.now() };
+      await writeMeta(updated);
+      setMeta(updated);
+    });
+    await flushCloudPush();
+    return code;
+  }, [flushCloudPush, readMeta, runMetaWrite, writeMeta]);
+
+  const changeMasterPassword = useCallback(
+    async (current: string, next: string) => {
+      const session = sessionRef.current;
+      if (!session?.dataKeyBytes?.length) throw new AppError("errors.locked");
+      const issue = masterPasswordIssue(next);
+      if (issue) throw new AppError(issue);
+      const stored = await readMeta();
+      if (!stored) throw new AppError("errors.notInitialized");
+      const checked = await assertMasterPassword(stored, current);
+      checked.dataKeyBytes?.fill(0);
+      const wrapped = await rewrapWithMasterPassword(next, session.dataKeyBytes);
+      await runMetaWrite(async () => {
+        const m = await readMeta();
+        if (!m) throw new AppError("errors.notInitialized");
+        const updated: VaultMeta = { ...m, ...wrapped, updatedAt: Date.now() };
+        await writeMeta(updated);
+        setMeta(updated);
+      });
+      await flushCloudPush();
+    },
+    [flushCloudPush, readMeta, runMetaWrite, writeMeta],
+  );
+
+  const prepareSetupRecoveryCode = useCallback(async () => {
+    const pending = pendingSetupRef.current;
+    if (!pending) throw new AppError("errors.noPendingSetup");
+    pending.recovery ??= await createRecoveryKey(pending.dataKey, pending.dataKeyBytes);
+    return pending.recovery.code;
+  }, []);
+
   const beginBackupTotpEnrollment = useCallback(async () => {
     const pending = pendingSetupRef.current;
     if (!pending) throw new AppError("errors.noPendingSetup");
@@ -1521,6 +1593,7 @@ export function VaultProvider({
         passkeys: pending.passkeys,
         passkeyRpId: currentPasskeyRpId(),
         recoveryCodeHashes: pending.recoveryCodeHashes,
+        ...pending.recovery?.fields,
         verifier: verifierEnc,
         totpSecret: totpEnc,
         totpLabel: TOTP_BACKUP_ACCOUNT,
@@ -1787,6 +1860,27 @@ export function VaultProvider({
       await finishUnlock(activeMeta, dataKey, totpSecret, dataKeyBytes);
     },
     [finishUnlock, flushCloudPush]
+  );
+
+  const recoverWithCode = useCallback(
+    async (code: string, newMasterPassword: string) => {
+      const m = await readMeta();
+      if (!m) throw new AppError("errors.notInitialized");
+      // Check the code first, so a typo is not reported as a weak password.
+      const { dataKey, dataKeyBytes } = await dataKeyFromRecoveryCode(m, code);
+      const issue = masterPasswordIssue(newMasterPassword);
+      if (issue) {
+        dataKeyBytes.fill(0);
+        throw new AppError(issue);
+      }
+      const wrapped = await rewrapWithMasterPassword(newMasterPassword, dataKeyBytes);
+      const updated: VaultMeta = { ...m, ...wrapped, updatedAt: Date.now() };
+      const totpSecret = await decryptString(dataKey, m.totpSecret);
+      await writeMeta(updated, dataKey);
+      await finishUnlock(updated, dataKey, totpSecret, dataKeyBytes);
+      await flushCloudPush();
+    },
+    [finishUnlock, flushCloudPush, readMeta, writeMeta],
   );
 
   const resetVault = useCallback(async () => {
@@ -2147,6 +2241,12 @@ export function VaultProvider({
       confirmBackupTotpEnrollment,
       skipBackupTotpEnrollment,
       finalizeEnrollment,
+      prepareSetupRecoveryCode,
+      recoveryCodeAvailable: hasRecoveryKey(meta),
+      revealRecoveryCode,
+      regenerateRecoveryCode,
+      recoverWithCode,
+      changeMasterPassword,
       abortSetup,
       hasPendingSetup: pendingSetupActive,
       isPasskeySupported: isPasskeySupported(),
@@ -2208,6 +2308,11 @@ export function VaultProvider({
       confirmBackupTotpEnrollment,
       skipBackupTotpEnrollment,
       finalizeEnrollment,
+      prepareSetupRecoveryCode,
+      revealRecoveryCode,
+      regenerateRecoveryCode,
+      recoverWithCode,
+      changeMasterPassword,
       abortSetup,
       unlockWithPasskey,
       unlock,

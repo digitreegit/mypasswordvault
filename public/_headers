@@ -2,8 +2,13 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com https://static.cloudflareinsights.com
   Strict-Transport-Security: max-age=31536000
+
+# The vault itself. Browsers enforce this together with the policy above, so no inline script,
+# analytics or other site's script can run where passwords are decrypted.
+/app/*
+  Content-Security-Policy: script-src 'self' https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com; connect-src 'self' https://auth.mypasswordvault.app https://api.stripe.com https://*.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com https://hooks.stripe.com; worker-src 'self'; form-action 'self'
 
 /.well-known/apple-app-site-association
   Content-Type: application/json

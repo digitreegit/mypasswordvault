@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">Unlock to fill a saved login</string>
+    <string name="autofill_confirm">Fill this login in %1$s? It was not saved for this site or app.</string>
+    <string name="autofill_fill">Fill</string>
+    <string name="autofill_cancel">Cancel</string>
+    <string name="autofill_empty">Open My Password Vault and unlock it once to load your logins.</string>
+    <string name="autofill_search">Search logins</string>
+    <string name="autofill_forThisSite">For this site</string>
+    <string name="autofill_otherLogins">Other logins</string>
+    <string name="autofill_nothingFound">No login found.</string>
+    <string name="autofill_noUsername">No username</string>
+</resources>

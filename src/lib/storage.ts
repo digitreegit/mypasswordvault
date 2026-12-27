@@ -67,6 +67,15 @@ export interface VaultMeta {
   /** Hostname (rpId) where passkeys were registered, e.g. `localhost` or `app.example.com`. */
   passkeyRpId?: string;
   recoveryCodeHashes?: string[];
+  /** Data key wrapped by the recovery code (see `recoveryKey.ts`). */
+  recoveryWrap?: string;
+  /** base64 HKDF salt for `recoveryWrap`. */
+  recoverySalt?: string;
+  /** The recovery code encrypted with the data key, so it can be downloaded again. */
+  recoveryEnc?: string;
+  recoveryCreatedAt?: number;
+  /** When the master password last changed; the newer wrap wins a sync merge. */
+  masterChangedAt?: number;
   // base64 encrypted verifier (well-known plaintext encrypted with master key)
   verifier: string;
   // base64 encrypted backup TOTP secret (encrypted with vault data key)

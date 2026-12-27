@@ -47,6 +47,11 @@ export function parseVaultBackup(jsonText: string): VaultBackupPayload {
       (meta.authVersion === 2 && !validBlob(meta.passwordWrap)) ||
       (meta.categoriesEnc !== undefined && !validBlob(meta.categoriesEnc)) ||
       (meta.passkeyDataKeyWrap !== undefined && !validBlob(meta.passkeyDataKeyWrap)) ||
+      (meta.recoveryWrap !== undefined && !validBlob(meta.recoveryWrap)) ||
+      (meta.recoveryEnc !== undefined && !validBlob(meta.recoveryEnc)) ||
+      (meta.recoverySalt !== undefined && !validBlob(meta.recoverySalt, 32)) ||
+      (meta.recoveryCreatedAt !== undefined && !validTime(meta.recoveryCreatedAt)) ||
+      (meta.masterChangedAt !== undefined && !validTime(meta.masterChangedAt)) ||
       (meta.cloudUserId !== undefined && typeof meta.cloudUserId !== "string") ||
       (meta.categories !== undefined && (!Array.isArray(meta.categories) ||
         !meta.categories.every(c => isRecord(c) && typeof c.id === "string" && typeof c.name === "string"))) ||
@@ -151,27 +156,56 @@ async function tryWebShareText(
   }
 }
 
+const NATIVE_EXPORT_DIR = "mpv-exports";
+/** The receiving app may still be reading the file when the share sheet closes. */
+const NATIVE_EXPORT_TTL_MS = 60_000;
+
+/**
+ * Exports can hold every password in plain text, so they must not stay in the app's cache.
+ * Called on launch, before each export, and shortly after sharing.
+ */
+export async function purgeNativeExports(): Promise<void> {
+  if (!isNativeApp()) return;
+  try {
+    const { Directory, Filesystem } = await import("@capacitor/filesystem");
+    await Filesystem.rmdir({ path: NATIVE_EXPORT_DIR, directory: Directory.Cache, recursive: true });
+  } catch {
+    /* nothing exported yet */
+  }
+  // Versions up to 1.0.13 wrote exports straight into the cache root.
+  try {
+    const { Directory, Filesystem } = await import("@capacitor/filesystem");
+    const { files } = await Filesystem.readdir({ path: "", directory: Directory.Cache });
+    for (const file of files) {
+      if (!/^(mypasswordapp-vault-|recovery-codes|my-password-vault-)/.test(file.name)) continue;
+      await Filesystem.deleteFile({ path: file.name, directory: Directory.Cache });
+    }
+  } catch {
+    /* cache not readable; the OS clears it */
+  }
+}
+
 async function shareTextViaCapacitor(filename: string, text: string): Promise<void> {
   const { Directory, Encoding, Filesystem } = await import("@capacitor/filesystem");
   const { Share } = await import("@capacitor/share");
 
+  await purgeNativeExports();
+  const path = `${NATIVE_EXPORT_DIR}/${filename}`;
   await Filesystem.writeFile({
-    path: filename,
+    path,
     data: text,
     directory: Directory.Cache,
     encoding: Encoding.UTF8,
     recursive: true,
   });
 
-  const { uri } = await Filesystem.getUri({
-    path: filename,
-    directory: Directory.Cache,
-  });
+  const { uri } = await Filesystem.getUri({ path, directory: Directory.Cache });
 
-  await Share.share({
-    title: filename,
-    url: uri,
-  });
+  try {
+    await Share.share({ title: filename, url: uri });
+  } finally {
+    window.setTimeout(() => void purgeNativeExports(), NATIVE_EXPORT_TTL_MS);
+  }
 }
 
 /** Web: browser download. Native: system share sheet (Save to Files, AirDrop, etc.). */

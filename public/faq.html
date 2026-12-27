@@ -70,10 +70,10 @@
           },
           {
             "@type": "Question",
-            "name": "What are the backup authenticator and recovery codes?",
+            "name": "What are the backup authenticator and backup codes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe."
+              "text": "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe."
             }
           },
           {
@@ -97,7 +97,7 @@
             "name": "What if I forget my master password?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nobody (including us) can recover your passwords without your master password. If you lose it you must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup files always require the same master password used when those backups were made."
+              "text": "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it."
             }
           },
           {
@@ -242,7 +242,7 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span class="faq-sum-text" data-i18n="faq4_sum">What are the backup authenticator and recovery codes?</span>
+              <span class="faq-sum-text" data-i18n="faq4_sum">What are the backup authenticator and backup codes?</span>
               <span class="faq-chevron" aria-hidden="true">
                 <svg class="faq-chevron-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -255,7 +255,7 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq4_html" data-i18n-html>Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time recovery code. Keep recovery codes somewhere safe.</p>
+            <p class="faq-a" data-i18n="faq4_html" data-i18n-html>Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -290,9 +290,7 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq6_html" data-i18n-html>Nobody (including us) can recover your passwords without your master password. If you lose it you
-              must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup
-              files always require the same master password used when those backups were made.</p>
+            <p class="faq-a" data-i18n="faq6_html" data-i18n-html>Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -392,7 +390,7 @@
         </p>
       </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./vendor/supabase-2.105.4.js"></script>
     <script src="./landing-config.js"></script>
     <script src="./landing-analytics.js"></script>
     <script src="./landing-store-badges.js"></script>

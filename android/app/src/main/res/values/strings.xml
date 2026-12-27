@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">My Password Vault</string>
-    <string name="title_activity_main">My Password Vault</string>
-    <string name="package_name">com.skyface.mypasswordvault</string>
-    <string name="custom_url_scheme">com.skyface.mypasswordvault</string>
+    <string name="app_name" translatable="false">My Password Vault</string>
+    <string name="title_activity_main" translatable="false">My Password Vault</string>
+    <string name="package_name" translatable="false">com.skyface.mypasswordvault</string>
+    <string name="custom_url_scheme" translatable="false">com.skyface.mypasswordvault</string>
     <string name="asset_statements" translatable="false">[{
         \"include\": \"https://mypasswordvault.app/.well-known/assetlinks.json\"
     }]</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">저장한 로그인을 입력하려면 잠금을 해제하세요</string>
+    <string name="autofill_confirm">%1$s에 이 로그인을 입력할까요? 이 사이트나 앱에 저장한 로그인이 아닙니다.</string>
+    <string name="autofill_fill">입력</string>
+    <string name="autofill_cancel">취소</string>
+    <string name="autofill_empty">My Password Vault를 열고 한 번 잠금을 해제하면 로그인을 불러옵니다.</string>
+    <string name="autofill_search">로그인 검색</string>
+    <string name="autofill_forThisSite">이 사이트</string>
+    <string name="autofill_otherLogins">다른 로그인</string>
+    <string name="autofill_nothingFound">로그인을 찾을 수 없습니다.</string>
+    <string name="autofill_noUsername">사용자 이름 없음</string>
+</resources>

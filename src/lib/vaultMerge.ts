@@ -61,6 +61,31 @@ export function sameSnapshot(a: VaultSnapshot, b: VaultSnapshot): boolean {
   return metaSignature(a.meta) === metaSignature(b.meta) && sameEntries(a.entries, b.entries);
 }
 
+function pickFields(meta: VaultMeta, keys: readonly (keyof VaultMeta)[]): Partial<VaultMeta> {
+  return Object.fromEntries(keys.map((k) => [k, meta[k]]));
+}
+
+/**
+ * Unlocking alone rewrites meta (passkey counters), so "newest meta wins" could bring back an
+ * old master password or an old recovery code. Those follow their own change time instead.
+ */
+function withNewestCredentials(meta: VaultMeta, a: VaultMeta, b: VaultMeta): VaultMeta {
+  const password = (a.masterChangedAt ?? 0) >= (b.masterChangedAt ?? 0) ? a : b;
+  const recovery = (a.recoveryCreatedAt ?? 0) >= (b.recoveryCreatedAt ?? 0) ? a : b;
+  const next = { ...meta };
+  if (password.masterChangedAt) {
+    Object.assign(next, pickFields(password, [
+      "authVersion", "salt", "pbkdf2Iterations", "passwordWrap", "masterChangedAt",
+    ]));
+  }
+  if (recovery.recoveryCreatedAt) {
+    Object.assign(next, pickFields(recovery, [
+      "recoveryWrap", "recoverySalt", "recoveryEnc", "recoveryCreatedAt",
+    ]));
+  }
+  return next;
+}
+
 /**
  * Per-entry three-way merge of two snapshots of the same vault.
  *
@@ -107,5 +132,5 @@ export function mergeVaultSnapshots(
     else if (remoteChanged && !localChanged) meta = remote.meta;
     else meta = remote.meta.updatedAt > local.meta.updatedAt ? remote.meta : local.meta;
   }
-  return { meta, entries };
+  return { meta: withNewestCredentials(meta, local.meta, remote.meta), entries };
 }

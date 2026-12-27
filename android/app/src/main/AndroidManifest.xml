@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -45,11 +46,19 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- Phase C: system Autofill (fill logic lands with vault bridge — docs/autofill.md) -->
+        <!-- System autofill; see docs/autofill.md -->
+        <activity
+            android:name=".AutofillUnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/AutofillPicker"
+            tools:targetApi="28" />
         <service
             android:name=".PasswordAutofillService"
             android:exported="true"
-            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE"
+            tools:targetApi="26">
             <intent-filter>
                 <action android:name="android.service.autofill.AutofillService" />
             </intent-filter>

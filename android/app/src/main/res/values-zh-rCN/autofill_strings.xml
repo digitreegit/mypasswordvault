@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_unlock">解锁以填充已保存的登录信息</string>
+    <string name="autofill_confirm">要在 %1$s 中填充此登录信息吗？它不是为此网站或应用保存的。</string>
+    <string name="autofill_fill">填充</string>
+    <string name="autofill_cancel">取消</string>
+    <string name="autofill_empty">请打开 My Password Vault 并解锁一次以加载登录信息。</string>
+    <string name="autofill_search">搜索登录信息</string>
+    <string name="autofill_forThisSite">此网站</string>
+    <string name="autofill_otherLogins">其他登录信息</string>
+    <string name="autofill_nothingFound">未找到登录信息。</string>
+    <string name="autofill_noUsername">无用户名</string>
+</resources>

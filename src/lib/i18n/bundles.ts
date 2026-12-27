@@ -19,20 +19,22 @@ import {
   MESSAGES_TW,
 } from "./langs/world_more";
 
+import { PROTECTION_MESSAGES } from "./langs/protection_i18n";
+
 export const BUNDLES: Record<Locale, Record<string, string>> = {
-  en: MESSAGES_EN,
-  es: MESSAGES_ES,
-  kr: MESSAGES_KR,
-  cn: MESSAGES_CN,
-  jp: MESSAGES_JP,
-  de: MESSAGES_DE,
-  fr: MESSAGES_FR,
-  it: MESSAGES_IT,
-  id: MESSAGES_ID,
-  nl: MESSAGES_NL,
-  pt: MESSAGES_PT,
-  ru: MESSAGES_RU,
-  tw: MESSAGES_TW,
+  en: { ...MESSAGES_EN, ...PROTECTION_MESSAGES.en },
+  es: { ...MESSAGES_ES, ...PROTECTION_MESSAGES.es },
+  kr: { ...MESSAGES_KR, ...PROTECTION_MESSAGES.kr },
+  cn: { ...MESSAGES_CN, ...PROTECTION_MESSAGES.cn },
+  jp: { ...MESSAGES_JP, ...PROTECTION_MESSAGES.jp },
+  de: { ...MESSAGES_DE, ...PROTECTION_MESSAGES.de },
+  fr: { ...MESSAGES_FR, ...PROTECTION_MESSAGES.fr },
+  it: { ...MESSAGES_IT, ...PROTECTION_MESSAGES.it },
+  id: { ...MESSAGES_ID, ...PROTECTION_MESSAGES.id },
+  nl: { ...MESSAGES_NL, ...PROTECTION_MESSAGES.nl },
+  pt: { ...MESSAGES_PT, ...PROTECTION_MESSAGES.pt },
+  ru: { ...MESSAGES_RU, ...PROTECTION_MESSAGES.ru },
+  tw: { ...MESSAGES_TW, ...PROTECTION_MESSAGES.tw },
 };
 
 export function translate(

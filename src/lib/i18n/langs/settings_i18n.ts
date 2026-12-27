@@ -15,6 +15,7 @@ export const SETTINGS_CN: Record<string, string> = {
   "settings.backupSubtitle": "云同步与可选的离线备份文件。",
   "settings.accountSubtitle": "个人资料、登录与账户操作。",
   "settings.languageHint": "适用于此设备上的应用界面。",
+  "settings.extensionChecking": "正在查找浏览器扩展…",
   "settings.passkeysTitle": "通行密钥与解锁方式",
   "settings.passkeysHint":
     "添加安全密钥、其他设备或生物识别，以便无需主密码即可解锁。",
@@ -137,6 +138,7 @@ export const SETTINGS_JP: Record<string, string> = {
   "settings.backupSubtitle": "クラウド同期とオフラインのバックアップファイルです。",
   "settings.accountSubtitle": "プロフィール、サインイン、アカウント操作です。",
   "settings.languageHint": "このデバイスのアプリ画面に適用されます。",
+  "settings.extensionChecking": "ブラウザ拡張機能を確認しています…",
   "settings.passkeysTitle": "パスキーとロック解除",
   "settings.passkeysHint":
     "セキュリティキー、別のデバイス、生体認証を追加すると、マスターパスワードなしでロック解除できます。",
@@ -262,6 +264,7 @@ export const SETTINGS_ID: Record<string, string> = {
   "settings.backupSubtitle": "Sinkronisasi cloud dan file cadangan offline opsional.",
   "settings.accountSubtitle": "Profil, masuk, dan tindakan akun.",
   "settings.languageHint": "Berlaku untuk antarmuka aplikasi di perangkat ini.",
+  "settings.extensionChecking": "Mencari ekstensi browser…",
   "settings.passkeysTitle": "Passkey & metode buka kunci",
   "settings.passkeysHint":
     "Tambahkan kunci keamanan, perangkat lain, atau biometrik agar dapat membuka kunci tanpa kata sandi utama.",
@@ -390,6 +393,7 @@ export const SETTINGS_ES: Record<string, string> = {
   "settings.backupSubtitle": "Sincronización en la nube y archivos de copia offline opcionales.",
   "settings.accountSubtitle": "Perfil, inicio de sesión y acciones de la cuenta.",
   "settings.languageHint": "Se aplica a la interfaz de la aplicación en este dispositivo.",
+  "settings.extensionChecking": "Buscando la extensión del navegador…",
   "settings.passkeysTitle": "Passkeys y métodos de desbloqueo",
   "settings.passkeysHint":
     "Añade llaves de seguridad, otro dispositivo o biometría para desbloquear sin la contraseña maestra.",
@@ -518,6 +522,7 @@ export const SETTINGS_DE: Record<string, string> = {
   "settings.backupSubtitle": "Cloud-Sync und optionale Offline-Sicherungsdateien.",
   "settings.accountSubtitle": "Profil, Anmeldung und Kontoaktionen.",
   "settings.languageHint": "Gilt für die App-Oberfläche auf diesem Gerät.",
+  "settings.extensionChecking": "Browser-Erweiterung wird gesucht…",
   "settings.passkeysTitle": "Passkeys & Entsperrmethoden",
   "settings.passkeysHint":
     "Fügen Sie Sicherheitsschlüssel, ein anderes Gerät oder Biometrie hinzu, um ohne Masterpasswort zu entsperren.",
@@ -646,6 +651,7 @@ export const SETTINGS_FR: Record<string, string> = {
   "settings.backupSubtitle": "Synchronisation cloud et fichiers de sauvegarde hors ligne optionnels.",
   "settings.accountSubtitle": "Profil, connexion et actions du compte.",
   "settings.languageHint": "S'applique à l'interface de l'application sur cet appareil.",
+  "settings.extensionChecking": "Recherche de l'extension…",
   "settings.passkeysTitle": "Passkeys et déverrouillage",
   "settings.passkeysHint":
     "Ajoutez une clé de sécurité, un autre appareil ou la biométrie pour déverrouiller sans mot de passe principal.",
@@ -774,6 +780,7 @@ export const SETTINGS_IT: Record<string, string> = {
   "settings.backupSubtitle": "Sincronizzazione cloud e file di backup offline opzionali.",
   "settings.accountSubtitle": "Profilo, accesso e azioni dell'account.",
   "settings.languageHint": "Si applica all'interfaccia dell'app su questo dispositivo.",
+  "settings.extensionChecking": "Ricerca dell'estensione…",
   "settings.passkeysTitle": "Passkey e sblocco",
   "settings.passkeysHint":
     "Aggiungi chiavi di sicurezza, un altro dispositivo o la biometria per sbloccare senza la password principale.",

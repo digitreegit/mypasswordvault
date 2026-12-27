@@ -67,7 +67,8 @@ type SortKey = "category" | "site" | "username" | "updatedAt";
 
 /** Prepend https:// when the user enters a host/path without a scheme. Bare scheme-only → empty. */
 function normalizeVaultUrl(raw: string): string {
-  const trimmed = raw.trim();
+  // The field starts with "https://", so a pasted full address ends up with two schemes.
+  const trimmed = raw.trim().replace(/^https?:\/\/(?=https?:\/\/)/i, "");
   if (!trimmed) return "";
   if (/^https?:\/\/$/i.test(trimmed)) return "";
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return trimmed;
