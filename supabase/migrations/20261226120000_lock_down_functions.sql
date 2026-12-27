@@ -1,6 +1,8 @@
 -- Supabase grants EXECUTE on new public functions to anon and authenticated by default, so
 -- `revoke ... from public` alone leaves them callable from the browser. These run with the
--- owner's rights: one moves sign-ins between accounts, one looks up accounts by email.
+-- owner's rights: one moves sign-ins between accounts, one looks up accounts by email,
+-- one could block another person's password reset. Triggers keep working without EXECUTE.
+-- Run as supabase_admin: on the self-hosted server not every function belongs to postgres.
 -- Safe to run more than once; skips functions this database does not have.
 do $$
 declare
@@ -9,7 +11,9 @@ begin
   foreach fn in array array[
     'public.admin_absorb_empty_auth_user(uuid, uuid)',
     'public.auth_user_id_for_email(text)',
-    'public.admin_dashboard_stats()'
+    'public.admin_dashboard_stats()',
+    'public.claim_password_reset(text)',
+    'public.handle_new_user_entitlement()'
   ] loop
     if to_regprocedure(fn) is not null then
       execute format('revoke all on function %s from public, anon, authenticated', fn);

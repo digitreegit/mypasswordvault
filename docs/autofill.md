@@ -16,6 +16,7 @@ login is never filled on an `http` page. It lives in `src/lib/siteMatch.ts`; the
 - `npm run extension:build -- --dev` also trusts `http://localhost:5173`. Never publish that build.
 - `npm run extension:build -- --safari-app` also creates the Mac app project that Safari needs.
 - Chrome, Edge, Brave, Opera and Vivaldi use the `chromium` build.
+- Store text, privacy answers and images are in `extension/store/`.
 - After a store approves the extension, put its address in `src/lib/extensionStores.ts`. Until then
   onboarding and Settings say it is not available yet.
 

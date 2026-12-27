@@ -149,7 +149,6 @@ async function transferEntitlement(
 async function scrubPublicRows(admin: Admin, userId: string): Promise<void> {
   await admin.from("user_vaults").delete().eq("user_id", userId);
   await admin.from("user_entitlements").delete().eq("user_id", userId);
-  await admin.from("vault_continuity").delete().eq("user_id", userId);
   await admin.from("auth_passkeys").delete().eq("user_id", userId);
 }
 

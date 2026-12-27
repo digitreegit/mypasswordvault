@@ -26,11 +26,16 @@ const locales = readJson("extension/locales.json");
 const TARGETS = {
   // storage.session needs Chrome 102.
   chromium: { minimum_chrome_version: "102", background: { service_worker: "background.js" } },
-  // storage.session needs Firefox 115.
+  // Firefox 140 grants site access on install and shows the data declaration.
   firefox: {
     background: { scripts: ["background.js"] },
     browser_specific_settings: {
-      gecko: { id: "browser@mypasswordvault.app", strict_min_version: "115.0" },
+      gecko: {
+        id: "browser@mypasswordvault.app",
+        strict_min_version: "140.0",
+        // Nothing leaves the browser: logins come from the vault tab and stay in memory.
+        data_collection_permissions: { required: ["none"] },
+      },
     },
   },
   // Safari has no idle permission.
