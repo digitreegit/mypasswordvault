@@ -201,7 +201,7 @@ export default {
           <h2>4. Planos, pagamentos e reembolsos</h2>
           <p>
             O plano gratuito inclui um número limitado de entradas de senha. Um upgrade pago <strong>único</strong> libera
-            entradas ilimitadas na sua conta; o preço é mostrado no Produto (atualmente <strong>$4.99 USD</strong>, salvo se
+            entradas ilimitadas na sua conta; o preço é mostrado no Produto (atualmente <strong>$19.99 USD</strong>, salvo se
             alterarmos na página de preços). Os pagamentos na web são processados pelo <strong>Stripe</strong>. As compras nos aplicativos móveis são processadas pela <strong>Apple</strong> (App Store) ou pelo <strong>Google</strong> (Google Play) conforme os termos de cada empresa, e vale o preço exibido na loja. Não armazenamos números completos de cartão.
             As compras em geral <strong>não são assinatura</strong> e são finais, salvo quando a lei exigir ou quando aprovarmos um
             reembolso a nosso critério. Pedidos de reembolso de compras na web e no Google Play podem ser enviados para <a href="mailto:contact@skyface.com">contact@skyface.com</a>. Os reembolsos da App Store são tratados pela Apple e devem ser solicitados em <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.

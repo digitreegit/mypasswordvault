@@ -200,7 +200,7 @@ export default {
           <h2>4. 요금제, 결제 및 환불</h2>
           <p>
             무료 요금제는 제한된 수의 비밀번호 항목을 포함합니다. <strong>일회성</strong> 유료 업그레이드로 해당 계정에서
-            무제한 항목을 이용할 수 있습니다. 가격은 제품에 표시되며(현재 요금 페이지 변경 전까지 <strong>USD 4.99</strong>),
+            무제한 항목을 이용할 수 있습니다. 가격은 제품에 표시되며(현재 요금 페이지 변경 전까지 <strong>USD 19.99</strong>),
             웹 결제는 <strong>Stripe</strong>가 처리합니다. 모바일 앱 내 구매는 <strong>Apple</strong>(App Store) 또는 <strong>Google</strong>(Google Play)이 각 사의 약관에 따라 처리하며, 스토어에 표시된 가격이 적용됩니다. 당사는 전체 카드번호를 저장하지 않습니다. 구매는 일반적으로
             <strong>구독이 아닌 일회성</strong>이며, 법령상 의무 또는 당사 재량의 환불 승인을 제외하고 최종적입니다.
             웹 및 Google Play 구매의 환불 요청은 <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 보낼 수 있습니다. App Store 구매의 환불은 Apple이 처리하므로 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>에서 신청해야 합니다.

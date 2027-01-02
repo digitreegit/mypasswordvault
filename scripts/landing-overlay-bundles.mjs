@@ -11,7 +11,7 @@ export default {
       "My Password Vault 安全性、AES-GCM-256 加密、主密码、通行密钥、TOTP 两步验证、加密云同步、备份、定价与支持的相关解答。",
     metaTitlePricing: "定价 – My Password Vault PRO 许可证",
     metaDescriptionPricing:
-      "My Password Vault 定价：免费密码管理器方案，以及 4.99 美元一次性 PRO 终身许可证（无限条目、加密导出与高级功能）。",
+      "My Password Vault 定价：免费密码管理器方案，以及 19.99 美元一次性 PRO 终身许可证（无限条目、加密导出与高级功能）。",
     metaTitlePrivacy: "隐私政策 – My Password Vault",
     metaDescriptionPrivacy:
       "Skyface, LLC 的 My Password Vault 隐私政策 – 本地优先加密、仅密文同步与我们从不存储的内容。",
@@ -118,7 +118,7 @@ export default {
       "这是可选功能。可在设置 → 安全中开启。开启后，用主密码解锁时还会要求输入验证器应用的 6 位代码。如果丢失了应用，可在锁定屏幕用恢复代码打开保险库并设置新的主密码。",
     faq5_sum: "收费还是免费？",
     faq5_html:
-      "免费版最多可保存 25 条密码。一次性支付 4.99 美元即可在该账户上无限添加条目，无订阅。详见 <a href=\"./pricing.html\">方案与价格</a>。",
+      "免费版最多可保存 25 条密码。一次性支付 19.99 美元即可在该账户上无限添加条目，无订阅。详见 <a href=\"./pricing.html\">方案与价格</a>。",
     faq6_sum: "如果我忘了主密码？",
     faq6_html:
       "请使用恢复代码。您在创建保险库时下载它，之后也可以在 设置 → 备份 中重新下载或更换。在锁定屏幕输入后即可打开保险库并设置新的主密码。如果没有主密码、恢复代码或通行密钥，包括我们在内的任何人都无法打开保险库。离线备份文件可用创建时有效的主密码或恢复代码打开。",
@@ -147,7 +147,7 @@ export default {
     landingFreeFootnote: "达到 25 条后，新增行将暂停，直至升级或删除条目。",
     landingTierPaid: "PRO",
     landingMostPopular: "最受欢迎",
-    landingPaidOnce: "一次性 4.99 美元 – 无订阅",
+    landingPaidOnce: "一次性 19.99 美元 – 无订阅",
     landingPaidDesc: "在本账户上永久解锁无限密码条目。",
     landingPaidF1: "无限密码条目",
     landingPaidF2: "包含免费版全部功能，另加：",
@@ -171,7 +171,7 @@ export default {
       "My Password Vault のセキュリティ、AES-GCM-256 暗号化、マスターパスワード、パスキー、TOTP 二要素認証、暗号化クラウド同期、バックアップ、料金、サポートに関する回答。",
     metaTitlePricing: "料金 – My Password Vault PRO ライセンス",
     metaDescriptionPricing:
-      "My Password Vault の料金：無料プランと 4.99 ドルの PRO 永久ライセンス（無制限エントリ、暗号化エクスポート、プレミアム機能）。",
+      "My Password Vault の料金：無料プランと 19.99 ドルの PRO 永久ライセンス（無制限エントリ、暗号化エクスポート、プレミアム機能）。",
     metaTitlePrivacy: "プライバシーポリシー – My Password Vault",
     metaDescriptionPrivacy:
       "Skyface, LLC による My Password Vault プライバシーポリシー – ローカル優先暗号化、暗号文のみの同期、保存しない情報。",
@@ -281,7 +281,7 @@ export default {
       "任意の機能です。設定 → セキュリティで有効にすると、マスターパスワードで解除する際に認証アプリの 6 桁コードも求められます。アプリを失った場合は、ロック画面でリカバリーコードを使い、金庫を開いて新しいマスターパスワードを設定できます。",
     faq5_sum: "無料？有料？",
     faq5_html:
-      "パスワードは最大 25 件まで無料です。4.99 USD の一回払いでこのアカウントの件数が無制限になります（サブスクなし）。<a href=\"./pricing.html\">プランと料金</a>をご覧ください。",
+      "パスワードは最大 25 件まで無料です。19.99 USD の一回払いでこのアカウントの件数が無制限になります（サブスクなし）。<a href=\"./pricing.html\">プランと料金</a>をご覧ください。",
     faq6_sum: "マスターパスワードを忘れたら？",
     faq6_html:
       "リカバリーコードを使ってください。保管庫の作成時にダウンロードし、その後も 設定 → バックアップ で再ダウンロードや再発行ができます。ロック画面で入力すると保管庫が開き、新しいマスターパスワードを設定できます。マスターパスワード、リカバリーコード、パスキーのいずれもない場合、当社を含め誰も開けません。オフラインのバックアップは、作成時に有効だったマスターパスワードまたはリカバリーコードで開けます。",
@@ -312,7 +312,7 @@ export default {
       "25 件に達すると、プランを上げるか削除するまで新規行の追加は一時停止されます。",
     landingTierPaid: "PRO",
     landingMostPopular: "一番人気",
-    landingPaidOnce: "一回限り 4.99 USD – サブスクなし",
+    landingPaidOnce: "一回限り 19.99 USD – サブスクなし",
     landingPaidDesc: "このアカウントでパスワードエントリを永久に無制限に。",
     landingPaidF1: "パスワードエントリ無制限",
     landingPaidF2: "無料プランに加えて：",
@@ -337,7 +337,7 @@ export default {
       "Antworten zu My Password Vault: Sicherheit, AES-GCM-256-Verschlüsselung, Master-Passwort, Passkeys, TOTP-2FA, verschlüsselte Cloud-Sync, Backups, Preise und Support.",
     metaTitlePricing: "Preise – My Password Vault PRO-Lizenz",
     metaDescriptionPricing:
-      "My Password Vault Preise: kostenloser Tarif plus 4,99 USD einmalige PRO-Lizenz auf Lebenszeit für unbegrenzte Einträge, verschlüsselten Export und Premium-Funktionen.",
+      "My Password Vault Preise: kostenloser Tarif plus 19,99 USD einmalige PRO-Lizenz auf Lebenszeit für unbegrenzte Einträge, verschlüsselten Export und Premium-Funktionen.",
     metaTitlePrivacy: "Datenschutzerklärung – My Password Vault",
     metaDescriptionPrivacy:
       "Datenschutzerklärung für My Password Vault von Skyface, LLC – lokal-first Verschlüsselung, Sync nur mit Ciphertext und was wir nie speichern.",
@@ -447,7 +447,7 @@ export default {
       "Sie ist optional. Aktivieren Sie sie unter Einstellungen → Sicherheit. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach dem 6-stelligen Code der App. Wenn Sie die App verlieren, öffnen Sie den Tresor auf dem Sperrbildschirm mit Ihrem Wiederherstellungscode und legen ein neues Hauptpasswort fest.",
     faq5_sum: "Kostenlos oder kostenpflichtig?",
     faq5_html:
-      "Bis zu 25 Einträge sind kostenlos. Einmalig 4,99 USD schaltet unbegrenzte Einträge auf Ihrem Konto frei – kein Abo. Siehe <a href=\"./pricing.html\">Tarife</a>.",
+      "Bis zu 25 Einträge sind kostenlos. Einmalig 19,99 USD schaltet unbegrenzte Einträge auf Ihrem Konto frei – kein Abo. Siehe <a href=\"./pricing.html\">Tarife</a>.",
     faq6_sum: "Hauptpasswort vergessen?",
     faq6_html:
       "Nutzen Sie Ihren Wiederherstellungscode. Sie laden ihn beim Einrichten des Tresors herunter und können ihn später unter Einstellungen → Sicherung erneut laden oder ersetzen. Auf dem Sperrbildschirm öffnet er den Tresor, und Sie legen ein neues Hauptpasswort fest. Ohne Hauptpasswort, Wiederherstellungscode oder Passkey kann niemand den Tresor öffnen, auch wir nicht. Eine Offline-Sicherung öffnet sich mit dem Hauptpasswort oder Wiederherstellungscode, der beim Erstellen galt.",
@@ -478,7 +478,7 @@ export default {
       "Bei 25 Einträgen ist das Hinzufügen neuer Zeilen pausiert, bis Sie upgradest oder Einträge löschen.",
     landingTierPaid: "PRO",
     landingMostPopular: "Am beliebtesten",
-    landingPaidOnce: "Einmalig 4,99 USD – kein Abo",
+    landingPaidOnce: "Einmalig 19,99 USD – kein Abo",
     landingPaidDesc: "Schalte unbegrenzte Passwort-Einträge auf diesem Konto dauerhaft frei.",
     landingPaidF1: "Unbegrenzte Passwort-Einträge",
     landingPaidF2: "Alles aus Kostenlos, plus:",
@@ -503,7 +503,7 @@ export default {
       "Réponses sur la sécurité My Password Vault, chiffrement AES-GCM-256, mot de passe maître, passkeys, 2FA TOTP, sync cloud chiffrée, sauvegardes, tarifs et support.",
     metaTitlePricing: "Tarifs – licence PRO My Password Vault",
     metaDescriptionPricing:
-      "Tarifs My Password Vault : offre gratuite plus licence PRO à vie à 4,99 USD pour entrées illimitées, export chiffré et fonctions premium.",
+      "Tarifs My Password Vault : offre gratuite plus licence PRO à vie à 19,99 USD pour entrées illimitées, export chiffré et fonctions premium.",
     metaTitlePrivacy: "Politique de confidentialité – My Password Vault",
     metaDescriptionPrivacy:
       "Politique de confidentialité My Password Vault par Skyface, LLC – chiffrement local-first, sync texte chiffré uniquement et ce que nous ne stockons jamais.",
@@ -615,7 +615,7 @@ export default {
       "Elle est facultative. Activez-la dans Paramètres → Sécurité. Ensuite, le déverrouillage par mot de passe principal demande aussi le code à 6 chiffres de l’application. Si vous perdez l’application, utilisez votre code de récupération sur l’écran de verrouillage pour ouvrir le coffre et définir un nouveau mot de passe principal.",
     faq5_sum: "Gratuit ou payant ?",
     faq5_html:
-      "Jusqu’à 25 entrées sont gratuites. Un paiement unique de 4,99 USD débloque des entrées illimitées sur votre compte, sans abonnement. Voir <a href=\"./pricing.html\">Offres et tarifs</a>.",
+      "Jusqu’à 25 entrées sont gratuites. Un paiement unique de 19,99 USD débloque des entrées illimitées sur votre compte, sans abonnement. Voir <a href=\"./pricing.html\">Offres et tarifs</a>.",
     faq6_sum: "Mot de passe principal oublié ?",
     faq6_html:
       "Utilisez votre code de récupération. Vous le téléchargez à la création du coffre, puis pouvez le télécharger à nouveau ou le remplacer dans Paramètres → Sauvegarde. Sur l’écran de verrouillage, il ouvre le coffre et vous permet de choisir un nouveau mot de passe principal. Sans mot de passe principal, code de récupération ni passkey, personne (nous compris) ne peut ouvrir le coffre. Une sauvegarde hors ligne s’ouvre avec le mot de passe principal ou le code de récupération valable à sa création.",
@@ -646,7 +646,7 @@ export default {
       "À 25 entrées, l’ajout de nouvelles lignes est suspendu jusqu’à une mise à niveau ou une suppression d’entrées.",
     landingTierPaid: "PRO",
     landingMostPopular: "Le plus populaire",
-    landingPaidOnce: "Paiement unique 4,99 USD – sans abonnement",
+    landingPaidOnce: "Paiement unique 19,99 USD – sans abonnement",
     landingPaidDesc: "Débloquez des entrées de mots de passe illimitées sur ce compte pour toujours.",
     landingPaidF1: "Entrées de mots de passe illimitées",
     landingPaidF2: "Tout le plan Gratuit, plus :",
@@ -671,7 +671,7 @@ export default {
       "Risposte su sicurezza My Password Vault, cifratura AES-GCM-256, master password, passkey, 2FA TOTP, sync cloud cifrata, backup, prezzi e supporto.",
     metaTitlePricing: "Prezzi – licenza PRO My Password Vault",
     metaDescriptionPricing:
-      "Prezzi My Password Vault: piano gratuito più licenza PRO a vita da 4,99 USD per voci illimitate, export cifrato e funzioni premium.",
+      "Prezzi My Password Vault: piano gratuito più licenza PRO a vita da 19,99 USD per voci illimitate, export cifrato e funzioni premium.",
     metaTitlePrivacy: "Informativa sulla privacy – My Password Vault",
     metaDescriptionPrivacy:
       "Informativa privacy My Password Vault di Skyface, LLC – cifratura local-first, sync solo ciphertext e cosa non memorizziamo mai.",
@@ -784,7 +784,7 @@ export default {
       "È facoltativa. Attivala in Impostazioni → Sicurezza. Dopo, lo sblocco con la master password richiede anche il codice a 6 cifre dell’app. Se perdi l’app, usa il codice di recupero nella schermata di blocco per aprire il vault e impostare una nuova master password.",
     faq5_sum: "È gratis o si paga?",
     faq5_html:
-      "Fino a 25 voci sono gratuite. Un pagamento unico di 4,99 USD sblocca voci illimitate sul tuo account, senza abbonamento. Vedi <a href=\"./pricing.html\">Piani e prezzi</a>.",
+      "Fino a 25 voci sono gratuite. Un pagamento unico di 19,99 USD sblocca voci illimitate sul tuo account, senza abbonamento. Vedi <a href=\"./pricing.html\">Piani e prezzi</a>.",
     faq6_sum: "Cosa succede se dimentico la master password?",
     faq6_html:
       "Usa il codice di recupero. Lo scarichi quando crei il vault e in seguito puoi scaricarlo di nuovo o sostituirlo in Impostazioni → Backup. Nella schermata di blocco apre il vault e ti permette di scegliere una nuova master password. Senza master password, codice di recupero o passkey nessuno, noi compresi, può aprire il vault. Un backup offline si apre con la master password o il codice di recupero validi quando l’hai creato.",
@@ -815,7 +815,7 @@ export default {
       "Raggiunte 25 voci, l’aggiunta di nuove righe è in pausa fino all’upgrade o alla cancellazione di voci.",
     landingTierPaid: "PRO",
     landingMostPopular: "Più popolare",
-    landingPaidOnce: "Pagamento unico 4,99 USD – nessun abbonamento",
+    landingPaidOnce: "Pagamento unico 19,99 USD – nessun abbonamento",
     landingPaidDesc: "Sblocca voci password illimitate su questo account per sempre.",
     landingPaidF1: "Voci password illimitate",
     landingPaidF2: "Tutto il piano Gratis, più:",
@@ -840,7 +840,7 @@ export default {
       "Jawaban tentang keamanan My Password Vault, enkripsi AES-GCM-256, kata sandi utama, passkey, TOTP 2FA, sinkron cloud terenkripsi, cadangan, harga, dan dukungan.",
     metaTitlePricing: "Harga – lisensi PRO My Password Vault",
     metaDescriptionPricing:
-      "Harga My Password Vault: tier gratis plus lisensi PRO seumur hidup $4,99 untuk entri tak terbatas, ekspor terenkripsi, dan fitur premium.",
+      "Harga My Password Vault: tier gratis plus lisensi PRO seumur hidup $19,99 untuk entri tak terbatas, ekspor terenkripsi, dan fitur premium.",
     metaTitlePrivacy: "Kebijakan Privasi – My Password Vault",
     metaDescriptionPrivacy:
       "Kebijakan Privasi My Password Vault oleh Skyface, LLC – enkripsi lokal-first, sinkron hanya ciphertext, dan apa yang tidak pernah kami simpan.",
@@ -953,7 +953,7 @@ export default {
       "Ini opsional. Aktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator. Jika aplikasi hilang, gunakan kode pemulihan di layar kunci untuk membuka brankas dan mengatur kata sandi utama baru.",
     faq5_sum: "Gratis?",
     faq5_html:
-      "Hingga 25 entri gratis. Pembayaran sekali 4,99 USD membuka entri tak terbatas di akun Anda, tanpa langganan. Lihat <a href=\"./pricing.html\">Paket & harga</a>.",
+      "Hingga 25 entri gratis. Pembayaran sekali 19,99 USD membuka entri tak terbatas di akun Anda, tanpa langganan. Lihat <a href=\"./pricing.html\">Paket & harga</a>.",
     faq6_sum: "Lupa kata sandi utama?",
     faq6_html:
       "Gunakan kode pemulihan. Anda mengunduhnya saat membuat brankas, lalu dapat mengunduh atau menggantinya di Pengaturan → Cadangan. Di layar kunci, kode ini membuka brankas dan memungkinkan Anda membuat kata sandi utama baru. Tanpa kata sandi utama, kode pemulihan, atau passkey, tidak seorang pun (termasuk kami) dapat membuka brankas. Cadangan luring dibuka dengan kata sandi utama atau kode pemulihan yang berlaku saat dibuat.",
@@ -984,7 +984,7 @@ export default {
       "Saat mencapai 25 entri, menambah baris baru dijeda sampai Anda upgrade atau menghapus entri.",
     landingTierPaid: "PRO",
     landingMostPopular: "Paling populer",
-    landingPaidOnce: "Sekali bayar 4,99 USD – tanpa langganan",
+    landingPaidOnce: "Sekali bayar 19,99 USD – tanpa langganan",
     landingPaidDesc: "Buka entri kata sandi tanpa batas di akun ini selamanya.",
     landingPaidF1: "Entri kata sandi tanpa batas",
     landingPaidF2: "Semua fitur Gratis, plus:",

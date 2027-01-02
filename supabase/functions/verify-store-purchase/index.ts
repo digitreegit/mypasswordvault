@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
     verifiedTransactionId =
       transactionIdHint ||
       `dev_${platform}_${user.id.slice(0, 8)}_${Date.now()}`;
-    amountCents = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "499");
+    amountCents = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "1999");
   } else if (!verificationData) {
     return json({ error: "missing_verification_data" }, 400);
   } else if (platform === "ios") {

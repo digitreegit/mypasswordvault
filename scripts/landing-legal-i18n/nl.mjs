@@ -200,7 +200,7 @@ export default {
           <h2>4. Pakketten, betalingen &amp; terugbetalingen</h2>
           <p>
             Het gratis pakket omvat een beperkt aantal wachtwoorditems. Een <strong>eenmalige</strong> betaalde upgrade ontgrendelt
-            onbeperkte items op je account; de prijs staat in het Product (momenteel <strong>$4.99 USD</strong> tenzij we
+            onbeperkte items op je account; de prijs staat in het Product (momenteel <strong>$19.99 USD</strong> tenzij we
             die op de prijspagina wijzigen). Betalingen op het web worden verwerkt door <strong>Stripe</strong>. Aankopen in de mobiele apps worden verwerkt door <strong>Apple</strong> (App Store) of <strong>Google</strong> (Google Play) onder hun eigen voorwaarden, en de prijs in de store geldt. We slaan geen volledige kaartnummers op.
             Aankopen zijn in het algemeen <strong>geen abonnement</strong> en definitief, behalve waar de wet dat vereist of waar we naar eigen inzicht een
             terugbetaling goedkeuren. Verzoeken om terugbetaling van aankopen op het web en via Google Play kun je sturen naar <a href="mailto:contact@skyface.com">contact@skyface.com</a>. Terugbetalingen voor de App Store worden afgehandeld door Apple en moet je aanvragen via <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.

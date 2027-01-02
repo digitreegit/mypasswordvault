@@ -79,7 +79,7 @@ export default {
           <h2>3. 资格与账户</h2>
           <p>您须至少<strong>满 13 岁</strong>（或当地要求的最低年龄）方可使用产品。您须对账户下活动、登录凭证保密及维护强主密码负责。若怀疑未经授权访问，请立即联系 <a href="mailto:contact@skyface.com">contact@skyface.com</a>。</p>
           <h2>4. 方案、支付与退款</h2>
-          <p>免费方案含有限密码条目数。<strong>一次性</strong>付费升级可在该账户解锁无限条目；价格于产品中显示（除非定价页变更，目前为 <strong>4.99 美元</strong>）。网页端支付由 <strong>Stripe</strong> 处理。移动应用内购买由 <strong>Apple</strong>（App Store）或 <strong>Google</strong>（Google Play）按其各自条款处理，并以商店显示的价格为准。我们不存储完整卡号。购买一般为<strong>非订阅</strong>且为最终决定，除法律要求或我们酌情批准退款外。网页端和 Google Play 购买的退款请求可发至 <a href="mailto:contact@skyface.com">contact@skyface.com</a>。App Store 购买的退款由 Apple 处理，须在 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 申请。</p>
+          <p>免费方案含有限密码条目数。<strong>一次性</strong>付费升级可在该账户解锁无限条目；价格于产品中显示（除非定价页变更，目前为 <strong>19.99 美元</strong>）。网页端支付由 <strong>Stripe</strong> 处理。移动应用内购买由 <strong>Apple</strong>（App Store）或 <strong>Google</strong>（Google Play）按其各自条款处理，并以商店显示的价格为准。我们不存储完整卡号。购买一般为<strong>非订阅</strong>且为最终决定，除法律要求或我们酌情批准退款外。网页端和 Google Play 购买的退款请求可发至 <a href="mailto:contact@skyface.com">contact@skyface.com</a>。App Store 购买的退款由 Apple 处理，须在 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 申请。</p>
           <h2>5. 可接受使用</h2>
           <p>您同意仅将产品用于合法的个人或内部业务密码管理。不得滥用产品或基础设施––包括试图未经授权访问、干扰其他用户、抓取、为绕过安全而逆向工程服务，或利用产品违法。我们可在合理必要时暂停或终止访问。</p>
           <h2>6. 您的数据与安全责任</h2>

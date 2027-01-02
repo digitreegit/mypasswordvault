@@ -143,7 +143,7 @@
       "Answers about My Password Vault security, AES-GCM-256 encryption, master password, passkeys, TOTP 2FA, encrypted cloud sync, backups, pricing, and support.",
     metaTitlePricing: "Pricing – My Password Vault PRO License",
     metaDescriptionPricing:
-      "My Password Vault pricing: free password manager tier plus a $4.99 one-time PRO lifetime license for unlimited entries, encrypted export, and premium features.",
+      "My Password Vault pricing: free password manager tier plus a $19.99 one-time PRO lifetime license for unlimited entries, encrypted export, and premium features.",
     metaTitlePrivacy: "Privacy Policy – My Password Vault",
     metaDescriptionPrivacy:
       "Privacy Policy for My Password Vault by Skyface, LLC – local-first encryption, ciphertext-only sync, and what we never store.",
@@ -290,7 +290,7 @@
       "When you reach 25 entries, adding new rows is paused until you upgrade or delete entries.",
     landingTierPaid: "PRO",
     landingMostPopular: "Most popular",
-    landingPaidOnce: "One-time USD 4.99 – no subscription",
+    landingPaidOnce: "One-time USD 19.99 – no subscription",
     landingPaidDesc: "Unlock unlimited password entries on this account forever.",
     landingPaidF1: "Unlimited password entries",
     landingPaidF2: "Everything in Free, plus:",
@@ -318,7 +318,7 @@
       "It is optional. Turn it on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app. If you lose the app, use your recovery code on the lock screen to open the vault and set a new master password.",
     faq5_sum: "Is this free or paid?",
     faq5_html:
-      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account – no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
+      "Up to 25 password entries are free. A one-time $19.99 payment unlocks unlimited entries on your\n              account – no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
     faq6_sum: "What if I forget my master password?",
     faq6_html:
       "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.",
@@ -355,7 +355,7 @@
       "My Password Vault 보안, AES-GCM-256 암호화, 마스터 비밀번호, 패스키, TOTP 2FA, 암호화 동기화, 백업, 요금, 지원에 대한 답변.",
     metaTitlePricing: "요금제 – My Password Vault PRO",
     metaDescriptionPricing:
-      "My Password Vault 요금: 무료 플랜과 $4.99 일회성 PRO 평생 라이선스(무제한 항목, 암호화 내보내기 등).",
+      "My Password Vault 요금: 무료 플랜과 $19.99 일회성 PRO 평생 라이선스(무제한 항목, 암호화 내보내기 등).",
     metaTitlePrivacy: "개인정보 처리방침 – My Password Vault",
     metaDescriptionPrivacy:
       "Skyface, LLC My Password Vault 개인정보 처리방침 – 로컬 우선 암호화, 암호문만 동기화, 저장하지 않는 정보.",
@@ -500,7 +500,7 @@
       "25개에 도달하면 새 행 추가가 일시 중지됩니다. 업그레이드하거나 항목을 삭제하세요.",
     landingTierPaid: "PRO",
     landingMostPopular: "가장 인기",
-    landingPaidOnce: "일회 USD 4.99 – 구독 없음",
+    landingPaidOnce: "일회 USD 19.99 – 구독 없음",
     landingPaidDesc: "이 계정에서 비밀번호 항목을 영구적으로 무제한으로 저장합니다.",
     landingPaidF1: "비밀번호 항목 무제한",
     landingPaidF2: "무료 플랜 포함, 추가로:",
@@ -528,7 +528,7 @@
       "선택 사항입니다. 설정 → 보안에서 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱의 6자리 코드도 묻습니다. 앱을 잃으면 잠금 화면에서 복구 코드로 금고를 열고 새 마스터 비밀번호를 정할 수 있습니다.",
     faq5_sum: "유료인가요, 무료인가요?",
     faq5_html:
-      "비밀번호 항목은 최대 25개까지 무료입니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이\n              계속 사용할 수 있습니다(구독 없음). <a href=\"./pricing.html\">요금제·결제</a>에서 결제할 수 있습니다.",
+      "비밀번호 항목은 최대 25개까지 무료입니다. $19.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이\n              계속 사용할 수 있습니다(구독 없음). <a href=\"./pricing.html\">요금제·결제</a>에서 결제할 수 있습니다.",
     faq6_sum: "마스터 비밀번호를 잊으면 어떻게 되나요?",
     faq6_html:
       "복구 코드를 사용하세요. 금고를 처음 만들 때 다운로드하고, 이후에는 설정 → 백업에서 다시 받거나 새로 만들 수 있습니다. 잠금 화면에서 복구 코드를 입력하면 금고가 열리고 새 마스터 비밀번호를 정할 수 있습니다. 마스터 비밀번호, 복구 코드, 패스키가 모두 없으면 저희를 포함해 누구도 금고를 열 수 없습니다. 오프라인 백업 파일은 만들 당시의 마스터 비밀번호나 복구 코드로 열립니다.",

@@ -201,7 +201,7 @@ export default {
           <h2>4. Plans, payments &amp; refunds</h2>
           <p>
             The free plan includes a limited number of password entries. A <strong>one‑time</strong> paid upgrade unlocks
-            unlimited entries on your account; pricing is shown in the Product (currently <strong>$4.99 USD</strong> unless we
+            unlimited entries on your account; pricing is shown in the Product (currently <strong>$19.99 USD</strong> unless we
             change it on the pricing page). Payments on the web are processed by <strong>Stripe</strong>. Purchases in the mobile apps are processed by <strong>Apple</strong> (App Store) or <strong>Google</strong> (Google Play) under their own terms, and the price shown in the store applies. We do not store full card numbers.
             Purchases are generally <strong>non‑subscription</strong> and final except where required by law or where we approve a
             refund at our discretion. Refund requests for web and Google Play purchases may be sent to <a href="mailto:contact@skyface.com">contact@skyface.com</a>. App Store refunds are handled by Apple and must be requested at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.

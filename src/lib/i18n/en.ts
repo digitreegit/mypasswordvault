@@ -109,7 +109,7 @@ export const MESSAGES_EN: Record<string, string> = {
     "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use <strong>Continue with Apple</strong> and want the same vault as on the web, you must choose <strong>Share My Email</strong> when Apple asks–not <strong>Hide My Email</strong>. Hide My Email creates a private relay address and a <strong>separate account</strong> that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
   "auth.faqPricingQ": "Is this free or paid?",
   "auth.faqPricingA":
-    "You can save up to 25 password entries for free. A one-time $4.99 purchase unlocks unlimited entries on your account forever. Open __PRICING_LINK__ from the app for checkout.",
+    "You can save up to 25 password entries for free. A one-time $19.99 purchase unlocks unlimited entries on your account forever. Open __PRICING_LINK__ from the app for checkout.",
   "auth.pricingLink": "Plans & pricing",
   "auth.faqContactQ": "Who do I contact if something goes wrong?",
   "auth.faqContactA":
@@ -626,7 +626,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.licenseFree":
     "Free: up to {{limit}} password entries on this account. The server never sees your passwords.",
   "settings.licensePaid":
-    "Permanent license: one-time $4.99. Tied to your signed-in account.",
+    "Permanent license: one-time $19.99. Tied to your signed-in account.",
   "settings.licenseStatusLicensed": "Your account has a permanent license (unlimited entries).",
   "settings.licenseStatusFree": "You are on the free plan ({{count}} / {{limit}} entries used).",
   "settings.licenseLoading": "Checking license…",
@@ -813,7 +813,7 @@ export const MESSAGES_EN: Record<string, string> = {
     "When you reach {{limit}} entries, adding new rows is paused until you upgrade or delete entries.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Most popular",
-  "pricing.paidOnce": "One-time USD 4.99 – no subscription",
+  "pricing.paidOnce": "One-time USD 19.99 – no subscription",
   "pricing.paidDesc": "Unlock unlimited password entries on this account forever.",
   "pricing.paidF1": "Unlimited password entries with no 25-row pause",
   "pricing.paidTierUnlimited": "Unlimited password entries",
@@ -885,7 +885,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "pricing.ops1":
     "Run the SQL migration `20260515180000_user_entitlements.sql` in the Supabase SQL editor.",
   "pricing.ops2":
-    "Deploy edge functions `create-checkout-session` and `stripe-webhook`; set secrets STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (your deployed app URL including /app if used), optional STRIPE_LICENSE_AMOUNT_CENTS (default 499). Optionally set VITE_STRIPE_PUBLISHABLE_KEY in the app build.",
+    "Deploy edge functions `create-checkout-session` and `stripe-webhook`; set secrets STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (your deployed app URL including /app if used), optional STRIPE_LICENSE_AMOUNT_CENTS (default 1999). Optionally set VITE_STRIPE_PUBLISHABLE_KEY in the app build.",
   "pricing.ops3": "In Stripe Dashboard, add the webhook endpoint URL for `stripe-webhook` and subscribe to checkout.session.completed.",
   "pricing.ops4": "After purchase, the app refreshes license from user_entitlements automatically when you unlock or open this page.",
 

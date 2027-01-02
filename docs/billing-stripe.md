@@ -1,6 +1,6 @@
-# Stripe 결제 (영구 라이선스 $4.99)
+# Stripe 결제 (영구 라이선스 $19.99)
 
-로그인 계정당 **비밀번호 항목 25개 무료** → **일회성 $4.99** 결제 시 무제한.  
+로그인 계정당 **비밀번호 항목 25개 무료** → **일회성 $19.99** 결제 시 무제한.  
 결제는 **Stripe Checkout**으로 처리하고, 완료 후 **Supabase `user_entitlements`** 에 라이선스가 기록됩니다. 서버는 평문 비밀번호를 받지 않습니다.
 
 ## 아키텍처
@@ -78,7 +78,7 @@ supabase secrets set PUBLIC_APP_URL=https://mypasswordvault.app/app
 | `STRIPE_SECRET_KEY` | Stripe secret API key |
 | `STRIPE_WEBHOOK_SECRET` | Webhook signing secret (`whsec_…`) |
 | `PUBLIC_APP_URL` | 결제 후 돌아올 앱 URL. **프로덕션은 `/app` 포함** (예: `https://mypasswordvault.app/app`) |
-| `STRIPE_LICENSE_AMOUNT_CENTS` | (선택) 기본 `499` = $4.99 USD |
+| `STRIPE_LICENSE_AMOUNT_CENTS` | (선택) 기본 `1999` = $19.99 USD |
 | `ADMIN_EMAILS` | (선택) 관리자 대시보드 허용 이메일, 쉼표 구분 (예: `you@skyface.com`) |
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` 는 Supabase가 함수 배포 시 주입하는 경우가 많습니다. 웹훅은 **service role**로 `user_entitlements`를 upsert합니다.

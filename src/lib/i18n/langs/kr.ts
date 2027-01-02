@@ -109,7 +109,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 계속하기</strong>를 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다–<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
   "auth.faqPricingQ": "유료인가요, 무료인가요?",
   "auth.faqPricingA":
-    "비밀번호 항목은 무료로 최대 25개까지 저장할 수 있습니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이 계속 쓸 수 있습니다. 앱에서 __PRICING_LINK__를 열어 결제할 수 있습니다.",
+    "비밀번호 항목은 무료로 최대 25개까지 저장할 수 있습니다. $19.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이 계속 쓸 수 있습니다. 앱에서 __PRICING_LINK__를 열어 결제할 수 있습니다.",
   "auth.pricingLink": "요금제·결제",
   "auth.faqContactQ": "문제가 생기면 어디로 연락하나요?",
   "auth.faqContactA":
@@ -616,7 +616,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.licenseFree":
     "무료: 이 계정에 비밀번호 항목 최대 {{limit}}개. 서버는 비밀번호 내용을 알 수 없습니다.",
   "settings.licensePaid":
-    "영구 라이선스: $4.99 일회 결제. 로그인한 계정에 연결됩니다.",
+    "영구 라이선스: $19.99 일회 결제. 로그인한 계정에 연결됩니다.",
   "settings.licenseStatusLicensed": "이 계정은 영구 라이선스가 적용되어 있습니다(항목 무제한).",
   "settings.licenseStatusFree": "무료 플랜입니다 ({{count}} / {{limit}}개 사용 중).",
   "settings.licenseLoading": "라이선스 확인 중…",
@@ -800,7 +800,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "{{limit}}개에 도달하면 새 행 추가가 일시 중지됩니다. 업그레이드하거나 항목을 삭제하세요.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "가장 인기",
-  "pricing.paidOnce": "일회 USD 4.99 – 구독 없음",
+  "pricing.paidOnce": "일회 USD 19.99 – 구독 없음",
   "pricing.paidDesc": "이 계정에서 비밀번호 항목을 영구적으로 무제한으로 저장합니다.",
   "pricing.paidF1": "25개 한도 없이 비밀번호 항목 무제한",
   "pricing.paidTierUnlimited": "비밀번호 항목 무제한",
@@ -870,7 +870,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "pricing.ops1":
     "Supabase SQL Editor에서 `20260515180000_user_entitlements.sql` 마이그레이션을 실행하세요.",
   "pricing.ops2":
-    "Edge Functions `create-checkout-session`, `stripe-webhook`을 배포하고 STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY(pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL(배포 URL, 프로덕션은 /app 포함), 선택 STRIPE_LICENSE_AMOUNT_CENTS(기본 499)를 설정하세요. 앱 빌드에 VITE_STRIPE_PUBLISHABLE_KEY를 넣어도 됩니다.",
+    "Edge Functions `create-checkout-session`, `stripe-webhook`을 배포하고 STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY(pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL(배포 URL, 프로덕션은 /app 포함), 선택 STRIPE_LICENSE_AMOUNT_CENTS(기본 1999)를 설정하세요. 앱 빌드에 VITE_STRIPE_PUBLISHABLE_KEY를 넣어도 됩니다.",
   "pricing.ops3": "Stripe 대시보드에서 `stripe-webhook` URL을 등록하고 checkout.session.completed 이벤트를 구독하세요.",
   "pricing.ops4": "결제 후 잠금 해제하거나 이 페이지를 열면 user_entitlements에서 라이선스를 다시 읽어 옵니다.",
 

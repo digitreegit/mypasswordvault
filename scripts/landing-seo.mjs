@@ -53,7 +53,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "Is this free or paid?",
     answer:
-      "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your account – no subscription. See Plans and pricing for checkout.",
+      "Up to 25 password entries are free. A one-time $19.99 payment unlocks unlimited entries on your account – no subscription. See Plans and pricing for checkout.",
   },
   {
     question: "What if I forget my master password?",

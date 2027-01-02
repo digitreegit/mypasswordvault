@@ -7,7 +7,7 @@ export type AppleTransactionPayload = {
   environment?: string;
   type?: string;
   revocationDate?: number;
-  /** Customer price in milliunits of `currency` (4990 = 4.99). */
+  /** Customer price in milliunits of `currency` (19990 = 19.99). */
   price?: number;
   currency?: string;
 };

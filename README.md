@@ -58,7 +58,7 @@ Supabase + Resend 설정은 **[docs/auth-email-resend.md](./docs/auth-email-rese
 
 ### Stripe 결제 (영구 라이선스)
 
-무료 **25개 항목** / 일회성 **$4.99** 무제한. 앱 내 **Settings → Plan** 또는 업그레이드 드로어에서 Stripe Checkout으로 결제합니다.
+무료 **25개 항목** / 일회성 **$19.99** 무제한. 앱 내 **Settings → Plan** 또는 업그레이드 드로어에서 Stripe Checkout으로 결제합니다.
 
 **운영 설정:** Edge Functions `create-checkout-session`, `stripe-webhook` 배포 + Stripe webhook + DB 마이그레이션. 단계별 가이드 → **[docs/billing-stripe.md](./docs/billing-stripe.md)**.
 

@@ -239,7 +239,7 @@ export function PricingTiers({
       <p className={priceClass}>
         {storeBilling
           ? storeProPrice ?? "…"
-          : "$4.99"}
+          : "$19.99"}
       </p>
       <p className="text-xs text-ink-500 mt-1">
         {storeBilling ? t("pricing.paidOnceStore") : t("pricing.paidOnce")}

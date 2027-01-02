@@ -100,7 +100,7 @@ function regionStatsForDisplay(
   return [{ country: "unknown", count: paid }];
 }
 
-const LICENSE_AMOUNT_CENTS = 499;
+const LICENSE_AMOUNT_CENTS = 1999;
 const CUSTOMERS_PAGE_SIZE = 10;
 
 /** Shared surface – IRIS-like: thin border, no shadow. */

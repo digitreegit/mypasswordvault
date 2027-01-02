@@ -2,7 +2,7 @@
  * Creates a Stripe Checkout Session (one-time payment) for a permanent vault license.
  * Secrets: STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (pk_… for embedded checkout),
  * PUBLIC_APP_URL (e.g. https://yoursite.com/app – include /app in prod).
- * Optional: STRIPE_LICENSE_AMOUNT_CENTS (default 499 = $4.99).
+ * Optional: STRIPE_LICENSE_AMOUNT_CENTS (default 1999 = $19.99).
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.8";
 import Stripe from "npm:stripe@17.4.0";
@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
 
   const checkoutReturnBase = resolveCheckoutReturnBase(returnBaseUrl, appUrl);
 
-  const unitAmount = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "499");
+  const unitAmount = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "1999");
   if (!Number.isFinite(unitAmount) || unitAmount < 50) {
     return json({ error: "invalid_price_config" }, 500);
   }

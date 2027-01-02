@@ -29,8 +29,8 @@ function getServiceRoleKey(): string | undefined {
 }
 
 function defaultLicenseAmountCents(): number {
-  const n = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "499");
-  return Number.isFinite(n) && n > 0 ? Math.round(n) : 499;
+  const n = Number(Deno.env.get("STRIPE_LICENSE_AMOUNT_CENTS") ?? "1999");
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 1999;
 }
 
 Deno.serve(async (req) => {

@@ -199,7 +199,7 @@ drawText(canvas, "MY PASSWORD VAULT", 440, 210, 5, white);
 drawText(canvas, "LOCAL-FIRST ENCRYPTED", 440, 300, 3, muted);
 drawText(canvas, "PASSWORD MANAGER", 440, 345, 3, muted);
 drawText(canvas, "WEB / IOS / ANDROID", 440, 430, 3, muted);
-drawText(canvas, "$4.99 LIFETIME - NO SUBSCRIPTION", 440, 500, 3, muted);
+drawText(canvas, "$19.99 LIFETIME - NO SUBSCRIPTION", 440, 500, 3, muted);
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, PNG.sync.write(canvas));

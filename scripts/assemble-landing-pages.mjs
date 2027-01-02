@@ -125,7 +125,7 @@ const TERMS_HTML = `
           <h2>4. Plans, payments &amp; refunds</h2>
           <p>
             The free plan includes a limited number of password entries. A <strong>one‑time</strong> paid upgrade unlocks
-            unlimited entries on your account; pricing is shown in the Product (currently <strong>$4.99 USD</strong> unless we
+            unlimited entries on your account; pricing is shown in the Product (currently <strong>$19.99 USD</strong> unless we
             change it on the pricing page). Payments are processed by <strong>Stripe</strong>; we do not store full card numbers.
             Purchases are generally <strong>non‑subscription</strong> and final except where required by law or where we approve a
             refund at our discretion. Refund requests may be sent to
@@ -284,7 +284,7 @@ writeFileSync(
   join(pub, "pricing.html"),
   head(
     "Pricing – My Password Vault PRO License",
-    "My Password Vault pricing: free password manager tier plus a $4.99 one-time PRO lifetime license for unlimited entries and encrypted export.",
+    "My Password Vault pricing: free password manager tier plus a $19.99 one-time PRO lifetime license for unlimited entries and encrypted export.",
     "/pricing.html",
   ) +
     "\n" +

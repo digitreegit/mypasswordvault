@@ -146,7 +146,7 @@ export function CheckoutProFeatures({ t }: { t: TFn }) {
         <ProFeaturesBulletList t={t} className="mt-3" />
       </div>
       <p className="text-xs text-ink-500 leading-snug border-t border-ink-200 pt-3">
-        {t("pricing.paidOnce")} · $4.99
+        {t("pricing.paidOnce")} · $19.99
       </p>
     </aside>
   );

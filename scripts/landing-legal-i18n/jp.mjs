@@ -79,7 +79,7 @@ export default {
           <h2>3. 資格とアカウント</h2>
           <p>本製品利用には最低<strong>13 歳</strong>（または現地で要求される最低年齢）以上である必要があります。アカウント下の活動、サインイン資格情報の秘匿、強力なマスターパスワードの維持はお客様の責任です。不正アクセスが疑われる場合は <a href="mailto:contact@skyface.com">contact@skyface.com</a> へ速やかにご連絡ください。</p>
           <h2>4. プラン、決済、返金</h2>
-          <p>無料プランにはパスワードエントリ数の上限があります。<strong>一回限り</strong>の有料アップグレードで当該アカウントの無制限エントリが解放されます。価格は本製品に表示（価格ページ変更前は現在 <strong>4.99 USD</strong>）。Web での決済は <strong>Stripe</strong> が処理します。モバイルアプリ内の購入は <strong>Apple</strong>（App Store）または <strong>Google</strong>（Google Play）が各社の規約に基づいて処理し、ストアに表示される価格が適用されます。当社は完全なカード番号を保存しません。購入は一般に<strong>サブスクリプションではなく</strong>最終的なもので、法令上の義務または当社裁量による返金を除きます。Web および Google Play での購入の返金請求は <a href="mailto:contact@skyface.com">contact@skyface.com</a> へお送りください。App Store での購入の返金は Apple が処理するため、<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> で申請する必要があります。</p>
+          <p>無料プランにはパスワードエントリ数の上限があります。<strong>一回限り</strong>の有料アップグレードで当該アカウントの無制限エントリが解放されます。価格は本製品に表示（価格ページ変更前は現在 <strong>19.99 USD</strong>）。Web での決済は <strong>Stripe</strong> が処理します。モバイルアプリ内の購入は <strong>Apple</strong>（App Store）または <strong>Google</strong>（Google Play）が各社の規約に基づいて処理し、ストアに表示される価格が適用されます。当社は完全なカード番号を保存しません。購入は一般に<strong>サブスクリプションではなく</strong>最終的なもので、法令上の義務または当社裁量による返金を除きます。Web および Google Play での購入の返金請求は <a href="mailto:contact@skyface.com">contact@skyface.com</a> へお送りください。App Store での購入の返金は Apple が処理するため、<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> で申請する必要があります。</p>
           <h2>5. 許容される利用</h2>
           <p>本製品は合法的な個人または社内業務のパスワード管理にのみ使用してください。不正アクセスの試み、他利用者への妨害、スクレイピング、セキュリティ回避のためのリバースエンジニアリング、法令違反利用等の滥用は禁止します。利用者・システム保護のため合理的に必要な場合、アクセスを停止または終了できます。</p>
           <h2>6. データとセキュリティ上の責任</h2>

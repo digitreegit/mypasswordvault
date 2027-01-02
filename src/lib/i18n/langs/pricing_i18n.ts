@@ -30,7 +30,7 @@ export const PRICING_ES: Record<string, string> = {
     "Al llegar a {{limit}} entradas, añadir filas nuevas queda en pausa hasta que mejores el plan o borres entradas.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Más popular",
-  "pricing.paidOnce": "Pago único 4,99 USD – sin suscripción",
+  "pricing.paidOnce": "Pago único 19,99 USD – sin suscripción",
   "pricing.paidDesc": "Desbloquea entradas de contraseña ilimitadas en esta cuenta para siempre.",
   "pricing.paidF1": "Entradas de contraseña ilimitadas sin pausa al llegar a 25",
   "pricing.paidTierUnlimited": "Entradas de contraseña ilimitadas",
@@ -63,7 +63,7 @@ export const PRICING_ES: Record<string, string> = {
   "pricing.ops1":
     "Ejecuta la migración SQL `20260515180000_user_entitlements.sql` en el editor SQL de Supabase.",
   "pricing.ops2":
-    "Despliega las funciones edge `create-checkout-session` y `stripe-webhook`; configura los secretos STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de la app en producción, incluyendo /app si aplica), opcional STRIPE_LICENSE_AMOUNT_CENTS (por defecto 499).",
+    "Despliega las funciones edge `create-checkout-session` y `stripe-webhook`; configura los secretos STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de la app en producción, incluyendo /app si aplica), opcional STRIPE_LICENSE_AMOUNT_CENTS (por defecto 1999).",
   "pricing.ops3":
     "En el panel de Stripe, añade la URL del webhook para `stripe-webhook` y suscríbete al evento checkout.session.completed.",
   "pricing.ops4":
@@ -97,7 +97,7 @@ export const PRICING_DE: Record<string, string> = {
     "Bei {{limit}} Einträgen ist das Hinzufügen neuer Zeilen pausiert, bis du upgradest oder Einträge löschst.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Am beliebtesten",
-  "pricing.paidOnce": "Einmalig 4,99 USD – kein Abo",
+  "pricing.paidOnce": "Einmalig 19,99 USD – kein Abo",
   "pricing.paidDesc": "Schalte unbegrenzte Passwort-Einträge auf diesem Konto dauerhaft frei.",
   "pricing.paidF1": "Unbegrenzte Passwort-Einträge ohne Pause bei 25 Einträgen",
   "pricing.paidTierUnlimited": "Unbegrenzte Passwort-Einträge",
@@ -130,7 +130,7 @@ export const PRICING_DE: Record<string, string> = {
   "pricing.ops1":
     "SQL-Migration `20260515180000_user_entitlements.sql` im Supabase-SQL-Editor ausführen.",
   "pricing.ops2":
-    "Edge-Funktionen `create-checkout-session` und `stripe-webhook` deployen; Geheimnisse STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL setzen (Produktions-URL inkl. /app falls nötig), optional STRIPE_LICENSE_AMOUNT_CENTS (Standard 499).",
+    "Edge-Funktionen `create-checkout-session` und `stripe-webhook` deployen; Geheimnisse STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL setzen (Produktions-URL inkl. /app falls nötig), optional STRIPE_LICENSE_AMOUNT_CENTS (Standard 1999).",
   "pricing.ops3":
     "Im Stripe-Dashboard Webhook-URL für `stripe-webhook` anlegen und checkout.session.completed abonnieren.",
   "pricing.ops4":
@@ -164,7 +164,7 @@ export const PRICING_FR: Record<string, string> = {
     "À {{limit}} entrées, l’ajout de nouvelles lignes est suspendu jusqu’à une mise à niveau ou une suppression d’entrées.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Le plus populaire",
-  "pricing.paidOnce": "Paiement unique 4,99 USD – sans abonnement",
+  "pricing.paidOnce": "Paiement unique 19,99 USD – sans abonnement",
   "pricing.paidDesc": "Débloquez des entrées de mots de passe illimitées sur ce compte pour toujours.",
   "pricing.paidF1": "Entrées de mots de passe illimitées sans pause à 25 entrées",
   "pricing.paidTierUnlimited": "Entrées de mots de passe illimitées",
@@ -197,7 +197,7 @@ export const PRICING_FR: Record<string, string> = {
   "pricing.ops1":
     "Exécutez la migration SQL `20260515180000_user_entitlements.sql` dans l’éditeur SQL Supabase.",
   "pricing.ops2":
-    "Déployez les fonctions edge `create-checkout-session` et `stripe-webhook` ; définissez les secrets STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de prod incluant /app si besoin), optionnel STRIPE_LICENSE_AMOUNT_CENTS (défaut 499).",
+    "Déployez les fonctions edge `create-checkout-session` et `stripe-webhook` ; définissez les secrets STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de prod incluant /app si besoin), optionnel STRIPE_LICENSE_AMOUNT_CENTS (défaut 1999).",
   "pricing.ops3":
     "Dans le tableau de Stripe, ajoutez l’URL du webhook pour `stripe-webhook` et abonnez-vous à checkout.session.completed.",
   "pricing.ops4":
@@ -231,7 +231,7 @@ export const PRICING_IT: Record<string, string> = {
     "Raggiunte {{limit}} voci, l’aggiunta di nuove righe è in pausa fino all’upgrade o alla cancellazione di voci.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Più popolare",
-  "pricing.paidOnce": "Pagamento unico 4,99 USD – nessun abbonamento",
+  "pricing.paidOnce": "Pagamento unico 19,99 USD – nessun abbonamento",
   "pricing.paidDesc": "Sblocca voci password illimitate su questo account per sempre.",
   "pricing.paidF1": "Voci password illimitate senza pausa a 25 voci",
   "pricing.paidTierUnlimited": "Voci password illimitate",
@@ -264,7 +264,7 @@ export const PRICING_IT: Record<string, string> = {
   "pricing.ops1":
     "Esegui la migrazione SQL `20260515180000_user_entitlements.sql` nell’editor SQL di Supabase.",
   "pricing.ops2":
-    "Distribuisci le edge function `create-checkout-session` e `stripe-webhook`; imposta i secret STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL dell’app in produzione incluso /app se serve), opzionale STRIPE_LICENSE_AMOUNT_CENTS (predefinito 499).",
+    "Distribuisci le edge function `create-checkout-session` e `stripe-webhook`; imposta i secret STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL dell’app in produzione incluso /app se serve), opzionale STRIPE_LICENSE_AMOUNT_CENTS (predefinito 1999).",
   "pricing.ops3":
     "Nel dashboard Stripe aggiungi l’URL webhook per `stripe-webhook` e iscriviti a checkout.session.completed.",
   "pricing.ops4":
@@ -297,7 +297,7 @@ export const PRICING_CN: Record<string, string> = {
     "达到 {{limit}} 条后，新增行将暂停，直至升级或删除条目。",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "最受欢迎",
-  "pricing.paidOnce": "一次性 4.99 美元 – 无订阅",
+  "pricing.paidOnce": "一次性 19.99 美元 – 无订阅",
   "pricing.paidDesc": "在本账户上永久解锁无限密码条目。",
   "pricing.paidF1": "无限密码条目，不受 25 条暂停限制",
   "pricing.paidTierUnlimited": "无限密码条目",
@@ -327,7 +327,7 @@ export const PRICING_CN: Record<string, string> = {
   "pricing.ops1":
     "在 Supabase SQL 编辑器中运行迁移 `20260515180000_user_entitlements.sql`。",
   "pricing.ops2":
-    "部署 Edge 函数 `create-checkout-session` 与 `stripe-webhook`；设置密钥 STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（生产环境应用 URL，若使用子路径请包含 /app），可选 STRIPE_LICENSE_AMOUNT_CENTS（默认 499）。",
+    "部署 Edge 函数 `create-checkout-session` 与 `stripe-webhook`；设置密钥 STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（生产环境应用 URL，若使用子路径请包含 /app），可选 STRIPE_LICENSE_AMOUNT_CENTS（默认 1999）。",
   "pricing.ops3":
     "在 Stripe 控制台添加 `stripe-webhook` 的 Webhook 地址并订阅 checkout.session.completed。",
   "pricing.ops4":
@@ -361,7 +361,7 @@ export const PRICING_JP: Record<string, string> = {
     "{{limit}} 件に達すると、プランを上げるか削除するまで新規行の追加は一時停止されます。",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "一番人気",
-  "pricing.paidOnce": "一回限り 4.99 USD – サブスクなし",
+  "pricing.paidOnce": "一回限り 19.99 USD – サブスクなし",
   "pricing.paidDesc": "このアカウントでパスワードエントリを永久に無制限に。",
   "pricing.paidF1": "25 件での一時停止なし – パスワードエントリ無制限",
   "pricing.paidTierUnlimited": "パスワードエントリ無制限",
@@ -394,7 +394,7 @@ export const PRICING_JP: Record<string, string> = {
   "pricing.ops1":
     "Supabase SQL エディタでマイグレーション `20260515180000_user_entitlements.sql` を実行。",
   "pricing.ops2":
-    "Edge 関数 `create-checkout-session` と `stripe-webhook` をデプロイ。シークレット STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（本番 URL。/app を使う場合は含める）を設定。任意で STRIPE_LICENSE_AMOUNT_CENTS（既定 499）。",
+    "Edge 関数 `create-checkout-session` と `stripe-webhook` をデプロイ。シークレット STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（本番 URL。/app を使う場合は含める）を設定。任意で STRIPE_LICENSE_AMOUNT_CENTS（既定 1999）。",
   "pricing.ops3":
     "Stripe ダッシュボードで `stripe-webhook` の Webhook URL を追加し、checkout.session.completed を購読。",
   "pricing.ops4":
@@ -428,7 +428,7 @@ export const PRICING_ID: Record<string, string> = {
     "Saat mencapai {{limit}} entri, menambah baris baru dijeda sampai Anda upgrade atau menghapus entri.",
   "pricing.tierPaid": "PRO",
   "pricing.mostPopular": "Paling populer",
-  "pricing.paidOnce": "Sekali bayar 4,99 USD – tanpa langganan",
+  "pricing.paidOnce": "Sekali bayar 19,99 USD – tanpa langganan",
   "pricing.paidDesc": "Buka entri kata sandi tanpa batas di akun ini selamanya.",
   "pricing.paidF1": "Entri kata sandi tanpa batas tanpa jeda 25 entri",
   "pricing.paidTierUnlimited": "Entri kata sandi tanpa batas",
@@ -461,7 +461,7 @@ export const PRICING_ID: Record<string, string> = {
   "pricing.ops1":
     "Jalankan migrasi SQL `20260515180000_user_entitlements.sql` di editor SQL Supabase.",
   "pricing.ops2":
-    "Deploy fungsi edge `create-checkout-session` dan `stripe-webhook`; setel rahasia STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL aplikasi produksi termasuk /app jika dipakai), opsional STRIPE_LICENSE_AMOUNT_CENTS (bawaan 499).",
+    "Deploy fungsi edge `create-checkout-session` dan `stripe-webhook`; setel rahasia STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL aplikasi produksi termasuk /app jika dipakai), opsional STRIPE_LICENSE_AMOUNT_CENTS (bawaan 1999).",
   "pricing.ops3":
     "Di dasbor Stripe, tambahkan URL webhook untuk `stripe-webhook` dan berlangganan checkout.session.completed.",
   "pricing.ops4":
