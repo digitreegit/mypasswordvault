@@ -224,11 +224,12 @@ function sortVaultEntries(
     }
 
     if (sortKey === "site") {
-      const siteCmp = sa.site.localeCompare(sb.site, undefined, {
+      // English collation keeps Latin A at the top on Korean and other locales.
+      const siteCmp = sa.site.localeCompare(sb.site, "en", {
         sensitivity: "base",
       });
       if (siteCmp !== 0) return siteCmp * dir;
-      return sa.username.localeCompare(sb.username, undefined, {
+      return sa.username.localeCompare(sb.username, "en", {
         sensitivity: "base",
       });
     }
@@ -606,7 +607,7 @@ export function VaultScreen() {
     categoryId: string;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [sortKey, setSortKey] = useState<SortKey>("category");
+  const [sortKey, setSortKey] = useState<SortKey>("site");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [entryLimitModalOpen, setEntryLimitModalOpen] = useState(false);
   const [pricingDrawerOpen, setPricingDrawerOpen] = useState(false);
