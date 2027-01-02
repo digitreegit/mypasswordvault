@@ -262,16 +262,6 @@ export function PricingPage() {
           onStoreRestore={storeBilling ? startRestore : undefined}
           layout="page"
         />
-
-        <section className="mt-12 rounded-xl border border-ink-200 bg-white p-5 sm:p-6 text-sm text-ink-600 leading-relaxed">
-          <h3 className="font-semibold text-ink-900 mb-2">{t("pricing.opsTitle")}</h3>
-          <ol className="list-decimal pl-5 space-y-2">
-            <li>{t("pricing.ops1")}</li>
-            <li>{t("pricing.ops2")}</li>
-            <li>{t("pricing.ops3")}</li>
-            <li>{t("pricing.ops4")}</li>
-          </ol>
-        </section>
       </main>
       {sb && checkoutModalOpen && !storeBilling ? (
         <StripeCheckoutModal

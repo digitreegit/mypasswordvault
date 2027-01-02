@@ -59,15 +59,6 @@ export const PRICING_ES: Record<string, string> = {
   "pricing.errSignIn": "Primero inicia sesión.",
   "pricing.errCheckout":
     "No se pudo iniciar el pago. Inténtalo de nuevo o contacta con soporte.",
-  "pricing.opsTitle": "Lista para operadores (Supabase + Stripe)",
-  "pricing.ops1":
-    "Ejecuta la migración SQL `20260515180000_user_entitlements.sql` en el editor SQL de Supabase.",
-  "pricing.ops2":
-    "Despliega las funciones edge `create-checkout-session` y `stripe-webhook`; configura los secretos STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de la app en producción, incluyendo /app si aplica), opcional STRIPE_LICENSE_AMOUNT_CENTS (por defecto 1999).",
-  "pricing.ops3":
-    "En el panel de Stripe, añade la URL del webhook para `stripe-webhook` y suscríbete al evento checkout.session.completed.",
-  "pricing.ops4":
-    "Tras la compra, la app actualiza la licencia desde user_entitlements al desbloquear o al abrir esta página.",
 };
 
 export const PRICING_DE: Record<string, string> = {
@@ -126,15 +117,6 @@ export const PRICING_DE: Record<string, string> = {
   "pricing.errSignIn": "Bitte zuerst anmelden.",
   "pricing.errCheckout":
     "Checkout konnte nicht gestartet werden. Erneut versuchen oder Support kontaktieren.",
-  "pricing.opsTitle": "Checkliste für Betrieb (Supabase + Stripe)",
-  "pricing.ops1":
-    "SQL-Migration `20260515180000_user_entitlements.sql` im Supabase-SQL-Editor ausführen.",
-  "pricing.ops2":
-    "Edge-Funktionen `create-checkout-session` und `stripe-webhook` deployen; Geheimnisse STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL setzen (Produktions-URL inkl. /app falls nötig), optional STRIPE_LICENSE_AMOUNT_CENTS (Standard 1999).",
-  "pricing.ops3":
-    "Im Stripe-Dashboard Webhook-URL für `stripe-webhook` anlegen und checkout.session.completed abonnieren.",
-  "pricing.ops4":
-    "Nach dem Kauf lädt die App die Lizenz aus user_entitlements automatisch beim Entsperren oder beim Öffnen dieser Seite.",
 };
 
 export const PRICING_FR: Record<string, string> = {
@@ -193,15 +175,6 @@ export const PRICING_FR: Record<string, string> = {
   "pricing.errSignIn": "Veuillez d’abord vous connecter.",
   "pricing.errCheckout":
     "Impossible de démarrer le paiement. Réessayez ou contactez le support.",
-  "pricing.opsTitle": "Liste opérateur (Supabase + Stripe)",
-  "pricing.ops1":
-    "Exécutez la migration SQL `20260515180000_user_entitlements.sql` dans l’éditeur SQL Supabase.",
-  "pricing.ops2":
-    "Déployez les fonctions edge `create-checkout-session` et `stripe-webhook` ; définissez les secrets STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL de prod incluant /app si besoin), optionnel STRIPE_LICENSE_AMOUNT_CENTS (défaut 1999).",
-  "pricing.ops3":
-    "Dans le tableau de Stripe, ajoutez l’URL du webhook pour `stripe-webhook` et abonnez-vous à checkout.session.completed.",
-  "pricing.ops4":
-    "Après achat, l’app actualise la licence depuis user_entitlements au déverrouillage ou à l’ouverture de cette page.",
 };
 
 export const PRICING_IT: Record<string, string> = {
@@ -260,15 +233,6 @@ export const PRICING_IT: Record<string, string> = {
   "pricing.errSignIn": "Accedi prima.",
   "pricing.errCheckout":
     "Impossibile avviare il checkout. Riprova o contatta il supporto.",
-  "pricing.opsTitle": "Checklist operatore (Supabase + Stripe)",
-  "pricing.ops1":
-    "Esegui la migrazione SQL `20260515180000_user_entitlements.sql` nell’editor SQL di Supabase.",
-  "pricing.ops2":
-    "Distribuisci le edge function `create-checkout-session` e `stripe-webhook`; imposta i secret STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL dell’app in produzione incluso /app se serve), opzionale STRIPE_LICENSE_AMOUNT_CENTS (predefinito 1999).",
-  "pricing.ops3":
-    "Nel dashboard Stripe aggiungi l’URL webhook per `stripe-webhook` e iscriviti a checkout.session.completed.",
-  "pricing.ops4":
-    "Dopo l’acquisto l’app aggiorna la licenza da user_entitlements allo sblocco o aprendo questa pagina.",
 };
 
 export const PRICING_CN: Record<string, string> = {
@@ -323,15 +287,6 @@ export const PRICING_CN: Record<string, string> = {
   "pricing.planTabsAria": "比较方案",
   "pricing.errSignIn": "请先登录。",
   "pricing.errCheckout": "无法开始结账。请重试或联系支持。",
-  "pricing.opsTitle": "运维清单（Supabase + Stripe）",
-  "pricing.ops1":
-    "在 Supabase SQL 编辑器中运行迁移 `20260515180000_user_entitlements.sql`。",
-  "pricing.ops2":
-    "部署 Edge 函数 `create-checkout-session` 与 `stripe-webhook`；设置密钥 STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（生产环境应用 URL，若使用子路径请包含 /app），可选 STRIPE_LICENSE_AMOUNT_CENTS（默认 1999）。",
-  "pricing.ops3":
-    "在 Stripe 控制台添加 `stripe-webhook` 的 Webhook 地址并订阅 checkout.session.completed。",
-  "pricing.ops4":
-    "购买后，解锁或打开本页时应用会自动从 user_entitlements 刷新许可。",
 };
 
 export const PRICING_JP: Record<string, string> = {
@@ -390,15 +345,6 @@ export const PRICING_JP: Record<string, string> = {
   "pricing.errSignIn": "先にログインしてください。",
   "pricing.errCheckout":
     "チェックアウトを開始できませんでした。再試行するかサポートへ連絡してください。",
-  "pricing.opsTitle": "運用チェックリスト（Supabase + Stripe）",
-  "pricing.ops1":
-    "Supabase SQL エディタでマイグレーション `20260515180000_user_entitlements.sql` を実行。",
-  "pricing.ops2":
-    "Edge 関数 `create-checkout-session` と `stripe-webhook` をデプロイ。シークレット STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET、PUBLIC_APP_URL（本番 URL。/app を使う場合は含める）を設定。任意で STRIPE_LICENSE_AMOUNT_CENTS（既定 1999）。",
-  "pricing.ops3":
-    "Stripe ダッシュボードで `stripe-webhook` の Webhook URL を追加し、checkout.session.completed を購読。",
-  "pricing.ops4":
-    "購入後、アンロックまたはこのページを開くと user_entitlements からライセンスを自動更新します。",
 };
 
 export const PRICING_ID: Record<string, string> = {
@@ -457,13 +403,4 @@ export const PRICING_ID: Record<string, string> = {
   "pricing.errSignIn": "Silakan masuk terlebih dahulu.",
   "pricing.errCheckout":
     "Tidak dapat memulai checkout. Coba lagi atau hubungi dukungan.",
-  "pricing.opsTitle": "Daftar operator (Supabase + Stripe)",
-  "pricing.ops1":
-    "Jalankan migrasi SQL `20260515180000_user_entitlements.sql` di editor SQL Supabase.",
-  "pricing.ops2":
-    "Deploy fungsi edge `create-checkout-session` dan `stripe-webhook`; setel rahasia STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (URL aplikasi produksi termasuk /app jika dipakai), opsional STRIPE_LICENSE_AMOUNT_CENTS (bawaan 1999).",
-  "pricing.ops3":
-    "Di dasbor Stripe, tambahkan URL webhook untuk `stripe-webhook` dan berlangganan checkout.session.completed.",
-  "pricing.ops4":
-    "Setelah pembelian, aplikasi menyegarkan lisensi dari user_entitlements saat membuka kunci atau membuka halaman ini.",
 };

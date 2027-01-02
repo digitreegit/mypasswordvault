@@ -881,13 +881,6 @@ export const MESSAGES_EN: Record<string, string> = {
   "pricing.checkoutModalFeaturesTitle": "What's included",
   "pricing.checkoutModalLoading": "Loading checkout…",
   "pricing.checkoutModalClose": "Close",
-  "pricing.opsTitle": "Operator checklist (Supabase + Stripe)",
-  "pricing.ops1":
-    "Run the SQL migration `20260515180000_user_entitlements.sql` in the Supabase SQL editor.",
-  "pricing.ops2":
-    "Deploy edge functions `create-checkout-session` and `stripe-webhook`; set secrets STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL (your deployed app URL including /app if used), optional STRIPE_LICENSE_AMOUNT_CENTS (default 1999). Optionally set VITE_STRIPE_PUBLISHABLE_KEY in the app build.",
-  "pricing.ops3": "In Stripe Dashboard, add the webhook endpoint URL for `stripe-webhook` and subscribe to checkout.session.completed.",
-  "pricing.ops4": "After purchase, the app refreshes license from user_entitlements automatically when you unlock or open this page.",
 
   "admin.title": "Admin dashboard",
   "admin.subtitle": "License · refunds · complaints",

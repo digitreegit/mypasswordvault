@@ -866,13 +866,6 @@ export const MESSAGES_KR: Record<string, string> = {
   "pricing.checkoutModalFeaturesTitle": "포함 기능",
   "pricing.checkoutModalLoading": "결제 화면을 불러오는 중…",
   "pricing.checkoutModalClose": "닫기",
-  "pricing.opsTitle": "운영 체크리스트 (Supabase + Stripe)",
-  "pricing.ops1":
-    "Supabase SQL Editor에서 `20260515180000_user_entitlements.sql` 마이그레이션을 실행하세요.",
-  "pricing.ops2":
-    "Edge Functions `create-checkout-session`, `stripe-webhook`을 배포하고 STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY(pk_…), STRIPE_WEBHOOK_SECRET, PUBLIC_APP_URL(배포 URL, 프로덕션은 /app 포함), 선택 STRIPE_LICENSE_AMOUNT_CENTS(기본 1999)를 설정하세요. 앱 빌드에 VITE_STRIPE_PUBLISHABLE_KEY를 넣어도 됩니다.",
-  "pricing.ops3": "Stripe 대시보드에서 `stripe-webhook` URL을 등록하고 checkout.session.completed 이벤트를 구독하세요.",
-  "pricing.ops4": "결제 후 잠금 해제하거나 이 페이지를 열면 user_entitlements에서 라이선스를 다시 읽어 옵니다.",
 
   "admin.title": "관리자 대시보드",
   "admin.subtitle": "라이선스 · 환불 · 컴플레인",
