@@ -52,7 +52,7 @@ export default {
         <p>Il Prodotto <strong>non è destinato a minori di 13 anni</strong> (o età minima locale). Non raccogliamo consapevolmente dati personali di minori.</p>
         <h2>9. Sicurezza e vostre responsabilità</h2>
         <p>La sicurezza è a strati: crittografia nel browser, TLS in transito (HTTPS), controlli accesso database. <strong>Nessun sistema è perfetto.</strong></p>
-        <p>Responsabilità: password principale forte, protezione dispositivi, export al sicuro, verifica authenticator dopo perdita, consapevolezza phishing. <strong>Configurazione errata, malware, phishing, riuso password, perdita authenticator/backup</strong> o <strong>siti HTTP</strong> possono vanificare buoni design – rischi fuori dal nostro controllo.</p>
+        <p>Responsabilità: password principale forte, protezione dispositivi, export al sicuro, verifica authenticator dopo perdita, consapevolezza phishing. <strong>Configurazione errata, malware, phishing, riuso password, perdita dell’autenticatore o del codice di recupero</strong> o <strong>siti HTTP</strong> possono vanificare buoni design – rischi fuori dal nostro controllo.</p>
         <h2>10. Garanzie ed esclusioni di Skyface (sintesi)</h2>
         <p><strong>Ci impegniamo a trasparenza e salvaguardie standard del settore</strong>, inclusa crittografia lato client e conoscenza minima del server.</p>
         <ul>
@@ -83,7 +83,7 @@ export default {
           <h2>5. Uso accettabile</h2>
           <p>Usate il Prodotto solo per gestione legale di password personale o interna. Vietato l'uso improprio – accesso non autorizzato, interferenza con altri utenti, scraping, reverse engineering per aggirare la sicurezza o violazione di legge. Possiamo sospendere o terminare l'accesso se necessario.</p>
           <h2>6. Dati e responsabilità di sicurezza</h2>
-          <p>Il Prodotto è una <strong>cassaforte crittografata local-first</strong>. Non possiamo recuperare la password principale né decifrare senza di essa. Siete responsabili della sicurezza del dispositivo, backup ed export esterni. Vedi <a href="./privacy.html">Informativa sulla privacy</a>.</p>
+          <p>Il Prodotto è una <strong>cassaforte crittografata local-first</strong>. Non possiamo recuperare la password principale né decifrare senza di essa o il codice di recupero. Siete responsabili della sicurezza del dispositivo, backup ed export esterni. Vedi <a href="./privacy.html">Informativa sulla privacy</a>.</p>
           <h2>7. Eliminazione account</h2>
           <p>Eliminazione permanente da <strong>Impostazioni → Account → Elimina account</strong>, rimuove backup cloud, licenza e account come descritto nell'Informativa. Dati locali cancellati sul dispositivo di conferma.</p>
           <h2>8. Disponibilità e modifiche del servizio</h2>

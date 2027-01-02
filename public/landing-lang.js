@@ -269,10 +269,10 @@
     gsStep1Strong: "Sign in with Google or email",
     gsStep1Span: "Identity for sync only – it doesn’t unlock your vault.",
     gsStep2Strong: "Create a strong master password",
-    gsStep2Span: "10+ characters. That’s all you need – your vault is ready right away.",
+    gsStep2Span: "10+ characters. Then download your recovery code and keep it somewhere safe.",
     gsStep3Strong: "Add Face ID or Touch ID (optional)",
     gsStep3Span:
-      "Anytime in Settings, add a passkey for one-tap unlock on each device. A backup authenticator and backup codes are optional extras.",
+      "Anytime in Settings, add a passkey for one-tap unlock on each device. An authenticator app is an optional extra.",
     gsStep4Strong: "Add rows like a sheet",
     gsStep4Span: "Sites, passwords, categories – save and sync when you’re ready.",
     landingPriceTitle: "Simple limits, one upgrade",
@@ -309,13 +309,13 @@
       "Your entries are encrypted on your device before anything is synced, so the servers store ciphertext\n              rather than readable passwords, and your master password is not sent to us. Google or email sign-in is\n              used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong\n              master password and good device hygiene remain important on your side.",
     faq2_sum: "How do I use it? Will it feel simple day to day?",
     faq2_html:
-      "Sign in with Google or email and set a master password – your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
+      "Sign in with Google or email, set a master password, and download your recovery code. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
     faq3_sum: "What is a passkey and how do I sign in?",
     faq3_html:
       "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
-    faq4_sum: "What are the backup authenticator and backup codes?",
+    faq4_sum: "What is the authenticator app?",
     faq4_html:
-      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe.",
+      "It is optional. Turn it on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app. If you lose the app, use your recovery code on the lock screen to open the vault and set a new master password.",
     faq5_sum: "Is this free or paid?",
     faq5_html:
       "Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your\n              account – no subscription. See <a href=\"./pricing.html\">Plans &amp; pricing</a> for checkout.",
@@ -324,7 +324,7 @@
       "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.",
     faq7_sum: "Can I keep an offline backup?",
     faq7_html:
-      "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted\n              export. Store it somewhere safe; you will still need the master password from the time of export\n              to open it.",
+      "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted export. Store it somewhere safe. You can open it with the master password or recovery code that was valid when you made it.",
     faq8_sum: "Who do I contact if something goes wrong?",
     faq8_html:
       'Email\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              for questions, bug reports, or feedback–we read incoming mail.',
@@ -479,10 +479,10 @@
     gsStep1Span:
       "동기화를 위한 본인 확인일 뿐, 금고 잠금 해제에는 쓰이지 않습니다.",
     gsStep2Strong: "강한 마스터 비밀번호 만들기",
-    gsStep2Span: "10자 이상. 이것만 정하면 바로 금고를 쓸 수 있습니다.",
+    gsStep2Span: "10자 이상. 정한 뒤 복구 코드를 다운로드해 안전한 곳에 보관하세요.",
     gsStep3Strong: "Face ID·Touch ID 추가 (선택)",
     gsStep3Span:
-      "언제든 설정에서 기기마다 패스키를 추가해 한 번에 잠금 해제하세요. 백업 인증 앱과 백업 코드는 원할 때 켜는 선택 기능입니다.",
+      "언제든 설정에서 기기마다 패스키를 추가해 한 번에 잠금 해제하세요. 인증 앱은 원할 때 켜는 선택 기능입니다.",
     gsStep4Strong: "시트처럼 행 추가",
     gsStep4Span: "사이트·비밀번호·카테고리를 저장하고 준비되면 동기화합니다.",
     landingPriceTitle: "명확한 한도, 한 번의 업그레이드",
@@ -519,13 +519,13 @@
       "항목은 동기화되기 전에 기기에서 암호화되므로 서버에는 읽을 수 있는 비밀번호가 아니라 암호문만 저장되며, 마스터 비밀번호는 당사로 전송되지 않습니다. Google 또는 이메일 로그인은 암호화 금고를 계정과 연결하는 용도로만 사용됩니다. 완벽한 보안을 보장할 수 있는 소프트웨어는 없으므로, 강력한 마스터 비밀번호와 안전한 기기 관리는 사용자 측에서도 중요합니다.",
     faq2_sum: "어떻게 쓰나요? 매일 쓰기 부담스럽지 않나요?",
     faq2_html:
-      "Google 또는 이메일로 로그인하고 마스터 비밀번호만 정하면 바로 금고를 쓸 수 있습니다. 원할 때 설정에서 Face ID·Touch ID·기기 PIN을 추가하면 평소에는 입력 없이 잠금을 해제할 수 있어요.",
+      "Google 또는 이메일로 로그인하고 마스터 비밀번호를 정한 뒤 복구 코드를 다운로드하세요. 원할 때 설정에서 Face ID·Touch ID·기기 PIN을 추가하면 평소에는 입력 없이 잠금을 해제할 수 있어요.",
     faq3_sum: "패스키란 무엇이고, 어떻게 로그인하나요?",
     faq3_html:
       "패스키는 기기 보안 칩에 저장된 키로 본인을 확인합니다. 서버에는 공개키만 저장됩니다. 생체 인증이나 PIN으로 챌린지에 서명합니다. 패스키는 선택 사항이며, 설정 → 보안에서 기기마다 추가할 수 있습니다.",
-    faq4_sum: "백업 인증 앱과 백업 코드는 무엇인가요?",
+    faq4_sum: "인증 앱은 무엇인가요?",
     faq4_html:
-      "둘 다 설정 → 보안에서 원할 때 켜는 선택 기능입니다. 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱(TOTP)의 6자리 코드나 일회용 백업 코드를 함께 묻습니다. 백업 코드는 안전한 곳에 보관하세요.",
+      "선택 사항입니다. 설정 → 보안에서 켜면 마스터 비밀번호로 잠금 해제할 때 인증 앱의 6자리 코드도 묻습니다. 앱을 잃으면 잠금 화면에서 복구 코드로 금고를 열고 새 마스터 비밀번호를 정할 수 있습니다.",
     faq5_sum: "유료인가요, 무료인가요?",
     faq5_html:
       "비밀번호 항목은 최대 25개까지 무료입니다. $4.99를 한 번만 결제하면 이 계정에서 항목 수 제한 없이\n              계속 사용할 수 있습니다(구독 없음). <a href=\"./pricing.html\">요금제·결제</a>에서 결제할 수 있습니다.",
@@ -534,7 +534,7 @@
       "복구 코드를 사용하세요. 금고를 처음 만들 때 다운로드하고, 이후에는 설정 → 백업에서 다시 받거나 새로 만들 수 있습니다. 잠금 화면에서 복구 코드를 입력하면 금고가 열리고 새 마스터 비밀번호를 정할 수 있습니다. 마스터 비밀번호, 복구 코드, 패스키가 모두 없으면 저희를 포함해 누구도 금고를 열 수 없습니다. 오프라인 백업 파일은 만들 당시의 마스터 비밀번호나 복구 코드로 열립니다.",
     faq7_sum: "오프라인 백업을 따로 가질 수 있나요?",
     faq7_html:
-      "네. 잠금 해제 후 설정에서 「오프라인 JSON 파일(고급)」으로 암호화된 내보내기를 받습니다. 안전한 곳에 보관하고, 내보낸 시점의 마스터 비밀번호와 함께 관리하세요.",
+      "네. 잠금 해제 후 설정에서 「오프라인 JSON 파일(고급)」으로 암호화된 내보내기를 받습니다. 안전한 곳에 보관하세요. 만들 당시의 마스터 비밀번호나 복구 코드로 열 수 있습니다.",
     faq8_sum: "문제가 생기면 어디로 연락하나요?",
     faq8_html:
       '문의·버그·제안은 <a href="mailto:contact@skyface.com">contact@skyface.com</a>으로 보내 주세요.',

@@ -56,7 +56,7 @@ export default {
         <p>El Producto <strong>no está dirigido a menores de 13 años</strong> (o la edad mínima local aplicable). No recopilamos a sabiendas información personal de menores.</p>
         <h2>9. Seguridad y sus responsabilidades</h2>
         <p>La seguridad es en capas: criptografía en el navegador, TLS en tránsito (con HTTPS) y controles de acceso en bases de datos. <strong>Ningún sistema es perfecto.</strong></p>
-        <p>Sus responsabilidades incluyen una contraseña maestra fuerte, proteger dispositivos, salvaguardar exportaciones, verificar autenticadores tras pérdidas y conciencia ante phishing. <strong>Configuración incorrecta, malware, phishing, contraseñas reutilizadas, pérdida de autenticador/copias</strong> o <strong>sitios HTTP</strong> pueden vulnerar buenos diseños–riesgos fuera de nuestro control una vez que los datos salen de las protecciones predeterminadas.</p>
+        <p>Sus responsabilidades incluyen una contraseña maestra fuerte, proteger dispositivos, salvaguardar exportaciones, verificar autenticadores tras pérdidas y conciencia ante phishing. <strong>Configuración incorrecta, malware, phishing, contraseñas reutilizadas, pérdida del autenticador o del código de recuperación</strong> o <strong>sitios HTTP</strong> pueden vulnerar buenos diseños–riesgos fuera de nuestro control una vez que los datos salen de las protecciones predeterminadas.</p>
         <h2>10. Garantías y exclusiones de Skyface (resumen)</h2>
         <p><strong>Nos comprometemos con la transparencia y salvaguardas estándar del sector</strong>, incluido el cifrado en el cliente y conocimiento mínimo del servidor.</p>
         <ul>
@@ -87,7 +87,7 @@ export default {
           <h2>5. Uso aceptable</h2>
           <p>Use el Producto solo para gestión legal de contraseñas personales o internas. No puede hacer un uso indebido–incluido acceso no autorizado, interferencia con otros usuarios, scraping, ingeniería inversa para eludir seguridad o violar la ley. Podemos suspender o terminar el acceso cuando sea razonablemente necesario.</p>
           <h2>6. Sus datos y responsabilidades de seguridad</h2>
-          <p>El Producto es un <strong>cofre cifrado local‑primero</strong>. No podemos recuperar su contraseña maestra ni descifrar entradas sin ella. Usted es responsable de la seguridad del dispositivo, copias y exportaciones externas. Vea la <a href="./privacy.html">Política de privacidad</a>.</p>
+          <p>El Producto es un <strong>cofre cifrado local‑primero</strong>. No podemos recuperar su contraseña maestra ni descifrar entradas sin ella o su código de recuperación. Usted es responsable de la seguridad del dispositivo, copias y exportaciones externas. Vea la <a href="./privacy.html">Política de privacidad</a>.</p>
           <h2>7. Eliminación de cuenta</h2>
           <p>Puede eliminar permanentemente su cuenta desde <strong>Configuración → Cuenta → Eliminar cuenta</strong>, lo que elimina copia en la nube, licencia y cuenta de acceso según la Política de privacidad. Los datos locales se borran en el dispositivo donde confirme.</p>
           <h2>8. Disponibilidad y cambios del servicio</h2>

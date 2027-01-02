@@ -52,7 +52,7 @@ export default {
         <p>Produk <strong>tidak ditujukan untuk anak di bawah 13 tahun</strong> (atau ambang usia lokal). Kami tidak dengan sengaja mengumpulkan informasi pribadi anak.</p>
         <h2>9. Keamanan &amp; tanggung jawab Anda</h2>
         <p>Keamanan berlapis: kriptografi di browser, TLS in transit (HTTPS), kontrol akses database. <strong>Tidak ada sistem yang sempurna.</strong></p>
-        <p>Tanggung jawab Anda: kata sandi master kuat, melindungi perangkat, mengamankan ekspor, memverifikasi authenticator setelah kehilangan, kesadaran phishing. <strong>Konfigurasi salah, malware, phishing, reuse kata sandi, kehilangan authenticator/backup</strong>, atau <strong>situs HTTP</strong> dapat mengalahkan desain baik – risiko di luar kendali kami setelah data meninggalkan perlindungan default.</p>
+        <p>Tanggung jawab Anda: kata sandi master kuat, melindungi perangkat, mengamankan ekspor, memverifikasi authenticator setelah kehilangan, kesadaran phishing. <strong>Konfigurasi salah, malware, phishing, reuse kata sandi, kehilangan autentikator atau kode pemulihan</strong>, atau <strong>situs HTTP</strong> dapat mengalahkan desain baik – risiko di luar kendali kami setelah data meninggalkan perlindungan default.</p>
         <h2>10. Jaminan &amp; disclaimer Skyface (ringkas)</h2>
         <p><strong>Kami berkomitmen pada kejujuran dan safeguard standar industri</strong>, termasuk enkripsi sisi klien dan pengetahuan server minimal.</p>
         <ul>
@@ -83,7 +83,7 @@ export default {
           <h2>5. Penggunaan yang dapat diterima</h2>
           <p>Gunakan Produk hanya untuk manajemen kata sandi pribadi atau bisnis internal yang sah menurut hukum. Dilarang menyalahgunakan – termasuk akses tidak sah, mengganggu pengguna lain, scraping, reverse engineering untuk bypass keamanan, atau melanggar hukum. Kami dapat menangguhkan atau mengakhiri akses jika perlu.</p>
           <h2>6. Data &amp; tanggung jawab keamanan Anda</h2>
-          <p>Produk dirancang sebagai <strong>brankas terenkripsi local-first</strong>. Kami tidak dapat memulihkan kata sandi master atau mendekripsi entri tanpanya. Anda bertanggung jawab atas keamanan perangkat, backup, dan ekspor di luar Produk. Lihat <a href="./privacy.html">Kebijakan Privasi</a>.</p>
+          <p>Produk dirancang sebagai <strong>brankas terenkripsi local-first</strong>. Kami tidak dapat memulihkan kata sandi master atau mendekripsi entri tanpanya atau kode pemulihan. Anda bertanggung jawab atas keamanan perangkat, backup, dan ekspor di luar Produk. Lihat <a href="./privacy.html">Kebijakan Privasi</a>.</p>
           <h2>7. Penghapusan akun</h2>
           <p>Anda dapat menghapus akun secara permanen dari <strong>Pengaturan → Akun → Hapus akun</strong>, menghapus backup cloud, lisensi, dan akun sign-in seperti di Kebijakan Privasi. Data lokal dihapus di perangkat konfirmasi.</p>
           <h2>8. Ketersediaan layanan &amp; perubahan</h2>

@@ -135,7 +135,7 @@ export default {
         </p>
         <p>
           Jouw verantwoordelijkheden omvatten het kiezen van een sterk hoofdwachtwoord, het bewaken van apparaten, het beschermen van exports, het controleren van authenticator-apps na verlies, en phishingbewustzijn.
-          <strong>Misconfiguratie, malware, phishing, hergebruikte wachtwoorden, het verliezen van je authenticator/back-ups,</strong>
+          <strong>Misconfiguratie, malware, phishing, hergebruikte wachtwoorden, het verliezen van je authenticator of herstelcode,</strong>
           of <strong>het gebruiken van HTTP-sites</strong> kunnen goede ontwerpen ondermijnen–die risico’s liggen buiten onze controle zodra gegevens de bescherming verlaten die we standaard bieden.
         </p>
 
@@ -215,7 +215,7 @@ export default {
           <h2>6. Jouw gegevens &amp; beveiligingsverantwoordelijkheden</h2>
           <p>
             Het Product is ontworpen als een <strong>local‑first versleutelde kluis</strong>. We kunnen je hoofdwachtwoord niet herstellen of
-            je items zonder dat ontsleutelen. Jij bent verantwoordelijk voor apparaatbeveiliging, back-ups die je maakt en exports die je
+            je items zonder dat of je herstelcode ontsleutelen. Jij bent verantwoordelijk voor apparaatbeveiliging, back-ups die je maakt en exports die je
             buiten het Product bewaart. Zie het <a href="./privacy.html">Privacybeleid</a> voor details over versleuteling en cloudsynchronisatie.
           </p>
           <h2>7. Accountverwijdering</h2>

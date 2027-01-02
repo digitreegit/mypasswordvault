@@ -95,15 +95,15 @@ export const MESSAGES_EN: Record<string, string> = {
     "Your passwords are encrypted on your device before anything is synced. Servers only ever see ciphertext–your master password and plain-text secrets never leave your control in readable form. Google sign-in is only used to tie the encrypted vault to your account.",
   "auth.faqUseQ": "How do I use it? Will it feel simple day to day?",
   "auth.faqUseA":
-    "Sign in with Google, choose a strong master password, register a passkey (Face ID, Touch ID, Windows Hello, or phone), then set up a backup authenticator app and save your recovery codes. Day to day, unlock with your passkey–no typing passwords or OTP codes. Auto-lock keeps the vault closed when you step away.",
+    "Sign in with Google, choose a strong master password, and download your recovery code. You can add a passkey (Face ID, Touch ID, Windows Hello, or phone) and an authenticator app later. Day to day, unlock with your passkey – no typing passwords or OTP codes. Auto-lock keeps the vault closed when you step away.",
   "auth.faqWhatAuthenticatorQ":
     "What is a passkey and how do I sign in?",
   "auth.faqWhatAuthenticatorA":
     "A passkey uses your device’s secure hardware (Secure Enclave, TPM, Titan chip, etc.) to prove it’s you–Touch ID, Face ID, fingerprint, or device PIN. The server only stores a public key; your private key never leaves the device. When you unlock, you approve with biometrics or PIN and the device signs a challenge–no password or authenticator code to type.",
   "auth.faqAuthenticatorQ":
-    "What are the backup options (authenticator and recovery codes)?",
+    "What is the authenticator app?",
   "auth.faqAuthenticatorA":
-    "If you lose your passkey device, use backup sign-in: your master password plus either a code from your authenticator app (TOTP backup) or a one-time recovery code you saved during setup. Each recovery code works once. You can also restore from your account and re-register a passkey after verifying your master password.",
+    "The authenticator app is optional. Turn it on in Settings → Security. After that, unlocking with your master password also asks for the 6-digit code from the app. If you lose the app, use your recovery code on the lock screen to open the vault and set a new master password.",
   "auth.faqIosSyncQ": "How do I sync the iOS app with my web vault?",
   "auth.faqIosSyncA":
     "Cloud sync is tied to your <strong>sign-in account</strong>, not your device. On iOS, if you use <strong>Continue with Apple</strong> and want the same vault as on the web, you must choose <strong>Share My Email</strong> when Apple asks–not <strong>Hide My Email</strong>. Hide My Email creates a private relay address and a <strong>separate account</strong> that will not match a web vault signed in with Google or your normal email. Easiest if you already use the web: tap <strong>Continue with Google</strong> on iOS with the <strong>same email</strong>. If you prefer Apple on iOS, pick Share My Email so your real address matches your web login. Already chose Hide My Email? Turn off My Password Vault under Settings → Apple ID → iCloud → Hide My Email (or at appleid.apple.com → Apps Using Apple ID), sign out in the app, and sign in again.",
@@ -116,10 +116,10 @@ export const MESSAGES_EN: Record<string, string> = {
     "Email contact@skyface.com for questions, bug reports, or feedback–we read incoming mail.",
   "auth.faqMasterQ": "What if I forget my master password?",
   "auth.faqMasterA":
-    "Nobody (including us) can recover your passwords without your master password. If you lose it you must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup files always require the same master password used when those backups were made.",
+    "Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code, or a passkey, nobody (including us) can open the vault.",
   "auth.faqExportQ": "Can I keep an offline backup?",
   "auth.faqExportA":
-    "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted export. Store it somewhere safe; you will still need the master password from the time of export to open it.",
+    "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted export. Store it somewhere safe. You can open it with the master password or recovery code that was valid when you made it.",
 
   "common.cancel": "Cancel",
   "common.close": "Close",
@@ -137,7 +137,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.pageTitle": "Set up",
   "setup.pageTitlePasskey": "Register passkey",
   "setup.pageTitleBackupTotp": "Backup authenticator",
-  "setup.pageTitleRecovery": "Recovery codes",
+  "setup.pageTitleRecovery": "Recovery code",
   "setup.stepperAria": "Setup progress",
   "setup.stepPassword": "Master password",
   "setup.stepPasskey": "Passkey",
@@ -151,7 +151,7 @@ export const MESSAGES_EN: Record<string, string> = {
     "Recommended for safety – a backup if passkeys aren’t available on a device.",
   "setup.recoveryCalloutTitle": "Store these codes somewhere safe",
   "setup.recoveryCalloutBody":
-    "These one-time codes are separate from your passkey and authenticator app. If you lose your device, use a code with your master password to sign in. Each code works only once – keep them offline (password manager or printout).",
+    "This recovery code opens your vault if you forget your master password. Keep it offline, in a password manager or a printout.",
   "setup.pageTitle2fa": "Two-factor authentication",
   "setup.title": "Set up My Password Vault",
   "setup.subtitle":
@@ -169,7 +169,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.nextPasskey": "Next – register passkey",
   "setup.next": "Continue",
   "setup.next2fa": "Next – set up two-factor authentication",
-  "setup.nextRecovery": "Next – save recovery codes",
+  "setup.nextRecovery": "Next – save recovery code",
   "setup.passkeyIntro":
     "Tap Continue and approve the prompt from your browser or device when asked.",
   "setup.passkeyIntroOptional":
@@ -213,10 +213,10 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.recoveryIntro":
     "Copy or download the codes below, then check the box to confirm you’ve saved them.",
   "setup.recoveryAck":
-    "I have saved these recovery codes in a safe place.",
-  "setup.copyRecoveryCodes": "Copy all backup codes",
+    "I have saved this recovery code in a safe place.",
+  "setup.copyRecoveryCodes": "Copy recovery code",
   "setup.copyRecoveryCodesDone": "Copied",
-  "setup.downloadRecoveryCodes": "Download backup codes as text file",
+  "setup.downloadRecoveryCodes": "Download recovery code as text file",
   "setup.downloadRecoveryCodesDone": "Downloaded",
   "setup.skipBackupTotp": "Skip – continue without authenticator app",
   "setup.backupTotpSkipWarn":
@@ -230,7 +230,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "setup.copyTotpSecret": "Copy secret key for authenticator app",
   "setup.copyTotpSecretDone": "Copied",
   "setup.totpAuthenticatorHint":
-    "Scan the QR with Google Authenticator, 1Password, Authy, or similar. On Mac, use a dedicated authenticator app – Apple Passwords cannot add backup codes to a passkey entry.",
+    "Scan the QR with Google Authenticator, 1Password, Authy, or similar. On Mac, use a dedicated authenticator app – Apple Passwords cannot add an authenticator code to a passkey entry.",
   "setup.totpCode": "6-digit code from the app",
   "setup.back": "Back",
   "setup.confirmStart": "Confirm and start",
@@ -264,7 +264,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "lock.backupFactorAria": "Choose a verification method",
   "lock.backupTotpTab": "Authenticator",
   "lock.backupRecoveryTab": "Recovery code",
-  "lock.useRecovery": "Use a backup code",
+  "lock.useRecovery": "Use your recovery code",
   "lock.hideRecovery": "Hide recovery code",
   "lock.recoveryHint":
     "Last resort: enter your master password, then a one-time recovery code.",
@@ -344,7 +344,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "errors.passkeyNeedsSignIn": "Sign in with Google before registering a passkey.",
   "errors.noPendingTotp": "Start authenticator setup again.",
   "errors.backupTotpAlreadySet": "Authenticator app is already configured.",
-  "errors.invalidRecoveryCode": "Invalid or already used recovery code.",
+  "errors.invalidRecoveryCode": "That recovery code does not match this vault.",
   "errors.noPasskeyRegistered": "No passkey is registered for this vault.",
   "errors.locked": "Vault is locked.",
   "errors.invalidBackup": "This file is not a valid vault backup.",
@@ -392,7 +392,7 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.navBackup": "Backup",
   "settings.generalSubtitle": "Auto-lock and other vault preferences on this device.",
   "settings.securitySubtitle":
-    "Passkeys, authenticator app, and backup codes for unlocking your vault.",
+    "Passkeys and the authenticator app for unlocking your vault.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Optional passwordless unlock with biometrics, device PIN, or a security key. You can add one anytime.",
@@ -401,9 +401,9 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Remove",
   "settings.passkeysRemoveLastHint":
     "At least one passkey must remain. Add another passkey first.",
-  "settings.securityTotpTitle": "Authenticator app & backup codes",
+  "settings.securityTotpTitle": "Authenticator app",
   "settings.securityTotpHint":
-    "Protect master-password sign-in with a 6-digit authenticator code. One-time backup codes replace it if the app is unavailable.",
+    "Protect master-password sign-in with a 6-digit authenticator code. If you lose the app, use your recovery code to open the vault and set a new master password.",
   "settings.securityTotpConfigured": "Authenticator app configured",
   "settings.securityTotpNotConfigured":
     "No authenticator configured yet.",
@@ -413,15 +413,15 @@ export const MESSAGES_EN: Record<string, string> = {
   "settings.securityTotpConfirm": "Confirm and save",
   "settings.securityTotpConfirming": "Saving…",
   "settings.securityTotpAdded": "Authenticator app saved.",
-  "settings.securityRecoveryTitle": "Recovery codes",
+  "settings.securityRecoveryTitle": "Recovery code",
   "settings.securityRecoveryHint":
-    "One-time codes that replace your authenticator code. Your master password is still required.",
+    "If you forget your master password, use this code to open your vault and set a new one.",
   "settings.securityRecoveryRemaining": "{{count}} unused codes",
   "settings.securityRecoveryOnceHint":
-    "Codes are shown once when created. Generate new codes to copy or download them again (this replaces all previous codes).",
-  "settings.securityRecoveryRegenerate": "Generate new recovery codes",
+    "Download the recovery code and keep it somewhere safe.",
+  "settings.securityRecoveryRegenerate": "Generate a new recovery code",
   "settings.securityRecoveryRegenerateWarn":
-    "This replaces all existing recovery codes. Any codes you saved before will stop working.",
+    "Your current recovery code will stop working. Download the new one after it is created.",
   "settings.securityRecoveryRegenerateConfirm": "Generate new codes",
   "settings.securityRecoveryRegenerating": "Generating…",
   "settings.securityRecoveryDismiss": "Done",
@@ -463,7 +463,7 @@ export const MESSAGES_EN: Record<string, string> = {
 
   "settings.syncTitle": "Devices & backup",
   "settings.syncHint":
-    "While you are signed in, this app keeps an encrypted copy in your database (the server cannot read it). On a new browser or phone, sign in with the same account – your vault downloads automatically – then unlock with the same master password and authenticator or recovery code as before.",
+    "While you are signed in, this app keeps an encrypted copy in your database (the server cannot read it). On a new browser or phone, sign in with the same account – your vault downloads automatically – then unlock with the same master password and authenticator code as before. If you forget the master password, use your recovery code.",
   "settings.cloudSyncTitle": "Cloud sync",
   "settings.cloudSyncHint":
     "While you're signed in, your vault syncs automatically in encrypted form – the server can't read it. On another device, sign in to the same account and open it with your master password (or passkey).",

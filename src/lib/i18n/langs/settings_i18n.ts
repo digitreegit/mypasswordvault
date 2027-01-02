@@ -31,7 +31,7 @@ export const SETTINGS_CN: Record<string, string> = {
   "settings.passkeysAddPhoneHint": "扫描二维码以在手机或平板上注册通行密钥。",
   "settings.syncTitle": "设备与备份",
   "settings.syncHint":
-    "登录后，本应用会在数据库中保存加密副本（服务器无法读取内容）。在新浏览器或手机上使用同一账户登录即可自动同步保险库，并使用相同的主密码及身份验证器 6 位码或恢复码解锁。",
+    "登录后，本应用会在数据库中保存加密副本（服务器无法读取内容）。在新浏览器或手机上使用同一账户登录即可自动同步保险库，并使用相同的主密码及身份验证器 6 位码解锁。如果忘记主密码，请使用恢复代码。",
   "settings.fileBackupAdvanced": "离线 JSON 文件（高级）",
   "settings.fileBackupAdvancedHint":
     "可选。仅导入本应用导出的 .json 文件。数据同样经过加密，主密码和 6 位码须与创建该文件时的保险库一致。",
@@ -154,7 +154,7 @@ export const SETTINGS_JP: Record<string, string> = {
   "settings.passkeysAddPhoneHint": "QR コードをスキャンしてスマートフォンやタブレットにパスキーを登録します。",
   "settings.syncTitle": "デバイスとバックアップ",
   "settings.syncHint":
-    "サインイン中、このアプリはデータベースに暗号化されたコピーを保存します（サーバーは内容を読めません）。新しいブラウザやスマートフォンでは同じアカウントでサインインすると Vault が自動的に同期され、同じマスターパスワードと認証アプリの6桁コードまたはリカバリーコードでロック解除してください。",
+    "サインイン中、このアプリはデータベースに暗号化されたコピーを保存します（サーバーは内容を読めません）。新しいブラウザやスマートフォンでは同じアカウントでサインインすると Vault が自動的に同期され、同じマスターパスワードと認証アプリの6桁コードでロック解除してください。マスターパスワードを忘れた場合はリカバリーコードを使ってください。",
   "settings.fileBackupAdvanced": "オフライン JSON ファイル（上級）",
   "settings.fileBackupAdvancedHint":
     "任意です。このアプリからエクスポートした .json のみインポートしてください。データは同様に暗号化されており、マスターパスワードと6桁コードはファイル作成時の Vault と一致している必要があります。",
@@ -283,7 +283,7 @@ export const SETTINGS_ID: Record<string, string> = {
     "Pindai kode QR untuk mendaftarkan passkey di ponsel atau tablet.",
   "settings.syncTitle": "Perangkat & cadangan",
   "settings.syncHint":
-    "Saat masuk, aplikasi ini menyimpan salinan terenkripsi di database (server tidak dapat membaca isinya). Di browser atau ponsel baru, masuk dengan akun yang sama untuk menyinkronkan brankas, lalu buka kunci dengan kata sandi utama dan kode 6 digit atau kode pemulihan yang sama.",
+    "Saat masuk, aplikasi ini menyimpan salinan terenkripsi di database (server tidak dapat membaca isinya). Di browser atau ponsel baru, masuk dengan akun yang sama untuk menyinkronkan brankas, lalu buka kunci dengan kata sandi utama dan kode 6 digit yang sama. Jika lupa kata sandi utama, gunakan kode pemulihan.",
   "settings.fileBackupAdvanced": "File JSON offline (lanjutan)",
   "settings.fileBackupAdvancedHint":
     "Opsional. Impor hanya .json yang diekspor dari aplikasi ini. Data terenkripsi dengan cara yang sama; kata sandi utama dan kode 6 digit harus cocok dengan brankas saat file dibuat.",
@@ -412,7 +412,7 @@ export const SETTINGS_ES: Record<string, string> = {
     "Escanea un código QR para registrar una passkey en tu teléfono o tableta.",
   "settings.syncTitle": "Dispositivos y copia de seguridad",
   "settings.syncHint":
-    "Al iniciar sesión, esta app guarda una copia cifrada en la base de datos (el servidor no puede leer el contenido). En un navegador o móvil nuevo, inicia sesión con la misma cuenta para sincronizar la bóveda y desbloquéala con la misma contraseña maestra y el código de 6 dígitos o código de recuperación.",
+    "Al iniciar sesión, esta app guarda una copia cifrada en la base de datos (el servidor no puede leer el contenido). En un navegador o móvil nuevo, inicia sesión con la misma cuenta para sincronizar la bóveda y desbloquéala con la misma contraseña maestra y el código de 6 dígitos. Si olvidas la contraseña maestra, usa tu código de recuperación.",
   "settings.fileBackupAdvanced": "Archivo JSON offline (avanzado)",
   "settings.fileBackupAdvancedHint":
     "Opcional. Importa solo .json exportados desde esta app. Los datos están cifrados igual; la contraseña maestra y el código de 6 dígitos deben coincidir con la bóveda al crear el archivo.",
@@ -541,7 +541,7 @@ export const SETTINGS_DE: Record<string, string> = {
     "QR-Code scannen, um einen Passkey auf dem Smartphone oder Tablet zu registrieren.",
   "settings.syncTitle": "Geräte & Sicherung",
   "settings.syncHint":
-    "Beim Anmelden speichert diese App eine verschlüsselte Kopie in der Datenbank (der Server kann den Inhalt nicht lesen). Melden Sie sich auf einem neuen Browser oder Smartphone mit demselben Konto an, um den Tresor zu synchronisieren, und entsperren Sie ihn mit demselben Masterpasswort und 6-stelligen Code oder Wiederherstellungscode.",
+    "Beim Anmelden speichert diese App eine verschlüsselte Kopie in der Datenbank (der Server kann den Inhalt nicht lesen). Melden Sie sich auf einem neuen Browser oder Smartphone mit demselben Konto an, um den Tresor zu synchronisieren, und entsperren Sie ihn mit demselben Masterpasswort und 6-stelligen Code. Wenn Sie das Masterpasswort vergessen, nutzen Sie Ihren Wiederherstellungscode.",
   "settings.fileBackupAdvanced": "Offline-JSON-Datei (erweitert)",
   "settings.fileBackupAdvancedHint":
     "Optional. Importieren Sie nur .json-Dateien, die aus dieser App exportiert wurden. Die Daten sind gleich verschlüsselt; Masterpasswort und 6-stelliger Code müssen zum Tresor beim Erstellen der Datei passen.",
@@ -670,7 +670,7 @@ export const SETTINGS_FR: Record<string, string> = {
     "Scannez un code QR pour enregistrer une passkey sur votre téléphone ou tablette.",
   "settings.syncTitle": "Appareils et sauvegarde",
   "settings.syncHint":
-    "Une fois connecté, cette app enregistre une copie chiffrée dans la base de données (le serveur ne peut pas lire le contenu). Sur un nouveau navigateur ou téléphone, connectez-vous avec le même compte pour synchroniser le coffre, puis déverrouillez avec le même mot de passe principal et le code à 6 chiffres ou code de récupération.",
+    "Une fois connecté, cette app enregistre une copie chiffrée dans la base de données (le serveur ne peut pas lire le contenu). Sur un nouveau navigateur ou téléphone, connectez-vous avec le même compte pour synchroniser le coffre, puis déverrouillez avec le même mot de passe principal et le code à 6 chiffres. Si vous oubliez le mot de passe principal, utilisez votre code de récupération.",
   "settings.fileBackupAdvanced": "Fichier JSON hors ligne (avancé)",
   "settings.fileBackupAdvancedHint":
     "Facultatif. Importez uniquement les .json exportés depuis cette app. Les données sont chiffrées de la même façon ; le mot de passe principal et le code à 6 chiffres doivent correspondre au coffre lors de la création du fichier.",
@@ -799,7 +799,7 @@ export const SETTINGS_IT: Record<string, string> = {
     "Scansiona un codice QR per registrare una passkey su telefono o tablet.",
   "settings.syncTitle": "Dispositivi e backup",
   "settings.syncHint":
-    "Quando accedi, questa app salva una copia crittografata nel database (il server non può leggere il contenuto). Su un nuovo browser o telefono, accedi con lo stesso account per sincronizzare il vault e sbloccalo con la stessa password principale e codice a 6 cifre o codice di recupero.",
+    "Quando accedi, questa app salva una copia crittografata nel database (il server non può leggere il contenuto). Su un nuovo browser o telefono, accedi con lo stesso account per sincronizzare il vault e sbloccalo con la stessa password principale e codice a 6 cifre. Se dimentichi la password principale, usa il codice di recupero.",
   "settings.fileBackupAdvanced": "File JSON offline (avanzato)",
   "settings.fileBackupAdvancedHint":
     "Opzionale. Importa solo .json esportati da questa app. I dati sono crittografati allo stesso modo; password principale e codice a 6 cifre devono corrispondere al vault al momento della creazione del file.",

@@ -141,7 +141,7 @@ const TERMS_HTML = `
           <h2>6. Your data &amp; security responsibilities</h2>
           <p>
             The Product is designed as a <strong>local‑first encrypted vault</strong>. We cannot recover your master password or
-            decrypt your entries without it. You are responsible for device security, backups you create, and any exports you store
+            decrypt your entries without it or your recovery code. You are responsible for device security, backups you create, and any exports you store
             outside the Product. See the <a href="./privacy.html">Privacy Policy</a> for details on encryption and cloud sync.
           </p>
           <h2>7. Account deletion</h2>
@@ -171,7 +171,7 @@ const TERMS_HTML = `
           <p>
             To the maximum extent permitted by law, Skyface, LLC will not be liable for indirect, incidental, special,
             consequential, or punitive damages, or for loss of profits, data, or goodwill arising from your use of the site or
-            Product, including loss of access to your vault if you lose your master password or device backups.
+            Product, including loss of access to your vault if you lose your master password, recovery code, or device backups.
           </p>
           <h2>12. Changes to these Terms</h2>
           <p>

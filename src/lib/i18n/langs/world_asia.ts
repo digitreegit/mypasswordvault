@@ -29,11 +29,11 @@ export const MESSAGES_CN: Record<string, string> = {
   "lock.title": "保险库已锁定",
   "lock.subtitle": "使用通行密钥解锁，或在下方使用备用登录方式。",
   "lock.subtitlePassword": "输入主密码以解锁。",
-  "lock.subtitleBackup": "使用主密码以及验证器或恢复代码解锁。",
+  "lock.subtitleBackup": "使用主密码和验证器代码解锁。",
   "lock.checkoutUnlockHint": "在下方解锁后即可进入保险库。",
   "lock.unlockPasskey": "使用通行密钥解锁",
   "lock.passkeyWrongSite":
-    "您的通行密钥是在 {{site}} 注册的，无法在本站点使用。请使用下方备用登录（主密码 + 验证器或备用代码）。解锁后可在本站点注册新的通行密钥。",
+    "您的通行密钥是在 {{site}} 注册的，无法在本站点使用。请使用下方的主密码解锁。解锁后可在本站点注册新的通行密钥。",
   "lock.useBackup": "使用备用登录",
   "lock.hideBackup": "隐藏备用登录",
   "lock.backupHint": "备用：主密码 + 验证器代码。",
@@ -41,7 +41,7 @@ export const MESSAGES_CN: Record<string, string> = {
   "lock.backupFactorAria": "选择备用验证方式",
   "lock.backupTotpTab": "验证器",
   "lock.backupRecoveryTab": "恢复代码",
-  "lock.useRecovery": "使用备用代码",
+  "lock.useRecovery": "使用恢复代码",
   "lock.hideRecovery": "隐藏恢复代码",
   "lock.recoveryHint": "最后手段：先在上方输入主密码，再输入一次性恢复代码。",
   "lock.recoveryReplacesAuthenticator":
@@ -162,11 +162,11 @@ export const MESSAGES_JP: Record<string, string> = {
   "lock.subtitle": "パスキーでロック解除するか、下のバックアップ方法をご利用ください。",
   "lock.subtitlePassword": "マスターパスワードを入力してロックを解除します。",
   "lock.subtitleBackup":
-    "マスターパスワードと認証アプリまたは復旧コードでロックを解除します。",
+    "マスターパスワードと認証アプリのコードでロックを解除します。",
   "lock.checkoutUnlockHint": "下でロック解除するとボールトの一覧が開きます。",
   "lock.unlockPasskey": "パスキーでロック解除",
   "lock.passkeyWrongSite":
-    "パスキーは {{site}} で登録されており、このサイトでは使えません。下のバックアップログイン（マスターパスワード + 認証アプリまたはバックアップコード）をご利用ください。ロック解除後、このサイトで新しいパスキーを登録できます。",
+    "パスキーは {{site}} で登録されており、このサイトでは使えません。下のマスターパスワードでロック解除してください。ロック解除後、このサイトで新しいパスキーを登録できます。",
   "lock.useBackup": "バックアップでサインイン",
   "lock.hideBackup": "バックアップサインインを隠す",
   "lock.backupHint": "バックアップ：マスターパスワード + 認証アプリのコード。",
@@ -174,7 +174,7 @@ export const MESSAGES_JP: Record<string, string> = {
   "lock.backupFactorAria": "バックアップ認証方法を選択",
   "lock.backupTotpTab": "認証アプリ",
   "lock.backupRecoveryTab": "復旧コード",
-  "lock.useRecovery": "バックアップコードを使う",
+  "lock.useRecovery": "リカバリーコードを使う",
   "lock.hideRecovery": "復旧コードを隠す",
   "lock.recoveryHint":
     "最終手段：上でマスターパスワードを入力し、一度限りの復旧コードを入力してください。",
@@ -299,11 +299,11 @@ export const MESSAGES_ID: Record<string, string> = {
   "lock.subtitlePassword":
     "Masukkan kata sandi utama untuk membuka kunci.",
   "lock.subtitleBackup":
-    "Buka kunci dengan kata sandi utama plus autentikator atau kode pemulihan.",
+    "Buka kunci dengan kata sandi utama dan kode autentikator.",
   "lock.checkoutUnlockHint": "Buka kunci di bawah untuk masuk ke brankas Anda.",
   "lock.unlockPasskey": "Buka kunci dengan passkey",
   "lock.passkeyWrongSite":
-    "Passkey Anda dibuat di {{site}}, bukan di situs ini. Gunakan masuk cadangan di bawah (kata sandi utama + autentikator atau kode cadangan). Anda dapat mendaftarkan passkey baru di sini setelah membuka kunci.",
+    "Passkey Anda dibuat di {{site}}, bukan di situs ini. Buka kunci dengan kata sandi utama di bawah. Anda dapat mendaftarkan passkey baru di sini setelah membuka kunci.",
   "lock.useBackup": "Gunakan login cadangan",
   "lock.hideBackup": "Sembunyikan login cadangan",
   "lock.backupHint":
@@ -313,7 +313,7 @@ export const MESSAGES_ID: Record<string, string> = {
   "lock.backupFactorAria": "Pilih metode verifikasi cadangan",
   "lock.backupTotpTab": "Autentikator",
   "lock.backupRecoveryTab": "Kode pemulihan",
-  "lock.useRecovery": "Gunakan kode cadangan",
+  "lock.useRecovery": "Gunakan kode pemulihan",
   "lock.hideRecovery": "Sembunyikan kode pemulihan",
   "lock.recoveryHint":
     "Jalan terakhir: masukkan kata sandi utama di atas, lalu kode pemulihan sekali pakai.",

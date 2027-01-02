@@ -33,7 +33,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How do I use it? Will it feel simple day to day?",
     answer:
-      "Sign in with Google or email and set a master password – your vault is ready. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
+      "Sign in with Google or email, set a master password, and download your recovery code. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.",
   },
   {
     question: "What is a passkey and how do I sign in?",
@@ -41,9 +41,9 @@ export const FAQ_SCHEMA_ENTRIES = [
       "A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.",
   },
   {
-    question: "What are the backup authenticator and backup codes?",
+    question: "What is the authenticator app?",
     answer:
-      "Both are optional extras you can turn on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app (TOTP) or a one-time backup code. Keep backup codes somewhere safe.",
+      "It is optional. Turn it on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app. If you lose the app, use your recovery code on the lock screen to open the vault and set a new master password.",
   },
   {
     question: "How do I sync the iOS app with my web vault?",
@@ -63,7 +63,7 @@ export const FAQ_SCHEMA_ENTRIES = [
   {
     question: "Can I keep an offline backup?",
     answer:
-      "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted export. Store it somewhere safe; you will still need the master password from the time of export to open it.",
+      "Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted export. Store it somewhere safe. You can open it with the master password or recovery code that was valid when you made it.",
   },
   {
     question: "Who do I contact if something goes wrong?",

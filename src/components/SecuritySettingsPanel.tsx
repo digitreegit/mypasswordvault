@@ -23,10 +23,9 @@ import {
   otpauthQrDataUrl,
   TOTP_BACKUP_ACCOUNT,
 } from "../lib/totp";
-import { downloadTextFile } from "../lib/vaultBackup";
 import { useVault } from "../lib/vault";
 import { MasterPasswordCard } from "./MasterPasswordCard";
-import { Check, Copy, Download } from "./Icons";
+import { Check, Copy } from "./Icons";
 
 type TFn = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -220,11 +219,9 @@ export function SecuritySettingsPanel() {
     locale,
     t,
     backupTotpEnabled,
-    recoveryCodesRemaining,
     beginBackupTotpSettings,
     confirmBackupTotpSettings,
     cancelBackupTotpSettings,
-    regenerateRecoveryCodes,
     resetVault,
   } = useVault();
 
@@ -237,12 +234,6 @@ export function SecuritySettingsPanel() {
   const [totpBusy, setTotpBusy] = useState(false);
   const [totpError, setTotpError] = useState<string | null>(null);
   const [totpSuccess, setTotpSuccess] = useState<string | null>(null);
-
-  const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
-  const [recoveryConfirm, setRecoveryConfirm] = useState(false);
-  const [recoveryBusy, setRecoveryBusy] = useState(false);
-  const [recoveryError, setRecoveryError] = useState<string | null>(null);
-  const [recoveryCopyDone, setRecoveryCopyDone] = useState(false);
 
   const [passkeyBusy, setPasskeyBusy] = useState(false);
   const [passkeyError, setPasskeyError] = useState<string | null>(null);
@@ -419,9 +410,7 @@ export function SecuritySettingsPanel() {
     setTotpError(null);
     setTotpBusy(true);
     try {
-      const { recoveryCodes: codes } =
-        await confirmBackupTotpSettings(totpCode);
-      setRecoveryCodes(codes);
+      await confirmBackupTotpSettings(totpCode);
       setTotpEnrolling(false);
       setTotpSecret("");
       setTotpCode("");
@@ -431,20 +420,6 @@ export function SecuritySettingsPanel() {
       setTotpError(formatError(e, t));
     } finally {
       setTotpBusy(false);
-    }
-  }
-
-  async function handleRegenerateRecovery() {
-    setRecoveryError(null);
-    setRecoveryBusy(true);
-    try {
-      const { recoveryCodes: codes } = await regenerateRecoveryCodes();
-      setRecoveryCodes(codes);
-      setRecoveryConfirm(false);
-    } catch (e: unknown) {
-      setRecoveryError(formatError(e, t));
-    } finally {
-      setRecoveryBusy(false);
     }
   }
 
@@ -740,130 +715,6 @@ export function SecuritySettingsPanel() {
         {totpError ? <p className="text-sm text-red-600">{totpError}</p> : null}
         {totpSuccess ? (
           <p className="text-sm text-accent-700">{totpSuccess}</p>
-        ) : null}
-
-        {backupTotpEnabled ? (
-          <div className="mt-2 space-y-3 border-t border-ink-200 pt-4">
-            <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-ink-900">
-                {t("settings.securityRecoveryTitle")}
-              </h3>
-              <p className="settings-card-hint text-sm text-ink-600 leading-snug">
-                {t("settings.securityRecoveryHint")}
-              </p>
-            </div>
-            <ConfiguredBadge
-              variant={recoveryCodesRemaining === 0 ? "alert" : "ok"}
-              label={t("settings.securityRecoveryRemaining", {
-                count: recoveryCodesRemaining,
-              })}
-            />
-            <p className="settings-card-hint text-xs text-ink-600 leading-snug">
-              {t("settings.securityRecoveryOnceHint")}
-            </p>
-
-        {recoveryCodes ? (
-          <div className="space-y-3">
-            <p className="text-sm font-medium text-ink-900">
-              {t("setup.recoveryCalloutTitle")}
-            </p>
-            <div className="relative">
-              <ul className="font-mono text-sm bg-ink-50 border border-ink-200 rounded-lg p-3 pr-[4.5rem] space-y-1 list-none">
-                {recoveryCodes.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-              <div className="absolute right-2 top-2 flex items-center gap-0.5">
-                <button
-                  type="button"
-                  className="p-2 rounded-md text-ink-400 hover:text-accent-600 hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30"
-                  aria-label={
-                    recoveryCopyDone
-                      ? t("setup.copyRecoveryCodesDone")
-                      : t("setup.copyRecoveryCodes")
-                  }
-                  onClick={() => {
-                    void copyTextForClipboard(recoveryCodes.join("\n")).then(
-                      () => {
-                        setRecoveryCopyDone(true);
-                        window.setTimeout(
-                          () => setRecoveryCopyDone(false),
-                          2500,
-                        );
-                      },
-                    );
-                  }}
-                >
-                  {recoveryCopyDone ? (
-                    <Check className="w-4 h-4 text-accent-600" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  className="p-2 rounded-md text-ink-400 hover:text-accent-600 hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/30"
-                  aria-label={t("setup.downloadRecoveryCodes")}
-                  onClick={() => {
-                    void downloadTextFile(
-                      "my-password-vault-backup-codes.txt",
-                      `${recoveryCodes.join("\n")}\n`,
-                      { extension: ".txt", mimeType: "text/plain;charset=utf-8" },
-                    ).catch((e: unknown) => setRecoveryError(formatError(e, t)));
-                  }}
-                >
-                  <Download className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="btn-primary text-sm"
-              onClick={() => setRecoveryCodes(null)}
-            >
-              {t("settings.securityRecoveryDismiss")}
-            </button>
-          </div>
-        ) : recoveryConfirm ? (
-          <div className="space-y-4">
-            <p className="text-sm text-ink-600 leading-snug">
-              {t("settings.securityRecoveryRegenerateWarn")}
-            </p>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                className="btn-primary flex-1"
-                disabled={recoveryBusy}
-                onClick={() => void handleRegenerateRecovery()}
-              >
-                {recoveryBusy
-                  ? t("settings.securityRecoveryRegenerating")
-                  : t("settings.securityRecoveryRegenerateConfirm")}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary flex-1"
-                disabled={recoveryBusy}
-                onClick={() => setRecoveryConfirm(false)}
-              >
-                {t("common.cancel")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <SecurityCtaRow
-            label={t("settings.securityRecoveryRegenerate")}
-            disabled={recoveryBusy}
-            onClick={() => {
-              setRecoveryError(null);
-              setRecoveryConfirm(true);
-            }}
-          />
-        )}
-            {recoveryError ? (
-              <p className="text-sm text-red-600">{recoveryError}</p>
-            ) : null}
-          </div>
         ) : null}
       </SecuritySection>
 

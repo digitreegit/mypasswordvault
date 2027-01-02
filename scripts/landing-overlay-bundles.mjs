@@ -94,9 +94,9 @@ export default {
     gsStep1Strong: "使用 Google 或邮箱登录",
     gsStep1Span: "只是为了同步所用的身份，不能单独解锁保险箱。",
     gsStep2Strong: "设置强主密码",
-    gsStep2Span: "至少 10 个字符；强度提示会鼓励更高熵值。",
+    gsStep2Span: "至少 10 个字符。然后下载恢复代码并保存在安全的地方。",
     gsStep3Strong: "添加 Face ID 或 Touch ID（可选）",
-    gsStep3Span: "随时可在设置中为每台设备添加通行密钥，一键解锁。备用验证器与备用代码是可选的附加功能。",
+    gsStep3Span: "随时可在设置中为每台设备添加通行密钥，一键解锁。验证器应用是可选的附加功能。",
     gsStep4Strong: "像表格一样添加行",
     gsStep4Span: "填写网站、密码、分类；需要时再开启同步。",
     faqTitle: "常见问题",
@@ -109,13 +109,13 @@ export default {
       "您的条目在同步前已在设备上加密，因此服务器存储的是密文而非可读密码，并且您的主密码不会发送给我们。Google 或邮箱登录仅用于把加密保险库绑定到您的账户。没有任何软件能承诺绝对的安全，因此强主密码和良好的设备使用习惯在您这一侧同样重要。",
     faq2_sum: "我每天要怎么用？真的简单吗？",
     faq2_html:
-      "使用 Google 或邮箱登录并设置主密码，保险库即可使用。之后随时可在设置中添加 Face ID、Touch ID 或设备 PIN，日常无需输入即可解锁。",
+      "使用 Google 或邮箱登录，设置主密码并下载恢复代码。之后随时可在设置中添加 Face ID、Touch ID 或设备 PIN，日常无需输入即可解锁。",
     faq3_sum: "什么是通行密钥？如何用它登录？",
     faq3_html:
       "通行密钥使用设备的安全芯片来证明是您本人。服务器只保存公钥。解锁时通过生物识别或 PIN 确认，由设备对质询进行签名。通行密钥是可选的：可在 设置 → 安全 中为每台设备添加一个。",
-    faq4_sum: "备用验证器和备用代码是什么？",
+    faq4_sum: "验证器应用是什么？",
     faq4_html:
-      "两者都是可选的附加功能，可在 设置 → 安全 中开启。开启后，用主密码解锁时还会要求输入验证器应用（TOTP）的 6 位代码或一次性备用代码。请将备用代码保存在安全的地方。",
+      "这是可选功能。可在设置 → 安全中开启。开启后，用主密码解锁时还会要求输入验证器应用的 6 位代码。如果丢失了应用，可在锁定屏幕用恢复代码打开保险库并设置新的主密码。",
     faq5_sum: "收费还是免费？",
     faq5_html:
       "免费版最多可保存 25 条密码。一次性支付 4.99 美元即可在该账户上无限添加条目，无订阅。详见 <a href=\"./pricing.html\">方案与价格</a>。",
@@ -124,7 +124,7 @@ export default {
       "请使用恢复代码。您在创建保险库时下载它，之后也可以在 设置 → 备份 中重新下载或更换。在锁定屏幕输入后即可打开保险库并设置新的主密码。如果没有主密码、恢复代码或通行密钥，包括我们在内的任何人都无法打开保险库。离线备份文件可用创建时有效的主密码或恢复代码打开。",
     faq7_sum: "能准备离线备份吗？",
     faq7_html:
-      "可以。解锁后前往「设置 → 离线 JSON 文件（高级）」下载加密导出；妥善保管，并记得仍需要导出当时的主口令才能解密。",
+      "可以。解锁后前往「设置 → 离线 JSON 文件（高级）」下载加密导出并妥善保管。可用创建时有效的主密码或恢复代码打开。",
     faq8_sum: "遇到问题该联系谁？",
     faq8_html:
       '请发送邮件至\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              ，我们会查阅来信。',
@@ -255,10 +255,10 @@ export default {
     gsStep1Strong: "Google またはメールでサインイン",
     gsStep1Span: "同期用の本人確認のみ。金庫の解除にはなりません。",
     gsStep2Strong: "強いマスターパスワードを作る",
-    gsStep2Span: "10 文字以上を推奨し、強度メータがエントロピー向上を助けます。",
+    gsStep2Span: "10 文字以上。そのあとリカバリーコードをダウンロードし、安全な場所に保管してください。",
     gsStep3Strong: "Face ID または Touch ID を追加（任意）",
     gsStep3Span:
-      "設定からいつでも端末ごとにパスキーを追加し、ワンタップで解除できます。予備の認証アプリとバックアップコードは任意の追加機能です。",
+      "設定からいつでも端末ごとにパスキーを追加し、ワンタップで解除できます。認証アプリは任意の追加機能です。",
     gsStep4Strong: "表のように行を追加",
     gsStep4Span: "サイト・パスワード・カテゴリを保存し、準備ができたら同期しましょう。",
     faqTitle: "よくある質問",
@@ -272,13 +272,13 @@ export default {
       "項目は同期の前に端末で暗号化されるため、サーバーには読めるパスワードではなく暗号文が保存され、マスターパスワードが当社へ送信されることはありません。Google またはメールのサインインは、暗号化された金庫をアカウントに紐づけるためだけに使われます。完全な安全を約束できるソフトウェアはありません。強力なマスターパスワードと適切な端末管理は、利用者側でも重要です。",
     faq2_sum: "毎日の使い勝手は？本当に簡単？",
     faq2_html:
-      "Google またはメールでサインインし、マスターパスワードを設定すれば、すぐに金庫を使えます。設定で Face ID、Touch ID、端末の PIN をいつでも追加でき、普段は入力なしで解除できます。",
+      "Google またはメールでサインインし、マスターパスワードを設定してリカバリーコードをダウンロードします。設定で Face ID、Touch ID、端末の PIN をいつでも追加でき、普段は入力なしで解除できます。",
     faq3_sum: "パスキーとは？どうやってサインインしますか？",
     faq3_html:
       "パスキーは端末のセキュリティチップを使って本人であることを証明します。サーバーに保存されるのは公開鍵だけです。生体認証または PIN で承認すると、端末がチャレンジに署名して解除されます。パスキーは任意で、設定 → セキュリティ から端末ごとに追加できます。",
-    faq4_sum: "予備の認証アプリとバックアップコードとは？",
+    faq4_sum: "認証アプリとは？",
     faq4_html:
-      "どちらも 設定 → セキュリティ で有効にできる任意の追加機能です。有効にすると、マスターパスワードで解除する際に、認証アプリ（TOTP）の 6 桁コードまたは使い捨てのバックアップコードも求められます。バックアップコードは安全な場所に保管してください。",
+      "任意の機能です。設定 → セキュリティで有効にすると、マスターパスワードで解除する際に認証アプリの 6 桁コードも求められます。アプリを失った場合は、ロック画面でリカバリーコードを使い、金庫を開いて新しいマスターパスワードを設定できます。",
     faq5_sum: "無料？有料？",
     faq5_html:
       "パスワードは最大 25 件まで無料です。4.99 USD の一回払いでこのアカウントの件数が無制限になります（サブスクなし）。<a href=\"./pricing.html\">プランと料金</a>をご覧ください。",
@@ -287,7 +287,7 @@ export default {
       "リカバリーコードを使ってください。保管庫の作成時にダウンロードし、その後も 設定 → バックアップ で再ダウンロードや再発行ができます。ロック画面で入力すると保管庫が開き、新しいマスターパスワードを設定できます。マスターパスワード、リカバリーコード、パスキーのいずれもない場合、当社を含め誰も開けません。オフラインのバックアップは、作成時に有効だったマスターパスワードまたはリカバリーコードで開けます。",
     faq7_sum: "オフラインのバックアップはできる？",
     faq7_html:
-      "はい。解除後、設定から「オフライン JSON ファイル（詳細設定）」で暗号エクスポートを取得してください。書き出し時点と同じマスターでのみ開けます。",
+      "はい。解除後、設定から「オフライン JSON ファイル（詳細設定）」で暗号エクスポートを取得してください。作成時に有効だったマスターパスワードまたはリカバリーコードで開けます。",
     faq8_sum: "不具合はどこへ連絡？",
     faq8_html:
       'ご質問・不具合・ご意見は\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              までご連絡ください。',
@@ -421,10 +421,10 @@ export default {
     gsStep1Strong: "Mit Google oder E-Mail anmelden",
     gsStep1Span: "Nur Identität für die Sync – entsperrt den Tresor nicht.",
     gsStep2Strong: "Starkes Hauptpasswort wählen",
-    gsStep2Span: "Mindestens 10 Zeichen; die Stärkeanzeige hilft bei besserer Entropie.",
+    gsStep2Span: "Mindestens 10 Zeichen. Laden Sie danach Ihren Wiederherstellungscode herunter und bewahren Sie ihn sicher auf.",
     gsStep3Strong: "Face ID oder Touch ID hinzufügen (optional)",
     gsStep3Span:
-      "Fügen Sie jederzeit in den Einstellungen einen Passkey pro Gerät hinzu und entsperren Sie mit einem Tippen. Backup-Authenticator und Backup-Codes sind optionale Extras.",
+      "Fügen Sie jederzeit in den Einstellungen einen Passkey pro Gerät hinzu und entsperren Sie mit einem Tippen. Eine Authenticator-App ist ein optionales Extra.",
     gsStep4Strong: "Zeilen wie in einer Tabelle",
     gsStep4Span: "Websites, Passwörter, Kategorien – speichern und bei Bedarf synchronisieren.",
     faqTitle: "Häufige Fragen",
@@ -438,13 +438,13 @@ export default {
       "Ihre Einträge werden auf Ihrem Gerät verschlüsselt, bevor etwas synchronisiert wird. Daher speichern die Server Chiffretext statt lesbarer Passwörter, und Ihr Hauptpasswort wird nicht an uns gesendet. Die Anmeldung per Google oder E-Mail dient nur dazu, den verschlüsselten Tresor mit Ihrem Konto zu verknüpfen. Keine Software kann perfekte Sicherheit versprechen; ein starkes Hauptpasswort und ein sorgsamer Umgang mit dem Gerät bleiben auf Ihrer Seite wichtig.",
     faq2_sum: "Wie nutze ich es täglich?",
     faq2_html:
-      "Melden Sie sich mit Google oder E-Mail an und legen Sie ein Hauptpasswort fest – Ihr Tresor ist bereit. In den Einstellungen können Sie jederzeit Face ID, Touch ID oder Geräte-PIN hinzufügen, um im Alltag ohne Tippen zu entsperren.",
+      "Melden Sie sich mit Google oder E-Mail an, legen Sie ein Hauptpasswort fest und laden Sie Ihren Wiederherstellungscode herunter. In den Einstellungen können Sie jederzeit Face ID, Touch ID oder Geräte-PIN hinzufügen, um im Alltag ohne Tippen zu entsperren.",
     faq3_sum: "Was ist ein Passkey und wie melde ich mich an?",
     faq3_html:
       "Ein Passkey nutzt den Sicherheitschip Ihres Geräts, um zu bestätigen, dass Sie es sind. Auf dem Server liegt nur ein öffentlicher Schlüssel. Zum Entsperren bestätigen Sie per Biometrie oder PIN, und das Gerät signiert eine Challenge. Passkeys sind optional: Fügen Sie unter Einstellungen → Sicherheit für jedes Gerät einen hinzu.",
-    faq4_sum: "Was sind Backup-Authenticator und Backup-Codes?",
+    faq4_sum: "Was ist die Authenticator-App?",
     faq4_html:
-      "Beides sind optionale Extras, die Sie unter Einstellungen → Sicherheit aktivieren können. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach einem 6-stelligen Code aus Ihrer Authenticator-App (TOTP) oder einem einmaligen Backup-Code. Bewahren Sie Backup-Codes sicher auf.",
+      "Sie ist optional. Aktivieren Sie sie unter Einstellungen → Sicherheit. Danach fragt das Entsperren mit dem Hauptpasswort zusätzlich nach dem 6-stelligen Code der App. Wenn Sie die App verlieren, öffnen Sie den Tresor auf dem Sperrbildschirm mit Ihrem Wiederherstellungscode und legen ein neues Hauptpasswort fest.",
     faq5_sum: "Kostenlos oder kostenpflichtig?",
     faq5_html:
       "Bis zu 25 Einträge sind kostenlos. Einmalig 4,99 USD schaltet unbegrenzte Einträge auf Ihrem Konto frei – kein Abo. Siehe <a href=\"./pricing.html\">Tarife</a>.",
@@ -453,7 +453,7 @@ export default {
       "Nutzen Sie Ihren Wiederherstellungscode. Sie laden ihn beim Einrichten des Tresors herunter und können ihn später unter Einstellungen → Sicherung erneut laden oder ersetzen. Auf dem Sperrbildschirm öffnet er den Tresor, und Sie legen ein neues Hauptpasswort fest. Ohne Hauptpasswort, Wiederherstellungscode oder Passkey kann niemand den Tresor öffnen, auch wir nicht. Eine Offline-Sicherung öffnet sich mit dem Hauptpasswort oder Wiederherstellungscode, der beim Erstellen galt.",
     faq7_sum: "Offline-Backup?",
     faq7_html:
-      "Ja: Einstellungen → Offline-JSON (erweitert) für verschlüsselten Export; sicher aufbewahren.",
+      "Ja. Nach dem Entsperren unter Einstellungen → Offline-JSON (erweitert) einen verschlüsselten Export laden und sicher aufbewahren. Öffnen lässt er sich mit dem Hauptpasswort oder Wiederherstellungscode, der beim Erstellen galt.",
     faq8_sum: "Kontakt bei Problemen?",
     faq8_html:
       'Schreiben Sie an\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              für Fragen oder Feedback.',
@@ -588,10 +588,10 @@ export default {
     gsStep1Span: "Uniquement pour la synchro – ne déverrouille pas votre coffre.",
     gsStep2Strong: "Créez un mot de passe principal fort",
     gsStep2Span:
-      "10 caractères minimum ; indicateur pour plus d’entropie.",
+      "10 caractères minimum. Téléchargez ensuite votre code de récupération et conservez-le en lieu sûr.",
     gsStep3Strong: "Ajoutez Face ID ou Touch ID (facultatif)",
     gsStep3Span:
-      "À tout moment dans les Paramètres, ajoutez une passkey sur chaque appareil pour déverrouiller d’un geste. L’authentificateur de secours et les codes de secours sont des options facultatives.",
+      "À tout moment dans les Paramètres, ajoutez une passkey sur chaque appareil pour déverrouiller d’un geste. L’application d’authentification est une option facultative.",
     gsStep4Strong: "Ajoutez des lignes comme une feuille",
     gsStep4Span:
       "Sites, mots de passe, catégories – puis synchronisez.",
@@ -606,13 +606,13 @@ export default {
       "Vos entrées sont chiffrées sur votre appareil avant toute synchronisation : les serveurs stockent donc du texte chiffré plutôt que des mots de passe lisibles, et votre mot de passe maître ne nous est pas transmis. La connexion via Google ou e-mail sert uniquement à associer le coffre chiffré à votre compte. Aucun logiciel ne peut promettre une sécurité parfaite ; un mot de passe maître robuste et de bonnes habitudes sur votre appareil restent importants de votre côté.",
     faq2_sum: "Utilisation quotidienne ? Simple ?",
     faq2_html:
-      "Connectez-vous avec Google ou par e-mail et définissez un mot de passe principal : votre coffre est prêt. Quand vous le souhaitez, ajoutez Face ID, Touch ID ou le code PIN de l’appareil dans les Paramètres pour déverrouiller au quotidien sans rien saisir.",
+      "Connectez-vous avec Google ou par e-mail, définissez un mot de passe principal et téléchargez votre code de récupération. Quand vous le souhaitez, ajoutez Face ID, Touch ID ou le code PIN de l’appareil dans les Paramètres pour déverrouiller au quotidien sans rien saisir.",
     faq3_sum: "Qu’est-ce qu’une passkey et comment me connecter ?",
     faq3_html:
       "Une passkey utilise la puce sécurisée de votre appareil pour prouver que c’est bien vous. Seule une clé publique est stockée sur le serveur. Pour déverrouiller, validez par biométrie ou code PIN, et l’appareil signe un défi. Les passkeys sont facultatives : ajoutez-en une par appareil dans Paramètres → Sécurité.",
-    faq4_sum: "Que sont l’authentificateur de secours et les codes de secours ?",
+    faq4_sum: "Qu’est-ce que l’application d’authentification ?",
     faq4_html:
-      "Ce sont deux options facultatives à activer dans Paramètres → Sécurité. Une fois activées, le déverrouillage par mot de passe principal demande aussi un code à 6 chiffres de votre app d’authentification (TOTP) ou un code de secours à usage unique. Conservez les codes de secours en lieu sûr.",
+      "Elle est facultative. Activez-la dans Paramètres → Sécurité. Ensuite, le déverrouillage par mot de passe principal demande aussi le code à 6 chiffres de l’application. Si vous perdez l’application, utilisez votre code de récupération sur l’écran de verrouillage pour ouvrir le coffre et définir un nouveau mot de passe principal.",
     faq5_sum: "Gratuit ou payant ?",
     faq5_html:
       "Jusqu’à 25 entrées sont gratuites. Un paiement unique de 4,99 USD débloque des entrées illimitées sur votre compte, sans abonnement. Voir <a href=\"./pricing.html\">Offres et tarifs</a>.",
@@ -621,7 +621,7 @@ export default {
       "Utilisez votre code de récupération. Vous le téléchargez à la création du coffre, puis pouvez le télécharger à nouveau ou le remplacer dans Paramètres → Sauvegarde. Sur l’écran de verrouillage, il ouvre le coffre et vous permet de choisir un nouveau mot de passe principal. Sans mot de passe principal, code de récupération ni passkey, personne (nous compris) ne peut ouvrir le coffre. Une sauvegarde hors ligne s’ouvre avec le mot de passe principal ou le code de récupération valable à sa création.",
     faq7_sum: "Copie hors ligne ?",
     faq7_html:
-      "Oui : Réglages → fichier JSON hors ligne (avancé). Conservez le mot passe valide au moment de l’export.",
+      "Oui. Après déverrouillage, ouvrez Réglages → fichier JSON hors ligne (avancé). Conservez-le en lieu sûr. Il s’ouvre avec le mot de passe principal ou le code de récupération valable à sa création.",
     faq8_sum: "Qui contacter ?",
     faq8_html:
       'Écrivez à\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              pour aide ou feedback.',
@@ -757,10 +757,10 @@ export default {
       "Usato solo come identità per la sincronizzazione; non consente da solo di aprire il vault.",
     gsStep2Strong: "Scegli una master password robusta",
     gsStep2Span:
-      "Almeno dieci caratteri; l’indicatore ti sprona verso migliore entropia.",
+      "Almeno dieci caratteri. Poi scarica il codice di recupero e conservalo in un luogo sicuro.",
     gsStep3Strong: "Aggiungi Face ID o Touch ID (facoltativo)",
     gsStep3Span:
-      "In qualsiasi momento, dalle Impostazioni, aggiungi una passkey su ogni dispositivo per sbloccare con un tocco. L’autenticatore di riserva e i codici di backup sono extra facoltativi.",
+      "In qualsiasi momento, dalle Impostazioni, aggiungi una passkey su ogni dispositivo per sbloccare con un tocco. L’app di autenticazione è un extra facoltativo.",
     gsStep4Strong: "Aggiungi righe come in un foglio",
     gsStep4Span:
       "Annota siti, password e categorie – salva e attiva il sync quando ti serve.",
@@ -775,13 +775,13 @@ export default {
       "Le tue voci vengono cifrate sul dispositivo prima di qualsiasi sincronizzazione, quindi i server memorizzano testo cifrato anziché password leggibili e la tua master password non viene inviata a noi. L'accesso con Google o e-mail serve solo a collegare il vault cifrato al tuo account. Nessun software può promettere una sicurezza perfetta: una master password robusta e una buona cura del dispositivo restano importanti dalla tua parte.",
     faq2_sum: "Come lo uso giorno dopo giorno? Resta chiaro?",
     faq2_html:
-      "Accedi con Google o e-mail e imposta una master password: il vault è pronto. Quando vuoi, aggiungi Face ID, Touch ID o il PIN del dispositivo nelle Impostazioni per sbloccare ogni giorno senza digitare.",
+      "Accedi con Google o e-mail, imposta una master password e scarica il codice di recupero. Quando vuoi, aggiungi Face ID, Touch ID o il PIN del dispositivo nelle Impostazioni per sbloccare ogni giorno senza digitare.",
     faq3_sum: "Che cos’è una passkey e come accedo?",
     faq3_html:
       "Una passkey usa il chip sicuro del dispositivo per dimostrare che sei tu. Sul server viene salvata solo una chiave pubblica. Per sbloccare confermi con biometria o PIN e il dispositivo firma una challenge. Le passkey sono facoltative: aggiungine una per ogni dispositivo in Impostazioni → Sicurezza.",
-    faq4_sum: "Cosa sono l’autenticatore di riserva e i codici di backup?",
+    faq4_sum: "Che cos’è l’app di autenticazione?",
     faq4_html:
-      "Sono entrambi extra facoltativi che puoi attivare in Impostazioni → Sicurezza. Una volta attivi, lo sblocco con la master password richiede anche un codice a 6 cifre dell’app di autenticazione (TOTP) o un codice di backup monouso. Conserva i codici di backup in un luogo sicuro.",
+      "È facoltativa. Attivala in Impostazioni → Sicurezza. Dopo, lo sblocco con la master password richiede anche il codice a 6 cifre dell’app. Se perdi l’app, usa il codice di recupero nella schermata di blocco per aprire il vault e impostare una nuova master password.",
     faq5_sum: "È gratis o si paga?",
     faq5_html:
       "Fino a 25 voci sono gratuite. Un pagamento unico di 4,99 USD sblocca voci illimitate sul tuo account, senza abbonamento. Vedi <a href=\"./pricing.html\">Piani e prezzi</a>.",
@@ -790,7 +790,7 @@ export default {
       "Usa il codice di recupero. Lo scarichi quando crei il vault e in seguito puoi scaricarlo di nuovo o sostituirlo in Impostazioni → Backup. Nella schermata di blocco apre il vault e ti permette di scegliere una nuova master password. Senza master password, codice di recupero o passkey nessuno, noi compresi, può aprire il vault. Un backup offline si apre con la master password o il codice di recupero validi quando l’hai creato.",
     faq7_sum: "Posso tenere un backup offline?",
     faq7_html:
-      "Sì. Una volta dentro: Impostazioni → file JSON offline (avanzato) per ottenere un export cifrato; conservalo in luogo affidabile sapendo che serve ancora la master valida allo stesso giorno dell’export.",
+      "Sì. Dopo lo sblocco: Impostazioni → file JSON offline (avanzato). Conservalo in un luogo sicuro. Si apre con la master password o il codice di recupero validi al momento della creazione.",
     faq8_sum: "Come vi contatto?",
     faq8_html:
       'Scrivi a\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              per dubbi, segnalazioni bug o idee.',
@@ -926,10 +926,10 @@ export default {
       "Hanya identitas sinkron – tidak membuka brankas.",
     gsStep2Strong: "Buat kata sandi utama kuat",
     gsStep2Span:
-      "Minimal 10 karakter; pengukur kekuatan membantu entropi.",
+      "Minimal 10 karakter. Lalu unduh kode pemulihan dan simpan di tempat yang aman.",
     gsStep3Strong: "Tambahkan Face ID atau Touch ID (opsional)",
     gsStep3Span:
-      "Kapan saja di Pengaturan, tambahkan passkey di setiap perangkat untuk membuka kunci dengan sekali ketuk. Autentikator cadangan dan kode cadangan adalah tambahan opsional.",
+      "Kapan saja di Pengaturan, tambahkan passkey di setiap perangkat untuk membuka kunci dengan sekali ketuk. Aplikasi autentikator adalah tambahan opsional.",
     gsStep4Strong: "Tambah baris seperti lembar",
     gsStep4Span:
       "Situs, kata sandi, kategori – simpan dan sinkronkan saat siap.",
@@ -944,13 +944,13 @@ export default {
       "Entri Anda dienkripsi di perangkat sebelum disinkronkan, sehingga server menyimpan teks terenkripsi alih-alih kata sandi yang terbaca, dan kata sandi utama Anda tidak dikirim ke kami. Masuk dengan Google atau email hanya untuk mengaitkan brankas terenkripsi ke akun Anda. Tidak ada perangkat lunak yang dapat menjamin keamanan sempurna, jadi kata sandi utama yang kuat dan kebiasaan perangkat yang baik tetap penting di sisi Anda.",
     faq2_sum: "Apakah mudah dipakai tiap hari?",
     faq2_html:
-      "Masuk dengan Google atau email dan buat kata sandi utama – brankas Anda siap dipakai. Kapan saja, tambahkan Face ID, Touch ID, atau PIN perangkat di Pengaturan agar sehari-hari Anda bisa membuka kunci tanpa mengetik.",
+      "Masuk dengan Google atau email, buat kata sandi utama, dan unduh kode pemulihan. Kapan saja, tambahkan Face ID, Touch ID, atau PIN perangkat di Pengaturan agar sehari-hari Anda bisa membuka kunci tanpa mengetik.",
     faq3_sum: "Apa itu passkey dan bagaimana cara masuk?",
     faq3_html:
       "Passkey memakai chip aman di perangkat untuk membuktikan bahwa itu Anda. Hanya kunci publik yang disimpan di server. Untuk membuka kunci, setujui dengan biometrik atau PIN, lalu perangkat menandatangani challenge. Passkey bersifat opsional: tambahkan satu untuk setiap perangkat di Pengaturan → Keamanan.",
-    faq4_sum: "Apa itu autentikator cadangan dan kode cadangan?",
+    faq4_sum: "Apa itu aplikasi autentikator?",
     faq4_html:
-      "Keduanya adalah tambahan opsional yang dapat diaktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator (TOTP) atau kode cadangan sekali pakai. Simpan kode cadangan di tempat yang aman.",
+      "Ini opsional. Aktifkan di Pengaturan → Keamanan. Setelah aktif, membuka kunci dengan kata sandi utama juga meminta kode 6 digit dari aplikasi autentikator. Jika aplikasi hilang, gunakan kode pemulihan di layar kunci untuk membuka brankas dan mengatur kata sandi utama baru.",
     faq5_sum: "Gratis?",
     faq5_html:
       "Hingga 25 entri gratis. Pembayaran sekali 4,99 USD membuka entri tak terbatas di akun Anda, tanpa langganan. Lihat <a href=\"./pricing.html\">Paket & harga</a>.",
@@ -959,7 +959,7 @@ export default {
       "Gunakan kode pemulihan. Anda mengunduhnya saat membuat brankas, lalu dapat mengunduh atau menggantinya di Pengaturan → Cadangan. Di layar kunci, kode ini membuka brankas dan memungkinkan Anda membuat kata sandi utama baru. Tanpa kata sandi utama, kode pemulihan, atau passkey, tidak seorang pun (termasuk kami) dapat membuka brankas. Cadangan luring dibuka dengan kata sandi utama atau kode pemulihan yang berlaku saat dibuat.",
     faq7_sum: "Cadangan luring?",
     faq7_html:
-      "Ya: Pengaturan → berkas JSON luring (lanjutan) setelah buka.",
+      "Ya. Setelah membuka kunci, buka Pengaturan → berkas JSON luring (lanjutan). Simpan di tempat aman. Berkas dibuka dengan kata sandi utama atau kode pemulihan yang berlaku saat dibuat.",
     faq8_sum: "Siapa dihubungi?",
     faq8_html:
       'Email\n              <a href="mailto:contact@skyface.com">contact@skyface.com</a>\n              untuk pertanyaan atau laporan.',

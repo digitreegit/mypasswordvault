@@ -135,7 +135,7 @@ export default {
         </p>
         <p>
           Suas responsabilidades incluem escolher uma senha mestra forte, proteger os dispositivos, guardar as exportações com cuidado, verificar os apps autenticadores depois de uma perda e ficar atento a phishing.
-          <strong>Má configuração, malware, phishing, senhas reutilizadas, perda do autenticador ou dos backups</strong>
+          <strong>Má configuração, malware, phishing, senhas reutilizadas, perda do autenticador ou do código de recuperação</strong>
           ou <strong>uso de sites HTTP</strong> podem anular bons projetos – esses riscos ficam fora do nosso controle depois que os dados deixam as proteções que fornecemos por padrão.
         </p>
 
@@ -216,7 +216,7 @@ export default {
           <h2>6. Seus dados e responsabilidades de segurança</h2>
           <p>
             O Produto é projetado como um <strong>cofre criptografado local‑first</strong>. Não conseguimos recuperar sua senha mestra nem
-            descriptografar suas entradas sem ela. Você é responsável pela segurança do dispositivo, pelos backups que criar e por quaisquer exportações que armazenar
+            descriptografar suas entradas sem ela ou o código de recuperação. Você é responsável pela segurança do dispositivo, pelos backups que criar e por quaisquer exportações que armazenar
             fora do Produto. Consulte a <a href="./privacy.html">Política de Privacidade</a> para detalhes sobre criptografia e sincronização na nuvem.
           </p>
           <h2>7. Exclusão de conta</h2>

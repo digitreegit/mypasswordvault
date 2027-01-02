@@ -135,7 +135,7 @@ export default {
         </p>
         <p>
           Your responsibilities include choosing a strong master password, guarding devices, safeguarding exports, verifying authenticator apps after loss, and phishing awareness.
-          <strong>Mis‑configuration, malware, phishing, reused passwords, losing your authenticator/backups,</strong>
+          <strong>Mis‑configuration, malware, phishing, reused passwords, losing your authenticator or recovery code,</strong>
           or <strong>using HTTP sites</strong> can defeat good designs–those risks lie outside our control once data leaves protections we provide by default.
         </p>
 
@@ -216,7 +216,7 @@ export default {
           <h2>6. Your data &amp; security responsibilities</h2>
           <p>
             The Product is designed as a <strong>local‑first encrypted vault</strong>. We cannot recover your master password or
-            decrypt your entries without it. You are responsible for device security, backups you create, and any exports you store
+            decrypt your entries without it or your recovery code. You are responsible for device security, backups you create, and any exports you store
             outside the Product. See the <a href="./privacy.html">Privacy Policy</a> for details on encryption and cloud sync.
           </p>
           <h2>7. Account deletion</h2>
@@ -246,7 +246,7 @@ export default {
           <p>
             To the maximum extent permitted by law, Skyface, LLC will not be liable for indirect, incidental, special,
             consequential, or punitive damages, or for loss of profits, data, or goodwill arising from your use of the site or
-            Product, including loss of access to your vault if you lose your master password or device backups.
+            Product, including loss of access to your vault if you lose your master password, recovery code, or device backups.
           </p>
           <h2>12. Changes to these Terms</h2>
           <p>

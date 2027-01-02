@@ -97,13 +97,13 @@ export const MESSAGES_KR: Record<string, string> = {
     "비밀번호는 기기에서 암호화된 뒤에만 동기화됩니다. 서버에는 복호화할 수 없는 암호문만 저장되며, 마스터 비밀번호와 평문 비밀은 우리가 읽을 수 있는 형태로 전송되지 않습니다. Google 로그인은 동기화할 계정을 확인하는 용도입니다.",
   "auth.faqUseQ": "어떻게 쓰나요? 매일 쓰기 부담스럽지 않나요?",
   "auth.faqUseA":
-    "Google 로그인 → 마스터 비밀번호 → 패스키 등록(Face ID·Touch ID 등) → 백업 인증 앱·복구 코드 저장 순으로 설정합니다. 평소에는 패스키만으로 잠금 해제합니다.",
+    "Google 로그인 후 마스터 비밀번호를 정하고 복구 코드를 다운로드합니다. 패스키(Face ID·Touch ID 등)와 인증 앱은 나중에 추가할 수 있습니다. 평소에는 패스키만으로 잠금 해제합니다.",
   "auth.faqWhatAuthenticatorQ": "패스키란 무엇이고, 어떻게 로그인하나요?",
   "auth.faqWhatAuthenticatorA":
     "패스키는 기기 보안 칩(Secure Enclave, TPM 등)에 저장된 키로 본인을 확인합니다. 서버에는 공개키만 저장됩니다. 잠금 해제 시 지문·얼굴·PIN으로 승인하면 챌린지에 서명하며, 비밀번호나 OTP 입력이 필요 없습니다.",
-  "auth.faqAuthenticatorQ": "백업(인증 앱·복구 코드)은 무엇인가요?",
+  "auth.faqAuthenticatorQ": "인증 앱은 무엇인가요?",
   "auth.faqAuthenticatorA":
-    "패스키 기기를 잃었을 때는 마스터 비밀번호 + 백업 인증 앱(TOTP) 또는 일회용 복구 코드로 잠금 해제할 수 있습니다. 복구 코드는 설정 시 한 번만 표시되니 안전한 곳에 보관하세요.",
+    "인증 앱은 선택 사항입니다. 설정 → 보안에서 켜면, 마스터 비밀번호로 잠금 해제할 때 앱의 6자리 코드도 묻습니다. 앱을 잃으면 잠금 화면에서 복구 코드로 금고를 열고 새 마스터 비밀번호를 정할 수 있습니다.",
   "auth.faqIosSyncQ": "iOS 앱과 웹 금고를 어떻게 동기화하나요?",
   "auth.faqIosSyncA":
     "클라우드 동기화는 기기가 아니라 <strong>로그인 계정</strong>에 묶입니다. iOS에서 <strong>Apple로 계속하기</strong>를 쓰면서 웹과 같은 금고를 쓰려면, Apple이 물을 때 <strong>이메일 공유(Share My Email)</strong>를 선택해야 합니다–<strong>이메일 가리기(Hide My Email)는 선택하지 마세요</strong>. Hide My Email은 릴레이 주소로 <strong>별도 계정</strong>이 만들어져 Google이나 일반 이메일로 웹에 로그인한 금고와 맞지 않습니다. 이미 웹을 쓰는 경우 가장 쉬운 방법: iOS에서 <strong>Google로 계속하기</strong>를 누르고 <strong>같은 이메일</strong>로 로그인하세요. iOS에서 Apple을 쓰려면 Share My Email로 실제 주소가 웹 계정과 같게 하세요. 이미 Hide My Email을 선택했다면, 설정 → Apple ID → iCloud → Hide My Email(또는 appleid.apple.com → Apps Using Apple ID)에서 My Password Vault 연결을 끊고, 앱에서 로그아웃한 뒤 다시 로그인하세요.",
@@ -116,10 +116,10 @@ export const MESSAGES_KR: Record<string, string> = {
     "문의·버그 신고·제안은 contact@skyface.com 으로 메일 주세요. 보내주신 내용은 확인합니다.",
   "auth.faqMasterQ": "마스터 비밀번호를 잊으면 어떻게 되나요?",
   "auth.faqMasterA":
-    "마스터 비밀번호 없이는 우리 포함 누구도 금고를 열 수 없습니다. 잊으면 해당 기기의 항목은 초기화로 모두 삭제해야 합니다. 클라우드 복구나 오프라인으로 받은 암호화 백업도, 그 백업을 만들 당시 쓰던 마스터 비밀번호가 있어야 열립니다.",
+    "복구 코드를 사용하세요. 금고를 처음 만들 때 다운로드하고, 이후에는 설정 → 백업에서 다시 받거나 새로 만들 수 있습니다. 잠금 화면에서 복구 코드를 입력하면 금고가 열리고 새 마스터 비밀번호를 정할 수 있습니다. 마스터 비밀번호, 복구 코드, 패스키가 모두 없으면 저희를 포함해 누구도 금고를 열 수 없습니다.",
   "auth.faqExportQ": "오프라인 백업을 따로 가질 수 있나요?",
   "auth.faqExportA":
-    "네. 잠금 해제 후 설정에서 ‘오프라인 JSON 파일(고급)’으로 암호화된 내보내기를 받을 수 있습니다. 안전한 곳에 보관하고, 그 시점의 마스터 비밀번호와 함께 관리하세요.",
+    "네. 잠금 해제 후 설정에서 ‘오프라인 JSON 파일(고급)’으로 암호화된 내보내기를 받을 수 있습니다. 안전한 곳에 보관하세요. 만들 당시의 마스터 비밀번호나 복구 코드로 열 수 있습니다.",
 
   "common.cancel": "취소",
   "common.close": "닫기",
@@ -149,7 +149,7 @@ export const MESSAGES_KR: Record<string, string> = {
     "안전을 위해 권장합니다 – 패스키를 쓸 수 없을 때 쓰는 백업입니다.",
   "setup.recoveryCalloutTitle": "이 코드를 안전한 곳에 보관하세요",
   "setup.recoveryCalloutBody":
-    "아래 일회용 코드는 패스키·인증 앱과 별도로 제공됩니다. 기기를 잃었을 때 마스터 비밀번호와 함께 사용할 수 있으며, 각 코드는 한 번만 쓸 수 있습니다. 비밀번호 관리 앱이나 인쇄본 등 오프라인에 보관하세요.",
+    "마스터 비밀번호를 잊으면 이 복구 코드로 금고를 열 수 있습니다. 비밀번호 관리 앱이나 인쇄본 등 오프라인에 보관하세요.",
   "setup.pageTitle2fa": "2단계 인증",
   "setup.title": "My Password Vault 설정",
   "setup.subtitle":
@@ -210,9 +210,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.recoveryIntro":
     "아래 코드를 복사하거나 다운로드한 뒤, 저장했음을 확인해 주세요.",
   "setup.recoveryAck": "복구 코드를 안전한 곳에 저장했습니다.",
-  "setup.copyRecoveryCodes": "백업 코드 전체 복사",
+  "setup.copyRecoveryCodes": "복구 코드 복사",
   "setup.copyRecoveryCodesDone": "복사됨",
-  "setup.downloadRecoveryCodes": "백업 코드 텍스트 파일로 다운로드",
+  "setup.downloadRecoveryCodes": "복구 코드 텍스트 파일로 다운로드",
   "setup.downloadRecoveryCodesDone": "다운로드됨",
   "setup.skipBackupTotp": "건너뛰기 – 인증 앱 없이 계속",
   "setup.backupTotpSkipWarn":
@@ -226,7 +226,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "setup.copyTotpSecret": "인증 앱용 비밀 키 복사",
   "setup.copyTotpSecretDone": "복사됨",
   "setup.totpAuthenticatorHint":
-    "QR을 Google Authenticator, 1Password, Authy 등으로 스캔하세요. Mac에서는 전용 인증 앱을 사용하세요. Apple 비밀번호(패스키 항목)에는 백업 코드를 추가할 수 없습니다.",
+    "QR을 Google Authenticator, 1Password, Authy 등으로 스캔하세요. Mac에서는 전용 인증 앱을 사용하세요. Apple 비밀번호(패스키 항목)에는 인증 앱 코드를 추가할 수 없습니다.",
   "setup.totpCode": "앱에서 표시되는 6자리 코드",
   "setup.back": "뒤로",
   "setup.confirmStart": "확인 후 시작",
@@ -259,7 +259,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "lock.backupFactorAria": "인증 방법 선택",
   "lock.backupTotpTab": "인증 앱",
   "lock.backupRecoveryTab": "복구 코드",
-  "lock.useRecovery": "백업 코드 사용",
+  "lock.useRecovery": "복구 코드 사용",
   "lock.hideRecovery": "복구 코드 숨기기",
   "lock.recoveryHint":
     "최후 수단: 마스터 비밀번호를 입력한 뒤, 일회용 복구 코드를 입력하세요.",
@@ -338,7 +338,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "errors.passkeyNeedsSignIn": "패스키 등록 전에 Google로 로그인하세요.",
   "errors.noPendingTotp": "인증 앱 설정을 다시 시작하세요.",
   "errors.backupTotpAlreadySet": "인증 앱이 이미 설정되어 있습니다.",
-  "errors.invalidRecoveryCode": "복구 코드가 올바르지 않거나 이미 사용되었습니다.",
+  "errors.invalidRecoveryCode": "이 금고의 복구 코드가 아닙니다.",
   "errors.noPasskeyRegistered": "등록된 패스키가 없습니다.",
   "errors.locked": "잠금 상태입니다.",
   "errors.invalidBackup": "올바른 vault 백업 파일이 아닙니다.",
@@ -385,7 +385,7 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.navBackup": "백업",
   "settings.generalSubtitle": "이 기기의 자동 잠금 등 금고 환경설정입니다.",
   "settings.securitySubtitle":
-    "금고 잠금 해제를 위한 패스키, 인증 앱, 백업 코드입니다.",
+    "금고 잠금 해제를 위한 패스키와 인증 앱입니다.",
   "settings.securityPasskeysTitle": "패스키",
   "settings.securityPasskeysHint":
     "생체 인증, 기기 PIN 또는 보안 키로 비밀번호 없이 잠금 해제합니다. 언제든 추가할 수 있습니다.",
@@ -394,9 +394,9 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.passkeysRemoveLabel": "제거",
   "settings.passkeysRemoveLastHint":
     "패스키는 최소 하나가 있어야 합니다. 먼저 다른 패스키를 추가하세요.",
-  "settings.securityTotpTitle": "인증 앱 및 백업 코드",
+  "settings.securityTotpTitle": "인증 앱",
   "settings.securityTotpHint":
-    "마스터 비밀번호 로그인에 6자리 인증 코드를 추가합니다. 앱을 사용할 수 없으면 일회용 백업 코드가 이를 대신합니다.",
+    "마스터 비밀번호 로그인에 6자리 인증 코드를 추가합니다. 앱을 잃으면 복구 코드로 금고를 열고 새 마스터 비밀번호를 정할 수 있습니다.",
   "settings.securityTotpConfigured": "인증 앱 설정됨",
   "settings.securityTotpNotConfigured": "아직 인증 앱이 설정되지 않았습니다.",
   "settings.securityTotpSetup": "인증 앱 설정",
@@ -407,13 +407,13 @@ export const MESSAGES_KR: Record<string, string> = {
   "settings.securityTotpAdded": "인증 앱이 저장되었습니다.",
   "settings.securityRecoveryTitle": "복구 코드",
   "settings.securityRecoveryHint":
-    "인증 앱 코드를 대신하는 일회용 코드입니다. 마스터 비밀번호는 계속 필요합니다.",
+    "마스터 비밀번호를 잊으면 이 코드로 금고를 열고 새 비밀번호를 정할 수 있습니다.",
   "settings.securityRecoveryRemaining": "미사용 코드 {{count}}개",
   "settings.securityRecoveryOnceHint":
-    "코드는 생성 시 한 번만 표시됩니다. 다시 복사하거나 다운로드하려면 새 코드를 생성하세요(기존 코드는 모두 무효화됩니다).",
-  "settings.securityRecoveryRegenerate": "새 복구 코드 생성",
+    "복구 코드를 다운로드해 안전한 곳에 보관하세요.",
+  "settings.securityRecoveryRegenerate": "새 복구 코드 만들기",
   "settings.securityRecoveryRegenerateWarn":
-    "기존 복구 코드가 모두 교체됩니다. 저장해 두었던 코드는 더 이상 사용할 수 없습니다.",
+    "지금 쓰는 복구 코드는 더 이상 작동하지 않습니다. 새 코드가 만들어지면 다운로드하세요.",
   "settings.securityRecoveryRegenerateConfirm": "새 코드 생성",
   "settings.securityRecoveryRegenerating": "생성 중…",
   "settings.securityRecoveryDismiss": "완료",
@@ -454,7 +454,7 @@ export const MESSAGES_KR: Record<string, string> = {
 
   "settings.syncTitle": "기기·백업",
   "settings.syncHint":
-    "로그인한 동안 이 앱은 데이터베이스에 암호화된 사본을 둡니다(서버는 내용을 읽을 수 없습니다). 새 브라우저나 휴대폰에서는 같은 계정으로 로그인하면 금고가 자동으로 받아지고, 예전과 같은 마스터 비밀번호와 인증 앱 6자리 또는 복구 코드로 잠금 해제하세요.",
+    "로그인한 동안 이 앱은 데이터베이스에 암호화된 사본을 둡니다(서버는 내용을 읽을 수 없습니다). 새 브라우저나 휴대폰에서는 같은 계정으로 로그인하면 금고가 자동으로 받아지고, 예전과 같은 마스터 비밀번호와 인증 앱 6자리 코드로 잠금 해제하세요. 마스터 비밀번호를 잊으면 복구 코드를 사용하세요.",
   "settings.cloudSyncTitle": "클라우드 동기화",
   "settings.cloudSyncHint":
     "로그인한 동안 금고는 암호화된 상태로 자동 동기화됩니다. 서버는 내용을 읽을 수 없어요. 다른 기기에서 같은 계정으로 로그인하고 마스터 비밀번호(또는 패스키)로 여세요.",

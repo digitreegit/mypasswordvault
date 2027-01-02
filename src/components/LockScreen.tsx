@@ -37,7 +37,6 @@ export function LockScreen() {
     finalizePaidCheckout,
     licensed,
     t,
-    recoveryCodesRemaining,
     resetVault,
     recoveryCodeAvailable,
     recoverWithCode,
@@ -61,8 +60,6 @@ export function LockScreen() {
   const [pw, setPw] = useState("");
   const [showMasterPw, setShowMasterPw] = useState(false);
   const [totpCode, setTotpCode] = useState("");
-  const [recoveryCode, setRecoveryCode] = useState("");
-  const [factor, setFactor] = useState<"totp" | "recovery">("totp");
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -87,7 +84,6 @@ export function LockScreen() {
     isPasskeySupported && hasPasskeyMeta && !passkeyWrongSite;
   const passwordPrimary = !canPasskey;
   const showPwForm = passwordPrimary || showPasswordForm;
-  const canUseRecovery = needSecondFactor && recoveryCodesRemaining > 0;
   const passkeyLabel = useMemo(() => passkeyUnlockLabel(t), [t]);
   const lockSubtitle = recovering
     ? undefined
@@ -127,11 +123,7 @@ export function LockScreen() {
     setBusy(true);
     try {
       if (needSecondFactor) {
-        if (factor === "recovery") {
-          await unlock(pw, recoveryCode, "recovery");
-        } else {
-          await unlock(pw, totpCode, "totp");
-        }
+        await unlock(pw, totpCode, "totp");
       } else {
         await unlock(pw);
       }
@@ -299,7 +291,6 @@ export function LockScreen() {
               className="text-sm font-medium text-ink-600 hover:text-ink-800 focus:outline-none"
               onClick={() => {
                 setError(null);
-                setFactor("totp");
                 setShowPasswordForm((v) => !v);
               }}
             >
@@ -348,72 +339,21 @@ export function LockScreen() {
             </div>
 
             {needSecondFactor ? (
-              <>
-                {canUseRecovery ? (
-                  <div
-                    className="grid grid-cols-2 border-b border-ink-200"
-                    role="tablist"
-                    aria-label={t("lock.backupFactorAria")}
-                  >
-                    {(["totp", "recovery"] as const).map((tab) => {
-                      const selected = factor === tab;
-                      return (
-                        <button
-                          key={tab}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          className={`border-b-2 px-2 py-2.5 text-sm font-medium transition-colors ${
-                            selected
-                              ? "border-accent-600 text-accent-700"
-                              : "border-transparent text-ink-500 hover:text-ink-800"
-                          }`}
-                          onClick={() => {
-                            setError(null);
-                            setFactor(tab);
-                          }}
-                        >
-                          {tab === "totp"
-                            ? t("lock.backupTotpTab")
-                            : t("lock.backupRecoveryTab")}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : null}
-
-                {factor === "recovery" && canUseRecovery ? (
-                  <div>
-                    <label className="label">{t("lock.recoveryCode")}</label>
-                    <input
-                      className="input font-mono tracking-widest text-center text-lg"
-                      inputMode="text"
-                      maxLength={24}
-                      value={recoveryCode}
-                      onChange={(e) =>
-                        setRecoveryCode(e.target.value.toUpperCase())
-                      }
-                      placeholder="XXXX-XXXX"
-                    />
-                  </div>
-                ) : (
-                  <div>
-                    <label className="label">{t("lock.totp")}</label>
-                    <input
-                      className="input font-mono tracking-widest text-center text-lg"
-                      inputMode="numeric"
-                      maxLength={6}
-                      value={totpCode}
-                      onChange={(e) =>
-                        setTotpCode(
-                          e.target.value.replace(/\D/g, "").slice(0, 6),
-                        )
-                      }
-                      placeholder="000000"
-                    />
-                  </div>
-                )}
-              </>
+              <div>
+                <label className="label">{t("lock.totp")}</label>
+                <input
+                  className="input font-mono tracking-widest text-center text-lg"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={totpCode}
+                  onChange={(e) =>
+                    setTotpCode(
+                      e.target.value.replace(/\D/g, "").slice(0, 6),
+                    )
+                  }
+                  placeholder="000000"
+                />
+              </div>
             ) : null}
 
             {error ? (
@@ -426,12 +366,7 @@ export function LockScreen() {
               disabled={
                 busy ||
                 !pw ||
-                (needSecondFactor &&
-                  factor === "totp" &&
-                  totpCode.length !== 6) ||
-                (needSecondFactor &&
-                  factor === "recovery" &&
-                  recoveryCode.length < 8)
+                (needSecondFactor && totpCode.length !== 6)
               }
             >
               <LockOpen className="w-4 h-4 shrink-0" aria-hidden />
@@ -514,7 +449,7 @@ export function LockScreen() {
     return (
       <NativePinnedAppShell
         header={lockHeader}
-        remeasureKey={`${recovering}-${showPwForm}-${factor}-${needSecondFactor}`}
+        remeasureKey={`${recovering}-${showPwForm}-${needSecondFactor}`}
       >
         <div className="space-y-4">{lockBody}</div>
       </NativePinnedAppShell>

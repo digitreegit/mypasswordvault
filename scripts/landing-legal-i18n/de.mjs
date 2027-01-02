@@ -52,7 +52,7 @@ export default {
         <p>Das Produkt richtet sich <strong>nicht an Kinder unter 13 Jahren</strong> (oder lokale Mindestaltersgrenzen). Wir erfassen wissentlich keine Kinderdaten.</p>
         <h2>9. Sicherheit &amp; Ihre Pflichten</h2>
         <p>Sicherheit ist mehrschichtig: Browser-Kryptografie, TLS bei HTTPS, Datenbank-Zugriffskontrollen. <strong>Kein System ist perfekt.</strong></p>
-        <p>Ihre Pflichten: starkes Master-Passwort, Geräteschutz, Exporte sichern, Authenticator nach Verlust prüfen, Phishing-Bewusstsein. <strong>Fehlkonfiguration, Malware, Phishing, Passwort-Wiederverwendung, Verlust von Authenticator/Backups</strong> oder <strong>HTTP-Seiten</strong> können gute Designs aushebeln – Risiken außerhalb unserer Kontrolle.</p>
+        <p>Ihre Pflichten: starkes Master-Passwort, Geräteschutz, Exporte sichern, Authenticator nach Verlust prüfen, Phishing-Bewusstsein. <strong>Fehlkonfiguration, Malware, Phishing, Passwort-Wiederverwendung, Verlust von Authenticator oder Wiederherstellungscode</strong> oder <strong>HTTP-Seiten</strong> können gute Designs aushebeln – Risiken außerhalb unserer Kontrolle.</p>
         <h2>10. Skyface-Garantien &amp; Haftungsausschlüsse (Kurzform)</h2>
         <p><strong>Wir verpflichten uns zu Transparenz und branchenüblichen Schutzmaßnahmen</strong>, einschließlich clientseitiger Verschlüsselung und minimalem Serverwissen.</p>
         <ul>
@@ -83,7 +83,7 @@ export default {
           <h2>5. Zulässige Nutzung</h2>
           <p>Nutzen Sie das Produkt nur für rechtmäßige persönliche oder interne Passwortverwaltung. Kein Missbrauch – einschließlich unbefugtem Zugriff, Störung anderer Nutzer, Scraping, Reverse Engineering zum Umgehen der Sicherheit oder Gesetzesverstößen. Wir können den Zugang bei Bedarf sperren oder beenden.</p>
           <h2>6. Ihre Daten &amp; Sicherheitspflichten</h2>
-          <p>Das Produkt ist ein <strong>local-first verschlüsselter Tresor</strong>. Ohne Master-Passwort keine Wiederherstellung oder Entschlüsselung. Sie sind verantwortlich für Gerätesicherheit, Backups und extern gespeicherte Exporte. Siehe <a href="./privacy.html">Datenschutzerklärung</a>.</p>
+          <p>Das Produkt ist ein <strong>local-first verschlüsselter Tresor</strong>. Ohne Master-Passwort oder Wiederherstellungscode keine Wiederherstellung oder Entschlüsselung. Sie sind verantwortlich für Gerätesicherheit, Backups und extern gespeicherte Exporte. Siehe <a href="./privacy.html">Datenschutzerklärung</a>.</p>
           <h2>7. Kontolöschung</h2>
           <p>Dauerhafte Löschung unter <strong>Einstellungen → Konto → Konto löschen</strong> entfernt Cloud-Backup, Lizenz und Anmeldekonto gemäß Datenschutzerklärung. Lokale Daten werden auf dem bestätigenden Gerät gelöscht.</p>
           <h2>8. Verfügbarkeit &amp; Änderungen</h2>

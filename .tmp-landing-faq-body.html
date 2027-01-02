@@ -1,10 +1,10 @@
       <section id="faq">
         <h2 data-i18n="faqTitle">Common questions</h2>
-        <p class="section-desc" data-i18n="faqDesc">Quick answers about trust, day-to-day use, authenticators, backups, pricing, and how to reach us.</p>
+        <p class="section-desc" data-i18n="faqDesc">Quick answers about trust, day-to-day use, passkeys, backups, pricing, and how to reach us.</p>
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span class="faq-sum-text" data-i18n="faq1_sum">Can I trust this app? Is my data safe?</span>
+              <span class="faq-sum-text" data-i18n="faq1_sum">How does My Password Vault protect my data?</span>
               <span class="faq-chevron" aria-hidden="true">
                 <svg class="faq-chevron-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -17,11 +17,10 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq1_html" data-i18n-html>
-              Your passwords are encrypted on your device before anything is synced. Servers only ever see
-              ciphertext—your master password and plain-text secrets never leave your control in readable form.
-              Google sign-in is only used to tie the encrypted vault to your account.
-            </p>
+            <p class="faq-a" data-i18n="faq1_html" data-i18n-html>Your entries are encrypted on your device before anything is synced, so the servers store ciphertext
+              rather than readable passwords, and your master password is not sent to us. Google or email sign-in is
+              used only to tie the encrypted vault to your account. No software can promise perfect security, so a strong
+              master password and good device hygiene remain important on your side.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -38,17 +37,11 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq2_html" data-i18n-html>
-              Sign in with Google, choose a strong master password, scan one QR code for two-factor
-              authentication, then unlock to add or search entries. Auto-lock keeps the vault closed when you
-              step away; sync picks up changes when you sign in on another browser or phone.
-            </p>
+            <p class="faq-a" data-i18n="faq2_html" data-i18n-html>Sign in with Google or email, set a master password, and download your recovery code. Whenever you like, add Face ID, Touch ID, or device PIN in Settings so day to day you can unlock without typing.</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span class="faq-sum-text" data-i18n="faq3_sum">
-                What is an authenticator app, what does it do, and which one should I use?
-              </span>
+              <span class="faq-sum-text" data-i18n="faq3_sum">What is a passkey and how do I sign in?</span>
               <span class="faq-chevron" aria-hidden="true">
                 <svg class="faq-chevron-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -61,20 +54,11 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq3_html" data-i18n-html>
-              An authenticator app is an app on your phone or computer that generates short-lived numeric codes—usually
-              six digits—for two-factor authentication. After set-up it shares a secret with your vault via the QR scan;
-              unlocking requires your master password plus a fresh code so a stolen password alone isn’t enough. Use any
-              reputable time-based OTP (TOTP) app compatible with Authenticator/Google-style setups, such as Google
-              Authenticator, Microsoft Authenticator, Authy, FreeOTP, 1Password’s OTP field, Bitwarden, or compatible
-              built-in Authenticator modes—pick one from a publisher you trust and keep it updated.
-            </p>
+            <p class="faq-a" data-i18n="faq3_html" data-i18n-html>A passkey uses your device’s secure chip to prove it’s you. Only a public key is stored on the server. Unlock by approving with biometrics or PIN–the device signs a challenge. Passkeys are optional: add one for each device in Settings → Security.</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span class="faq-sum-text" data-i18n="faq4_sum">
-                What if my authenticator app breaks, I lose my phone, or codes stop working?
-              </span>
+              <span class="faq-sum-text" data-i18n="faq4_sum">What is the authenticator app?</span>
               <span class="faq-chevron" aria-hidden="true">
                 <svg class="faq-chevron-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -87,13 +71,7 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq4_html" data-i18n-html>
-              Your encrypted vault remains in your account. On a new or reset device: sign in, download the
-              latest vault from Devices &amp; backup, enter your master password, then follow the prompts to
-              scan a new QR code and link a replacement authenticator. After you confirm, old time-based codes
-              stop working—that is expected—but your encrypted data was not erased. If you still have access to
-              your previous authenticator, you can often unlock normally without resetting it.
-            </p>
+            <p class="faq-a" data-i18n="faq4_html" data-i18n-html>It is optional. Turn it on in Settings → Security. Once enabled, unlocking with your master password also asks for a 6-digit code from your authenticator app. If you lose the app, use your recovery code on the lock screen to open the vault and set a new master password.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -110,10 +88,8 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq5_html" data-i18n-html>
-              The service is free to use for now. If that ever changes, we will announce pricing clearly
-              beforehand.
-            </p>
+            <p class="faq-a" data-i18n="faq5_html" data-i18n-html>Up to 25 password entries are free. A one-time $4.99 payment unlocks unlimited entries on your
+              account – no subscription. See <a href="./pricing.html">Plans &amp; pricing</a> for checkout.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -130,11 +106,7 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq6_html" data-i18n-html>
-              Nobody (including us) can recover your passwords without your master password. If you lose it you
-              must reset the vault and lose existing entries on that device. Cloud restore and encrypted backup
-              files always require the same master password used when those backups were made.
-            </p>
+            <p class="faq-a" data-i18n="faq6_html" data-i18n-html>Use your recovery code. You download it when you set up your vault, and you can download or replace it later in Settings → Backup. On the lock screen it opens your vault and lets you set a new master password. Without your master password, recovery code or a passkey, nobody (including us) can open the vault. An offline backup file opens with the master password or recovery code that was valid when you made it.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -151,11 +123,8 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq7_html" data-i18n-html>
-              Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted
-              export. Store it somewhere safe; you will still need the master password from the time of export
-              to open it.
-            </p>
+            <p class="faq-a" data-i18n="faq7_html" data-i18n-html>Yes. After you unlock, open Settings → Offline JSON file (advanced) to download an encrypted
+              export. Store it somewhere safe. You can open it with the master password or recovery code that was valid when you made it.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -172,10 +141,53 @@
                 </svg>
               </span>
             </summary>
-            <p class="faq-a" data-i18n="faq8_html" data-i18n-html>
-              Email
+            <p class="faq-a" data-i18n="faq8_html" data-i18n-html>Email
               <a href="mailto:contact@skyface.com">contact@skyface.com</a>
-              for questions, bug reports, or feedback—we read incoming mail.
-            </p>
+              for questions, bug reports, or feedback–we read incoming mail.</p>
           </details>
         </div>
+
+      </main>
+
+      <section class="landing-store-badges" aria-label="Download the app">
+        <div class="landing-store-badges-row">
+          <a
+            class="landing-store-badge"
+            data-store="apple"
+            data-mpv-track="Store Badge Click"
+            data-mpv-store="apple"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n-aria="storeBadgeAppStore"
+          >
+            <img
+              src="./images/store-badge-app-store.png"
+              alt=""
+              width="132"
+              height="44"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a
+            class="landing-store-badge"
+            data-store="google"
+            data-mpv-track="Store Badge Click"
+            data-mpv-store="google_play"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n-aria="storeBadgeGooglePlay"
+          >
+            <img
+              src="./images/store-badge-google-play.png"
+              alt=""
+              width="148"
+              height="44"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+      </section>

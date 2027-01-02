@@ -71,9 +71,9 @@ export const SETUP_ES: Record<string, string> = {
   "setup.recoveryIntro":
     "Copia o descarga los códigos siguientes y marca la casilla para confirmar que los has guardado.",
   "setup.recoveryAck": "He guardado estos códigos de recuperación en un lugar seguro.",
-  "setup.copyRecoveryCodes": "Copiar todos los códigos de respaldo",
+  "setup.copyRecoveryCodes": "Copiar código de recuperación",
   "setup.copyRecoveryCodesDone": "Copiado",
-  "setup.downloadRecoveryCodes": "Descargar códigos de respaldo como archivo de texto",
+  "setup.downloadRecoveryCodes": "Descargar código de recuperación como archivo de texto",
   "setup.downloadRecoveryCodesDone": "Descargado",
   "setup.skipBackupTotp": "Omitir – continuar sin app autenticadora",
   "setup.forgetWarn":
@@ -82,7 +82,7 @@ export const SETUP_ES: Record<string, string> = {
   "setup.copyTotpSecret": "Copiar clave secreta para la app autenticadora",
   "setup.copyTotpSecretDone": "Copiado",
   "setup.totpAuthenticatorHint":
-    "Escanea el QR con Google Authenticator, 1Password, Authy o similar. En Mac, usa una app autenticadora dedicada – Contraseñas de Apple no puede añadir códigos de respaldo a una passkey.",
+    "Escanea el QR con Google Authenticator, 1Password, Authy o similar. En Mac, usa una app autenticadora dedicada – Contraseñas de Apple no puede añadir un código de autenticador a una passkey.",
   "setup.totpCode": "Código de 6 dígitos de la app",
   "setup.back": "Atrás",
   "setup.confirmStart": "Confirmar e iniciar",
@@ -160,9 +160,9 @@ export const SETUP_DE: Record<string, string> = {
   "setup.recoveryIntro":
     "Codes unten kopieren oder herunterladen und das Kontrollkästchen aktivieren, um zu bestätigen, dass du sie gespeichert hast.",
   "setup.recoveryAck": "Ich habe diese Wiederherstellungscodes an einem sicheren Ort gespeichert.",
-  "setup.copyRecoveryCodes": "Alle Backup-Codes kopieren",
+  "setup.copyRecoveryCodes": "Wiederherstellungscode kopieren",
   "setup.copyRecoveryCodesDone": "Kopiert",
-  "setup.downloadRecoveryCodes": "Backup-Codes als Textdatei herunterladen",
+  "setup.downloadRecoveryCodes": "Wiederherstellungscode als Textdatei herunterladen",
   "setup.downloadRecoveryCodesDone": "Heruntergeladen",
   "setup.skipBackupTotp": "Überspringen – ohne Authentifikator-App fortfahren",
   "setup.forgetWarn":
@@ -171,7 +171,7 @@ export const SETUP_DE: Record<string, string> = {
   "setup.copyTotpSecret": "Geheimschlüssel für Authentifikator-App kopieren",
   "setup.copyTotpSecretDone": "Kopiert",
   "setup.totpAuthenticatorHint":
-    "QR mit Google Authenticator, 1Password, Authy o. Ä. scannen. Auf dem Mac eine dedizierte Authentifikator-App verwenden – Apple Passwörter kann keine Backup-Codes zu einem Passkey-Eintrag hinzufügen.",
+    "QR mit Google Authenticator, 1Password, Authy o. Ä. scannen. Auf dem Mac eine dedizierte Authentifikator-App verwenden – Apple Passwörter kann keinen Authenticator-Code zu einem Passkey-Eintrag hinzufügen.",
   "setup.totpCode": "6-stelliger Code aus der App",
   "setup.back": "Zurück",
   "setup.confirmStart": "Bestätigen und starten",
@@ -249,9 +249,9 @@ export const SETUP_FR: Record<string, string> = {
   "setup.recoveryIntro":
     "Copiez ou téléchargez les codes ci-dessous, puis cochez la case pour confirmer que vous les avez enregistrés.",
   "setup.recoveryAck": "J’ai enregistré ces codes de récupération en lieu sûr.",
-  "setup.copyRecoveryCodes": "Copier tous les codes de secours",
+  "setup.copyRecoveryCodes": "Copier le code de récupération",
   "setup.copyRecoveryCodesDone": "Copié",
-  "setup.downloadRecoveryCodes": "Télécharger les codes de secours en fichier texte",
+  "setup.downloadRecoveryCodes": "Télécharger le code de récupération en fichier texte",
   "setup.downloadRecoveryCodesDone": "Téléchargé",
   "setup.skipBackupTotp": "Ignorer – continuer sans app d’authentification",
   "setup.forgetWarn":
@@ -260,7 +260,7 @@ export const SETUP_FR: Record<string, string> = {
   "setup.copyTotpSecret": "Copier la clé secrète pour l’app d’authentification",
   "setup.copyTotpSecretDone": "Copié",
   "setup.totpAuthenticatorHint":
-    "Scannez le QR avec Google Authenticator, 1Password, Authy, etc. Sur Mac, utilisez une app d’authentification dédiée – Mots de passe Apple ne peut pas ajouter de codes de secours à une passkey.",
+    "Scannez le QR avec Google Authenticator, 1Password, Authy, etc. Sur Mac, utilisez une app d’authentification dédiée – Mots de passe Apple ne peut pas ajouter un code d’authentification à une passkey.",
   "setup.totpCode": "Code à 6 chiffres de l’app",
   "setup.back": "Retour",
   "setup.confirmStart": "Confirmer et démarrer",
@@ -338,9 +338,9 @@ export const SETUP_IT: Record<string, string> = {
   "setup.recoveryIntro":
     "Copia o scarica i codici sotto, poi spunta la casella per confermare di averli salvati.",
   "setup.recoveryAck": "Ho salvato questi codici di recupero in un luogo sicuro.",
-  "setup.copyRecoveryCodes": "Copia tutti i codici di backup",
+  "setup.copyRecoveryCodes": "Copia il codice di recupero",
   "setup.copyRecoveryCodesDone": "Copiato",
-  "setup.downloadRecoveryCodes": "Scarica codici di backup come file di testo",
+  "setup.downloadRecoveryCodes": "Scarica il codice di recupero come file di testo",
   "setup.downloadRecoveryCodesDone": "Scaricato",
   "setup.skipBackupTotp": "Salta – continua senza app autenticatore",
   "setup.forgetWarn":
@@ -349,7 +349,7 @@ export const SETUP_IT: Record<string, string> = {
   "setup.copyTotpSecret": "Copia chiave segreta per app autenticatore",
   "setup.copyTotpSecretDone": "Copiato",
   "setup.totpAuthenticatorHint":
-    "Scansiona il QR con Google Authenticator, 1Password, Authy o simili. Su Mac usa un’app autenticatore dedicata – Password Apple non può aggiungere codici di backup a una passkey.",
+    "Scansiona il QR con Google Authenticator, 1Password, Authy o simili. Su Mac usa un’app autenticatore dedicata – Password Apple non può aggiungere un codice autenticatore a una passkey.",
   "setup.totpCode": "Codice a 6 cifre dall’app",
   "setup.back": "Indietro",
   "setup.confirmStart": "Conferma e avvia",
@@ -418,9 +418,9 @@ export const SETUP_CN: Record<string, string> = {
     "使用 Google 身份验证器、1Password、Authy 等扫描二维码，然后输入 6 位验证码确认。",
   "setup.recoveryIntro": "复制或下载下方代码，然后勾选确认已保存。",
   "setup.recoveryAck": "我已将这些恢复代码保存在安全的地方。",
-  "setup.copyRecoveryCodes": "复制全部备用代码",
+  "setup.copyRecoveryCodes": "复制恢复代码",
   "setup.copyRecoveryCodesDone": "已复制",
-  "setup.downloadRecoveryCodes": "将备用代码下载为文本文件",
+  "setup.downloadRecoveryCodes": "将恢复代码下载为文本文件",
   "setup.downloadRecoveryCodesDone": "已下载",
   "setup.skipBackupTotp": "跳过 – 不使用验证器应用继续",
   "setup.forgetWarn": "若忘记主密码并丢失通行密钥和备份，保险库将无法恢复。",
@@ -428,7 +428,7 @@ export const SETUP_CN: Record<string, string> = {
   "setup.copyTotpSecret": "复制验证器应用用的密钥",
   "setup.copyTotpSecretDone": "已复制",
   "setup.totpAuthenticatorHint":
-    "使用 Google 身份验证器、1Password、Authy 等扫描二维码。在 Mac 上请使用专用验证器应用 – Apple 密码无法为通行密钥条目添加备用代码。",
+    "使用 Google 身份验证器、1Password、Authy 等扫描二维码。在 Mac 上请使用专用验证器应用 – Apple 密码无法为通行密钥条目添加验证器代码。",
   "setup.totpCode": "应用中的 6 位验证码",
   "setup.back": "返回",
   "setup.confirmStart": "确认并开始",
@@ -505,9 +505,9 @@ export const SETUP_JP: Record<string, string> = {
   "setup.recoveryIntro":
     "下のコードをコピーまたはダウンロードし、保存したことを確認するチェックを入れてください。",
   "setup.recoveryAck": "リカバリーコードを安全な場所に保存しました。",
-  "setup.copyRecoveryCodes": "バックアップコードをすべてコピー",
+  "setup.copyRecoveryCodes": "リカバリーコードをコピー",
   "setup.copyRecoveryCodesDone": "コピーしました",
-  "setup.downloadRecoveryCodes": "バックアップコードをテキストファイルでダウンロード",
+  "setup.downloadRecoveryCodes": "リカバリーコードをテキストファイルでダウンロード",
   "setup.downloadRecoveryCodesDone": "ダウンロードしました",
   "setup.skipBackupTotp": "スキップ – 認証アプリなしで続行",
   "setup.forgetWarn":
@@ -516,7 +516,7 @@ export const SETUP_JP: Record<string, string> = {
   "setup.copyTotpSecret": "認証アプリ用の秘密鍵をコピー",
   "setup.copyTotpSecretDone": "コピーしました",
   "setup.totpAuthenticatorHint":
-    "Google Authenticator、1Password、Authy などで QR をスキャンしてください。Mac では専用の認証アプリを使用 – Apple のパスワードではパスキーにバックアップコードを追加できません。",
+    "Google Authenticator、1Password、Authy などで QR をスキャンしてください。Mac では専用の認証アプリを使用 – Apple のパスワードではパスキーに認証アプリのコードを追加できません。",
   "setup.totpCode": "アプリに表示される 6 桁のコード",
   "setup.back": "戻る",
   "setup.confirmStart": "確認して開始",
@@ -594,9 +594,9 @@ export const SETUP_ID: Record<string, string> = {
   "setup.recoveryIntro":
     "Salin atau unduh kode di bawah, lalu centang untuk mengonfirmasi bahwa Anda telah menyimpannya.",
   "setup.recoveryAck": "Saya telah menyimpan kode pemulihan ini di tempat yang aman.",
-  "setup.copyRecoveryCodes": "Salin semua kode cadangan",
+  "setup.copyRecoveryCodes": "Salin kode pemulihan",
   "setup.copyRecoveryCodesDone": "Disalin",
-  "setup.downloadRecoveryCodes": "Unduh kode cadangan sebagai file teks",
+  "setup.downloadRecoveryCodes": "Unduh kode pemulihan sebagai file teks",
   "setup.downloadRecoveryCodesDone": "Diunduh",
   "setup.skipBackupTotp": "Lewati – lanjutkan tanpa aplikasi autentikator",
   "setup.forgetWarn":
@@ -605,7 +605,7 @@ export const SETUP_ID: Record<string, string> = {
   "setup.copyTotpSecret": "Salin kunci rahasia untuk aplikasi autentikator",
   "setup.copyTotpSecretDone": "Disalin",
   "setup.totpAuthenticatorHint":
-    "Pindai QR dengan Google Authenticator, 1Password, Authy, atau sejenisnya. Di Mac gunakan aplikasi autentikator khusus – Kata Sandi Apple tidak dapat menambahkan kode cadangan ke entri passkey.",
+    "Pindai QR dengan Google Authenticator, 1Password, Authy, atau sejenisnya. Di Mac gunakan aplikasi autentikator khusus – Kata Sandi Apple tidak dapat menambahkan kode autentikator ke entri passkey.",
   "setup.totpCode": "Kode 6 digit dari aplikasi",
   "setup.back": "Kembali",
   "setup.confirmStart": "Konfirmasi dan mulai",

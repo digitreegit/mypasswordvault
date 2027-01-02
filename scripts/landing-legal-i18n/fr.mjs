@@ -52,7 +52,7 @@ export default {
         <p>Le Produit <strong>n'est pas destiné aux enfants de moins de 13 ans</strong> (ou l'âge minimum local). Nous ne collectons pas sciemment d'informations personnelles d'enfants.</p>
         <h2>9. Sécurité et vos responsabilités</h2>
         <p>La sécurité est multicouche : cryptographie navigateur, TLS en transit (HTTPS), contrôles d'accès base de données. <strong>Aucun système n'est parfait.</strong></p>
-        <p>Vos responsabilités : mot de passe maître fort, protection des appareils, exportations sécurisées, vérification de l'authentificateur après perte, sensibilisation au phishing. <strong>Mauvaise configuration, malware, phishing, réutilisation de mots de passe, perte d'authentificateur/sauvegardes</strong> ou <strong>sites HTTP</strong> peuvent compromettre de bons designs – risques hors de notre contrôle.</p>
+        <p>Vos responsabilités : mot de passe maître fort, protection des appareils, exportations sécurisées, vérification de l'authentificateur après perte, sensibilisation au phishing. <strong>Mauvaise configuration, malware, phishing, réutilisation de mots de passe, perte de l’authentificateur ou du code de récupération</strong> ou <strong>sites HTTP</strong> peuvent compromettre de bons designs – risques hors de notre contrôle.</p>
         <h2>10. Garanties et exclusions de Skyface (résumé)</h2>
         <p><strong>Nous nous engageons à la transparence et aux garanties standard du secteur</strong>, y compris chiffrement côté client et connaissance serveur minimale.</p>
         <ul>
@@ -83,7 +83,7 @@ export default {
           <h2>5. Utilisation acceptable</h2>
           <p>Utilisez le Produit uniquement pour une gestion légale de mots de passe personnelle ou interne. Pas d'usage abusif – accès non autorisé, perturbation d'autres utilisateurs, scraping, ingénierie inverse pour contourner la sécurité ou violation de la loi. Nous pouvons suspendre ou résilier l'accès si nécessaire.</p>
           <h2>6. Vos données et responsabilités de sécurité</h2>
-          <p>Le Produit est un <strong>coffre chiffré local-first</strong>. Nous ne pouvons pas récupérer votre mot de passe maître ni déchiffrer sans lui. Vous êtes responsable de la sécurité des appareils, des sauvegardes et des exportations hors Produit. Voir la <a href="./privacy.html">Politique de confidentialité</a>.</p>
+          <p>Le Produit est un <strong>coffre chiffré local-first</strong>. Nous ne pouvons pas récupérer votre mot de passe maître ni déchiffrer sans lui ou votre code de récupération. Vous êtes responsable de la sécurité des appareils, des sauvegardes et des exportations hors Produit. Voir la <a href="./privacy.html">Politique de confidentialité</a>.</p>
           <h2>7. Suppression de compte</h2>
           <p>Suppression permanente via <strong>Paramètres → Compte → Supprimer le compte</strong>, supprimant sauvegarde cloud, licence et compte comme décrit dans la Politique de confidentialité. Données locales effacées sur l'appareil de confirmation.</p>
           <h2>8. Disponibilité et modifications du service</h2>

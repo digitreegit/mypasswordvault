@@ -53,11 +53,7 @@ import {
 } from "./entryCrypto";
 import { stampVaultMetaForUser, resolveVaultOwner } from "./vaultOwner";
 import { resolvePasskeyKind } from "./passkeyMethods";
-import {
-  generateRecoveryCodes,
-  hashRecoveryCodes,
-  matchRecoveryCode,
-} from "./recoveryCodes";
+import { matchRecoveryCode } from "./recoveryCodes";
 import { TOTP_BACKUP_ACCOUNT } from "./totp";
 import {
   deleteEntry,
@@ -177,7 +173,7 @@ interface VaultContextValue {
   passkeyWebAuthnLabelNeedsRefresh: boolean;
   passkeyIdentityEmail: string | null;
   beginBackupTotpEnrollment: () => Promise<{ totpSecretBase32: string }>;
-  confirmBackupTotpEnrollment: (code: string) => Promise<{ recoveryCodes: string[] }>;
+  confirmBackupTotpEnrollment: (code: string) => Promise<void>;
   /** Skip authenticator enrollment; recovery codes are not needed without it. */
   skipBackupTotpEnrollment: () => Promise<void>;
   finalizeEnrollment: () => Promise<void>;
@@ -245,12 +241,9 @@ interface VaultContextValue {
 
   /** Backup TOTP configured (empty when skipped during setup). */
   backupTotpEnabled: boolean;
-  /** Unused recovery code count. */
-  recoveryCodesRemaining: number;
   beginBackupTotpSettings: () => Promise<{ totpSecretBase32: string | null }>;
-  confirmBackupTotpSettings: (code: string) => Promise<{ recoveryCodes: string[] }>;
+  confirmBackupTotpSettings: (code: string) => Promise<void>;
   cancelBackupTotpSettings: () => void;
-  regenerateRecoveryCodes: () => Promise<{ recoveryCodes: string[] }>;
 }
 
 const VaultContext = createContext<VaultContextValue | null>(null);
@@ -1458,12 +1451,10 @@ export function VaultProvider({
       const m = meta ?? (await readMeta());
       if (!m) throw new AppError("errors.notInitialized");
       const totpEnc = await encryptString(sessionRef.current.key, pending);
-      const recoveryCodes = generateRecoveryCodes();
-      const recoveryCodeHashes = await hashRecoveryCodes(recoveryCodes);
       const updated: VaultMeta = {
         ...m,
         totpSecret: totpEnc,
-        recoveryCodeHashes,
+        recoveryCodeHashes: [],
         requireSecondFactorAtUnlock: true,
         updatedAt: Date.now(),
       };
@@ -1473,29 +1464,9 @@ export function VaultProvider({
       setBackupTotpEnabled(true);
       setMeta(updated);
       await flushCloudPush();
-      return { recoveryCodes };
     },
     [status, meta, flushCloudPush]
   );
-
-  const regenerateRecoveryCodes = useCallback(async () => {
-    if (status !== "unlocked" || !sessionRef.current) {
-      throw new AppError("errors.locked");
-    }
-    const m = meta ?? (await readMeta());
-    if (!m) throw new AppError("errors.notInitialized");
-    const recoveryCodes = generateRecoveryCodes();
-    const recoveryCodeHashes = await hashRecoveryCodes(recoveryCodes);
-    const updated: VaultMeta = {
-      ...m,
-      recoveryCodeHashes,
-      updatedAt: Date.now(),
-    };
-    await writeMeta(updated);
-    setMeta(updated);
-    await flushCloudPush();
-    return { recoveryCodes };
-  }, [status, meta, flushCloudPush]);
 
   const revealRecoveryCode = useCallback(async () => {
     const session = sessionRef.current;
@@ -1563,9 +1534,7 @@ export function VaultProvider({
     if (!verifyTotp(pending.totpSecret, code)) {
       throw new AppError("errors.invalidOtp");
     }
-    const recoveryCodes = generateRecoveryCodes();
-    pending.recoveryCodeHashes = await hashRecoveryCodes(recoveryCodes);
-    return { recoveryCodes };
+    pending.recoveryCodeHashes = [];
   }, []);
 
   const skipBackupTotpEnrollment = useCallback(async () => {
@@ -1874,10 +1843,19 @@ export function VaultProvider({
         throw new AppError(issue);
       }
       const wrapped = await rewrapWithMasterPassword(newMasterPassword, dataKeyBytes);
-      const updated: VaultMeta = { ...m, ...wrapped, updatedAt: Date.now() };
-      const totpSecret = await decryptString(dataKey, m.totpSecret);
+      // The recovery code is the fallback when the authenticator app is gone.
+      // Turning the authenticator off lets the new master password unlock next time.
+      const totpEnc = await encryptString(dataKey, "");
+      const updated: VaultMeta = {
+        ...m,
+        ...wrapped,
+        totpSecret: totpEnc,
+        requireSecondFactorAtUnlock: false,
+        recoveryCodeHashes: [],
+        updatedAt: Date.now(),
+      };
       await writeMeta(updated, dataKey);
-      await finishUnlock(updated, dataKey, totpSecret, dataKeyBytes);
+      await finishUnlock(updated, dataKey, "", dataKeyBytes);
       await flushCloudPush();
     },
     [finishUnlock, flushCloudPush, readMeta, writeMeta],
@@ -2211,7 +2189,6 @@ export function VaultProvider({
     [entitlementLoaded, hasUnlimitedEntries, entries.length],
   );
 
-  const recoveryCodesRemaining = meta?.recoveryCodeHashes?.length ?? 0;
 
   const passkeyIdentityEmail = useMemo(
     () => userEmail?.trim() || null,
@@ -2280,11 +2257,9 @@ export function VaultProvider({
       syncVaultNow,
       cloudSync,
       backupTotpEnabled,
-      recoveryCodesRemaining,
       beginBackupTotpSettings,
       confirmBackupTotpSettings,
       cancelBackupTotpSettings,
-      regenerateRecoveryCodes,
     }),
     [
       initializationError,
@@ -2336,11 +2311,9 @@ export function VaultProvider({
       syncVaultNow,
       cloudSync,
       backupTotpEnabled,
-      recoveryCodesRemaining,
       beginBackupTotpSettings,
       confirmBackupTotpSettings,
       cancelBackupTotpSettings,
-      regenerateRecoveryCodes,
       pendingSetupActive,
     ]
   );

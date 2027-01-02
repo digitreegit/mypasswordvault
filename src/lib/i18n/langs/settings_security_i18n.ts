@@ -36,7 +36,7 @@ const SECURITY_KEYS = [
 
 export const SETTINGS_SECURITY_CN: Record<string, string> = {
   "settings.securitySubtitle":
-    "用于解锁保险库的通行密钥、验证器应用和备用代码。",
+    "用于解锁保险库的通行密钥和验证器应用。",
   "settings.securityPasskeysTitle": "通行密钥",
   "settings.securityPasskeysHint":
     "可选：使用生物识别、设备 PIN 或安全密钥无密码解锁。可随时添加。",
@@ -44,9 +44,9 @@ export const SETTINGS_SECURITY_CN: Record<string, string> = {
     "macOS 和浏览器会保留创建通行密钥时保存的名称。若仍显示 user-xxxxxxxx，请在下方添加新通行密钥（将使用您的电子邮件），在此移除旧密钥，然后在系统设置 → 密码中删除旧的 localhost 条目。",
   "settings.passkeysRemoveLabel": "移除",
   "settings.passkeysRemoveLastHint": "至少须保留一个通行密钥。请先添加另一个通行密钥。",
-  "settings.securityTotpTitle": "验证器应用与备用代码",
+  "settings.securityTotpTitle": "验证器应用",
   "settings.securityTotpHint":
-    "使用 6 位验证器代码保护主密码登录。应用不可用时，可用一次性备用代码替代。",
+    "使用 6 位验证器代码保护主密码登录。如果丢失了应用，可用恢复代码打开保险库并设置新的主密码。",
   "settings.securityTotpConfigured": "验证器应用已配置",
   "settings.securityTotpNotConfigured": "尚未配置验证器应用。",
   "settings.securityTotpSetup": "设置验证器应用",
@@ -79,7 +79,7 @@ export const SETTINGS_SECURITY_CN: Record<string, string> = {
 
 export const SETTINGS_SECURITY_JP: Record<string, string> = {
   "settings.securitySubtitle":
-    "Vault のロック解除に使うパスキー、認証アプリ、バックアップコードです。",
+    "Vault のロック解除に使うパスキーと認証アプリです。",
   "settings.securityPasskeysTitle": "パスキー",
   "settings.securityPasskeysHint":
     "任意：生体認証、デバイス PIN、またはセキュリティキーでパスワードなしにロック解除。いつでも追加できます。",
@@ -88,9 +88,9 @@ export const SETTINGS_SECURITY_JP: Record<string, string> = {
   "settings.passkeysRemoveLabel": "削除",
   "settings.passkeysRemoveLastHint":
     "パスキーは最低 1 つ必要です。先に別のパスキーを追加してください。",
-  "settings.securityTotpTitle": "認証アプリとバックアップコード",
+  "settings.securityTotpTitle": "認証アプリ",
   "settings.securityTotpHint":
-    "マスターパスワードでのログインを6桁の認証コードで保護します。アプリが使えない場合は使い捨てのバックアップコードで代替できます。",
+    "マスターパスワードでのログインを6桁の認証コードで保護します。アプリを失った場合は、リカバリーコードで保管庫を開き、新しいマスターパスワードを設定できます。",
   "settings.securityTotpConfigured": "認証アプリ設定済み",
   "settings.securityTotpNotConfigured": "認証アプリはまだ設定されていません。",
   "settings.securityTotpSetup": "認証アプリを設定",
@@ -123,7 +123,7 @@ export const SETTINGS_SECURITY_JP: Record<string, string> = {
 
 export const SETTINGS_SECURITY_ID: Record<string, string> = {
   "settings.securitySubtitle":
-    "Passkey, aplikasi autentikator, dan kode cadangan untuk membuka kunci brankas.",
+    "Passkey dan aplikasi autentikator untuk membuka kunci brankas.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Opsional: buka kunci tanpa kata sandi dengan biometrik, PIN perangkat, atau kunci keamanan. Dapat ditambahkan kapan saja.",
@@ -132,9 +132,9 @@ export const SETTINGS_SECURITY_ID: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Hapus",
   "settings.passkeysRemoveLastHint":
     "Minimal satu passkey harus tetap ada. Tambahkan passkey lain terlebih dahulu.",
-  "settings.securityTotpTitle": "Aplikasi autentikator & kode cadangan",
+  "settings.securityTotpTitle": "Aplikasi autentikator",
   "settings.securityTotpHint":
-    "Lindungi login kata sandi utama dengan kode autentikator 6 digit. Kode cadangan sekali pakai dapat menggantikannya.",
+    "Lindungi login kata sandi utama dengan kode autentikator 6 digit. Jika aplikasi hilang, gunakan kode pemulihan untuk membuka brankas dan mengatur kata sandi utama baru.",
   "settings.securityTotpConfigured": "Aplikasi autentikator dikonfigurasi",
   "settings.securityTotpNotConfigured":
     "Belum ada autentikator yang dikonfigurasi.",
@@ -168,7 +168,7 @@ export const SETTINGS_SECURITY_ID: Record<string, string> = {
 
 export const SETTINGS_SECURITY_ES: Record<string, string> = {
   "settings.securitySubtitle":
-    "Passkeys, app autenticadora y códigos de respaldo para desbloquear la bóveda.",
+    "Passkeys y app autenticadora para desbloquear la bóveda.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Opcional: desbloqueo sin contraseña con biometría, PIN del dispositivo o llave de seguridad. Puedes añadirla cuando quieras.",
@@ -177,9 +177,9 @@ export const SETTINGS_SECURITY_ES: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Eliminar",
   "settings.passkeysRemoveLastHint":
     "Debe quedar al menos una passkey. Añade otra passkey primero.",
-  "settings.securityTotpTitle": "App autenticadora y códigos de respaldo",
+  "settings.securityTotpTitle": "App autenticadora",
   "settings.securityTotpHint":
-    "Protege el inicio con contraseña maestra mediante un código de 6 dígitos. Los códigos de respaldo pueden sustituirlo.",
+    "Protege el inicio con contraseña maestra mediante un código de 6 dígitos. Si pierdes la app, usa tu código de recuperación para abrir la bóveda y definir una nueva contraseña maestra.",
   "settings.securityTotpConfigured": "App autenticadora configurada",
   "settings.securityTotpNotConfigured":
     "Aún no hay autenticador configurado.",
@@ -213,7 +213,7 @@ export const SETTINGS_SECURITY_ES: Record<string, string> = {
 
 export const SETTINGS_SECURITY_DE: Record<string, string> = {
   "settings.securitySubtitle":
-    "Passkeys, Authentifikator-App und Backup-Codes zum Entsperren des Tresors.",
+    "Passkeys und Authentifikator-App zum Entsperren des Tresors.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Optional: passwortloses Entsperren mit Biometrie, Geräte-PIN oder Sicherheitsschlüssel. Jederzeit hinzufügbar.",
@@ -222,9 +222,9 @@ export const SETTINGS_SECURITY_DE: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Entfernen",
   "settings.passkeysRemoveLastHint":
     "Mindestens ein Passkey muss verbleiben. Fügen Sie zuerst einen weiteren Passkey hinzu.",
-  "settings.securityTotpTitle": "Authenticator-App & Backup-Codes",
+  "settings.securityTotpTitle": "Authenticator-App",
   "settings.securityTotpHint":
-    "Schützt die Masterpasswort-Anmeldung mit einem 6-stelligen Code. Einmalige Backup-Codes können ihn ersetzen.",
+    "Schützt die Masterpasswort-Anmeldung mit einem 6-stelligen Code. Wenn Sie die App verlieren, öffnen Sie den Tresor mit Ihrem Wiederherstellungscode und legen ein neues Masterpasswort fest.",
   "settings.securityTotpConfigured": "Authentifikator-App eingerichtet",
   "settings.securityTotpNotConfigured":
     "Noch kein Authentifikator eingerichtet.",
@@ -258,7 +258,7 @@ export const SETTINGS_SECURITY_DE: Record<string, string> = {
 
 export const SETTINGS_SECURITY_FR: Record<string, string> = {
   "settings.securitySubtitle":
-    "Passkeys, application d’authentification et codes de secours pour déverrouiller le coffre.",
+    "Passkeys et application d’authentification pour déverrouiller le coffre.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Facultatif : déverrouillage sans mot de passe avec biométrie, PIN ou clé de sécurité. Ajoutable à tout moment.",
@@ -267,9 +267,9 @@ export const SETTINGS_SECURITY_FR: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Supprimer",
   "settings.passkeysRemoveLastHint":
     "Au moins une passkey doit rester. Ajoutez d’abord une autre passkey.",
-  "settings.securityTotpTitle": "Authentification et codes de secours",
+  "settings.securityTotpTitle": "Application d’authentification",
   "settings.securityTotpHint":
-    "Protège la connexion par mot de passe maître avec un code à 6 chiffres. Les codes de secours peuvent le remplacer.",
+    "Protège la connexion par mot de passe maître avec un code à 6 chiffres. Si vous perdez l’application, utilisez votre code de récupération pour ouvrir le coffre et définir un nouveau mot de passe principal.",
   "settings.securityTotpConfigured": "Application d’authentification configurée",
   "settings.securityTotpNotConfigured":
     "Aucune application d’authentification configurée pour l’instant.",
@@ -303,7 +303,7 @@ export const SETTINGS_SECURITY_FR: Record<string, string> = {
 
 export const SETTINGS_SECURITY_IT: Record<string, string> = {
   "settings.securitySubtitle":
-    "Passkey, app autenticatore e codici di backup per sbloccare il vault.",
+    "Passkey e app autenticatore per sbloccare il vault.",
   "settings.securityPasskeysTitle": "Passkey",
   "settings.securityPasskeysHint":
     "Facoltativo: sblocco senza password con biometria, PIN o chiave di sicurezza. Puoi aggiungerla in qualsiasi momento.",
@@ -312,9 +312,9 @@ export const SETTINGS_SECURITY_IT: Record<string, string> = {
   "settings.passkeysRemoveLabel": "Rimuovi",
   "settings.passkeysRemoveLastHint":
     "Deve restare almeno una passkey. Aggiungi prima un’altra passkey.",
-  "settings.securityTotpTitle": "Autenticatore e codici di backup",
+  "settings.securityTotpTitle": "App autenticatore",
   "settings.securityTotpHint":
-    "Protegge l’accesso con password principale tramite un codice a 6 cifre. I codici di backup possono sostituirlo.",
+    "Protegge l’accesso con password principale tramite un codice a 6 cifre. Se perdi l’app, usa il codice di recupero per aprire il vault e impostare una nuova password principale.",
   "settings.securityTotpConfigured": "App autenticatore configurata",
   "settings.securityTotpNotConfigured":
     "Nessun autenticatore configurato al momento.",
